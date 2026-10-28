@@ -1,11 +1,140 @@
 # MEDLINK
 
-Aplicación de historial médico personal. La implementación actual corresponde a
-[FEAT-001](spec/features/FEAT-001-inicializacion-frontend/spec.md): una base de
-frontend independiente con una página inicial en español. Su alcance y las
+Aplicación de historial médico personal. La implementación incluye la base de
+[frontend](spec/features/FEAT-001-inicializacion-frontend/spec.md) y la
+[inicialización del backend](spec/features/FEAT-002-inicializacion-backend/spec.md)
+con Django, PostgreSQL y Docker Compose. La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 
-## Requisitos
+## Desarrollo integrado con Docker Compose
+
+Requiere Docker Desktop con motor Linux y Compose. Entorno comprobado: macOS
+14.6.1 ARM64, Docker/Engine 29.8.0, Desktop 4.91.0 y Compose 5.5.1. Las imágenes
+fijan versiones y digests multiarquitectura; no se requiere Python, uv, Node o
+pnpm global para este modo. Docker necesita descargar imágenes y paquetes en
+la primera construcción. Es un entorno de desarrollo con datos ficticios.
+
+Desde la raíz, copiar `.env.example` a `.env` (`cp` en macOS o `Copy-Item` en
+PowerShell). Cambiar la clave Django y la contraseña PostgreSQL por valores
+locales; el ejemplo solo contiene valores ficticios. `.env` está excluido de Git
+y de las imágenes. Los puertos 5175 y 8000 deben estar libres; se pueden cambiar
+con `FRONTEND_PORT` y `BACKEND_PORT`. No modificar credenciales de una base ya
+inicializada esperando que PostgreSQL cambie su contraseña automáticamente.
+
+Ejecutar en este orden, también válido para PowerShell:
+
+```sh
+docker version
+docker compose version
+docker compose config --quiet
+docker compose build backend frontend
+docker compose up -d --wait db
+docker compose run --rm backend python manage.py migrate --noinput
+docker compose up -d backend frontend
+docker compose ps
+```
+
+Abrir [la página](http://127.0.0.1:5175/) y la
+[comprobación por Vite](http://127.0.0.1:5175/api/health/). También se puede
+consultar [la API directamente](http://127.0.0.1:8000/api/health/).
+La respuesta preparada es `200 {"status":"ok"}`. El servidor puede tardar unos
+segundos en estar listo: un contenedor iniciado no acredita disponibilidad.
+Si la API responde pero PostgreSQL falla, devuelve `503 {"status":"unavailable"}`.
+Si la API está detenida, habrá un error de transporte o proxy distinto.
+
+El backend verifica las migraciones antes de servir; no las aplica durante el
+arranque. Con migraciones pendientes o base inaccesible se detiene con un mensaje.
+Después de generar una migración nueva, aplicarla con el comando explícito
+anterior y ejecutar `docker compose up -d backend`.
+
+El código Python se monta en `/app`, con entorno uv en `/opt/venv`. El frontend
+monta `src/`, `index.html` y `vite.config.ts`; sus dependencias están en
+`/opt/frontend`. Django recarga cambios Python y Vite actualiza el frontend.
+Cambiar dependencias o configuración de imagen requiere reconstruir y recrear
+el servicio. No copiar dependencias del host al contenedor.
+
+### Cuentas internas
+
+No hay registro, login HTTP ni panel administrativo. Para crear una cuenta
+ficticia ordinaria sin contraseña en argumentos o archivos:
+
+```sh
+docker compose run --rm backend python manage.py shell
+```
+
+En la consola interactiva:
+
+```python
+from getpass import getpass
+from django.contrib.auth import get_user_model
+User = get_user_model()
+email = input("Correo ficticio: ")
+user = User.objects.create_user(email=email, password=getpass("Contraseña: "))
+user.pk
+```
+
+Para el superusuario técnico:
+
+```sh
+docker compose run --rm backend python manage.py createsuperuser
+```
+
+No equivale al rol Administrador de MEDLINK
+ni concede acceso de producto a historiales. El correo se valida, recorta y
+normaliza a minúsculas; puntos y alias `+` se conservan. La base garantiza
+unicidad incluso ante concurrencia. Un cambio de correo conserva la identidad
+interna. Los permisos de negocio quedan para futuras features.
+
+### Controles integrados
+
+```sh
+docker compose --profile test run --rm tests sh -c "ruff check . && ruff format --check . && python manage.py check --database default && pytest -v"
+docker compose run --rm backend python manage.py makemigrations --check --dry-run
+docker compose run --rm backend python manage.py migrate --check
+docker compose run --rm backend uv sync --locked
+docker compose run --rm frontend sh -c "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build"
+```
+
+Las pruebas crean su propia base PostgreSQL mediante pytest-django, con red
+independiente, credenciales ficticias propias y almacenamiento en memoria.
+No montan los volúmenes de desarrollo. Para detener y retirar exclusivamente
+el contenedor de esa base temporal:
+
+```sh
+docker compose --profile test stop test-db
+docker compose --profile test rm -f test-db
+```
+
+### Parada, recreación y diagnóstico
+
+```sh
+docker compose logs --tail 50 backend frontend
+docker compose down
+docker compose up -d --wait db
+docker compose up -d backend frontend
+```
+
+`down` conserva los volúmenes nombrados de PostgreSQL y archivos privados.
+No añadir `--volumes` ni `-v`: eliminarlos no pertenece al recorrido habitual.
+Para comprobar recreación se puede usar `docker compose up -d --force-recreate`.
+El volumen privado solo se monta en el backend y no tiene rutas públicas;
+no se han implementado carga ni descarga. Un volumen local no es un respaldo.
+
+Si falla el arranque, revisar motor Docker, variables obligatorias, puertos,
+estado de `db`, logs y migraciones pendientes. La ausencia de configuración
+obligatoria falla por nombre de variable, sin alternativas secretas fijas.
+No publicar la salida completa de `docker compose config`, porque contiene la
+configuración interpolada; usar `--quiet` para validarla. Los servicios se publican
+solo en `127.0.0.1`; PostgreSQL no publica puertos al host. `DEBUG=False`, hosts
+locales explícitos y respuesta JSON limitan la exposición en este entorno.
+
+La explicación de identidad, sesiones, contrato HTTP y aislamiento está en
+[la guía del backend](docs/development/backend.md). La evidencia y los límites
+de FEAT-002 están en sus [tareas](spec/features/FEAT-002-inicializacion-backend/tasks.md).
+Windows y la matriz de navegadores/teléfonos siguen diferidos al primer recorrido
+funcional; esta base no constituye un despliegue de producción.
+
+## Requisitos del frontend independiente
 
 - Node.js **24.22.1**, de la [distribución oficial](https://nodejs.org/dist/v24.22.1/).
   Para preparar los equipos se puede utilizar el instalador oficial de macOS o
@@ -17,8 +146,10 @@ capacidades futuras están en la [misión](spec/constitution/mission.md).
   gestionan con pnpm.
 
 Comprobar `node --version` y `pnpm --version` antes de instalar. El manifiesto y
-`.npmrc` rechazan versiones de entorno distintas. No se requiere backend,
-PostgreSQL, Docker, variables de entorno ni credenciales para esta feature.
+`.npmrc` rechazan versiones de entorno distintas. Para este modo independiente no se requiere backend,
+PostgreSQL, Docker, variables de entorno ni credenciales. El proxy `/api/` usa
+`http://127.0.0.1:8000` por defecto; `API_PROXY_TARGET` permite cambiarlo como
+variable del proceso Vite. No se incluye en el código enviado al navegador.
 
 ## Instalar y desarrollar
 
@@ -97,8 +228,11 @@ Chrome, Edge, Firefox ni Safari de la matriz objetivo. El usuario aprobó el
 2026-10-27 diferir la repetición en Windows y la matriz de escritorio y teléfonos
 hasta las primeras pantallas y recorridos funcionales. La instalación global
 con instaladores específicos tampoco condiciona el cierre de la inicialización.
-Los criterios vigentes están cubiertos por la evidencia registrada; queda la
-revisión final del usuario, como refleja el [roadmap](spec/constitution/roadmap.md).
+Los criterios vigentes están cubiertos por la evidencia registrada. FEAT-001
+quedó completada el 2026-10-28 con aprobación final del usuario y revisión técnica
+independiente sin hallazgos. El informe y el cierre están en las
+[tareas](spec/features/FEAT-001-inicializacion-frontend/tasks.md#10-revisión-técnica-independiente-y-cierre--2026-10-28)
+y su estado global, en el [roadmap](spec/constitution/roadmap.md).
 
 Al retomar las comprobaciones diferidas en los equipos del usuario, repetir instalación,
 desarrollo, edición de contenido y estilos, controles, build y previsualización
