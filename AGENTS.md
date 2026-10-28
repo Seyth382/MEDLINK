@@ -98,8 +98,11 @@ La definición del producto, su alcance y las decisiones pendientes están en
 ## Git, documentación y entrega
 
 - Revisar el estado de Git cuando exista repositorio y conservar cambios ajenos.
-- Crear ramas con prefijo `codex/`; usar Conventional Commits cuando se soliciten
-  commits. No publicar, desplegar o integrar ramas sin autorización.
+- Mantener `main` como rama principal y crear ramas de trabajo con prefijo
+  `codex/`, siguiendo el ciclo de integración y eliminación de las
+  [convenciones](spec/constitution/conventions.md#10-git-y-revisión-de-cambios).
+  Usar Conventional Commits cuando se soliciten commits. No publicar,
+  desplegar o integrar ramas sin autorización.
 - Mantener estado en `spec/constitution/roadmap.md`, tareas en la feature y
   decisiones relevantes en `docs/decisions/` cuando esos documentos correspondan.
   Actualizar `docs/changelog.md` para cambios significativos.

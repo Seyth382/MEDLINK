@@ -4,6 +4,7 @@ Estado: Aprobado como convenciones de desarrollo.
 Fecha de preparación: 2026-10-22.
 Última revisión técnica: 2026-10-22.
 Aprobación del documento completo: Usuario, 2026-10-22.
+Ajuste del flujo de ramas aprobado por el usuario: 2026-10-28 (sección 10).
 
 ## 1. Propósito
 
@@ -222,8 +223,17 @@ artefactos temporales del control de versiones. Conservar las migraciones y lock
 
 ## 10. Git y revisión de cambios
 
+- Mantener `main` como rama principal y predeterminada del repositorio, con el
+  trabajo integrado. Crear las ramas de trabajo a partir de `main` actualizada.
 - Usar ramas `codex/FEAT-XXX-nombre` para features; un nombre descriptivo con el
-  mismo prefijo puede servir para documentación o mantenimiento.
+  mismo prefijo puede servir para documentación o mantenimiento. Implementar
+  los cambios en esas ramas.
+- Tras implementar, ejecutar los controles pertinentes y completar las revisiones
+  aplicables, integrar el trabajo en `main` mediante un pull request con la
+  autorización correspondiente. Eliminar la rama de trabajo remota y local
+  después de verificar la integración; no eliminar ramas con cambios pendientes
+  de integrar. En GitHub, habilitar la eliminación automática de ramas tras
+  integrar pull requests; la limpieza local se realiza por separado.
 - Los commits deben ser pequeños, con una intención coherente, y seguir
   Conventional Commits, por ejemplo `feat: add report approval` o
   `docs: define development conventions`.
@@ -303,6 +313,12 @@ El usuario confirmó el 2026-10-22 que la documentación técnica debe permitir
 recuperar el contexto y conocer el funcionamiento de la aplicación registrando
 lo desarrollado. Este propósito se concreta en la sección 11; no implica la
 existencia de módulos implementados.
+
+El usuario aprobó el 2026-10-28 utilizar `main` como rama principal, desarrollar
+en ramas de trabajo y eliminarlas después de integrar sus cambios. Esta
+aclaración se incorpora en la sección 10 y autoriza reorganizar las ramas de
+la publicación inicial. No sustituye las aprobaciones SDD ni la revisión final
+de FEAT-001.
 
 Las configuraciones concretas se verificarán durante las features de inicialización.
 Los controles de comportamiento se incorporarán en las features correspondientes,

@@ -1,5 +1,14 @@
 # MEDLINK — Registro de cambios
 
+## 2026-10-28
+
+- Publicada la base existente de MEDLINK en `Seyth382/MEDLINK`. Aprobado por
+  el usuario el uso de `main` como rama principal y de ramas `codex/` para
+  las implementaciones, con eliminación después de integrar los cambios.
+  Actualizadas las instrucciones y convenciones para conservar este flujo,
+  incluida la eliminación automática de ramas remotas tras integrar pull requests.
+  Se mantienen las aprobaciones y los pendientes de FEAT-001.
+
 ## 2026-10-27
 
 - Autorizadas e incorporadas la configuración de proyecto de `technical-reviewer`
