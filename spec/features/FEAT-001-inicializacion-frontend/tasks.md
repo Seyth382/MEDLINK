@@ -3,7 +3,7 @@
 Estado del documento: Aprobado como tareas de la feature.
 Fecha de preparación: 2026-10-26.
 Aprobación del documento completo: Usuario, 2026-10-26.
-Última actualización: 2026-10-27.
+Última actualización: 2026-10-28.
 Ajuste derivado de la reducción de alcance aprobada por el usuario, 2026-10-27.
 
 ## 1. Fuentes y uso
@@ -339,6 +339,74 @@ destinos de 53 enlaces locales y la coherencia de T01/T22 completadas y T16–T2
 diferidas. Revisión de referencias y estados realizada; no se ejecutaron
 pruebas de aplicación por este ajuste documental.
 
-La aprobación recibida corresponde al cambio de alcance. La revisión final
-del usuario sobre la feature permanece pendiente; no se registra un cierre
-por inferencia ni se autoriza otra feature con esta decisión.
+Al 2026-10-27, la aprobación recibida correspondía al cambio de alcance y la
+revisión final del usuario permanecía pendiente. Ese ajuste no autorizó otra
+feature. La aprobación final posterior se registra en la sección 9.
+
+## 9. Aprobación final del usuario — 2026-10-28
+
+El usuario aprobó expresamente el resultado y solicitó cerrar FEAT-001:
+«esta aprobada, cierrala». La aprobación corresponde a la inicialización técnica
+con el alcance reducido del 2026-10-27. T16–T20 conservan su estado diferido y
+no se presentan como ejecutadas. No se autoriza preparar ni implementar otra
+feature con este cierre.
+
+## 10. Revisión técnica independiente y cierre — 2026-10-28
+
+Revisor: agente configurado `technical-reviewer`, seleccionado mediante
+`agent_type = "technical-reviewer"`. Revisión de código y evidencia realizada
+antes de registrar el estado completado, con la aprobación final del usuario
+ya recibida en la sección 9.
+
+### Alcance e informe
+
+- Base examinada: implementación existente en `main`, commit `f6f0514`, sin
+  cambios nuevos de código en la rama documental `codex/cierre-feat-001`.
+- Fuentes examinadas directamente: AGENTS, guía de revisión técnica,
+  constitución, los tres documentos SDD, todos los archivos fuente, pruebas y
+  configuración versionados de `src/frontend/`, manifiesto y dependencias
+  directas del lockfile, README, exclusiones Git, `.gitattributes`, índice y
+  changelog. El revisor observó los registros de aprobación añadidos por el
+  principal durante la revisión.
+- Resultado: **sin hallazgos demostrables ni bloqueos técnicos** en el alcance
+  reducido. Implementación coherente con el diseño aprobado; prueba de contenido
+  observable proporcional a la página estática. Sin decisiones necesarias
+  pendientes ni mejoras opcionales propuestas para esta inicialización.
+- Tratamiento: no hubo hallazgos que corregir ni riesgos que aceptar. El
+  principal registra el informe y actualiza el estado y la documentación.
+
+### Evidencia y límites
+
+El revisor leyó la prueba, su soporte, las configuraciones y los resultados
+aportados en las secciones 7 y 8; no reprodujo los controles ni examinó salidas
+originales conservadas. Inspeccionó archivos y diferencias Git y calculó el
+SHA-256 actual del lockfile, coincidente con el registrado:
+`6c9c61b08eee22e0813f3c23ac97c5434f3bdbb34d573be46001592513b48a3e`.
+
+No ejecutó suites, instalaciones, builds, servicios, navegadores ni revisiones
+visuales; no se atribuyen resultados nuevos de aplicación a esta revisión.
+Windows/PowerShell, navegadores objetivo y teléfonos siguen sin acreditarse,
+con el aplazamiento aprobado. Permisos por recurso, persistencia, concurrencia,
+recuperación, procesamiento y aceptación de aportes no aplican a esta página.
+No se realizó auditoría de vulnerabilidades transitivas ni una revisión de
+diseño previa a implementar de forma retrospectiva. La prueba de integración
+del revisor no se utilizó como revisión de FEAT-001.
+
+El revisor no modificó archivos ni pidió ampliar permisos. La restricción de
+solo lectura fue de comportamiento; el sandbox heredado no implica aislamiento
+independiente. La ausencia de hallazgos no garantiza ausencia de defectos ni
+sustituye la aprobación humana.
+
+### Cierre
+
+FEAT-001 queda **completada el 2026-10-28**: criterios vigentes cubiertos por la
+evidencia registrada, revisión técnica sin hallazgos, documentación actualizada
+y aprobación final expresa del usuario. T16–T20 permanecen diferidas; su
+seguimiento continúa en el roadmap para las primeras pantallas y recorridos
+funcionales. No se modifica código ni se vuelven a ejecutar pruebas de aplicación
+por este cierre documental.
+
+Verificación documental del cierre: `git diff --check` sin incidencias; seis
+documentos modificados comprobados como UTF-8, LF y con salto final; 49 enlaces
+locales y sus anclas válidos. Comprobada la coherencia del estado completado,
+la aprobación final y T16–T20 diferidas. Solo hay cambios en archivos Markdown.

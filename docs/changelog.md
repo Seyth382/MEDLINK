@@ -2,12 +2,63 @@
 
 ## 2026-10-28
 
+- Aprobadas por el usuario las tareas de FEAT-002 y autorizada su implementación.
+  Implementados Django/DRF con usuario personalizado por correo, restricciones
+  PostgreSQL, migraciones explícitas, configuración externa, health y proxy Vite,
+  imágenes fijadas y Compose con persistencia y pruebas aisladas. Verificados
+  controles backend/frontend, HTTP, caídas y recuperación, recarga, persistencia
+  y recorrido desde copia limpia en macOS, con lockfiles intactos. La revisión
+  independiente detectó el rechazo de espacios en el comando `createsuperuser`;
+  corregido reutilizando la normalización del manager antes de validar, con
+  regresiones del comando. Suite final: 25 pruebas. Documentación operativa y
+  evidencia en las tareas; revisión final del usuario y cierre pendientes.
+
+
+- Aprobado por el usuario el plan técnico de FEAT-002 y preparado `tasks.md`
+  exclusivamente desde la especificación y el plan aprobados: 37 tareas
+  ordenadas, con resultados observables, dependencias y cobertura de los trece
+  criterios de aceptación. Revisión independiente del diseño SDD completo por
+  `technical-reviewer` sin hallazgos ni decisiones necesarias ausentes; informe
+  registrado en el plan. Las tareas quedan en borrador para revisión humana y
+  FEAT-002 permanece pendiente, sin implementación autorizada ni código nuevo.
+
+- Preparado `plan.md` de FEAT-002 como hoja de ruta técnica de alto nivel,
+  derivada de la especificación aprobada. El usuario confirmó backend y
+  controles en Compose, `BigAutoField` y migraciones mediante paso explícito.
+  Seleccionadas versiones dentro de las líneas aprobadas mediante consulta
+  documental oficial. Revisión acotada de `technical-reviewer` sin hallazgos ni
+  redundancia sustancial con la spec; aclarada la referencia a la configuración
+  base de pruebas. No sustituye la revisión futura del SDD completo. El plan
+  queda pendiente de aprobación; no se crean tareas ni código de aplicación.
+
+- Aprobada expresamente la especificación de FEAT-002 y autorizada la preparación
+  de su plan técnico de alto nivel, con consulta previa de decisiones técnicas
+  relevantes. Registrada la aprobación, incluido el entorno de cierre en macOS
+  con Windows diferido. No se autoriza generar tareas ni implementar código.
+
+- Iniciada por solicitud del usuario la preparación de `spec.md` de FEAT-002,
+  inicialización del backend. Borrador con PostgreSQL, modelo de usuario,
+  migraciones, Compose, integración técnica con el frontend y criterios de
+  aceptación. Confirmado correo electrónico único sin distinguir mayúsculas
+  como identidad; las demás propuestas, incluido el entorno de cierre, quedan
+  pendientes de aprobación. Actualizado el roadmap sin marcar implementación
+  en progreso; no se crean plan, tareas, código ni configuración ejecutable.
+
+- Cerrada FEAT-001 por aprobación final expresa del usuario. Registrada la
+  revisión independiente de código de `technical-reviewer`, sin hallazgos ni
+  bloqueos para el alcance reducido. Actualizados especificación, tareas,
+  roadmap, README e índice documental. Se conserva la evidencia de ejecución
+  del 2026-10-26; no se repitieron suites por este cierre documental. Windows
+  y la matriz de navegadores y teléfonos siguen diferidos. La siguiente
+  preparación prevista es la inicialización del backend, todavía no iniciada.
+
 - Publicada la base existente de MEDLINK en `Seyth382/MEDLINK`. Aprobado por
   el usuario el uso de `main` como rama principal y de ramas `codex/` para
   las implementaciones, con eliminación después de integrar los cambios.
   Actualizadas las instrucciones y convenciones para conservar este flujo,
   incluida la eliminación automática de ramas remotas tras integrar pull requests.
-  Se mantienen las aprobaciones y los pendientes de FEAT-001.
+  Esa publicación no modificó las aprobaciones ni los pendientes de FEAT-001;
+  su cierre posterior se registra en esta misma fecha.
 
 ## 2026-10-27
 

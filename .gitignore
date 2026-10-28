@@ -10,3 +10,13 @@ coverage/
 *.log
 .DS_Store
 Thumbs.db
+
+# Backend y datos locales
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+private/
+*.sqlite3

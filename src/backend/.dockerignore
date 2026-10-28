@@ -1,0 +1,13 @@
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!manage.py
+!config/
+!config/**
+!apps/
+!apps/**
+!scripts/
+!scripts/**
+**/__pycache__
+**/*.pyc

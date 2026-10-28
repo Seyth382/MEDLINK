@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como especificación de la feature.
 Fecha de preparación: 2026-10-26.
-Última actualización: 2026-10-27.
+Última actualización: 2026-10-28.
 Aprobación del documento completo: Usuario, 2026-10-26.
 Reducción del alcance de verificación: aprobada por el usuario, 2026-10-27.
 
@@ -202,6 +202,8 @@ aprobación completa del documento se registra en la sección siguiente.
 | 2026-10-26 | El usuario aprueba expresamente `spec.md` y solicita preparar `plan.md`, consultando antes las decisiones técnicas relevantes pendientes. | Aprueba esta especificación y autoriza la preparación del plan; no autoriza tareas ni implementación. |
 | 2026-10-26 | El usuario aprueba la primera feature y solicita marcarla e implementarla. | Ratifica la especificación y el plan aprobados, aprueba las tareas y autoriza implementar el alcance definido. La revisión final de los resultados queda pendiente. |
 | 2026-10-27 | El usuario acepta reducir el alcance de cierre a la inicialización técnica y diferir la comprobación completa de compatibilidad. | Aprueba el ajuste de esta especificación y sus documentos derivados. Se admite la evidencia existente en macOS con entorno temporal y navegador integrado; no acredita las pruebas diferidas ni constituye revisión final de la feature. |
+| 2026-10-28 | El usuario aprueba el resultado de FEAT-001 y solicita cerrarla. | Registra la aprobación final del alcance reducido; el informe técnico y el cierre se documentan en las tareas y el roadmap. Las verificaciones diferidas conservan su estado. |
 
-La especificación, el plan y las tareas están aprobados. La implementación
-está autorizada; su estado y evidencia se consultan en el roadmap y las tareas.
+La especificación, el plan y las tareas están aprobados. La aprobación final
+del usuario está registrada; el estado y la evidencia se consultan en el roadmap
+y las tareas.

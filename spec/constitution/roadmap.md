@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-10-27.
+Última actualización: 2026-10-28.
 Aprobación del documento completo: Usuario, 2026-10-22.
 
 ## 1. Propósito y fuentes
@@ -22,7 +22,7 @@ fechas, asignaciones de responsables ni features con alcance ya aprobado.
 
 ## 2. Estado actual
 
-Al actualizar este documento el 2026-10-27:
+Al actualizar este documento el 2026-10-28:
 
 - Misión, stack, arquitectura, convenciones y roadmap cuentan con aprobación del usuario.
 - FEAT-001, inicialización del frontend, tiene `spec.md` y `plan.md` aprobados
@@ -31,12 +31,22 @@ Al actualizar este documento el 2026-10-27:
   desde copia limpia pasan en macOS con navegador integrado. El 2026-10-27
   aprobó reducir el alcance de cierre a esa inicialización técnica; la instalación
   global con instaladores específicos deja de ser requisito y Windows y la
-  matriz de navegadores y teléfonos se difieren. Queda la revisión final de la feature.
+  matriz de navegadores y teléfonos se difieren. El 2026-10-28 aprobó el resultado
+  y solicitó cerrar la feature; la revisión técnica independiente de código no
+  identificó hallazgos ni bloqueos en el alcance reducido.
 - Las decisiones detalladas pendientes se resolverán mediante SDD antes de
   implementar el comportamiento que dependa de ellas.
-- FEAT-001 tiene cubiertos los criterios del alcance reducido con la evidencia
-  registrada en sus tareas; conserva el estado en progreso hasta la revisión
-  final del usuario. No se ha iniciado la preparación de otra feature.
+- FEAT-001 está completada: criterios del alcance reducido cubiertos, evidencia
+  y revisión técnica registradas, documentación actualizada y aprobación final
+  del usuario del 2026-10-28.
+- FEAT-002, inicialización del backend, entra a preparación SDD por solicitud
+  del usuario del 2026-10-28. Su especificación quedó aprobada ese mismo día,
+  incluido el entorno de cierre en macOS con Windows diferido. Cuenta también
+  con el plan técnico aprobado por el usuario tras confirmar las decisiones previas.
+  Las tareas derivadas exclusivamente de especificación y plan fueron aprobadas
+  por el usuario el 2026-10-28, después de la revisión técnica del diseño sin
+  hallazgos. La implementación está disponible y verificada en macOS, con revisión técnica
+  de código y evidencia consolidada; su revisión final y cierre siguen pendientes.
 
 Las aprobaciones de los documentos se verifican en cada fuente. La sección de
 features registra su entrada a preparación formal y el avance de implementación.
@@ -197,15 +207,17 @@ debe distinguir resultados comprobados, pruebas manuales y limitaciones.
 
 | Feature | Estado global | Revisión documental |
 |---|---|---|
-| [FEAT-001 — Inicialización del frontend](../features/FEAT-001-inicializacion-frontend/spec.md) | `[~]` En progreso: criterios del alcance reducido cubiertos; revisión final del usuario pendiente. | `spec.md`, [plan técnico](../features/FEAT-001-inicializacion-frontend/plan.md) y [tareas](../features/FEAT-001-inicializacion-frontend/tasks.md) aprobados el 2026-10-26 y ajustados por reducción de alcance aprobada el 2026-10-27. Evidencia de macOS con navegador integrado conservada; Windows y matriz completa diferidos. |
+| [FEAT-001 — Inicialización del frontend](../features/FEAT-001-inicializacion-frontend/spec.md) | `[x]` Completada el 2026-10-28, con aprobación final del usuario. | `spec.md`, [plan técnico](../features/FEAT-001-inicializacion-frontend/plan.md) y [tareas](../features/FEAT-001-inicializacion-frontend/tasks.md) aprobados el 2026-10-26 y ajustados por reducción de alcance aprobada el 2026-10-27. Revisión técnica de código del 2026-10-28 sin hallazgos; informe y cierre registrados en las tareas. Evidencia de macOS con navegador integrado conservada; Windows y matriz completa diferidos. |
+| [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | `[~]` En progreso: implementada y verificada; revisión final del usuario pendiente. | `spec.md` y [plan técnico](../features/FEAT-002-inicializacion-backend/plan.md) aprobados el 2026-10-28. [Tareas](../features/FEAT-002-inicializacion-backend/tasks.md) aprobadas el 2026-10-28; diseño SDD completo revisado por `technical-reviewer` sin hallazgos. Implementación y controles disponibles en macOS, incluido recorrido desde copia limpia; evidencia en las tareas. Revisión final y cierre pendientes. |
 
 La primera feature busca una base técnica verificable con React, TypeScript,
 Vite, Tailwind y pnpm según el stack aprobado. Su alcance no incluye
 autenticación, historial ni pantallas de negocio definitivas por anticipación.
-La autorización actual comprende la implementación del alcance aprobado.
+El alcance aprobado está implementado y cerrado.
 
-La siguiente preparación prevista es la inicialización del backend, con su
-propio flujo SDD; este ajuste de FEAT-001 no autoriza iniciarla.
+FEAT-002 está implementada y verificada en macOS. El siguiente paso es la
+revisión final del usuario; las tareas conservan evidencia de controles,
+copia limpia y revisión técnica independiente, con su observación corregida.
 
 La aprobación de este roadmap acuerda la dirección y el orden de trabajo, sin
 aprobar automáticamente futuras especificaciones ni iniciar implementación.

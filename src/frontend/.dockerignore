@@ -1,0 +1,11 @@
+*
+!package.json
+!pnpm-lock.yaml
+!.npmrc
+!index.html
+!*.json
+!*.js
+!*.ts
+!src/
+!src/**
+!.prettierignore
