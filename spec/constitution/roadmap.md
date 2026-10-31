@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-10-28.
+Última actualización: 2026-10-29.
 Aprobación del documento completo: Usuario, 2026-10-22.
 
 ## 1. Propósito y fuentes
@@ -22,7 +22,7 @@ fechas, asignaciones de responsables ni features con alcance ya aprobado.
 
 ## 2. Estado actual
 
-Al actualizar este documento el 2026-10-28:
+Al actualizar este documento el 2026-10-30:
 
 - Misión, stack, arquitectura, convenciones y roadmap cuentan con aprobación del usuario.
 - FEAT-001, inicialización del frontend, tiene `spec.md` y `plan.md` aprobados
@@ -46,7 +46,16 @@ Al actualizar este documento el 2026-10-28:
   Las tareas derivadas exclusivamente de especificación y plan fueron aprobadas
   por el usuario el 2026-10-28, después de la revisión técnica del diseño sin
   hallazgos. La implementación está disponible y verificada en macOS, con revisión técnica
-  de código y evidencia consolidada; su revisión final y cierre siguen pendientes.
+  de código y evidencia consolidada. El usuario aprobó el resultado y solicitó
+  cerrar la feature el 2026-10-29; FEAT-002 está completada.
+- FEAT-003, identidad y acceso, entra a preparación SDD por solicitud del usuario
+  del 2026-10-29. `spec.md` quedó aprobado el 2026-10-29, incluidas sus políticas. El usuario
+  respondió las consultas sobre contadores, límites y navegación y aprobó el
+  plan técnico el 2026-10-29. Las tareas y la implementación fueron aprobadas el 2026-10-30, tras revisión
+  del diseño por `technical-reviewer` sin hallazgos. Registro, sesiones, CSRF y
+  cuotas están implementados y verificados con 68 pruebas backend, 10 frontend
+  y recorridos integrados en macOS. Windows y la matriz real permanecen
+  pendientes por indicación del usuario; revisión final y cierre pendientes.
 
 Las aprobaciones de los documentos se verifican en cada fuente. La sección de
 features registra su entrada a preparación formal y el avance de implementación.
@@ -208,16 +217,23 @@ debe distinguir resultados comprobados, pruebas manuales y limitaciones.
 | Feature | Estado global | Revisión documental |
 |---|---|---|
 | [FEAT-001 — Inicialización del frontend](../features/FEAT-001-inicializacion-frontend/spec.md) | `[x]` Completada el 2026-10-28, con aprobación final del usuario. | `spec.md`, [plan técnico](../features/FEAT-001-inicializacion-frontend/plan.md) y [tareas](../features/FEAT-001-inicializacion-frontend/tasks.md) aprobados el 2026-10-26 y ajustados por reducción de alcance aprobada el 2026-10-27. Revisión técnica de código del 2026-10-28 sin hallazgos; informe y cierre registrados en las tareas. Evidencia de macOS con navegador integrado conservada; Windows y matriz completa diferidos. |
-| [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | `[~]` En progreso: implementada y verificada; revisión final del usuario pendiente. | `spec.md` y [plan técnico](../features/FEAT-002-inicializacion-backend/plan.md) aprobados el 2026-10-28. [Tareas](../features/FEAT-002-inicializacion-backend/tasks.md) aprobadas el 2026-10-28; diseño SDD completo revisado por `technical-reviewer` sin hallazgos. Implementación y controles disponibles en macOS, incluido recorrido desde copia limpia; evidencia en las tareas. Revisión final y cierre pendientes. |
+| [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | `[x]` Completada el 2026-10-29, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-002-inicializacion-backend/plan.md) aprobados el 2026-10-28. [Tareas](../features/FEAT-002-inicializacion-backend/tasks.md) aprobadas el 2026-10-28; diseño SDD completo revisado por `technical-reviewer` sin hallazgos. Implementación y controles disponibles en macOS, incluido recorrido desde copia limpia; evidencia en las tareas. Revisión técnica sin bloqueos; revisión final y cierre aprobados por el usuario el 2026-10-29. |
+| [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | `[~]` En progreso: tareas aprobadas e implementación autorizada el 2026-10-30. | `spec.md` aprobado el 2026-10-29. [Plan técnico](../features/FEAT-003-identidad-acceso/plan.md) aprobado el 2026-10-29. [Tareas](../features/FEAT-003-identidad-acceso/tasks.md) aprobadas el 2026-10-30. Implementación disponible, controles y evidencia en las tareas; revisión técnica de código sin hallazgos el 2026-10-30. Matriz de equipos y revisión final pendientes. Diseño SDD completo revisado por `technical-reviewer` sin hallazgos demostrables; informe en el plan. Implementación autorizada por el usuario el 2026-10-30. |
 
 La primera feature busca una base técnica verificable con React, TypeScript,
 Vite, Tailwind y pnpm según el stack aprobado. Su alcance no incluye
 autenticación, historial ni pantallas de negocio definitivas por anticipación.
 El alcance aprobado está implementado y cerrado.
 
-FEAT-002 está implementada y verificada en macOS. El siguiente paso es la
-revisión final del usuario; las tareas conservan evidencia de controles,
-copia limpia y revisión técnica independiente, con su observación corregida.
+FEAT-002 está completada con aprobación final del usuario del 2026-10-29.
+Las tareas conservan evidencia de controles, copia limpia y revisión técnica
+independiente, con su observación corregida.
+
+FEAT-003 está implementada con revisión técnica independiente sin hallazgos
+y disponible para revisión final del usuario. El siguiente
+paso vigente es revisar el resultado y completar las comprobaciones de Windows,
+navegadores y teléfonos cuando estén disponibles. Su ausencia permanece explícita;
+no se cierra la feature ni se acredita la matriz por inferencia.
 
 La aprobación de este roadmap acuerda la dirección y el orden de trabajo, sin
 aprobar automáticamente futuras especificaciones ni iniciar implementación.
@@ -232,3 +248,9 @@ Actualizar el roadmap al registrar una feature, iniciar implementación o cerrar
 su revisión final. Si cambia el alcance, actualizar primero sus documentos SDD
 y reflejar el impacto en dependencias y orden. Conservar las decisiones y la
 evidencia necesarias, evitando duplicar el historial completo del chat.
+
+
+Actualización 2026-10-30: FEAT-003 aprobada para implementar. El usuario confirma
+dejar pendientes las pruebas en equipos no disponibles, sin acreditarlas ni
+cerrar la feature. La implementación y su revisión técnica están disponibles;
+el siguiente paso es la revisión final y completar compatibilidad pendiente.

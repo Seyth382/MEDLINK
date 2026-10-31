@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como plan técnico de la feature.
 Fecha de preparación: 2026-10-28.
-Última actualización: 2026-10-28.
+Última actualización: 2026-10-29.
 Aprobación del documento completo: Usuario, 2026-10-28.
 
 ## 1. Base y decisiones
@@ -194,3 +194,11 @@ El usuario aprueba FEAT-002, incluidas sus tareas, y solicita marcarla e
 implementarla. Se autoriza ejecutar el diseño SDD revisado sin hallazgos.
 Las referencias anteriores a falta de autorización describen las etapas previas;
 la revisión final del resultado y el cierre permanecen pendientes.
+
+## Revisión final y cierre — 2026-10-29
+
+El usuario aprueba el resultado y solicita cerrar FEAT-002. Los pendientes de
+revisión final mencionados en los registros anteriores corresponden a esas
+etapas y quedan resueltos con esta instrucción. La evidencia, las limitaciones
+conservadas y el registro de cierre están en las [tareas](tasks.md#12-revisión-final-y-cierre--2026-10-29).
+El cierre no amplía el alcance aprobado ni incorpora funcionalidades de acceso.

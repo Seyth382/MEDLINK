@@ -27,3 +27,17 @@ class User(AbstractBaseUser, PermissionsMixin):
                 condition=~models.Q(email=""), name="accounts_user_email_not_empty"
             ),
         ]
+
+
+class AccessQuota(models.Model):
+    scope = models.CharField(max_length=32)
+    origin = models.CharField(max_length=64)
+    count = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["scope", "origin"], name="accounts_quota_scope_origin_uniq"
+            )
+        ]

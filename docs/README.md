@@ -29,7 +29,8 @@ explica identidad, contrato HTTP, configuración y aislamiento; el
 [README](../README.md#desarrollo-integrado-con-docker-compose) contiene los comandos.
 La evidencia y la revisión de implementación se mantienen en las
 [tareas](../spec/features/FEAT-002-inicializacion-backend/tasks.md).
-El cierre requiere revisión final del usuario.
+FEAT-002 quedó completada el 2026-10-29 con aprobación final del usuario;
+el cierre y las limitaciones conservadas están en las tareas.
 
 La base del frontend de FEAT-001 está implementada en `src/frontend/`.
 El [README](../README.md#funcionamiento-de-la-base) explica su entrada,
@@ -42,6 +43,13 @@ se retoman con las primeras pantallas y recorridos funcionales. FEAT-001 quedó
 completada el 2026-10-28 con aprobación final del usuario y revisión técnica
 independiente sin hallazgos. El informe y el cierre se registran en las tareas;
 el estado global se conserva en el roadmap.
+
+[FEAT-003 — Identidad y acceso](../spec/features/FEAT-003-identidad-acceso/spec.md)
+cuenta con spec y plan aprobados el 2026-10-29 y tareas e implementación
+aprobadas el 2026-10-30. Incluye registro, sesiones, CSRF, cuotas PostgreSQL y
+pantalla de cuenta. Su [evidencia](../spec/features/FEAT-003-identidad-acceso/tasks.md#12-evidencia-de-implementación--2026-10-30)
+conserva controles, recorrido integrado y copia limpia. Windows y la matriz
+completa siguen pendientes; el estado global y la revisión final están en roadmap.
 
 Las guías de módulos de negocio se incorporarán cuando esos módulos existan.
 
