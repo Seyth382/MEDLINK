@@ -1,8 +1,8 @@
 # FEAT-002 — Tareas de inicialización del backend
 
-Estado del documento: Aprobado por el usuario; ejecución autorizada.
+Estado del documento: Aprobado; tareas verificadas y cierre aprobado por el usuario.
 Fecha de preparación: 2026-10-28.
-Última actualización: 2026-10-28.
+Última actualización: 2026-10-29.
 Aprobación del documento completo: Usuario, 2026-10-28.
 
 ## 1. Fuentes y uso
@@ -500,3 +500,23 @@ válidos, secretos locales ausentes de los archivos entregables examinados y
 La aprobación de tareas y la implementación disponible no se registran como
 cierre: falta la revisión final expresa del usuario. No se realizaron commits,
 publicación, despliegue ni integración en `main`.
+
+## 12. Revisión final y cierre — 2026-10-29
+
+El usuario solicita expresamente cerrar FEAT-002 y comenzar la planificación de
+la siguiente feature. Se registra como aprobación final del resultado y cierre,
+con las 37 tareas verificadas, trece criterios trazados y revisión técnica
+independiente sin bloqueos pendientes en las secciones 9–11.
+
+Se conserva la evidencia del 2026-10-28: 25 pruebas backend correctas en el
+workspace y la copia limpia, controles frontend y recorrido integrado en macOS.
+No se repitieron suites ni servicios para este cierre documental. Windows y la
+matriz completa de navegadores y teléfonos mantienen el aplazamiento aprobado;
+se incorporan a la especificación del primer recorrido funcional de FEAT-003.
+
+Al revisar Git el 2026-10-29, `main` contiene el merge `079dd8f` de la PR #1 de
+FEAT-002 y no presenta cambios locales pendientes antes de comenzar esta tarea.
+Las menciones anteriores a ausencia de commits o integración describen el
+momento de aquellas verificaciones. El cierre se documenta en la rama
+`codex/FEAT-003-identidad-acceso`; esta actualización no publica ni integra cambios.
+El estado global queda actualizado en el [roadmap](../../constitution/roadmap.md).

@@ -1,5 +1,60 @@
 # MEDLINK — Registro de cambios
 
+## 2026-10-30
+
+- Aprobadas las tareas y autorizada la implementación de FEAT-003. Incorporados
+  registro ordinario, ingreso/cierre, consulta privada, CSRF anónimo, sesiones
+  absolutas de 12 horas y cuotas atómicas HMAC en PostgreSQL mediante migración
+  aditiva. Formularios React en español con recuperación de fallos y respuestas
+  obsoletas. Sin dependencias nuevas ni cambios de lockfiles.
+- Pasaron 68 pruebas backend, 10 frontend, Ruff, Django, migraciones, lint,
+  formato, tipos y build. Verificados acceso por Vite, preview y copia limpia
+  macOS con navegador integrado, caída/recuperación y cuota compartida por proxy.
+  Revisión técnica independiente de implementación sin hallazgos demostrables;
+  registro y límites en tareas. El usuario indicó dejar pendientes los equipos no
+  disponibles; se conservan
+  Windows y matriz real, sin acreditarlas ni cerrar la feature.
+
+## 2026-10-29
+
+- Aprobado expresamente por el usuario el plan de FEAT-003. Preparado `tasks.md`
+  exclusivamente desde spec y plan aprobados: 45 tareas pendientes, ordenadas por
+  dependencias, con resultados observables y cobertura de los dieciséis criterios.
+  Revisión independiente del diseño SDD completo por `technical-reviewer` sin
+  hallazgos demostrables ni decisiones nuevas necesarias; informe registrado en
+  el plan. Las tareas siguen en borrador para aprobación humana. No se implementa
+  código ni se ejecutan pruebas de aplicación.
+
+- Confirmados por el usuario contadores atómicos en PostgreSQL con tabla técnica,
+  límites de ingreso de 5 intentos por correo + IP y 30 por IP cada 15 minutos,
+  registro de 5 por IP cada hora y navegación con estado React en una URL.
+  Preparado `plan.md` de FEAT-003 como hoja de ruta técnica de alto nivel, con
+  integración API/CSRF/sesiones, cuotas, frontend y verificación, sin dependencias
+  nuevas previstas. Revisada coherencia con spec y constitución y separación de
+  responsabilidades documentales. El plan queda pendiente de aprobación; no se
+  generan tareas ni código.
+
+- Aprobada expresamente por el usuario la especificación completa de FEAT-003,
+  incluidas las políticas de contraseña, sesión y errores. Autorizada la
+  preparación de `plan.md` como hoja de ruta técnica de alto nivel, previa
+  consulta de decisiones relevantes pendientes. Planteadas consultas sobre
+  contadores de intentos, umbrales y navegación; el plan aún no se redacta.
+  No se generan tareas ni se implementa código.
+
+- Registrada la aprobación final del usuario y el cierre de FEAT-002. Se conservan
+  las 37 tareas verificadas, trece criterios trazados, 25 pruebas backend y la
+  revisión técnica independiente sin bloqueos. Actualizados los documentos SDD,
+  roadmap, README e índice. No se repitieron pruebas por este cierre documental;
+  Windows y la matriz de navegadores/teléfonos siguen diferidos al primer recorrido
+  funcional. La integración previa de FEAT-002 está presente en `main` (PR #1).
+- Iniciada la preparación de `spec.md` de FEAT-003, identidad y acceso, por
+  solicitud del usuario. Se propone registro, inicio/cierre de sesión y consulta
+  de cuenta actual. El usuario confirmó recuperación y asignación de personal
+  para otras features, y activación inmediata sin verificar correo por ahora.
+  Las políticas de contraseña, sesión y errores se proponen para revisión.
+  El documento es borrador, sin plan ni tareas preparados
+  y sin implementación autorizada.
+
 ## 2026-10-28
 
 - Aprobadas por el usuario las tareas de FEAT-002 y autorizada su implementación.

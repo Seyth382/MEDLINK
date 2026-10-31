@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como especificación de la feature.
 Fecha de preparación: 2026-10-28.
-Última actualización: 2026-10-28.
+Última actualización: 2026-10-29.
 Aprobación del documento completo: Usuario, 2026-10-28.
 Identidad de acceso confirmada por el usuario: correo electrónico único sin
 distinguir mayúsculas, 2026-10-28.
@@ -186,8 +186,9 @@ o del proxy, distinguiéndolo de una respuesta HTTP de la aplicación.
 | CA-12 | La configuración válida arranca y la ausencia de variables obligatorias falla de forma clara sin mostrar secretos. El repositorio, imágenes del frontend y respuestas no contienen credenciales reales ni datos médicos; PostgreSQL no se publica al host y los servicios accesibles se limitan a localhost. |
 | CA-13 | Otra copia limpia puede repetir el recorrido, migraciones, controles, fallo y recuperación de conexión y persistencia siguiendo documentación verificada, con versiones, comandos, resultados y limitaciones registrados. |
 
-Los criterios definen resultados aprobados; su cumplimiento no está verificado.
-La correspondencia con tareas y la evidencia se prepararán en sus etapas SDD.
+Los criterios definieron los resultados aprobados para la implementación.
+La correspondencia con tareas y la evidencia posterior se conservan en
+[tasks.md](tasks.md); el cierre aprobado se registra al final de este documento.
 
 ## 7. Decisiones y condiciones de verificación
 
@@ -262,3 +263,11 @@ El usuario aprueba FEAT-002, incluidas sus tareas, y solicita marcarla e
 implementarla. Se autoriza ejecutar el diseño SDD revisado sin hallazgos.
 Las referencias anteriores a falta de autorización describen las etapas previas;
 la revisión final del resultado y el cierre permanecen pendientes.
+
+## Revisión final y cierre — 2026-10-29
+
+El usuario aprueba el resultado y solicita cerrar FEAT-002. Los pendientes de
+revisión final mencionados en los registros anteriores corresponden a esas
+etapas y quedan resueltos con esta instrucción. La evidencia, las limitaciones
+conservadas y el registro de cierre están en las [tareas](tasks.md#12-revisión-final-y-cierre--2026-10-29).
+El cierre no amplía el alcance aprobado ni incorpora funcionalidades de acceso.

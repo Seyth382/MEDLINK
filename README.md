@@ -3,7 +3,11 @@
 Aplicación de historial médico personal. La implementación incluye la base de
 [frontend](spec/features/FEAT-001-inicializacion-frontend/spec.md) y la
 [inicialización del backend](spec/features/FEAT-002-inicializacion-backend/spec.md)
-con Django, PostgreSQL y Docker Compose. La página inicial está en español. Su alcance y las
+con Django, PostgreSQL y Docker Compose, además del acceso por cuenta de
+[FEAT-003](spec/features/FEAT-003-identidad-acceso/spec.md). FEAT-002 quedó cerrada con aprobación
+final del usuario el 2026-10-29; la evidencia y limitaciones se conservan en sus
+[tareas](spec/features/FEAT-002-inicializacion-backend/tasks.md#12-revisión-final-y-cierre--2026-10-29).
+La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 
 ## Desarrollo integrado con Docker Compose
@@ -55,8 +59,15 @@ el servicio. No copiar dependencias del host al contenedor.
 
 ### Cuentas internas
 
-No hay registro, login HTTP ni panel administrativo. Para crear una cuenta
-ficticia ordinaria sin contraseña en argumentos o archivos:
+El navegador permite registrar una cuenta ficticia, iniciar sesión, consultar
+el correo propio y cerrar la sesión actual. El registro no inicia sesión.
+La contraseña admite 12–128 caracteres, espacios y Unicode; se rechazan valores
+comunes, numéricos o similares al correo. La cuenta se activa sin verificar
+correo. La sesión dura 12 horas desde el ingreso y no se renueva por actividad.
+No hay recuperación de contraseña ni panel administrativo.
+
+Para crear una cuenta ficticia con herramientas internas, sin contraseña en
+argumentos o archivos:
 
 ```sh
 docker compose run --rm backend python manage.py shell
@@ -83,7 +94,39 @@ No equivale al rol Administrador de MEDLINK
 ni concede acceso de producto a historiales. El correo se valida, recorta y
 normaliza a minúsculas; puntos y alias `+` se conservan. La base garantiza
 unicidad incluso ante concurrencia. Un cambio de correo conserva la identidad
-interna. Los permisos de negocio quedan para futuras features.
+interna. Los permisos sobre datos médicos quedan para futuras features.
+
+### Acceso, cuotas y previsualización
+
+Las rutas y códigos de `/api/auth/` están en la [guía del backend](docs/development/backend.md#api-de-identidad-y-acceso).
+La API usa cookies y CSRF incluso sin sesión. Las respuestas no se almacenan en
+caché. La interfaz comprueba el estado al abrir, recargar y recuperar foco;
+retira la identidad si no puede comprobarla. Ante registro incierto, intentar
+iniciar sesión antes de registrar de nuevo. No se reenvían escrituras automáticamente.
+
+Los ingresos admiten 5 intentos por correo + IP y 30 por IP cada 15 minutos;
+registro, 5 por IP en una hora. Se cuentan éxitos y rechazos con cuerpo básico
+válido, también contraseñas rechazadas en el alta. HTTP 429 incluye segundos de
+espera. Vite comparte su IP de origen entre quienes usan esa instancia del proxy.
+La cuota persiste en PostgreSQL; reiniciar la API no la restablece.
+
+Para limpiar hasta 500 contadores vencidos sin afectar cuentas ni sesiones:
+
+```sh
+docker compose exec backend python manage.py clean_access_quotas
+```
+
+Con desarrollo y backend funcionando, ejecutar preview en otro puerto local:
+
+```sh
+docker compose run --rm -p 127.0.0.1:4175:4175 frontend sh -c "pnpm build && pnpm preview --host 0.0.0.0 --port 4175 --strictPort"
+```
+
+Abrir [preview](http://127.0.0.1:4175/). Vite conserva el proxy `/api/` también en
+preview; el backend debe seguir accesible. El puerto del host se enlaza solo a
+localhost. Detener con Ctrl+C. Las cookies pertenecen al host, no al puerto:
+desarrollo y preview con el mismo host comparten sesión. Instancias de Vite en
+contenedores distintos pueden tener IP de origen y cuotas diferentes.
 
 ### Controles integrados
 
@@ -194,13 +237,14 @@ constituye un despliegue de producción.
 
 `index.html` define el idioma español y carga `src/main.tsx`. Esta entrada monta
 React con `StrictMode`, importa `App` mediante el alias `@/` y carga el CSS global.
-`App` presenta el contenido mínimo mediante un elemento `main` y un encabezado
-principal, con utilidades Tailwind que ajustan márgenes y tipografía al ancho.
+`App` coordina comprobación, visitante, cuenta y error mediante estado React
+en una URL. Los formularios y el adaptador de API están en `src/features/auth/`;
+usan HTML semántico y Tailwind, sin guardar credenciales en almacenamiento web.
 
 `vite.config.ts` integra los plugins oficiales de React y Tailwind y resuelve
 `@/` al directorio `src/` mediante una URL absoluta portable. Vitest reutiliza esa
 configuración; `src/test/setup.ts` añade aserciones de DOM y limpieza entre pruebas.
-`App.test.tsx` comprueba la identidad y el alcance comunicado de la versión inicial.
+`App.test.tsx` comprueba formularios, identidad, fallos y recuperación de acceso.
 jsdom no verifica la disposición visual ni sustituye un navegador real.
 
 `tsconfig.app.json` comprueba aplicación y pruebas; `tsconfig.node.json`, la
@@ -248,3 +292,5 @@ ese servidor y volver a los comandos de localhost anteriores.
 
 Consultar el [índice de documentación](docs/README.md) y las
 [instrucciones de trabajo](AGENTS.md) para continuar el desarrollo.
+
+La implementación y evidencia de FEAT-003 están en sus [tareas](spec/features/FEAT-003-identidad-acceso/tasks.md#12-evidencia-de-implementación--2026-10-30). Windows y la matriz de navegadores y teléfonos permanecen pendientes por indicación del usuario del 2026-10-30; la feature conserva revisión final pendiente.
