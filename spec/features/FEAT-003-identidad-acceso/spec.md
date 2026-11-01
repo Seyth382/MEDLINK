@@ -2,10 +2,12 @@
 
 Estado del documento: Aprobado como especificación de la feature.
 Fecha de preparación: 2026-10-29.
-Última actualización: 2026-10-30.
+Última actualización: 2026-10-31.
 Aprobación del documento completo: Usuario, 2026-10-29.
+Ajuste de alcance aprobado por el usuario: 2026-10-31, compatibilidad diferida.
 Autorización vigente: Implementar spec, plan y tareas, aprobadas por el usuario
-el 2026-10-30. Revisión final y cierre pendientes.
+el 2026-10-30. Revisión final y cierre aprobados por el usuario el 2026-10-31.
+Estado de la feature: Completada en el alcance ajustado.
 
 ## 1. Problema y objetivo
 
@@ -34,7 +36,8 @@ técnicas relevantes pendientes. No autorizó tareas ni implementación.
   [convenciones](../../constitution/conventions.md): herramientas aprobadas,
   interfaz en español y verificaciones reales de autenticación y CSRF.
 - [Roadmap](../../constitution/roadmap.md): identidad después de la fundación;
-  validación diferida de Windows, navegadores y teléfonos al primer recorrido.
+  validación de Windows, navegadores y teléfonos diferida fuera del cierre y
+  avance, por ajuste aprobado el 2026-10-31.
 - [FEAT-002](../FEAT-002-inicializacion-backend/spec.md) y sus
   [tareas](../FEAT-002-inicializacion-backend/tasks.md): base cerrada el 2026-10-29,
   identidad estable por correo, PostgreSQL, Compose y límites de implementación.
@@ -183,6 +186,10 @@ Política aprobada con esta especificación:
 - Publicación, HTTPS, despliegue, respaldos, CI/CD y endurecimiento de producción.
 - Nuevas bibliotecas, contratos HTTP y herramientas de navegación elegidos por
   anticipación: el plan justificará lo necesario dentro del stack aprobado.
+- Comprobación en Windows/PowerShell y matriz de navegadores de escritorio y
+  teléfonos reales. Desde el ajuste aprobado el 2026-10-31 se conservan como
+  validación diferida en el roadmap, sin condicionar el cierre de esta feature
+  ni el avance de las siguientes. El diseño adaptable sigue siendo obligatorio.
 
 ## 6. Criterios de aceptación
 
@@ -199,15 +206,17 @@ Política aprobada con esta especificación:
 | CA-09 | Con CSRF activado y recorridos HTTP reales, las escrituras sin protección válida se rechazan sin efectos, también registro e ingreso anónimos; con protección válida funcionan. GET no crea cuentas, inicia ni cierra sesión. |
 | CA-10 | Se verifican límites de intentos y recuperación según el plan aprobado, sin suspender permanentemente cuentas ni bloquear globalmente una identidad solo por su correo aportado por terceros. |
 | CA-11 | Caídas de API, errores de validación, rechazo CSRF y pérdida de respuestas producen mensajes veraces y recuperación conforme a la sección 4; no hay reenvíos automáticos ni identidad previa atribuida a una sesión desconocida. |
-| CA-12 | Registro, acceso y cuenta actual se recorren en español mediante teclado, con etiquetas, foco y errores comprensibles. El contenido no desborda a 360 y 1280 px en escritorio ni al ancho nativo de los teléfonos objetivo. |
-| CA-13 | Se repite desde copia limpia la instalación, arranque, edición y previsualización en Windows/PowerShell, además del recorrido integrado en macOS; se registran versiones, comandos y resultados reales. |
-| CA-14 | Se comprueban registro, ingreso, recarga, error y cierre en Chrome, Edge, Firefox y Safari en macOS; Chrome, Edge y Firefox en Windows; Chrome en Android y Safari en iPhone. Se registran versiones, consola, estilos y limitaciones; el navegador integrado no sustituye esa matriz. |
+| CA-12 | Registro, acceso y cuenta actual se recorren en español mediante teclado, con etiquetas, foco y errores comprensibles. El contenido no desborda a 360 y 1280 px en el navegador integrado de macOS. |
+| CA-13 | Se repite desde copia limpia la instalación, arranque, edición y previsualización en macOS con el recorrido integrado; se registran versiones, comandos y resultados reales. |
+| CA-14 | Retirado del alcance de cierre por decisión del usuario del 2026-10-31. El identificador se conserva para trazabilidad de la matriz real diferida; no es un criterio vigente ni una comprobación realizada. |
 | CA-15 | Pasan los controles backend/frontend pertinentes, pruebas de integración con PostgreSQL y CSRF real, tipos, build y comprobación de migraciones aplicables. No se alteran datos de desarrollo al ejecutar/limpiar pruebas y `/api/health/` mantiene su contrato. |
 | CA-16 | Documentación operativa, evidencia y límites quedan actualizados; la revisión técnica de código no deja bloqueos críticos/altos pendientes y el usuario revisa el resultado antes del cierre. |
 
 La implementación y las comprobaciones del 2026-10-30 se trazan en las
-[tareas](tasks.md#12-evidencia-de-implementación--2026-10-30). La matriz real
-y revisión final siguen pendientes; no se declara cierre de criterios completos.
+[tareas](tasks.md#12-evidencia-de-implementación--2026-10-30). La evidencia cubre
+CA-12 y CA-13 en su alcance ajustado. La matriz real se mantiene diferida fuera
+del cierre. El usuario aprobó el resultado y solicitó cerrar la feature el
+2026-10-31; CA-16 queda cubierto por esa aprobación y las revisiones registradas.
 
 ## 7. Verificación y preparación técnica posterior
 
@@ -215,11 +224,12 @@ La implementación usará el entorno integrado existente con datos ficticios y
 PostgreSQL de pruebas separado. Las comprobaciones sensibles deben recorrer
 registro, autenticación, cookies y CSRF reales, además del comportamiento de UI.
 
-Esta feature incorpora las comprobaciones de compatibilidad diferidas de
-FEAT-001 y FEAT-002. El acceso a Windows, navegadores y teléfonos no se ha
-comprobado en esta preparación; deberá coordinarse para ejecutar los criterios.
-Si faltan entornos, se registrará el límite y se consultará un ajuste de alcance;
-no se marcarán esas verificaciones como exitosas por inferencia.
+El alcance de cierre usa macOS, navegador integrado y tamaños de 360 y 1280 px.
+Por decisión del usuario del 2026-10-31, las comprobaciones heredadas de FEAT-001
+y FEAT-002 en Windows, navegadores y teléfonos se retoman cuando se disponga de
+los equipos y se acuerde su ejecución. Su seguimiento permanece en el roadmap
+y sus procedimientos en T38–T42; no bloquean esta feature ni el desarrollo
+posterior y no se presentan como exitosas. Se conserva el diseño adaptable.
 
 El [plan técnico](plan.md), preparado como borrador después de las consultas,
 concreta contratos HTTP, navegación, validación de contraseñas, cookies,
@@ -238,7 +248,7 @@ consulta técnica externa ni el funcionamiento de esas selecciones futuras.
 | D-04 | Registro sin ingreso automático; contraseña de 12–128 caracteres y validaciones de la sección 4. | Aprobada con la spec por el usuario, 2026-10-29. |
 | D-05 | Sesión de 12 horas desde el ingreso, sin renovación por actividad ni «recordarme»; cierre de la sesión actual. | Aprobada con la spec por el usuario, 2026-10-29. |
 | D-06 | Rechazo explícito de correo no disponible en registro; mensaje uniforme en ingreso. | Aprobada con la spec por el usuario, 2026-10-29. |
-| D-07 | Incorporar Windows y matriz de navegadores/teléfonos al primer recorrido funcional. | Obligación del roadmap vigente; disponibilidad de equipos todavía no comprobada. |
+| D-07 | Diferir Windows y matriz de navegadores/teléfonos fuera de los requisitos de cierre y del avance de desarrollo; retomar su comprobación cuando se acuerde y haya equipos. Conservar diseño adaptable y evidencia real. | Ajuste aprobado por el usuario, 2026-10-31; sustituye la obligación anterior del primer recorrido funcional. |
 
 | Fecha | Hecho | Efecto |
 |---|---|---|
@@ -247,11 +257,14 @@ consulta técnica externa ni el funcionamiento de esas selecciones futuras.
 | 2026-10-29 | El usuario aprueba expresamente `spec.md` y solicita `plan.md`, directo y de alto nivel, previa consulta de decisiones técnicas relevantes pendientes. | Aprueba la especificación completa y autoriza preparar exclusivamente el plan; prohíbe implementar código y generar `tasks.md` todavía. |
 | 2026-10-29 | El usuario elige contadores atómicos PostgreSQL con tabla técnica nueva, acepta los límites consultados y navegación con estado React en una URL. | Confirma las decisiones técnicas registradas en el [plan](plan.md#1-base-y-decisiones-técnicas); no aprueba por inferencia el plan completo ni autoriza tareas o código. |
 | 2026-10-29 | El usuario aprueba expresamente `plan.md` y solicita `tasks.md` exclusivamente desde spec y plan, sin decisiones nuevas y con consulta si falta una decisión. | Aprueba el plan y autoriza preparar solo las tareas; no aprueba el desglose por anticipación ni permite implementar código. |
+| 2026-10-31 | El usuario solicita retirar las comprobaciones de compatibilidad de los requisitos actuales para realizarlas más adelante. | CA-12 y CA-13 se ajustan a macOS comprobado; CA-14 y T38–T42 quedan fuera del cierre y avance, con seguimiento diferido y diseño adaptable obligatorio. No aprueba el cierre de FEAT-003. |
+| 2026-10-31 | El usuario solicita marcar FEAT-003 como completada y continuar con la siguiente feature. | Aprueba el resultado y el cierre en el alcance ajustado; autoriza comenzar la especificación siguiente, sin aprobarla ni autorizar plan, tareas o implementación por inferencia. |
 
 Revisión vigente: el diseño SDD completo fue revisado sin hallazgos por
 `technical-reviewer` el 2026-10-29 (informe en plan). El usuario aprobó las tareas
 y autorizó implementar el 2026-10-30. La revisión de implementación y el cierre
-se registran en tareas, sin inferir aprobación final desde esa autorización.
+se registran en tareas. La aprobación final del usuario del 2026-10-31 cierra
+la feature en el alcance ajustado; T38–T42 permanecen diferidas sin realizar.
 
 Comprobación documental del 2026-10-29: ocho documentos revisados en UTF-8/LF
 con salto final, 84 enlaces locales y sus anclas válidos, estados de cierre y
@@ -264,5 +277,7 @@ aprobación posterior habilita el plan, pero no acredita cumplimiento de criteri
 ni funcionamiento implementado. Las consultas previas sobre almacenamiento de
 contadores, umbrales de intentos y navegación fueron respondidas por el usuario.
 El plan técnico quedó aprobado posteriormente; las tareas y la implementación
-fueron autorizadas el 2026-10-30. El usuario confirmó dejar pendientes las pruebas
-en equipos no disponibles. Se conservan los criterios y la revisión final pendiente.
+fueron autorizadas el 2026-10-30. Ese día el usuario confirmó dejar pendientes
+las pruebas en equipos no disponibles, conservando entonces los criterios.
+El ajuste del 2026-10-31 retira esas comprobaciones de los requisitos actuales;
+la revisión final y el cierre fueron aprobados después por el usuario el mismo día.

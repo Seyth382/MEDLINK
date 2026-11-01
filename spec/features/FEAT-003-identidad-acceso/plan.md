@@ -2,8 +2,9 @@
 
 Estado del documento: Aprobado como plan técnico de la feature.
 Fecha de preparación: 2026-10-29.
-Última actualización: 2026-10-30.
+Última actualización: 2026-10-31.
 Aprobación del documento completo: Usuario, 2026-10-29.
+Ajuste de alcance aprobado por el usuario: 2026-10-31, compatibilidad diferida.
 
 ## 1. Base y decisiones técnicas
 
@@ -128,8 +129,9 @@ automáticamente. La presentación usa HTML semántico y Tailwind existentes.
 |---|---|
 | Backend | pytest con PostgreSQL aislado: registro concurrente, límites atómicos, vencimiento, sesiones independientes, actividad y CSRF real en todas las escrituras. Comprobar respuestas y ausencia de efectos no autorizados. |
 | Frontend | Vitest/Testing Library para formularios y cambios de identidad, respuesta obsoleta, fallos y recuperación; controles existentes de lint, formato, tipos y build. |
-| Recorrido integrado | Compose real, proxy, cookies y recuperación de API; copia limpia en macOS y Windows/PowerShell, desarrollo y preview con backend accesible desde el proxy. |
-| Compatibilidad | Matriz de escritorio y teléfonos de CA-12–CA-14, con teclado, anchos, consola y versiones reales. Coordinar acceso local a dispositivos sin publicar servicios; si falta un entorno, registrar la limitación y consultar antes de reducir criterios. |
+| Recorrido integrado | Compose real, proxy, cookies y recuperación de API; copia limpia en macOS, desarrollo y preview con backend accesible desde el proxy. Windows/PowerShell queda diferido fuera del cierre. |
+| Diseño adaptable | CA-12 en navegador integrado de macOS a 360 y 1280 px, con teclado, foco, estilos, consola y ausencia de desbordamiento. |
+| Compatibilidad diferida | Matriz real de escritorio y teléfonos conservada en T38–T42 y roadmap, fuera de los requisitos de cierre y avance por decisión del usuario del 2026-10-31. Retomar cuando se acuerde y haya equipos, con versiones y resultados reales y acceso local sin publicar servicios. |
 
 Repetir los controles Django, Ruff, migraciones y regresiones existentes,
 incluido health. Documentar API, cuotas, arranque, preview y resultados en README,
@@ -196,3 +198,42 @@ la ausencia de hallazgos no garantiza ausencia de defectos.
 
 El usuario aprobó las tareas y autorizó implementar el diseño revisado.
 Las restricciones anteriores describen el historial de preparación.
+
+## 6. Ajuste de verificación — 2026-10-31
+
+El usuario solicita retirar la comprobación en Windows, navegadores y teléfonos
+de los requisitos actuales y realizarla más adelante. Se ajustan CA-12 y CA-13,
+se retira CA-14 del cierre conservando su identificador y se difieren T38–T42.
+No cambia la implementación, el diseño adaptable ni los controles de seguridad.
+La evidencia del 2026-10-30 conserva su alcance real; las revisiones anteriores
+describen el alcance vigente en sus fechas. El cierre de FEAT-003 sigue sujeto
+a revisión final del usuario, sin exigir la matriz diferida.
+
+Revisión independiente del ajuste: `technical-reviewer`, seleccionado mediante
+`agent_type="technical-reviewer"`, contrastó el diff contra `HEAD` de los siete
+documentos modificados con AGENTS, arquitectura, convenciones y evidencia
+histórica. Informe final: **sin hallazgos pendientes ni bloqueos técnicos**.
+Se corrigió y volvió a revisar una observación baja sobre la ubicación de esta
+sección, preservando completa la revisión histórica y la numeración existente.
+No se identificaron decisiones necesarias ni mejoras adicionales justificadas.
+
+Cobertura: coherencia del SDD, trazabilidad de criterios y tareas diferidas,
+evidencia macOS, diseño adaptable y revisión final humana pendiente. El revisor
+no ejecutó suites, builds, servicios ni migraciones ni reprodujo la evidencia
+histórica o reevaluó la implementación completa. No modificó archivos ni amplió
+permisos; sandbox heredado y restricción de escritura de comportamiento, sin
+aislamiento independiente acreditado. La revisión no aprueba ni cierra la feature
+ni garantiza ausencia de defectos.
+
+## 7. Cierre aprobado — 2026-10-31
+
+El usuario aprobó el resultado y solicitó completar FEAT-003 en el alcance
+ajustado. La evidencia, revisiones y aprobación final se conservan en la sección
+16 de las tareas. Windows y la matriz real siguen diferidas fuera del cierre;
+no se acredita su ejecución ni se repiten pruebas por este registro documental.
+
+Revisión documental acotada de `technical-reviewer` sin hallazgos ni bloqueos
+técnicos sobre el cierre y el entonces borrador de documentos. Ese borrador se
+retiró el 2026-11-01 por solicitud del usuario; el alcance y límites del informe
+se conservan en la sección 16 de tareas. No reevalúa la implementación ni
+sustituye la evidencia y revisiones registradas anteriormente.
