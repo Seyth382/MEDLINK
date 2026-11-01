@@ -7,6 +7,14 @@ con Django, PostgreSQL y Docker Compose, además del acceso por cuenta de
 [FEAT-003](spec/features/FEAT-003-identidad-acceso/spec.md). FEAT-002 quedó cerrada con aprobación
 final del usuario el 2026-10-29; la evidencia y limitaciones se conservan en sus
 [tareas](spec/features/FEAT-002-inicializacion-backend/tasks.md#12-revisión-final-y-cierre--2026-10-29).
+FEAT-003 quedó completada con aprobación final del usuario el 2026-10-31 en su
+alcance ajustado; el [cierre](spec/features/FEAT-003-identidad-acceso/tasks.md#16-revisión-final-y-cierre--2026-10-31)
+conserva la evidencia y las comprobaciones diferidas.
+[FEAT-004, navegación por rutas](spec/features/FEAT-004-navegacion-rutas/spec.md),
+tiene spec, plan y [tareas](spec/features/FEAT-004-navegacion-rutas/tasks.md)
+aprobados el 2026-11-01. Su implementación y comprobaciones están disponibles;
+la revisión final del usuario permanece pendiente. Documentos se especificará
+cuando corresponda; sus confirmaciones parciales se conservan en la misión.
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 
@@ -174,8 +182,9 @@ locales explícitos y respuesta JSON limitan la exposición en este entorno.
 La explicación de identidad, sesiones, contrato HTTP y aislamiento está en
 [la guía del backend](docs/development/backend.md). La evidencia y los límites
 de FEAT-002 están en sus [tareas](spec/features/FEAT-002-inicializacion-backend/tasks.md).
-Windows y la matriz de navegadores/teléfonos siguen diferidos al primer recorrido
-funcional; esta base no constituye un despliegue de producción.
+Windows y la matriz de navegadores/teléfonos quedan como validación diferida
+fuera de los requisitos de cierre y avance, por decisión del usuario del
+2026-10-31; esta base no constituye un despliegue de producción.
 
 ## Requisitos del frontend independiente
 
@@ -236,15 +245,18 @@ constituye un despliegue de producción.
 ## Funcionamiento de la base
 
 `index.html` define el idioma español y carga `src/main.tsx`. Esta entrada monta
-React con `StrictMode`, importa `App` mediante el alias `@/` y carga el CSS global.
-`App` coordina comprobación, visitante, cuenta y error mediante estado React
-en una URL. Los formularios y el adaptador de API están en `src/features/auth/`;
-usan HTML semántico y Tailwind, sin guardar credenciales en almacenamiento web.
+React con `StrictMode` y `BrowserRouter` de React Router 8.5.1, con transiciones
+concurrentes desactivadas para retirar la pantalla anterior al cambiar de URL.
+`App` define las rutas; `src/features/auth/useAccess.ts` coordina comprobación,
+visitante, cuenta y error por ubicación, manteniendo el bloqueo de escritura
+al desmontar formularios. Los formularios y el adaptador HTTP están en esa
+feature; usan HTML semántico y Tailwind, sin credenciales en almacenamiento web.
 
 `vite.config.ts` integra los plugins oficiales de React y Tailwind y resuelve
 `@/` al directorio `src/` mediante una URL absoluta portable. Vitest reutiliza esa
 configuración; `src/test/setup.ts` añade aserciones de DOM y limpieza entre pruebas.
-`App.test.tsx` comprueba formularios, identidad, fallos y recuperación de acceso.
+`App.test.tsx` usa el router de memoria con las pantallas reales para comprobar
+rutas, formularios, identidad, fallos, escrituras abandonadas y eventos de página.
 jsdom no verifica la disposición visual ni sustituye un navegador real.
 
 `tsconfig.app.json` comprueba aplicación y pruebas; `tsconfig.node.json`, la
@@ -253,6 +265,42 @@ estrictas de `tsconfig.json`. Las versiones exactas directas están en
 `package.json`; `pnpm-lock.yaml` conserva la resolución completa. No regenerar el
 lockfile para una instalación habitual. `.gitignore` excluye dependencias,
 distribuciones, archivos locales y secretos, y `.gitattributes` establece LF.
+
+## Navegación y sesión
+
+Abrir directamente `/ingresar`, `/registro` o `/inicio` en desarrollo o preview.
+`/` comprueba la sesión y dirige al ingreso o al inicio privado. Las cuentas con
+sesión comprobada que abren ingreso o registro llegan a `/inicio`; los visitantes
+que abren el inicio vuelven al ingreso. Una ruta de interfaz desconocida muestra
+«Página no encontrada» con enlace a `/`.
+
+Los enlaces permiten Atrás/Adelante. Las redirecciones sustituyen la entrada
+actual; registro confirmado vuelve al ingreso sin autenticar, ingreso lleva al
+inicio y cierre confirmado al ingreso. Los avisos viven en memoria; salir del
+formulario descarta contraseña y errores. No hay retornos externos ni credenciales
+en URL o historial. Las funciones de salud aún pendientes no tienen enlaces activos.
+
+Cada ubicación y recuperación de página requiere comprobar sesión antes de mostrar
+identidad. Un fallo mantiene el estado incierto y permite «Comprobar de nuevo».
+La interfaz retira síncronamente la identidad al ocultarse o abandonar la página,
+y descarta los formularios al abandonar el documento. Al volver revalida la sesión.
+No se acredita restauración real desde caché de navegación: se verificaron abandono
+y vuelta, y los manejadores se cubrieron con eventos controlados.
+
+Durante una escritura se bloquean envíos y enlaces ofrecidos por la aplicación.
+Atrás/Adelante sigue disponible; una solicitud enviada puede terminar en el servidor.
+Su resultado antiguo se descarta y se consulta la sesión para la ubicación vigente,
+sin repetir la escritura. CSRF, cuotas y recuperación de acceso conservan su contrato.
+
+Vite y preview resuelven solo documentos HTML GET/HEAD de interfaz a `index.html`.
+`/api` y sus subrutas usan el proxy; archivos, espacios de herramientas y métodos de
+escritura conservan sus respuestas propias. Para comprobar health, solicitar JSON:
+una API DRF con `Accept: text/html` puede devolver 406, sin convertirse en la SPA.
+La futura configuración de alojamiento debe conservar esa separación y las rutas
+directas. Preview sigue siendo una comprobación local, sin despliegue de producción.
+La [guía técnica](docs/development/frontend-navigation.md) explica coordinación,
+resolución HTTP y límites; la [evidencia](spec/features/FEAT-004-navegacion-rutas/tasks.md#11-evidencia-de-implementación--2026-11-01)
+conserva comandos y resultados reales.
 
 ## Verificación y limitaciones
 
@@ -270,7 +318,11 @@ Windows/PowerShell y los dispositivos Android/iPhone no están conectados a esta
 sesión. La revisión en el navegador integrado a 360 y 1280 píxeles no acredita
 Chrome, Edge, Firefox ni Safari de la matriz objetivo. El usuario aprobó el
 2026-10-27 diferir la repetición en Windows y la matriz de escritorio y teléfonos
-hasta las primeras pantallas y recorridos funcionales. La instalación global
+hasta las primeras pantallas y recorridos funcionales. El 2026-10-31 aprobó
+retirar estas comprobaciones de los requisitos actuales y retomarlas cuando
+se acuerde y haya equipos, sin bloquear el cierre de FEAT-003 ni el desarrollo
+posterior. Se mantiene el diseño adaptable, comprobado en el navegador integrado.
+La instalación global
 con instaladores específicos tampoco condiciona el cierre de la inicialización.
 Los criterios vigentes están cubiertos por la evidencia registrada. FEAT-001
 quedó completada el 2026-10-28 con aprobación final del usuario y revisión técnica
@@ -293,4 +345,10 @@ ese servidor y volver a los comandos de localhost anteriores.
 Consultar el [índice de documentación](docs/README.md) y las
 [instrucciones de trabajo](AGENTS.md) para continuar el desarrollo.
 
-La implementación y evidencia de FEAT-003 están en sus [tareas](spec/features/FEAT-003-identidad-acceso/tasks.md#12-evidencia-de-implementación--2026-10-30). Windows y la matriz de navegadores y teléfonos permanecen pendientes por indicación del usuario del 2026-10-30; la feature conserva revisión final pendiente.
+La implementación y evidencia de FEAT-003 están en sus
+[tareas](spec/features/FEAT-003-identidad-acceso/tasks.md#12-evidencia-de-implementación--2026-10-30).
+El [ajuste del 2026-10-31](spec/features/FEAT-003-identidad-acceso/tasks.md#15-compatibilidad-fuera-del-cierre--2026-10-31)
+retira Windows y la matriz real de los requisitos de cierre y avance y conserva
+su seguimiento diferido en el roadmap. El usuario aprobó el resultado y cerró
+FEAT-003 el 2026-10-31 en ese alcance; no se acredita compatibilidad en equipos
+no comprobados.

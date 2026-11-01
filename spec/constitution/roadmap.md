@@ -2,8 +2,10 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-10-29.
+Última actualización: 2026-11-01.
 Aprobación del documento completo: Usuario, 2026-10-22.
+Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
+Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Propósito y fuentes
 
@@ -22,7 +24,7 @@ fechas, asignaciones de responsables ni features con alcance ya aprobado.
 
 ## 2. Estado actual
 
-Al actualizar este documento el 2026-10-30:
+Al actualizar este documento el 2026-11-01:
 
 - Misión, stack, arquitectura, convenciones y roadmap cuentan con aprobación del usuario.
 - FEAT-001, inicialización del frontend, tiene `spec.md` y `plan.md` aprobados
@@ -54,8 +56,22 @@ Al actualizar este documento el 2026-10-30:
   plan técnico el 2026-10-29. Las tareas y la implementación fueron aprobadas el 2026-10-30, tras revisión
   del diseño por `technical-reviewer` sin hallazgos. Registro, sesiones, CSRF y
   cuotas están implementados y verificados con 68 pruebas backend, 10 frontend
-  y recorridos integrados en macOS. Windows y la matriz real permanecen
-  pendientes por indicación del usuario; revisión final y cierre pendientes.
+  y recorridos integrados en macOS. El 2026-10-31 el usuario retiró Windows y la
+  matriz real de los requisitos de cierre y avance; se conservan como validación
+  diferida y se mantiene el diseño adaptable. Posteriormente ese mismo día
+  aprobó el resultado y solicitó completar FEAT-003; la feature está completada
+  en su alcance ajustado, con revisiones técnicas y evidencia registradas.
+- El 2026-11-01 el usuario confirmó que quiere navegación por rutas para la app.
+  Se registra la decisión en ADR-001 y prepara `spec.md` de FEAT-004, navegación
+  por rutas, como feature activa. Posteriormente aprobó la especificación
+  completa, incluidas sus URLs y reglas, y solicitó preparar el plan técnico.
+  El usuario solicitó usar FEAT-004 para navegación y planificar documentos cuando
+  llegue el momento: se retiró su borrador prematuro, sin nuevo identificador.
+  Las confirmaciones parciales de formatos, límite y metadatos se conservan en
+  la misión. FEAT-003 conserva su cierre. El usuario aprobó después el plan de
+  navegación y las tareas, y autorizó implementar el 2026-11-01. FEAT-004
+  está en progreso; la revisión final del resultado sigue pendiente. Documentos no ha vuelto a entrar
+  a preparación SDD.
 
 Las aprobaciones de los documentos se verifican en cada fuente. La sección de
 features registra su entrada a preparación formal y el avance de implementación.
@@ -97,6 +113,12 @@ La seguridad, las pruebas y la documentación se trabajan desde la primera
 feature pertinente. La etapa final integra esa evidencia; no posterga los
 controles de acceso o la integridad hasta el cierre del proyecto.
 
+Con la decisión de navegación del 2026-11-01, preparar primero el recorrido
+de acceso e inicio por rutas y después integrar documentos. Este orden de
+preparación no aprueba especificaciones ni implementaciones. Por solicitud
+posterior del usuario del mismo día, navegación queda como FEAT-004; documentos
+recibirá identificador cuando vuelva a entrar formalmente a SDD.
+
 ## 5. Secuencia dentro de las etapas
 
 ### Fundación técnica
@@ -122,13 +144,20 @@ completa en todos los equipos. Conserva la evidencia de macOS con versiones
 fijadas en entorno temporal y navegador integrado. Las comprobaciones no
 ejecutadas no se consideran exitosas.
 
-Al preparar las primeras pantallas y recorridos funcionales, incorporar a sus
-criterios y tareas la repetición desde copia limpia en Windows/PowerShell y la
-matriz objetivo: Chrome, Edge, Firefox y Safari en macOS; Chrome, Edge y Firefox
-en Windows; Chrome en Android y Safari en iPhone. Registrar versiones y entornos
-reales, desarrollo y previsualización, contenido, estilos, consola y desbordamiento
-a 360 y 1280 px en escritorio y al ancho nativo en teléfonos. Los procedimientos
-de referencia se conservan como T16–T20 diferidas en las
+El 2026-10-31 el usuario aprueba retirar de los requisitos actuales la repetición
+desde copia limpia en Windows/PowerShell y la matriz real de escritorio y
+teléfonos. Sustituye el compromiso de exigirlas al primer recorrido funcional:
+quedan como validación diferida, sin bloquear el cierre de FEAT-003 ni el avance
+de las siguientes features. Se conserva el diseño adaptable y su comprobación
+en el entorno disponible; no se declara compatibilidad completa.
+
+Retomar cuando se acuerde su ejecución y haya equipos: Chrome, Edge, Firefox y
+Safari en macOS; Chrome, Edge y Firefox en Windows; Chrome en Android y Safari
+en iPhone. Registrar versiones y entornos reales, desarrollo y previsualización,
+contenido, estilos, consola y desbordamiento a 360 y 1280 px en escritorio y al
+ancho nativo en teléfonos. Los procedimientos de referencia se conservan como
+T38–T42 diferidas en las [tareas de FEAT-003](../features/FEAT-003-identidad-acceso/tasks.md#validación-diferida-fuera-del-cierre--decisión-del-2026-10-31)
+y como T16–T20 diferidas en las
 [tareas de FEAT-001](../features/FEAT-001-inicializacion-frontend/tasks.md).
 La preparación de futuros entornos comprobará las versiones requeridas sin
 imponer un instalador específico como criterio de aceptación de la aplicación.
@@ -218,7 +247,8 @@ debe distinguir resultados comprobados, pruebas manuales y limitaciones.
 |---|---|---|
 | [FEAT-001 — Inicialización del frontend](../features/FEAT-001-inicializacion-frontend/spec.md) | `[x]` Completada el 2026-10-28, con aprobación final del usuario. | `spec.md`, [plan técnico](../features/FEAT-001-inicializacion-frontend/plan.md) y [tareas](../features/FEAT-001-inicializacion-frontend/tasks.md) aprobados el 2026-10-26 y ajustados por reducción de alcance aprobada el 2026-10-27. Revisión técnica de código del 2026-10-28 sin hallazgos; informe y cierre registrados en las tareas. Evidencia de macOS con navegador integrado conservada; Windows y matriz completa diferidos. |
 | [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | `[x]` Completada el 2026-10-29, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-002-inicializacion-backend/plan.md) aprobados el 2026-10-28. [Tareas](../features/FEAT-002-inicializacion-backend/tasks.md) aprobadas el 2026-10-28; diseño SDD completo revisado por `technical-reviewer` sin hallazgos. Implementación y controles disponibles en macOS, incluido recorrido desde copia limpia; evidencia en las tareas. Revisión técnica sin bloqueos; revisión final y cierre aprobados por el usuario el 2026-10-29. |
-| [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | `[~]` En progreso: tareas aprobadas e implementación autorizada el 2026-10-30. | `spec.md` aprobado el 2026-10-29. [Plan técnico](../features/FEAT-003-identidad-acceso/plan.md) aprobado el 2026-10-29. [Tareas](../features/FEAT-003-identidad-acceso/tasks.md) aprobadas el 2026-10-30. Implementación disponible, controles y evidencia en las tareas; revisión técnica de código sin hallazgos el 2026-10-30. Matriz de equipos y revisión final pendientes. Diseño SDD completo revisado por `technical-reviewer` sin hallazgos demostrables; informe en el plan. Implementación autorizada por el usuario el 2026-10-30. |
+| [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | `[x]` Completada el 2026-10-31, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-003-identidad-acceso/plan.md) aprobados el 2026-10-29; [tareas](../features/FEAT-003-identidad-acceso/tasks.md) e implementación aprobadas el 2026-10-30. Diseño y código revisados por `technical-reviewer` sin hallazgos demostrables. Ajuste aprobado el 2026-10-31: Windows y matriz real fuera del cierre y avance, con seguimiento diferido; diseño adaptable y evidencia macOS conservados. Cierre registrado en la sección 16 de tareas. |
+| [FEAT-004 — Navegación por rutas](../features/FEAT-004-navegacion-rutas/spec.md) | `[~]` En progreso: implementación y verificación autorizadas. | Spec, [plan técnico](../features/FEAT-004-navegacion-rutas/plan.md) y [tareas](../features/FEAT-004-navegacion-rutas/tasks.md) aprobados por el usuario el 2026-11-01; diseño SDD completo revisado por `technical-reviewer` sin bloqueos. Implementación y controles disponibles (34 pruebas frontend, 68 backend), copia limpia aislada y revisión técnica sin bloqueos tras corregir hallazgos; revisión final humana pendiente. |
 
 La primera feature busca una base técnica verificable con React, TypeScript,
 Vite, Tailwind y pnpm según el stack aprobado. Su alcance no incluye
@@ -229,11 +259,16 @@ FEAT-002 está completada con aprobación final del usuario del 2026-10-29.
 Las tareas conservan evidencia de controles, copia limpia y revisión técnica
 independiente, con su observación corregida.
 
-FEAT-003 está implementada con revisión técnica independiente sin hallazgos
-y disponible para revisión final del usuario. El siguiente
-paso vigente es revisar el resultado y completar las comprobaciones de Windows,
-navegadores y teléfonos cuando estén disponibles. Su ausencia permanece explícita;
-no se cierra la feature ni se acredita la matriz por inferencia.
+FEAT-003 está completada por aprobación final del usuario del 2026-10-31 en su
+alcance ajustado, con revisión técnica independiente sin bloqueos pendientes.
+Windows, navegadores y teléfonos se retoman por separado cuando se acuerde y
+haya equipos; no son requisitos de cierre ni de avance y no se acreditan por
+inferencia. FEAT-004 cuenta con spec, plan y tareas aprobados e implementación
+disponible del primer recorrido de acceso e inicio por rutas. Controles y evidencia
+están registrados en tareas; el cierre requiere revisión final del usuario. La
+revisión independiente del diseño no identificó bloqueos. Documentos permanece como
+capacidad futura del roadmap, sin feature ni borrador SDD activos; sus acuerdos
+parciales se conservan en la misión y se retomarán al especificarlo.
 
 La aprobación de este roadmap acuerda la dirección y el orden de trabajo, sin
 aprobar automáticamente futuras especificaciones ni iniciar implementación.
@@ -253,4 +288,40 @@ evidencia necesarias, evitando duplicar el historial completo del chat.
 Actualización 2026-10-30: FEAT-003 aprobada para implementar. El usuario confirma
 dejar pendientes las pruebas en equipos no disponibles, sin acreditarlas ni
 cerrar la feature. La implementación y su revisión técnica están disponibles;
-el siguiente paso es la revisión final y completar compatibilidad pendiente.
+el siguiente paso era la revisión final y completar compatibilidad pendiente.
+
+Actualización 2026-10-31: el usuario retira la compatibilidad real de los
+requisitos actuales y la difiere para más adelante. CA-12 y CA-13 de FEAT-003
+se ajustan al entorno macOS comprobado y CA-14 se retira del cierre. T38–T42
+se conservan sin realizar como validación diferida. En ese momento la revisión
+final del usuario seguía pendiente; se permite avanzar sin exigir esa matriz.
+
+Actualización posterior 2026-10-31: el usuario aprueba el resultado y cierra
+FEAT-003 en su alcance ajustado. Se inició entonces un borrador de documentos
+con numeración provisional, posteriormente retirado por solicitud del usuario.
+Sus confirmaciones parciales de formatos, límite y metadatos se conservan en
+la misión; aquel borrador no llegó a aprobarse ni a autorizar siguientes etapas.
+
+Actualización 2026-11-01: el usuario confirma navegación por rutas. Registrada
+la decisión y preparada spec de navegación con numeración provisional. El usuario
+solicitó después que esta feature fuera FEAT-004 y que documentos se planifique
+cuando corresponda. Se renumeró navegación y retiró el borrador documental, sin
+crear otra feature. El ajuste no aprueba las propuestas específicas ni autoriza
+plan, tareas o implementación.
+
+Actualización posterior 2026-11-01: el usuario indicó «spec aprobada, realiza el
+plan». Registrada la aprobación completa de FEAT-004 y preparado `plan.md` como
+borrador con mecanismo de navegación, coordinación de sesión, resolución HTML y
+verificación. No aprueba el plan por inferencia ni autoriza tareas o código.
+
+Actualización posterior 2026-11-01: el usuario aprueba el plan y solicita continuar
+con tareas. Preparado `tasks.md` con 31 tareas pendientes y trazabilidad de los
+diez criterios, sin decisiones nuevas ni implementación. El desglose y la
+autorización de implementar requieren aprobación humana tras revisión del SDD.
+La revisión independiente del SDD completo terminó sin hallazgos ni bloqueos
+identificados; informe registrado en el plan. No sustituye esas aprobaciones.
+
+Actualización posterior 2026-11-01: el usuario aprueba FEAT-004 y solicita
+marcarla e implementarla. Spec, plan y tareas están aprobados, con revisión
+independiente de diseño registrada. FEAT-004 pasa a en progreso; implementación,
+verificación y revisión técnica de código autorizadas, sin cierre aprobado.

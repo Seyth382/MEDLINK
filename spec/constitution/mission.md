@@ -2,8 +2,9 @@
 
 Estado: Aprobado como definición de producto.
 Fecha de preparación: 2026-10-15.
-Última actualización: 2026-10-22.
+Última actualización: 2026-11-01.
 Aprobación del documento completo: Usuario, 2026-10-22.
+Aclaraciones parciales sobre carga documental confirmadas: Usuario, 2026-10-31.
 
 ## 1. Propósito
 
@@ -205,8 +206,18 @@ Quedan pendientes de especificación:
   Soporte y Administrador; flujo de atención y escalamiento de incidencias.
 - Identificación de destinatarios y permisos sobre documentos, vigencia,
   revocación y ciclo de revisión de informes.
-- Tipos de archivos, campos extraíbles, herramientas de procesamiento y métricas.
+- Reglas detalladas de carga documental, campos extraíbles, herramientas de
+  procesamiento y métricas.
 - Recuperación de cuentas, retención, eliminación, alojamiento y respaldos.
+
+Para la futura carga de documentos, el usuario confirmó el 2026-10-31 PDF,
+JPG/JPEG y PNG, un archivo por envío de hasta 10 MiB, con título obligatorio,
+categoría (examen, receta, informe u otro) y fecha del documento opcional,
+separada de la fecha de carga. El 2026-11-01 solicitó preparar navegación como
+FEAT-004 y planificar documentos cuando corresponda. Se conservan únicamente
+esas confirmaciones; el borrador previo de documentos se retira de SDD y no se
+le asigna un nuevo identificador. Las demás reglas, incluidas repetición,
+validación detallada y ciclo de guardado, se acordarán en su futura especificación.
 
 No se asumen integraciones con centros médicos, importación automática de fichas,
 agenda de consultas, telemedicina ni aplicación móvil nativa. Ampliar ese alcance

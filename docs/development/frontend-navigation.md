@@ -1,0 +1,88 @@
+# Navegación y coordinación de sesión
+
+Implementación de [FEAT-004](../../spec/features/FEAT-004-navegacion-rutas/spec.md),
+autorizada el 2026-11-01. El [README](../../README.md#navegación-y-sesión) describe
+las rutas disponibles y comandos; las [tareas](../../spec/features/FEAT-004-navegacion-rutas/tasks.md)
+conservan evidencia y limitaciones. La revisión final del usuario sigue pendiente.
+
+## Pantallas y responsabilidades
+
+[`main.tsx`](../../src/frontend/src/main.tsx) monta `BrowserRouter` con
+`useTransitions={false}`. [`App.tsx`](../../src/frontend/src/app/App.tsx) mantiene
+un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio y página
+desconocida. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
+Las redirecciones usan `replace` y destinos constantes. Los enlaces ordinarios
+conservan historial. El título y foco identifican la pantalla resuelta; los
+errores enfocan el resumen. Las rutas no conceden permisos de backend.
+
+[`useAccess.ts`](../../src/frontend/src/features/auth/useAccess.ts) permanece
+montado por encima de las pantallas. Conserva sesión comprobada, token CSRF solo
+en memoria y bloqueo de escritura. Una respuesta de sesión se asocia a la
+ubicación concreta, generación de consulta y época de navegación/visibilidad.
+El render exige la ubicación vigente: al navegar no reutiliza la identidad de
+la pantalla anterior mientras comienza la nueva consulta. Cada comprobación
+prepara CSRF y lee sesión/cuenta mediante el [cliente HTTP](../../src/frontend/src/features/auth/api.ts).
+
+[`AccessForm.tsx`](../../src/frontend/src/features/auth/AccessForm.tsx) mantiene
+contraseña y errores locales. Cambiar de ubicación desmonta el formulario;
+los resultados de instancias desmontadas no actualizan ni enfocan otra pantalla.
+Los avisos de registro y cierre se transfieren una sola vez en memoria al destino
+inmediato, sin datos privados en URL, estado del historial o almacenamiento web.
+
+## Escrituras y recuperación
+
+El bloqueo impide dos envíos simultáneos y sustituye enlaces por texto inactivo
+mientras se espera. Atrás/Adelante permanece disponible. Una escritura enviada
+continúa aunque se abandone la pantalla: no se aborta ni reenvía automáticamente.
+Al terminar, se descarta su aviso/redirección y se consulta la sesión para la
+ubicación vigente. Si esta cambia durante la reconciliación, se consulta la nueva
+antes de habilitar escritura o identidad. Las redirecciones normales de sesión
+siguen aplicándose según ese resultado vigente.
+
+Ingreso o cierre inciertos se recuperan por consulta; registro incierto informa
+que se intente ingresar antes de volver a registrarse. Un rechazo CSRF prepara
+protección nueva y espera envío explícito. Cuotas, validación y fallos no producen
+reintentos de escritura. El contrato, cookies HttpOnly y autorización siguen en
+Django; el router no añade endpoints, modelos o migraciones.
+
+`pagehide` y visibilidad oculta invalidan consultas y retiran la vista con
+`flushSync`, antes de una posible instantánea. La retirada desmonta también los
+formularios y sus campos sensibles. Foco, visibilidad y `pageshow` revalidan la
+sesión; eventos coincidentes comparten recuperación vigente por época y esperan
+la escritura si la hubiera. Una recuperación obsoleta termina sin consultar otra
+ubicación ni limpiar el indicador de una recuperación posterior. Un error mantiene estado incierto con acción explícita. No se lee
+la cookie HttpOnly ni se usa la política de caché como única defensa.
+
+## Resolución HTTP local
+
+[`vite.config.ts`](../../src/frontend/vite.config.ts) usa `appType: 'mpa'` para
+conservar los middlewares HTML sin el fallback SPA global. Un plugin pequeño
+compartido por desarrollo y preview reescribe a `/index.html` exclusivamente
+GET/HEAD de documentos HTML de interfaz. Usa `Sec-Fetch-Dest` cuando existe o
+`Accept: text/html` en su ausencia, pathname decodificado y un destino fijo;
+no construye rutas de filesystem con datos enviados por el usuario.
+
+Reserva `/api` y subrutas para el proxy compartido, con el Host original y
+`API_PROXY_TARGET` existentes. `/assets`, `/src`, `/node_modules`, espacios de
+herramientas y rutas con extensión quedan para Vite. Un archivo ausente conserva
+404 y una escritura a una ruta de interfaz no recibe la SPA. La API puede responder
+406 si se solicita HTML; health se comprueba con `Accept: application/json`.
+
+La transformación HTML y HMR siguen funcionando en desarrollo. Preview sirve el
+build y su proxy, sin HMR. Un alojamiento de producción deberá reproducir la
+separación entre rutas de interfaz, API y archivos, además de HTTPS y las políticas
+de datos correspondientes; no se elige ni despliega ese servidor en esta feature.
+
+## Comprobaciones y límites
+
+34 pruebas frontend cubren rutas, errores, escrituras abandonadas, resultados
+obsoletos, limpieza y eventos controlados, además de las regresiones de acceso.
+68 pruebas backend pasan con PostgreSQL aislado, incluido acceso real, CSRF,
+cuotas y concurrencia. Los comandos y resultados detallados están en las tareas.
+
+Se comprobaron desarrollo/preview con API real, apertura directa, recarga,
+historial, un ingreso abandonado pendiente y copia limpia con recursos separados
+en macOS. Las cuatro pantallas y mensajes largos se inspeccionaron a 360 y
+1280 px en el navegador integrado. Windows y matriz real continúan diferidos.
+El abandono y regreso real no permitió acreditar `pageshow.persisted`: las
+simulaciones de eventos no se presentan como restauración real desde caché.

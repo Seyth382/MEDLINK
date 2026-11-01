@@ -4,6 +4,7 @@ Estado: Aprobado como definición arquitectónica.
 Fecha de preparación y aprobación: 2026-10-22.
 Última revisión: 2026-10-22.
 Aprobación del documento completo: Usuario, 2026-10-22.
+Ajuste confirmado por el usuario: Navegación por rutas, 2026-11-01 (sección 5).
 
 ## 1. Objetivo y base
 
@@ -102,6 +103,16 @@ El frontend presenta panel, perfiles, documentos, historial, revisión de aporte
 y vistas de soporte/administración según el usuario. Usa `fetch` y las versiones
 aprobadas. Los tipos TypeScript describen las respuestas, pero no sustituyen
 la validación del backend.
+
+El usuario confirmó el 2026-11-01 que la aplicación tendrá navegación por rutas:
+las pantallas navegables tendrán una URL propia, enlaces directos y recorrido
+con Atrás/Adelante. La comprobación de sesión determina qué puede mostrarse y
+el backend mantiene la autorización de cada operación y recurso. El mecanismo
+y la dependencia se concretaron en el [plan aprobado de FEAT-004](../features/FEAT-004-navegacion-rutas/plan.md),
+con implementación autorizada el 2026-11-01. El contexto y sus consecuencias están en
+[ADR-001](../../docs/decisions/ADR-001-navegacion-por-rutas.md).
+FEAT-003 conserva su cierre con navegación histórica en una URL; la migración
+por rutas está implementada como FEAT-004, con revisión final humana pendiente.
 
 La API recibe solicitudes, valida datos con DRF, aplica permisos y llama al caso
 de uso o consulta correspondiente. Las rutas se agruparán bajo `/api/`.
