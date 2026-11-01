@@ -18,7 +18,7 @@
     @apply rounded-lg bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900;
   }
   .notice {
-    @apply mt-5 rounded-lg bg-teal-50 p-4 text-sm leading-relaxed text-teal-950;
+    @apply mt-5 break-words rounded-lg bg-teal-50 p-4 text-sm leading-relaxed text-teal-950;
   }
   .error {
     @apply bg-red-50 text-red-900;

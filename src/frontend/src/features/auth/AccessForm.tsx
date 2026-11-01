@@ -1,15 +1,15 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { AccessError, type FieldErrors } from './api';
 
 type Props = {
   mode: 'login' | 'register';
   submit: (body: Record<string, string>) => Promise<void>;
-  navigate: () => void;
   busy: boolean;
   notice: string;
 };
 
-export function AccessForm({ mode, submit, navigate, busy, notice }: Props) {
+export function AccessForm({ mode, submit, busy, notice }: Props) {
   const register = mode === 'register';
   const id = useId();
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -17,6 +17,14 @@ export function AccessForm({ mode, submit, navigate, busy, notice }: Props) {
   const lock = useRef(false);
   const summary = useRef<HTMLParagraphElement>(null);
   const title = register ? 'Crear tu cuenta' : 'Iniciar sesión';
+  const mounted = useRef(true);
+  useLayoutEffect(() => {
+    document.title = `${title} | MEDLINK`;
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, [title]);
   return (
     <>
       <h2
@@ -65,6 +73,7 @@ export function AccessForm({ mode, submit, navigate, busy, notice }: Props) {
           try {
             await submit(body);
           } catch (error) {
+            if (!mounted.current) return;
             const failure =
               error instanceof AccessError
                 ? error
@@ -152,14 +161,18 @@ export function AccessForm({ mode, submit, navigate, busy, notice }: Props) {
           {busy ? 'Procesando…' : title}
         </button>
       </form>
-      <button
-        type="button"
-        className="mt-6 text-teal-800 underline underline-offset-4"
-        onClick={navigate}
-        disabled={busy}
-      >
-        {register ? 'Ya tengo cuenta. Iniciar sesión' : 'Crear una cuenta'}
-      </button>
+      {busy ? (
+        <span className="mt-6 block text-slate-600" aria-disabled="true">
+          {register ? 'Ya tengo cuenta. Iniciar sesión' : 'Crear una cuenta'}
+        </span>
+      ) : (
+        <Link
+          className="mt-6 block text-teal-800 underline underline-offset-4"
+          to={register ? '/ingresar' : '/registro'}
+        >
+          {register ? 'Ya tengo cuenta. Iniciar sesión' : 'Crear una cuenta'}
+        </Link>
+      )}
     </>
   );
 }
