@@ -1,0 +1,69 @@
+import uuid
+
+from django.conf import settings
+from django.db import models
+
+KINDS = ("allergies", "conditions", "medications", "therapies")
+STATES = ("unanswered", "unknown", "none", "provided")
+BLOOD_VALUES = ("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
+
+
+class HealthSection(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    kind = models.CharField(max_length=16)
+    state = models.CharField(max_length=12, default="unanswered")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner", "kind"], name="health_unique_owner_kind"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(kind__in=KINDS), name="health_valid_kind"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(state__in=STATES), name="health_valid_state"
+            ),
+        ]
+
+
+class HealthEntry(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    section = models.ForeignKey(
+        HealthSection, on_delete=models.PROTECT, related_name="entries"
+    )
+    text = models.CharField(max_length=200)
+    position = models.PositiveSmallIntegerField()
+
+    class Meta:
+        ordering = ["position"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["section", "position"],
+                name="health_unique_entry_position",
+                deferrable=models.Deferrable.DEFERRED,
+            ),
+            models.CheckConstraint(
+                condition=models.Q(position__lt=20), name="health_entry_position_limit"
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(text=""), name="health_entry_not_empty"
+            ),
+        ]
+
+
+class BloodGroup(models.Model):
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    state = models.CharField(max_length=12, default="unanswered")
+    value = models.CharField(max_length=3, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(state__in=["unanswered", "unknown"], value="")
+                    | models.Q(state="provided", value__in=BLOOD_VALUES)
+                ),
+                name="health_valid_blood",
+            ),
+        ]

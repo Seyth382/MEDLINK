@@ -13,8 +13,15 @@ conserva la evidencia y las comprobaciones diferidas.
 [FEAT-004, navegación por rutas](spec/features/FEAT-004-navegacion-rutas/spec.md),
 tiene spec, plan y [tareas](spec/features/FEAT-004-navegacion-rutas/tasks.md)
 aprobados el 2026-11-01. Su implementación y comprobaciones están disponibles;
-la revisión final del usuario permanece pendiente. Documentos se especificará
-cuando corresponda; sus confirmaciones parciales se conservan en la misión.
+la revisión final del usuario permanece pendiente. Está integrada en `main`
+mediante PR #3, sin inferir su cierre. [FEAT-005, configuración inicial del perfil](spec/features/FEAT-005-perfil-resumen-inicial/spec.md),
+tiene spec, plan y [tareas](spec/features/FEAT-005-perfil-resumen-inicial/tasks.md)
+aprobados el 2026-11-02. Implementa cuestionario opcional, revisión y edición
+privada por paso, con persistencia y control de conflictos. Su revisión final
+humana está pendiente. El [funcionamiento y la API](docs/modules/profiles.md)
+explican recuperación, sesión y límites. Dashboard y su recordatorio quedan
+para otra feature. Documentos se especificará cuando corresponda;
+sus confirmaciones parciales se conservan en la misión.
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 

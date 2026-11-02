@@ -1,5 +1,97 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-02
+
+- Aprobadas las tareas de FEAT-005 y autorizada su implementación. Incorporados
+  módulos de perfil/salud, migraciones aditivas, API privada, guardados atómicos
+  por paso, ofrecimiento único y control de concurrencia. Cuestionario y revisión
+  en español, con datos declarados, omisión y reanudación, cambios pendientes y
+  coordinación con sesión/CSRF. Sin dependencias nuevas ni cambios de lockfiles.
+  Pasan 114 pruebas backend y 63 frontend, controles y copia limpia aislada.
+  Revisión técnica independiente detectó dos fallos medios de ofrecimiento y un
+  caso residual entre cuentas; reproducidos, corregidos y revisados sin hallazgos
+  pendientes. Evidencia y límites en tareas; revisión final humana pendiente.
+
+
+- Aprobado el plan completo de FEAT-005 y autorizada la preparación exclusiva
+  de `tasks.md` desde spec y plan aprobados. Preparadas 47 tareas pendientes,
+  ordenadas por dependencias, con resultados observables y cobertura de los
+  catorce criterios. No se identificaron decisiones adicionales necesarias
+  para el desglose. Tareas en borrador para revisión, sin código implementado
+  ni autorización de implementación; actualizados los estados y referencias.
+  Revisión independiente del SDD completo sin hallazgos ni decisiones nuevas
+  necesarias. Precisado solapamiento controlado en pruebas de concurrencia como
+  mejora de verificación. Comprobados ocho documentos, 99 enlaces/anclas, 47
+  tareas pendientes con resultados y dependencias sin ciclos y catorce criterios;
+  sin pruebas de aplicación por esta preparación documental.
+
+- Aprobada la especificación completa de FEAT-005 y autorizada exclusivamente
+  la preparación de `plan.md`, con consulta técnica previa y sin redundancia
+  con la spec. Consultados y confirmados registros relacionados en PostgreSQL
+  para listas y control de versiones por paso. Preparado plan de alto nivel
+  con límites modulares, persistencia, coordinación transaccional, API privada,
+  integración de sesión/navegación y verificación. Plan en borrador, sin tareas,
+  código, dependencias ni migraciones ejecutadas. Actualizadas las fuentes de
+  estado conservando FEAT-005 pendiente de implementación.
+  Revisión independiente acotada del plan sin hallazgos ni redundancia sustancial
+  con la spec. Verificados siete documentos, 92 enlaces/anclas y catorce criterios;
+  solo spec y plan en la feature. Sin controles de aplicación por este cambio
+  documental; se conserva la futura revisión del SDD completo.
+
+- Aceptadas por el usuario las propuestas de guardado por paso, conservación
+  de avances, límites, privacidad inicial y reanudación en el siguiente paso
+  al último guardado. Aclarado el ofrecimiento automático solo al primer ingreso:
+  omitir no vuelve a abrir el cuestionario; un mensaje del futuro dashboard
+  permitirá completar el perfil. Registradas estas aceptaciones parciales en
+  FEAT-005 y fuentes relacionadas, sin aprobar la spec completa ni avanzar de
+  etapa. Sustituida la propuesta anterior de repetir el ofrecimiento hasta
+  guardar u omitir; la presentación se registra por cuenta, separada de respuestas.
+  Revisión independiente acotada sin hallazgos pendientes; seis documentos,
+  84 enlaces/anclas y catorce criterios comprobados. Sin pruebas de aplicación.
+
+- El usuario confirma separar el dashboard principal en una feature futura.
+  Ajustados FEAT-005 y sus referencias a configuración inicial del perfil:
+  conserva cuestionario, revisión, edición y acceso mínimo desde el inicio
+  básico; retira tarjetas y cálculo/presentación de edad. No se crea otra feature
+  ni se asigna identificador al dashboard. Precisadas como propuestas las reglas
+  de guardado por paso, salto sin borrado, cambios pendientes, finalización y
+  reanudación. La especificación completa y el guardado no se aprueban por
+  inferencia de esta separación.
+  Revisión independiente acotada sin hallazgos pendientes; seis documentos,
+  84 enlaces/anclas y catorce criterios comprobados, sin pruebas de aplicación.
+
+- El usuario acepta la propuesta de preguntas y presentación amigable de
+  FEAT-005: incorporados nacimiento y grupo sanguíneo opcionales, preguntas
+  independientes para medicamentos y otras terapias, bienvenida, ayudas y
+  acciones para volver, guardar u omitir. Cirugías y contacto de emergencia
+  permanecen fuera de esta feature. Actualizados catálogo, criterios y fuentes
+  de referencia; validaciones y reglas restantes siguen en borrador, sin
+  aprobación completa ni autorización de plan, tareas o implementación.
+  Verificados seis documentos, 84 enlaces/anclas y catorce criterios; revisión
+  independiente adicional sin hallazgos pendientes en el alcance ajustado.
+  Sin pruebas de aplicación por cambio documental.
+
+- Confirmado por el usuario que todas las preguntas de FEAT-005 deben presentarse
+  de forma amigable. Registrado el requisito en su especificación, con propuestas
+  de lenguaje cotidiano, ayudas breves, un tema por pantalla y opciones claras
+  para responder después. No se aprueban nuevos campos ni el borrador completo.
+
+- Por solicitud del usuario, iniciada la especificación de FEAT-005 para
+  configurar perfil y resumen propio siguiendo el recorrido posterior al
+  registro. Confirmados nombre para mostrar y posibilidad de omitir y completar
+  después. Preparado exclusivamente `spec.md` en borrador: cuestionario, panel,
+  estados de respuesta, guardado, privacidad y criterios propuestos. El alcance
+  restante y su prioridad frente a documentos requieren aprobación; no se crean
+  plan, tareas ni implementación. Registradas las confirmaciones en la misión
+  y la preparación en roadmap, README e índice. Se constata FEAT-004 integrada
+  en `main` mediante PR #3, conservando su revisión final pendiente.
+- Verificados seis documentos y 84 enlaces locales/anclas, doce criterios y
+  etapa exclusivamente de especificación. Revisión independiente acotada del
+  borrador: corregida ambigüedad del abandono antes del primer guardado; nueva
+  revisión confirma la observación resuelta, sin hallazgos pendientes. No
+  sustituye la futura revisión SDD completa ni la aprobación humana. Sin
+  pruebas de aplicación por cambio documental.
+
 ## 2026-11-01
 
 - Autorizados por el usuario los commits pendientes y su publicación en la rama

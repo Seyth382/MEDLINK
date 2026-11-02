@@ -69,7 +69,16 @@ Documentos se planificará cuando corresponda, por solicitud del usuario del
 2026-11-01. Su borrador previo se retiró de SDD y no tiene nuevo identificador;
 los acuerdos parciales de formatos, tamaño y metadatos se conservan en la misión.
 
-Las guías de módulos de negocio se incorporarán cuando esos módulos existan.
+## Feature activa
+
+[FEAT-005 — Configuración inicial del perfil](../spec/features/FEAT-005-perfil-resumen-inicial/spec.md)
+tiene spec, [plan](../spec/features/FEAT-005-perfil-resumen-inicial/plan.md) y
+[tareas](../spec/features/FEAT-005-perfil-resumen-inicial/tasks.md) aprobados el
+2026-11-02, con implementación y verificación autorizadas. El
+[perfil implementado](modules/profiles.md) permite cuestionario, revisión y
+edición privada. Revisión final humana pendiente; dashboard y recordatorio
+quedan para otra feature. FEAT-004 sigue integrada en `main` mediante PR #3,
+con su propia revisión final pendiente.
 
 ## Organización de la documentación
 
@@ -89,3 +98,9 @@ Las siguientes carpetas se crearán cuando tengan contenido real:
 El changelog conserva el registro de cambios. Este índice orienta la lectura;
 las guías de módulos explicarán el funcionamiento vigente y las notas de sesión
 apoyarán la continuidad del trabajo.
+
+## Perfil personal
+
+[Funcionamiento y API del perfil](modules/profiles.md): cuestionario opcional,
+persistencia privada por paso, concurrencia y recuperación de operaciones de
+FEAT-005, autorizada el 2026-11-02. Revisión final humana pendiente.
