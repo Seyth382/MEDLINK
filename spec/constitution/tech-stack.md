@@ -4,6 +4,8 @@ Estado: Aprobado como definición técnica.
 Fecha de preparación: 2026-10-21.
 Última actualización y revisión de versiones: 2026-10-22.
 Aprobación del documento completo: Usuario, 2026-10-22.
+Ajuste de verificación aprobado por el usuario: 2026-10-31 (sección 2, sin revisión de versiones).
+Navegación por rutas confirmada por el usuario: 2026-11-01 (sección 2, React Router 8.5.1 en FEAT-004).
 
 ## 1. Objetivo y estado de las decisiones
 
@@ -37,13 +39,24 @@ las pantallas tomarán como referencia los mockups y las especificaciones vigent
 Los navegadores y versiones objetivo se definirán en la especificación de
 inicialización del frontend, respetando los requisitos de compatibilidad del
 stack aprobado. Se registrarán las versiones utilizadas en la verificación.
-Las primeras pantallas funcionales deberán comprobarse en los entornos objetivo
-acordados.
+Por ajuste aprobado el 2026-10-31, Windows y la matriz de navegadores de
+escritorio y teléfonos reales quedan como validación diferida fuera de los
+requisitos actuales de cierre y avance. Se mantienen el diseño adaptable y
+sus comprobaciones en el entorno disponible. El seguimiento y los procedimientos
+para retomarlas cuando se acuerde y haya equipos están en el
+[roadmap](roadmap.md#compatibilidad-diferida-de-feat-001); no se acredita
+compatibilidad en entornos no comprobados.
 
 Se usará la API `fetch` del navegador para comunicarse con el backend.
-La navegación, formularios y gestión de datos remotos se concretarán cuando
-la arquitectura o una feature los requiera. No se seleccionan todavía un
-framework de componentes, un cliente HTTP adicional o una librería de estado global.
+La navegación será por rutas, por confirmación del usuario del 2026-11-01;
+el mecanismo y la dependencia se definieron en el
+[plan aprobado de FEAT-004](../features/FEAT-004-navegacion-rutas/plan.md).
+React Router 8.5.1 está incorporado con autorización del usuario del 2026-11-01,
+con tipos incluidos y transitivas fijadas en pnpm-lock.yaml. La decisión y sus límites están en
+[ADR-001](../../docs/decisions/ADR-001-navegacion-por-rutas.md).
+Formularios y gestión de datos remotos se concretarán según las features.
+No se seleccionan todavía un framework de componentes, un cliente HTTP adicional
+o una librería de estado global.
 
 Node.js será una herramienta de desarrollo y build del frontend; la lógica
 principal del servidor seguirá en Django.

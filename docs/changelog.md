@@ -1,5 +1,105 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-01
+
+- Autorizados por el usuario los commits pendientes y su publicación en la rama
+  de trabajo de GitHub. Se conservan la revisión final pendiente de FEAT-004 y
+  los límites de verificación; la autorización no incluye integración en main.
+
+- Implementada FEAT-004 con React Router 8.5.1, rutas de acceso e inicio,
+  página no encontrada, redirecciones con reemplazo y foco/títulos por pantalla.
+  Extraído el coordinador persistente de sesión, bloqueo de escritura y
+  reconciliación tras abandonar operaciones; retirada síncrona de identidad al
+  ocultar/abandonar página y revalidación al recuperar. Sin cambios de API o datos.
+- Incorporada resolución HTML controlada en Vite y preview, conservando proxy,
+  HMR y errores de API/archivos. Pasan 34 pruebas frontend, 68 backend y controles;
+  recorridos reales y copia limpia aislada en macOS, 68 comprobaciones HTTP en
+  cada entorno y revisión adaptable a 360/1280 px. Evidencia y límites en tareas,
+  incluida caché de navegación no acreditada. Corregida carrera de recuperación
+  obsoleta detectada en revisión, con tres regresiones adicionales y nueva revisión
+  técnica sin hallazgos pendientes. Revisión final humana pendiente.
+
+- Aprobadas las tareas y autorizada la implementación de FEAT-004 por el usuario.
+  Registrada la aprobación del 2026-11-01; navegación pasa a en progreso, sin
+  aprobación final ni cierre.
+
+- Aprobado expresamente por el usuario el plan completo de FEAT-004 y autorizada
+  la preparación de tareas. Creado `tasks.md` exclusivamente desde spec y plan:
+  31 tareas pendientes con resultados observables, dependencias y cobertura de
+  los diez criterios de aceptación. Actualizados estados y referencias, incluida
+  la selección técnica ya aprobada. El desglose requiere aprobación humana;
+  no se instalan dependencias ni se implementa código. Revisión independiente
+  del diseño SDD completo sin hallazgos ni bloqueos identificados, registrada en
+  el plan. Verificados catorce documentos, 158 enlaces/anclas, secuencia y
+  dependencias de tareas y trazabilidad de criterios; sin pruebas de aplicación.
+
+- Aprobada expresamente por el usuario la especificación completa de FEAT-004 y
+  autorizada la preparación de su plan. Preparado `plan.md` como borrador de
+  alto nivel: propone React Router 8.5.1 declarativo, coordinación de sesión y
+  escrituras pendientes, recuperación de página y resolución HTML separada de
+  API/archivos en desarrollo y preview. Selección contrastada con documentación
+  oficial y versiones existentes, sin acreditar instalación ni ejecución.
+  Actualizados estados y referencias; plan pendiente de aprobación, sin tareas,
+  dependencias instaladas ni código implementado. Verificados trece documentos
+  y 133 enlaces locales/anclas; revisión técnica independiente acotada del plan
+  sin hallazgos ni bloqueos identificados, registrada en ese documento.
+
+- Por solicitud del usuario, navegación por rutas queda como FEAT-004. Renombrados
+  directorio y referencias; retirado el borrador previo de documentos, que se
+  planificará cuando corresponda y no recibe otro identificador ahora. Conservadas
+  en la misión las confirmaciones de formatos, tamaño y metadatos del 2026-10-31.
+  FEAT-003 conserva su cierre; la spec de navegación sigue en borrador y no hay
+  plan, tareas ni implementación autorizados. Las entradas siguientes describen
+  los pasos previos a esta reorganización.
+  Verificados doce documentos y 124 enlaces locales/anclas; revisión independiente
+  de la reorganización sin hallazgos ni bloqueos identificados. Rama local
+  renombrada a `codex/FEAT-004-navegacion-rutas`, sin commits ni integración nuevos.
+
+- Confirmada por el usuario la navegación por rutas para la aplicación.
+  Registrados contexto y límites en ADR-001 y dirección en arquitectura y stack,
+  sin elegir biblioteca ni modificar versiones. Preparada especificación de
+  navegación con rutas de acceso e inicio básico propuestas, enlaces directos,
+  historial, sesión, errores y criterios de aceptación. El borrador completo
+  no está aprobado y no autoriza plan, tareas o implementación.
+- Reordenada inicialmente la preparación para definir navegación antes de
+  implementar documentos, conservando entonces su borrador y numeración provisional.
+  FEAT-003 conserva su cierre. Actualizados roadmap, README e índice; el código
+  sigue usando una sola URL y no se ejecutan pruebas de aplicación por este
+  cambio documental. Verificados doce documentos y 135 enlaces locales/anclas;
+  revisión técnica independiente acotada sin hallazgos ni bloqueos identificados,
+  registrada en la spec de navegación. No sustituye la revisión posterior del SDD completo.
+
+## 2026-10-31
+
+- Aprobado por el usuario el resultado y cierre de FEAT-003 en su alcance
+  ajustado. Conservadas evidencia de 68 pruebas backend, 10 frontend, controles
+  y revisión técnica sin bloqueos; CA-14 y T38–T42 permanecen fuera del cierre
+  y sin realizar. Actualizados SDD, roadmap, README e índice. No se repiten
+  pruebas por el cierre documental.
+- Iniciado por solicitud del usuario un borrador con numeración provisional de carga,
+  listado y descarga de documentos privados propios. Documento en borrador,
+  con PDF/JPG/PNG, un archivo por envío de hasta 10 MiB, título, categoría y
+  fecha opcional confirmados por el usuario. Las demás propuestas, incluido el
+  tratamiento de cargas repetidas, siguen para revisión. No se preparan plan
+  ni tareas ni se implementa código. Precisada en stack la validación general
+  diferida ya aprobada, sin cambiar tecnologías ni versiones. Verificados nueve
+  documentos y 106 enlaces locales/anclas; revisión independiente acotada del
+  cierre y borrador sin hallazgos, sin sustituir la futura revisión SDD completa.
+  Ese borrador se retiró el 2026-11-01 para planificar documentos más adelante;
+  las confirmaciones parciales se conservan en la misión.
+
+- Por decisión del usuario, Windows/PowerShell y la matriz real de navegadores
+  de escritorio, Android e iPhone dejan de ser requisitos de cierre de FEAT-003
+  y de avance de desarrollo. Se conservan como validación diferida en el roadmap
+  y T38–T42, sin marcarlas realizadas ni acreditar compatibilidad completa.
+  Ajustados spec, plan y tareas: CA-12 y CA-13 se limitan al entorno macOS
+  comprobado, CA-14 queda fuera del cierre con su identificador reservado y
+  T43 deja de depender de las tareas diferidas. Se mantiene el diseño adaptable.
+  Revisión final del usuario y cierre de FEAT-003 pendientes. Sin cambios de
+  código, dependencias ni nuevas pruebas de aplicación. Verificados formato,
+  enlaces y diff; revisión técnica independiente del ajuste sin hallazgos
+  pendientes, registrada en el plan.
+
 ## 2026-10-30
 
 - Aprobadas las tareas y autorizada la implementación de FEAT-003. Incorporados

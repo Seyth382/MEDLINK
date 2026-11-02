@@ -1,214 +1,229 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
 import { AccessForm } from '@/features/auth/AccessForm';
-import {
-  AccessError,
-  prepareCsrf,
-  readAccount,
-  request,
-  type Account,
-} from '@/features/auth/api';
-
-type Session =
-  | { kind: 'checking' }
-  | { kind: 'guest' }
-  | { kind: 'account'; account: Account }
-  | { kind: 'error'; message: string };
+import { useAccess } from '@/features/auth/useAccess';
 
 export function App() {
-  const [session, setSession] = useState<Session>({ kind: 'checking' });
-  const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState('');
-  const token = useRef('');
-  const generation = useRef(0);
-  const pending = useRef(false);
-
-  const check = useCallback(async (message = '') => {
-    const current = ++generation.current;
-    setSession({ kind: 'checking' });
-    try {
-      const csrf = await prepareCsrf();
-      const account = await readAccount();
-      if (generation.current !== current) return;
-      token.current = csrf;
-      setSession(account ? { kind: 'account', account } : { kind: 'guest' });
-      setNotice(
-        message || (account ? '' : 'Inicia sesión para acceder a tu cuenta.'),
-      );
-    } catch {
-      if (generation.current === current)
-        setSession({
-          kind: 'error',
-          message:
-            'No se pudo comprobar la sesión. Tu estado de acceso es incierto; vuelve a comprobarlo.',
-        });
-    }
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    queueMicrotask(() => {
-      if (!cancelled) void check();
-    });
-    const focus = () => {
-      if (!pending.current) void check();
-    };
-    window.addEventListener('focus', focus);
-    return () => {
-      cancelled = true;
-      window.removeEventListener('focus', focus);
-    };
-  }, [check]);
-
-  async function mutate(
-    route: 'login' | 'register' | 'logout',
-    body: Record<string, string>,
-  ) {
-    if (pending.current) return;
-    pending.current = true;
-    setBusy(true);
-    setNotice('');
-    ++generation.current;
-    try {
-      await request(route, body, token.current);
-      if (route === 'register') {
-        setMode('login');
-        setNotice('Cuenta creada. Ya puedes iniciar sesión.');
-      } else {
-        await check(route === 'logout' ? 'Sesión cerrada.' : '');
-      }
-    } catch (error) {
-      if (error instanceof AccessError && error.code === 'csrf_failed') {
-        try {
-          token.current = await prepareCsrf();
-        } catch {
-          throw new AccessError(
-            'No se pudo preparar la protección. Comprueba la conexión y vuelve a intentar.',
-            'connection_error',
-          );
-        }
-        throw new AccessError(
-          'Protección renovada. Vuelve a enviar el formulario para continuar.',
-          'csrf_failed',
-        );
-      }
-      if (
-        error instanceof AccessError &&
-        (error.code === 'already_authenticated' ||
-          error.code === 'session_required')
-      ) {
-        await check();
-        return;
-      }
-      const uncertain =
-        !(error instanceof AccessError) ||
-        [
-          'connection_error',
-          'invalid_response',
-          'unexpected_error',
-          'unavailable',
-        ].includes(error.code);
-      if (uncertain) {
-        if (route !== 'register') {
-          await check(
-            'Se perdió la confirmación de la operación. Se muestra el estado actual comprobado.',
-          );
-          return;
-        }
-        throw new AccessError(
-          'No se pudo confirmar el registro. Intenta iniciar sesión antes de volver a registrar ese correo.',
-          'registration_uncertain',
-        );
-      }
-      throw error;
-    } finally {
-      pending.current = false;
-      setBusy(false);
-    }
-  }
-
+  const access = useAccess();
   return (
     <main className="flex min-h-dvh items-center justify-center bg-slate-50 px-5 py-12 text-slate-900 sm:px-8">
       <section
-        className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
+        className="w-full min-w-0 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10"
         aria-label="Acceso a MEDLINK"
       >
         <p className="text-sm font-medium tracking-wide text-teal-800">
           Historial médico personal
         </p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight">MEDLINK</h1>
-        {session.kind === 'checking' && (
-          <p role="status" className="mt-8">
-            Comprobando sesión…
-          </p>
-        )}
-        {session.kind === 'error' && (
-          <>
-            <p role="alert" className="notice error">
-              {session.message}
-            </p>
-            <button className="primary mt-6" onClick={() => void check()}>
-              Comprobar de nuevo
-            </button>
-          </>
-        )}
-        {session.kind === 'guest' && (
-          <AccessForm
-            key={mode}
-            mode={mode}
-            busy={busy}
-            notice={notice}
-            navigate={() => {
-              setMode(mode === 'login' ? 'register' : 'login');
-              setNotice('');
-            }}
-            submit={(body) => mutate(mode, body)}
+        <Routes>
+          <Route
+            path="/"
+            element={<SessionPage access={access} page="entry" />}
           />
-        )}
-        {session.kind === 'account' && (
-          <>
-            <h2
-              tabIndex={-1}
-              ref={focusHeading}
-              className="mt-8 text-2xl font-semibold"
-            >
-              Tu cuenta
-            </h2>
-            <p className="mt-4 text-sm text-slate-600">Correo electrónico</p>
-            <p className="mt-1 break-all font-medium">
-              {session.account.email}
-            </p>
-            <p className="mt-6 text-slate-600">
-              Tu sesión está activa. Las funciones de información de salud
-              estarán disponibles en una próxima etapa.
-            </p>
-            {notice && (
-              <p role="status" className="notice">
-                {notice}
-              </p>
-            )}
-            <button
-              className="primary mt-8 w-full"
-              disabled={busy}
-              onClick={() => {
-                void mutate('logout', {}).catch((error: unknown) => {
-                  setNotice(
-                    error instanceof Error
-                      ? error.message
-                      : 'No se pudo cerrar la sesión.',
-                  );
-                });
-              }}
-            >
-              {busy ? 'Procesando…' : 'Cerrar sesión'}
-            </button>
-          </>
-        )}
+          <Route
+            path="/ingresar"
+            element={<SessionPage access={access} page="login" />}
+          />
+          <Route
+            path="/registro"
+            element={<SessionPage access={access} page="register" />}
+          />
+          <Route
+            path="/inicio"
+            element={<SessionPage access={access} page="home" />}
+          />
+          <Route path="*" element={<NotFound busy={access.busy} />} />
+        </Routes>
       </section>
     </main>
   );
 }
 
+type Access = ReturnType<typeof useAccess>;
+function SessionPage({
+  access,
+  page,
+}: {
+  access: Access;
+  page: 'entry' | 'login' | 'register' | 'home';
+}) {
+  const { session, busy, notice, mutate, retry } = access;
+  const location = useLocation();
+  if (session.kind === 'checking') return <Checking />;
+  if (session.kind === 'error')
+    return <SessionError message={session.message} retry={retry} />;
+  if (page === 'entry')
+    return (
+      <Navigate
+        replace
+        to={session.kind === 'account' ? '/inicio' : '/ingresar'}
+      />
+    );
+  if (page === 'home') {
+    if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    return (
+      <Home
+        key={location.key}
+        email={session.account.email}
+        busy={busy}
+        notice={notice}
+        logout={() => mutate('logout', {})}
+      />
+    );
+  }
+  if (session.kind === 'account') return <Navigate replace to="/inicio" />;
+  return (
+    <AccessForm
+      key={location.key}
+      mode={page}
+      busy={busy}
+      notice={
+        notice ||
+        (page === 'login' ? 'Inicia sesión para acceder a tu cuenta.' : '')
+      }
+      submit={(body) => mutate(page, body)}
+    />
+  );
+}
+
+function PageTitle({ title }: { title: string }) {
+  useLayoutEffect(() => {
+    document.title = `${title} | MEDLINK`;
+  }, [title]);
+  return null;
+}
+function Checking() {
+  return (
+    <>
+      <PageTitle title="Comprobando sesión" />
+      <p role="status" className="mt-8">
+        Comprobando sesión…
+      </p>
+    </>
+  );
+}
+function SessionError({
+  message,
+  retry,
+}: {
+  message: string;
+  retry: () => void;
+}) {
+  const error = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    error.current?.focus();
+  }, []);
+  return (
+    <>
+      <PageTitle title="Comprobar sesión" />
+      <p ref={error} tabIndex={-1} role="alert" className="notice error">
+        {message}
+      </p>
+      <button className="primary mt-6" onClick={retry}>
+        Comprobar de nuevo
+      </button>
+    </>
+  );
+}
+function Home({
+  email,
+  busy,
+  notice,
+  logout,
+}: {
+  email: string;
+  busy: boolean;
+  notice: string;
+  logout: () => Promise<void>;
+}) {
+  const [error, setError] = useState('');
+  const summary = useRef<HTMLParagraphElement>(null);
+  const mounted = useRef(true);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  return (
+    <>
+      <PageTitle title="Inicio" />
+      <h2
+        tabIndex={-1}
+        ref={focusHeading}
+        className="mt-8 text-2xl font-semibold"
+      >
+        Tu cuenta
+      </h2>
+      <p className="mt-4 text-sm text-slate-600">Correo electrónico</p>
+      <p className="mt-1 break-all font-medium">{email}</p>
+      <p className="mt-6 text-slate-600">
+        Tu sesión está activa. Las funciones de información de salud estarán
+        disponibles en una próxima etapa.
+      </p>
+      {notice && (
+        <p role="status" className="notice">
+          {notice}
+        </p>
+      )}
+      <p
+        ref={summary}
+        tabIndex={-1}
+        role={error ? 'alert' : undefined}
+        className={error ? 'notice error' : 'sr-only'}
+      >
+        {error}
+      </p>
+      <button
+        className="primary mt-8 w-full"
+        disabled={busy}
+        onClick={() => {
+          setError('');
+          void logout().catch((failure: unknown) => {
+            if (!mounted.current) return;
+            setError(
+              failure instanceof Error
+                ? failure.message
+                : 'No se pudo cerrar la sesión.',
+            );
+            queueMicrotask(() => summary.current?.focus());
+          });
+        }}
+      >
+        {busy ? 'Procesando…' : 'Cerrar sesión'}
+      </button>
+    </>
+  );
+}
+function NotFound({ busy }: { busy: boolean }) {
+  return (
+    <>
+      <PageTitle title="Página no encontrada" />
+      <h2
+        tabIndex={-1}
+        ref={focusHeading}
+        className="mt-8 text-2xl font-semibold"
+      >
+        Página no encontrada
+      </h2>
+      <p className="mt-4 text-slate-600">
+        La dirección no corresponde a una página disponible.
+      </p>
+      {busy ? (
+        <span className="mt-6 block text-slate-600" aria-disabled="true">
+          Volver al inicio
+        </span>
+      ) : (
+        <Link
+          className="mt-6 block text-teal-800 underline underline-offset-4"
+          to="/"
+        >
+          Volver al inicio
+        </Link>
+      )}
+    </>
+  );
+}
 function focusHeading(node: HTMLHeadingElement | null) {
   node?.focus();
 }

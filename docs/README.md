@@ -16,6 +16,7 @@ del funcionamiento desarrollado. Las reglas de documentación están en las
 | Convenciones de código, pruebas y documentación | [Convenciones](../spec/constitution/conventions.md) |
 | Flujo SDD y reglas de actuación de agentes | [AGENTS.md](../AGENTS.md) |
 | Invocación y límites del revisor técnico independiente | [Guía de revisión técnica](development/technical-review.md) |
+| Decisión de navegación por rutas y alcance de su confirmación | [ADR-001](decisions/ADR-001-navegacion-por-rutas.md) |
 | Cambios significativos registrados | [Changelog](changelog.md) |
 
 Cada fuente conserva su estado de aprobación. Consultar el roadmap para el
@@ -39,7 +40,9 @@ de verificación. La evidencia está en las
 [tareas de la feature](../spec/features/FEAT-001-inicializacion-frontend/tasks.md#7-evidencia-de-implementación).
 Los criterios del alcance reducido, aprobado el 2026-10-27, están cubiertos por
 la evidencia registrada. Windows y la matriz completa de navegadores y teléfonos
-se retoman con las primeras pantallas y recorridos funcionales. FEAT-001 quedó
+quedan como validación diferida fuera de los requisitos de cierre y avance,
+por ajuste aprobado el 2026-10-31; se retoman cuando se acuerde y haya equipos.
+FEAT-001 quedó
 completada el 2026-10-28 con aprobación final del usuario y revisión técnica
 independiente sin hallazgos. El informe y el cierre se registran en las tareas;
 el estado global se conserva en el roadmap.
@@ -48,8 +51,23 @@ el estado global se conserva en el roadmap.
 cuenta con spec y plan aprobados el 2026-10-29 y tareas e implementación
 aprobadas el 2026-10-30. Incluye registro, sesiones, CSRF, cuotas PostgreSQL y
 pantalla de cuenta. Su [evidencia](../spec/features/FEAT-003-identidad-acceso/tasks.md#12-evidencia-de-implementación--2026-10-30)
-conserva controles, recorrido integrado y copia limpia. Windows y la matriz
-completa siguen pendientes; el estado global y la revisión final están en roadmap.
+conserva controles, recorrido integrado y copia limpia. El ajuste aprobado el
+2026-10-31 difiere Windows y la matriz completa fuera del cierre y avance,
+manteniendo el diseño adaptable. El usuario aprobó el resultado y cerró la feature
+el 2026-10-31; el [cierre](../spec/features/FEAT-003-identidad-acceso/tasks.md#16-revisión-final-y-cierre--2026-10-31)
+conserva la evidencia. El seguimiento de la validación diferida está en roadmap.
+
+[FEAT-004 — Navegación por rutas](../spec/features/FEAT-004-navegacion-rutas/spec.md)
+tiene spec, [plan](../spec/features/FEAT-004-navegacion-rutas/plan.md) y
+[tareas](../spec/features/FEAT-004-navegacion-rutas/tasks.md) aprobados el 2026-11-01.
+La implementación y sus controles están disponibles, con revisión final humana
+pendiente. La [guía de navegación](development/frontend-navigation.md) explica
+rutas, coordinación persistente, recuperación de página y separación HTTP.
+Las tareas conservan evidencia y límites de las pruebas y de la copia limpia.
+
+Documentos se planificará cuando corresponda, por solicitud del usuario del
+2026-11-01. Su borrador previo se retiró de SDD y no tiene nuevo identificador;
+los acuerdos parciales de formatos, tamaño y metadatos se conservan en la misión.
 
 Las guías de módulos de negocio se incorporarán cuando esos módulos existan.
 
@@ -57,13 +75,15 @@ Las guías de módulos de negocio se incorporarán cuando esos módulos existan.
 
 Guías disponibles:
 
-- `development/`: [base del backend](development/backend.md) y
+- `development/`: [base del backend](development/backend.md),
+  [navegación y sesión](development/frontend-navigation.md) y
   [revisión técnica con technical-reviewer](development/technical-review.md).
+- `decisions/`: [navegación por rutas](decisions/ADR-001-navegacion-por-rutas.md),
+  con contexto, decisión confirmada y consecuencias para la preparación.
 
 Las siguientes carpetas se crearán cuando tengan contenido real:
 
 - `modules/`: explicación del funcionamiento implementado por módulo.
-- `decisions/`: decisiones técnicas relevantes y sus motivos.
 - `sessions/`: notas breves para retomar trabajo cuando sean útiles.
 
 El changelog conserva el registro de cambios. Este índice orienta la lectura;

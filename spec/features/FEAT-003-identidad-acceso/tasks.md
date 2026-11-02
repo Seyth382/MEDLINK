@@ -4,14 +4,17 @@ Estado del documento: Aprobado por el usuario el 2026-10-30.
 Fecha de preparación: 2026-10-29.
 Aprobación del documento completo: Usuario, 2026-10-30.
 Implementación: Autorizada e iniciada el 2026-10-30.
+Ajuste de alcance aprobado por el usuario: 2026-10-31, T38–T42 diferidas fuera del cierre.
+Revisión final y cierre: Aprobados por el usuario el 2026-10-31; feature completada.
 
 ## 1. Fuentes y uso
 
 Desglose exclusivo de [spec.md](spec.md) y [plan.md](plan.md), aprobados por el
 usuario el 2026-10-29. La aprobación del usuario del 2026-10-30 habilita implementar estas tareas.
 
-El avance y los límites se registran abajo; las comprobaciones de equipos no
-disponibles permanecen pendientes por indicación del usuario. Los criterios de
+El avance y los límites se registran abajo; T38–T42 quedan diferidas fuera de
+los requisitos de cierre y avance por decisión del usuario del 2026-10-31.
+Los registros del 2026-10-30 conservan el alcance que regía entonces. Los criterios de
 aceptación se identifican como CA y se trazan en la sección 9. No introducir
 herramientas, reglas, contratos o decisiones diferentes de las dos fuentes;
 si falta una decisión necesaria, consultar al usuario antes de continuar con
@@ -282,30 +285,36 @@ Fuentes: [plan, etapa 6](plan.md#6-verificar-la-integración-y-documentar) y
   fijados; se conservan comandos, resultados y límites reales.
   Dependencias: T36.
 
-- [ ] **T38 — Repetir desde copia limpia en Windows/PowerShell.**
+### Validación diferida fuera del cierre — decisión del 2026-10-31
+
+T38–T42 conservan sus procedimientos para retomarlos cuando se acuerde y haya
+equipos. No están realizadas ni condicionan el cierre o las siguientes features.
+El diseño adaptable sigue comprobándose en el navegador integrado.
+
+- [ ] **T38 — Repetir desde copia limpia en Windows/PowerShell (diferida).**
   Resultado observable: el mismo recorrido de instalación, arranque, edición y
   preview funciona en Windows con versiones registradas; un entorno inaccesible
   permanece pendiente y no se acredita mediante macOS o navegador integrado.
   Dependencias: T37.
 
-- [ ] **T39 — Comprobar navegadores de escritorio en macOS.**
+- [ ] **T39 — Comprobar navegadores de escritorio en macOS (diferida).**
   Resultado observable: Chrome, Edge, Firefox y Safari reales recorren registro,
   ingreso, recarga, error y cierre; se registran versiones, teclado, estilos,
   consola y ausencia de desbordamiento a 360 y 1280 px.
   Dependencias: T36.
 
-- [ ] **T40 — Comprobar navegadores de escritorio en Windows.**
+- [ ] **T40 — Comprobar navegadores de escritorio en Windows (diferida).**
   Resultado observable: Chrome, Edge y Firefox reales cubren los mismos casos
   y anchos, con versiones, teclado, estilos, consola y resultados registrados.
   Dependencias: T38.
 
-- [ ] **T41 — Comprobar Chrome en Android.**
+- [ ] **T41 — Comprobar Chrome en Android (diferida).**
   Resultado observable: un teléfono real recorre registro, ingreso, recarga,
   error y cierre al ancho nativo; se registran versión, estilos, consola y
   desbordamiento, mediante acceso local sin publicar servicios.
   Dependencias: T36.
 
-- [ ] **T42 — Comprobar Safari en iPhone.**
+- [ ] **T42 — Comprobar Safari en iPhone (diferida).**
   Resultado observable: un iPhone real cubre los mismos casos al ancho nativo,
   con versión, estilos, consola, desbordamiento y acceso local registrados.
   Si falta un dispositivo, la comprobación permanece pendiente.
@@ -321,7 +330,7 @@ y [spec, CA-16](spec.md#6-criterios-de-aceptación).
   cuotas, origen compartido del proxy, arranque y preview; cada comprobación
   realizada tiene entorno, comando/procedimiento, resultado y límites registrados,
   sin secretos, cookies, cuerpos de autenticación ni datos personales reales.
-  Dependencias: T37–T42.
+  Dependencias: T37. T38–T42 se documentan como diferidas fuera del cierre.
 
 - [x] **T44 — Obtener revisión técnica independiente de implementación.**
   Resultado observable: informe del revisor sobre código, pruebas y evidencia
@@ -331,32 +340,34 @@ y [spec, CA-16](spec.md#6-criterios-de-aceptación).
   Dependencias: T43.
 
 - [x] **T45 — Entregar el resultado para revisión final del usuario.**
-  Resultado observable: dieciséis criterios trazados a evidencia, documentación
+  Resultado observable: criterios vigentes trazados a evidencia, CA-14 diferido, documentación
   y estado actualizados y límites explícitos; entrega de cambios y verificaciones.
   El cierre de la feature permanece pendiente hasta la revisión final del usuario.
   Dependencias: T44.
 
 ## 9. Cobertura de aceptación
 
-Correspondencia del diseño; la evidencia ejecutada y sus límites figuran en la sección 12:
+Correspondencia vigente tras el ajuste del 2026-10-31; la evidencia ejecutada
+y sus límites figuran en la sección 12 y su aplicación al alcance actual en la 15.
+T38–T42 son comprobaciones futuras, fuera de las dependencias de aceptación:
 
 | Criterio de spec | Tareas de implementación y comprobación |
 |---|---|
-| CA-01 | T02–T04, T17, T21, T29, T36–T38. |
+| CA-01 | T02–T04, T17, T21, T29, T36–T37. |
 | CA-02 | T02–T04, T17, T21–T22. |
 | CA-03 | T02, T04, T17, T21. |
-| CA-04 | T18, T21, T30, T36–T42. |
-| CA-05 | T15–T18, T25, T28, T36–T42. |
+| CA-04 | T18, T21, T30, T36–T37. |
+| CA-05 | T15–T18, T25, T28, T36–T37. |
 | CA-06 | T16, T20–T21, T25. |
-| CA-07 | T19, T25, T31, T36–T42. |
+| CA-07 | T19, T25, T31, T36–T37. |
 | CA-08 | T15–T16, T25, T28, T31–T33. |
 | CA-09 | T14, T17–T20, T26–T27, T32. |
 | CA-10 | T05–T12, T17–T18, T23–T24, T36. |
 | CA-11 | T12–T13, T27–T28, T29–T33, T36. |
-| CA-12 | T29–T31, T33, T39–T42. |
-| CA-13 | T01, T37–T38, T43. |
-| CA-14 | T01, T39–T42, T43. |
-| CA-15 | T06, T20–T26, T33–T38. |
+| CA-12 | T29–T31, T33, T36–T37; navegador integrado a 360 y 1280 px. |
+| CA-13 | T01, T37, T43; copia limpia en macOS. |
+| CA-14 | Fuera del alcance vigente; T38–T42 se conservan diferidas. |
+| CA-15 | T06, T20–T26, T33–T37. |
 | CA-16 | T43–T45. |
 
 ## 10. Registro documental y evidencia posterior
@@ -599,3 +610,62 @@ permanecen fuera del repositorio; no se agregaron datos de autenticación a logs
 
 Pendientes: T38–T42, CA-12–CA-14 en su alcance real y revisión final del usuario
 (CA-16). FEAT-003 conserva estado **en progreso**, sin cierre aprobado.
+
+## 15. Compatibilidad fuera del cierre — 2026-10-31
+
+El usuario solicita retirar estas comprobaciones de los requisitos actuales y
+realizarlas más adelante. T38–T42 pasan a validación diferida, sin bloquear el
+cierre ni las siguientes features; se conserva su seguimiento en el roadmap.
+CA-12 se limita al navegador integrado de macOS a 360 y 1280 px; CA-13 a copia
+limpia en macOS; CA-14 queda fuera del cierre con su identificador reservado.
+T43 ya no depende de ejecutar T38–T42. Los registros y las tablas de evidencia
+del 2026-10-30 son históricos y se interpretan con este ajuste posterior.
+
+La evidencia existente en la sección 12 cubre CA-12 y CA-13 ajustados: registro,
+ingreso y cuenta sin desbordamiento a ambos anchos, teclado/foco y copia limpia
+con desarrollo y preview en macOS. No se ejecuta ni acredita la matriz real.
+La revisión técnica previa de código sigue registrada; no cambia código,
+seguridad, dependencias ni comportamiento. FEAT-003 continúa **en progreso**:
+queda pendiente la revisión final del usuario (CA-16), no el cierre automático.
+
+Verificación documental del principal: siete documentos UTF-8/LF con salto
+final, 88 enlaces locales y anclas válidos, T38–T42 sin marcar y explícitamente
+diferidas, cambios solo Markdown y `git diff --check` sin incidencias. No se
+repiten pruebas de aplicación por este ajuste documental. La revisión técnica
+independiente del ajuste y el tratamiento de su observación editorial están
+registrados en la sección 6 del plan; informe final sin hallazgos pendientes.
+
+## 16. Revisión final y cierre — 2026-10-31
+
+El usuario solicita «marca feat003 como completada si es asi y continuemos con
+la siguiente feature». Se registra como aprobación final del resultado y cierre
+en el alcance ajustado el 2026-10-31. CA-01–CA-13 y CA-15 están cubiertos por la
+evidencia de la sección 12 con el ajuste de la sección 15; CA-16 queda cubierto
+por documentación, revisiones técnicas sin bloqueos pendientes y esta aprobación.
+CA-14 está retirado del cierre y T38–T42 siguen diferidas sin realizar.
+
+Se conserva la evidencia existente: 68 pruebas backend, 10 frontend, controles
+estáticos, migraciones, build y recorridos integrados/copia limpia en macOS.
+No se repiten suites ni servicios por este cierre documental. Las secciones
+anteriores describen su estado a la fecha y antes de esta aprobación final.
+
+La implementación ya está integrada en `main` mediante el merge `4c2758b` de
+la PR #2. Los ajustes documentales de compatibilidad y este cierre permanecen
+en la rama de trabajo de la siguiente preparación, renombrada el 2026-11-01 a
+`codex/FEAT-004-navegacion-rutas`; se conservaron los cambios locales previos,
+sin commits, publicación o integración nuevos.
+El estado global queda en el roadmap. La siguiente feature comienza únicamente
+en preparación de su especificación, sin implementación autorizada.
+
+Comprobación documental del cierre y nueva preparación: nueve documentos
+UTF-8/LF con salto final, 106 enlaces locales y anclas válidos y
+`git diff --check` sin incidencias. Revisión independiente acotada del cierre y
+borrador siguiente de documentos por `technical-reviewer` sin hallazgos ni
+bloqueos técnicos. Examinó constitución, documentación, configuración de storage
+y pruebas aisladas; comprobó `git diff --check` y no ejecutó aplicación, suites,
+builds, instalaciones, migraciones o servicios. No modificó archivos ni amplió
+permisos; sandbox heredado y restricción de escritura de comportamiento. No
+sustituye las revisiones previas de implementación ni acredita nuevas pruebas.
+El borrador de documentos que contenía el informe se retiró el 2026-11-01 por
+solicitud del usuario para planificar esa capacidad más adelante. Esta precisión
+conserva el resultado y los límites de la revisión y no cambia el cierre de FEAT-003.

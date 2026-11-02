@@ -6,7 +6,45 @@ import {
   waitFor,
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { MemoryRouter, useLocation, useNavigate } from 'react-router';
 import { App } from './App';
+
+function LocationProbe() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  return (
+    <>
+      <output aria-label="Ubicación de prueba">
+        {location.pathname}
+        {location.search}
+        {location.hash}
+      </output>
+      <button onClick={() => void navigate(-1)}>Atrás de prueba</button>
+      <button onClick={() => void navigate(1)}>Adelante de prueba</button>
+      <button onClick={() => void navigate('/desconocida')}>
+        Salir de prueba
+      </button>
+    </>
+  );
+}
+function mount(path = '/', entries = [path]) {
+  return render(
+    <MemoryRouter
+      initialEntries={entries}
+      initialIndex={entries.length - 1}
+      useTransitions={false}
+    >
+      <App />
+      <LocationProbe />
+    </MemoryRouter>,
+  );
+}
+async function follow(name: string) {
+  fireEvent.click(screen.getByRole('link', { name }));
+  await screen.findByRole('button', {
+    name: name === 'Crear una cuenta' ? 'Crear tu cuenta' : 'Iniciar sesión',
+  });
+}
 
 let authenticated = false;
 let failRead = false;
@@ -65,7 +103,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 async function open() {
-  render(<App />);
+  mount();
   await screen.findByRole('button', { name: 'Iniciar sesión' });
 }
 
@@ -84,7 +122,7 @@ function fill(register = false) {
 
 it('comprueba la sesión y permite registro, ingreso y cierre explícitos', async () => {
   await open();
-  fireEvent.click(screen.getByRole('button', { name: 'Crear una cuenta' }));
+  await follow('Crear una cuenta');
   fill(true);
   fireEvent.click(screen.getByRole('button', { name: 'Crear tu cuenta' }));
   await screen.findByText('Cuenta creada. Ya puedes iniciar sesión.');
@@ -101,7 +139,7 @@ it('comprueba la sesión y permite registro, ingreso y cierre explícitos', asyn
 
 it('asocia errores de confirmación y limpia contraseñas al cambiar de formulario', async () => {
   await open();
-  fireEvent.click(screen.getByRole('button', { name: 'Crear una cuenta' }));
+  await follow('Crear una cuenta');
   fill(true);
   fireEvent.change(screen.getByLabelText('Confirmar contraseña'), {
     target: { value: 'otra contraseña' },
@@ -115,9 +153,7 @@ it('asocia errores de confirmación y limpia contraseñas al cambiar de formular
     'true',
   );
   expect(calls.some((c) => c.startsWith('POST'))).toBe(false);
-  fireEvent.click(
-    screen.getByRole('button', { name: 'Ya tengo cuenta. Iniciar sesión' }),
-  );
+  await follow('Ya tengo cuenta. Iniciar sesión');
   expect(screen.getByLabelText('Contraseña')).toHaveValue('');
   expect(screen.getByRole('heading', { name: 'Iniciar sesión' })).toHaveFocus();
 });
@@ -176,7 +212,7 @@ it('recupera ingreso y cierre con respuesta perdida sin reenviar', async () => {
 
 it('retira identidad ante incertidumbre y recupera por consulta', async () => {
   authenticated = true;
-  render(<App />);
+  mount();
   await screen.findByText('persona@example.test');
   mutation = 'lost';
   failRead = true;
@@ -191,7 +227,7 @@ it('retira identidad ante incertidumbre y recupera por consulta', async () => {
 
 it('muestra registro incierto y cuota sin éxito ni reintento automático', async () => {
   await open();
-  fireEvent.click(screen.getByRole('button', { name: 'Crear una cuenta' }));
+  await follow('Crear una cuenta');
   fill(true);
   mutation = 'bad';
   fireEvent.click(screen.getByRole('button', { name: 'Crear tu cuenta' }));
@@ -207,7 +243,7 @@ it('muestra registro incierto y cuota sin éxito ni reintento automático', asyn
 
 it('detecta sesión vencida al recuperar foco y elimina identidad anterior', async () => {
   authenticated = true;
-  render(<App />);
+  mount();
   await screen.findByText('persona@example.test');
   authenticated = false;
   fireEvent(window, new Event('focus'));
@@ -217,7 +253,7 @@ it('detecta sesión vencida al recuperar foco y elimina identidad anterior', asy
 
 it('una caída al arrancar se distingue de una sesión visitante', async () => {
   failRead = true;
-  render(<App />);
+  mount();
   await screen.findByRole('button', { name: 'Comprobar de nuevo' });
   expect(
     screen.queryByRole('button', { name: 'Iniciar sesión' }),
@@ -235,7 +271,7 @@ it('descarta una respuesta de identidad obsoleta', async () => {
       });
     return original(input, init);
   });
-  render(<App />);
+  mount();
   await waitFor(() => expect(release).toBeDefined());
   authenticated = false;
   fireEvent(window, new Event('focus'));
@@ -244,4 +280,415 @@ it('descarta una respuesta de identidad obsoleta', async () => {
     release?.(json({ id: 99, email: 'obsoleta@example.test' }));
   });
   expect(screen.queryByText('obsoleta@example.test')).not.toBeInTheDocument();
+});
+
+it.each(['/', '/ingresar', '/inicio'])(
+  'resuelve entrada directa visitante %s al ingreso',
+  async (path) => {
+    mount(path);
+    await screen.findByRole('button', { name: 'Iniciar sesión' });
+    expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+      /^\/ingresar$/,
+    );
+    expect(document.title).toBe('Iniciar sesión | MEDLINK');
+  },
+);
+
+it.each(['/', '/ingresar', '/registro', '/inicio'])(
+  'resuelve entrada directa autenticada %s al inicio',
+  async (path) => {
+    authenticated = true;
+    mount(path);
+    expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+    await screen.findByText('persona@example.test');
+    expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+      /^\/inicio$/,
+    );
+    expect(document.title).toBe('Inicio | MEDLINK');
+    expect(screen.getByRole('heading', { name: 'Tu cuenta' })).toHaveFocus();
+  },
+);
+
+it('muestra página desconocida sin identidad y vuelve por la entrada general', async () => {
+  authenticated = true;
+  mount('/desconocida');
+  const title = await screen.findByRole('heading', {
+    name: 'Página no encontrada',
+  });
+  expect(title).toHaveFocus();
+  expect(document.title).toBe('Página no encontrada | MEDLINK');
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  await screen.findByText('persona@example.test');
+  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+    /^\/inicio$/,
+  );
+});
+
+it('Atrás y Adelante limpian contraseñas y errores sin reenviar ni guardar datos en URL', async () => {
+  mount('/ingresar?next=https://example.test');
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  fill();
+  await follow('Crear una cuenta');
+  fill(true);
+  fireEvent.change(screen.getByLabelText('Confirmar contraseña'), {
+    target: { value: 'distinta' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Crear tu cuenta' }));
+  await screen.findByRole('alert');
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(screen.getByLabelText('Contraseña')).toHaveValue('');
+  fireEvent.click(screen.getByRole('button', { name: 'Adelante de prueba' }));
+  await screen.findByRole('button', { name: 'Crear tu cuenta' });
+  expect(screen.getByLabelText('Contraseña', { exact: true })).toHaveValue('');
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  expect(calls.filter((call) => call.startsWith('POST'))).toEqual([]);
+  await follow('Ya tengo cuenta. Iniciar sesión');
+  fill();
+  fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+  await screen.findByText('persona@example.test');
+  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+    /^\/inicio$/,
+  );
+});
+
+it('el registro abandonado mantiene el bloqueo y descarta avisos tardíos al volver con Atrás', async () => {
+  mount('/registro', ['/ingresar', '/registro']);
+  await screen.findByRole('button', { name: 'Crear tu cuenta' });
+  fill(true);
+  holdMutation = true;
+  fireEvent.click(screen.getByRole('button', { name: 'Crear tu cuenta' }));
+  expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  const reads = calls.filter((call) => call.startsWith('GET')).length;
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+    /^\/ingresar$/,
+  );
+  await screen.findByText('Comprobando sesión…');
+  expect(
+    screen.queryByRole('button', { name: 'Iniciar sesión' }),
+  ).not.toBeInTheDocument();
+  expect(calls.filter((call) => call.startsWith('GET'))).toHaveLength(reads);
+  await act(async () => {
+    finishMutation?.();
+  });
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(
+    screen.queryByText('Cuenta creada. Ya puedes iniciar sesión.'),
+  ).not.toBeInTheDocument();
+  expect(screen.getByLabelText('Contraseña')).toHaveValue('');
+  expect(calls.filter((call) => call.startsWith('POST'))).toEqual([
+    'POST register',
+  ]);
+});
+
+it.each(['ok', 'lost', 'csrf', 'quota'] as const)(
+  'no redirige el ingreso abandonado ante respuesta %s',
+  async (outcome) => {
+    mount('/ingresar', ['/desconocida', '/ingresar']);
+    await screen.findByRole('button', { name: 'Iniciar sesión' });
+    fill();
+    holdMutation = true;
+    mutation = outcome;
+    fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+    await screen.findByRole('heading', { name: 'Página no encontrada' });
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    fireEvent(window, new Event('focus'));
+    await act(async () => {
+      finishMutation?.();
+    });
+    await screen.findByRole('link', { name: 'Volver al inicio' });
+    expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+      /^\/desconocida$/,
+    );
+    expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(calls.filter((call) => call.startsWith('POST'))).toEqual([
+      'POST login',
+    ]);
+  },
+);
+
+it('el cierre abandonado no muestra datos ni su aviso sobre la nueva pantalla', async () => {
+  authenticated = true;
+  mount('/inicio', ['/desconocida', '/inicio']);
+  await screen.findByText('persona@example.test');
+  holdMutation = true;
+  fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  await act(async () => {
+    finishMutation?.();
+  });
+  await screen.findByRole('link', { name: 'Volver al inicio' });
+  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+    /^\/desconocida$/,
+  );
+  expect(screen.queryByText('Sesión cerrada.')).not.toBeInTheDocument();
+  expect(calls.filter((call) => call === 'POST logout')).toHaveLength(1);
+});
+
+it('no habilita otro envío mientras reconcilia una escritura abandonada', async () => {
+  mount('/registro', ['/ingresar', '/registro']);
+  await screen.findByRole('button', { name: 'Crear tu cuenta' });
+  fill(true);
+  holdMutation = true;
+  fireEvent.click(screen.getByRole('button', { name: 'Crear tu cuenta' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((response: Response) => void) | undefined;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/session/'))
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    return original(input, init);
+  });
+  await act(async () => {
+    finishMutation?.();
+  });
+  await waitFor(() => expect(release).toBeDefined());
+  expect(
+    screen.queryByRole('button', { name: 'Iniciar sesión' }),
+  ).not.toBeInTheDocument();
+  await act(async () => {
+    release?.(json({ authenticated: false }));
+  });
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(calls.filter((call) => call.startsWith('POST'))).toEqual([
+    'POST register',
+  ]);
+});
+
+it('retira identidad síncronamente en pagehide y revalida sesión al regresar', async () => {
+  authenticated = true;
+  mount('/inicio');
+  await screen.findByText('persona@example.test');
+  act(() => {
+    window.dispatchEvent(
+      new PageTransitionEvent('pagehide', { persisted: true }),
+    );
+    expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+    expect(screen.getByText('Comprobando sesión…')).toBeInTheDocument();
+  });
+  authenticated = false;
+  fireEvent(window, new PageTransitionEvent('pageshow', { persisted: true }));
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+    /^\/ingresar$/,
+  );
+});
+
+it('pagehide descarta los campos sensibles y los errores del formulario', async () => {
+  mount('/registro');
+  await screen.findByRole('button', { name: 'Crear tu cuenta' });
+  fill(true);
+  act(() => {
+    window.dispatchEvent(new PageTransitionEvent('pagehide'));
+    expect(
+      screen.queryByLabelText('Contraseña', { exact: true }),
+    ).not.toBeInTheDocument();
+  });
+  fireEvent(window, new PageTransitionEvent('pageshow', { persisted: true }));
+  await screen.findByRole('button', { name: 'Crear tu cuenta' });
+  expect(screen.getByLabelText('Contraseña', { exact: true })).toHaveValue('');
+  expect(screen.getByLabelText('Confirmar contraseña')).toHaveValue('');
+});
+
+it('ocultar retira identidad antes de pintar y recuperar deduplica foco/visibilidad/pageshow', async () => {
+  authenticated = true;
+  mount('/inicio');
+  await screen.findByText('persona@example.test');
+  const visibility = vi
+    .spyOn(document, 'visibilityState', 'get')
+    .mockReturnValue('hidden');
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  });
+  authenticated = false;
+  const reads = calls.filter((call) => call === 'GET csrf').length;
+  visibility.mockReturnValue('visible');
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('focus'));
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', { persisted: true }),
+    );
+  });
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  // Una comprobación al recuperar y otra al resolver la redirección a ingreso.
+  expect(calls.filter((call) => call === 'GET csrf')).toHaveLength(reads + 2);
+  visibility.mockRestore();
+});
+
+it('un cambio de cuenta al recuperar nunca muestra la identidad anterior durante la consulta', async () => {
+  authenticated = true;
+  mount('/inicio');
+  await screen.findByText('persona@example.test');
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((response: Response) => void) | undefined;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/me/'))
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    return original(input, init);
+  });
+  fireEvent(window, new Event('focus'));
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  await waitFor(() => expect(release).toBeDefined());
+  await act(async () => {
+    release?.(json({ id: 2, email: 'otra@example.test' }));
+  });
+  await screen.findByText('otra@example.test');
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+});
+
+it('una consulta de ruta anterior no puede habilitar identidad tras navegar', async () => {
+  authenticated = true;
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((response: Response) => void) | undefined;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/me/'))
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    return original(input, init);
+  });
+  mount('/inicio');
+  await waitFor(() => expect(release).toBeDefined());
+  const obsolete = release;
+  fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
+  await screen.findByRole('heading', { name: 'Página no encontrada' });
+  await act(async () => {
+    obsolete?.(json({ id: 3, email: 'anterior@example.test' }));
+  });
+  expect(screen.queryByText('anterior@example.test')).not.toBeInTheDocument();
+  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
+    /^\/desconocida$/,
+  );
+});
+
+it('una recuperación obsoleta pendiente no bloquea el foco de la ruta nueva', async () => {
+  authenticated = true;
+  mount('/inicio');
+  await screen.findByText('persona@example.test');
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((response: Response) => void) | undefined;
+  let held = false;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (!held && String(input).endsWith('/me/')) {
+      held = true;
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    }
+    return original(input, init);
+  });
+  fireEvent(window, new Event('focus'));
+  await waitFor(() => expect(release).toBeDefined());
+  fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
+  await screen.findByRole('heading', { name: 'Página no encontrada' });
+  fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  await screen.findByText('persona@example.test');
+  authenticated = false;
+  fireEvent(window, new Event('focus'));
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  await act(async () => {
+    release?.(json({ id: 1, email: 'persona@example.test' }));
+  });
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+});
+
+it('terminar una recuperación antigua no desbloquea ni reemplaza la recuperación vigente', async () => {
+  authenticated = true;
+  mount('/inicio');
+  await screen.findByText('persona@example.test');
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let holdNext = true;
+  const releases: Array<(response: Response) => void> = [];
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (holdNext && String(input).endsWith('/me/')) {
+      holdNext = false;
+      return new Promise<Response>((resolve) => {
+        releases.push(resolve);
+      });
+    }
+    return original(input, init);
+  });
+  fireEvent(window, new Event('focus'));
+  await waitFor(() => expect(releases).toHaveLength(1));
+  fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
+  await screen.findByRole('heading', { name: 'Página no encontrada' });
+  fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  await screen.findByText('persona@example.test');
+  holdNext = true;
+  fireEvent(window, new Event('focus'));
+  await waitFor(() => expect(releases).toHaveLength(2));
+  const reads = calls.filter((call) => call === 'GET csrf').length;
+  await act(async () => {
+    releases[0](json({ id: 1, email: 'obsoleta@example.test' }));
+  });
+  act(() => {
+    window.dispatchEvent(new Event('focus'));
+    window.dispatchEvent(
+      new PageTransitionEvent('pageshow', { persisted: true }),
+    );
+  });
+  expect(calls.filter((call) => call === 'GET csrf')).toHaveLength(reads);
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  expect(screen.queryByText('obsoleta@example.test')).not.toBeInTheDocument();
+  authenticated = false;
+  await act(async () => {
+    releases[1](
+      json({ code: 'session_required', message: 'Sesión vencida.' }, 401),
+    );
+  });
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+});
+
+it('una recuperación obsoleta no consulta sesión ni interfiere durante una escritura nueva', async () => {
+  authenticated = true;
+  mount('/inicio');
+  await screen.findByText('persona@example.test');
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((response: Response) => void) | undefined;
+  let held = false;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (!held && String(input).endsWith('/me/')) {
+      held = true;
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    }
+    return original(input, init);
+  });
+  fireEvent(window, new Event('focus'));
+  await waitFor(() => expect(release).toBeDefined());
+  fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
+  await screen.findByRole('heading', { name: 'Página no encontrada' });
+  authenticated = false;
+  fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  fill();
+  holdMutation = true;
+  fireEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+  const reads = calls.filter((call) => call.startsWith('GET')).length;
+  await act(async () => {
+    release?.(json({ id: 1, email: 'obsoleta@example.test' }));
+  });
+  expect(calls.filter((call) => call.startsWith('GET'))).toHaveLength(reads);
+  expect(screen.getByRole('button', { name: 'Procesando…' })).toBeDisabled();
+  expect(screen.queryByText('obsoleta@example.test')).not.toBeInTheDocument();
+  await act(async () => {
+    finishMutation?.();
+  });
+  await screen.findByText('persona@example.test');
+  expect(calls.filter((call) => call.startsWith('POST'))).toEqual([
+    'POST login',
+  ]);
 });
