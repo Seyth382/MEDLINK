@@ -112,7 +112,8 @@ y la dependencia se concretaron en el [plan aprobado de FEAT-004](../features/FE
 con implementación autorizada el 2026-11-01. El contexto y sus consecuencias están en
 [ADR-001](../../docs/decisions/ADR-001-navegacion-por-rutas.md).
 FEAT-003 conserva su cierre con navegación histórica en una URL; la migración
-por rutas está implementada como FEAT-004, con revisión final humana pendiente.
+por rutas está implementada como FEAT-004, con revisión final y cierre aprobados
+por el usuario el 2026-11-03.
 
 La API recibe solicitudes, valida datos con DRF, aplica permisos y llama al caso
 de uso o consulta correspondiente. Las rutas se agruparán bajo `/api/`.

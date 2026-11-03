@@ -3,14 +3,17 @@
 Implementación de [FEAT-004](../../spec/features/FEAT-004-navegacion-rutas/spec.md),
 autorizada el 2026-11-01. El [README](../../README.md#navegación-y-sesión) describe
 las rutas disponibles y comandos; las [tareas](../../spec/features/FEAT-004-navegacion-rutas/tasks.md)
-conservan evidencia y limitaciones. La revisión final del usuario sigue pendiente.
+conservan evidencia y limitaciones. Revisión final y cierre aprobados por el
+usuario el 2026-11-03 (sección 15 de tareas).
 
 ## Pantallas y responsabilidades
 
 [`main.tsx`](../../src/frontend/src/main.tsx) monta `BrowserRouter` con
 `useTransitions={false}`. [`App.tsx`](../../src/frontend/src/app/App.tsx) mantiene
-un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio y página
-desconocida. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
+un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio, perfil
+y página desconocida. FEAT-006 separa el layout amplio del
+[dashboard](../modules/dashboard.md) y conserva los coordinadores en `App`, fuera
+de ambos layouts. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
 Las redirecciones usan `replace` y destinos constantes. Los enlaces ordinarios
 conservan historial. El título y foco identifican la pantalla resuelta; los
 errores enfocan el resumen. Las rutas no conceden permisos de backend.

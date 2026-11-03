@@ -2,10 +2,14 @@
 
 Estado del documento: Aprobado como plan técnico de la feature.
 Fecha de preparación: 2026-11-02.
+Última actualización: 2026-11-03.
 Base: [spec.md](spec.md), aprobada por el usuario el 2026-11-02.
 Aprobación del plan completo: Usuario, 2026-11-02.
-Autorización vigente: Tareas aprobadas e implementación y verificación
+Autorización de implementación: Tareas aprobadas e implementación y verificación
 autorizadas expresamente por el usuario el 2026-11-02.
+
+Revisión final y cierre: Aprobados por el usuario, 2026-11-03;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## 1. Base y decisiones técnicas
 
@@ -149,12 +153,11 @@ Este plan describe responsabilidades, decisiones, secuencia y verificación;
 la spec conserva preguntas, límites, reglas y criterios. No contiene el desglose
 de tareas, el esquema exhaustivo de modelos ni un catálogo completo de contratos.
 
-Revisión técnica acotada completada; plan aprobado por el usuario el 2026-11-02.
-Se preparan las [tareas](tasks.md) exclusivamente desde spec y plan aprobados,
-sin ejecutar código, cambiar configuración ejecutable, dependencias o datos.
-El desglose requiere revisión del SDD completo y aprobación humana antes de
-implementar. Los párrafos siguientes conservan la revisión previa a aprobar
-el plan y sus límites; no describen su estado de aprobación actual.
+Plan y tareas aprobados por el usuario el 2026-11-02, con revisión del SDD
+completo e implementación verificadas posteriormente. El usuario aprobó el
+resultado y el cierre el 2026-11-03 (sección 15 de tareas). Los párrafos
+siguientes conservan las revisiones de preparación y sus límites; no describen
+el estado actual de implementación.
 
 El 2026-11-02 el agente configurado `technical-reviewer`, seleccionado mediante
 `agent_type="technical-reviewer"`, inspeccionó spec, plan, constitución, cambios

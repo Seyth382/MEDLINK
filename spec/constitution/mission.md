@@ -2,7 +2,7 @@
 
 Estado: Aprobado como definición de producto.
 Fecha de preparación: 2026-10-15.
-Última actualización: 2026-11-02.
+Última actualización: 2026-11-03.
 Aprobación del documento completo: Usuario, 2026-10-22.
 Aclaraciones parciales sobre carga documental confirmadas: Usuario, 2026-10-31.
 Aclaraciones parciales sobre configuración inicial confirmadas: Usuario, 2026-11-02.
@@ -240,8 +240,9 @@ especificación completa de FEAT-005 el 2026-11-02 y autorizó preparar el plan
 técnico, previa consulta de decisiones relevantes. Esa aprobación no autoriza
 tareas ni implementación; posteriormente aprobó el plan y autorizó preparar
 el desglose de tareas el mismo día. Posteriormente aprobó las tareas y solicitó
-marcar e implementar FEAT-005, el 2026-11-02; revisión final y cierre pendientes. La evidencia y las
-decisiones técnicas quedan en la feature y su estado global en el roadmap.
+marcar e implementar FEAT-005, el 2026-11-02. El 2026-11-03 aprobó el resultado
+de FEAT-004 y FEAT-005, quedando ambas cerradas. La evidencia y las decisiones
+técnicas quedan en cada feature y su estado global en el roadmap.
 
 No se asumen integraciones con centros médicos, importación automática de fichas,
 agenda de consultas, telemedicina ni aplicación móvil nativa. Ampliar ese alcance

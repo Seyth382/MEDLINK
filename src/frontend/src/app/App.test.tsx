@@ -307,7 +307,7 @@ it.each(['/', '/ingresar', '/registro', '/inicio'])(
       /^\/inicio$/,
     );
     expect(document.title).toBe('Inicio | MEDLINK');
-    expect(screen.getByRole('heading', { name: 'Tu cuenta' })).toHaveFocus();
+    expect(screen.getByRole('heading', { name: /^¡Hola/ })).toHaveFocus();
   },
 );
 

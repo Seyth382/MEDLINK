@@ -1,14 +1,18 @@
 # FEAT-004 — Navegación por rutas
 
 Estado del documento: Aprobado como especificación de la feature.
-Fecha de preparación y última actualización: 2026-11-01.
+Fecha de preparación: 2026-11-01.
+Última actualización: 2026-11-03.
 Aprobación del documento completo: Usuario, 2026-11-01.
-Autorización vigente: Implementar y verificar la feature; tareas aprobadas por
+Autorización de implementación: Implementar y verificar la feature; tareas aprobadas por
 el usuario el 2026-11-01 (registro en tasks.md, sección 10).
 Decisión confirmada: Navegación por rutas, usuario, 2026-11-01.
 Las URLs y reglas concretas quedaron aprobadas con la especificación completa.
 Identificador ajustado por solicitud del usuario el 2026-11-01; la feature de
 documentos se especificará cuando corresponda, sin identificador asignado ahora.
+
+Revisión final y cierre: Aprobados por el usuario, 2026-11-03;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## 1. Problema y objetivo
 
@@ -137,7 +141,8 @@ Las rutas `/api/` conservan sus contratos y errores del backend.
 | CA-10 | Documentación registra rutas, comportamiento, comandos reales y límites de comprobación; revisión independiente sin bloqueos críticos/altos pendientes y aprobación final del usuario antes del cierre. |
 
 Los criterios están aprobados con la spec. Su evidencia de ejecución y límites
-están en tasks.md; la revisión final del usuario sigue pendiente.
+están en tasks.md; la revisión final y el cierre fueron aprobados por el usuario
+el 2026-11-03 (sección 15 de tareas).
 
 ## 7. Decisiones y siguientes etapas
 

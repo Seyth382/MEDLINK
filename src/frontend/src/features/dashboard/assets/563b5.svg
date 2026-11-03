@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="223" height="152" viewBox="0 0 223 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="proxima consulta">
+<path d="M0 36C0 16.1177 16.1177 0 36 0H187C206.882 0 223 16.1178 223 36V116C223 135.882 206.882 152 187 152H36C16.1178 152 0 135.882 0 116V76V36Z" fill="#FFFBFB"/>
+<mask id="stroke0_0_218" fill="white">
+<path d="M0 36C0 16.1177 16.1177 0 36 0H187C206.882 0 223 16.1178 223 36V116C223 135.882 206.882 152 187 152H36C16.1178 152 0 135.882 0 116V76V36Z"/>
+</mask>
+<path d="M0 76V116C0 135.882 16.1178 152 36 152H187C206.882 152 223 135.882 223 116V36C223 16.1178 206.882 0 187 0H36C16.1177 0 0 16.1177 0 36V76Z" stroke-width="2" stroke="#DFDDDD" mask="url(#stroke0_0_218)"/>
+</g>
+</svg>

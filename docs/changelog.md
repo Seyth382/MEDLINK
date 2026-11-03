@@ -1,5 +1,87 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-03
+
+- Registrada la aprobación final del usuario y el cierre de FEAT-006. Actualizados
+  SDD, roadmap e índices; seis features completadas. Se conserva la evidencia de
+  83 pruebas frontend, 114 backend, controles, copia limpia y revisión técnica
+  independiente sin hallazgos. Sin cambios de código ni repetición de suites por
+  el cierre documental. Autorizados commits y publicación de la rama en GitHub;
+  integración y despliegue requieren su autorización correspondiente.
+
+- Implementado el dashboard de FEAT-006 tras resolver el acceso a Figma y obtener
+  contexto, captura y recursos originales. Inicio amplio, resumen propio y estados
+  declarados, indicador de medicamentos, recordatorio voluntario, edición mediante
+  perfil y paneles futuros «Próximamente». Menú móvil nativo con ciclo de foco,
+  Escape y limpieza al navegar, revalidar o ampliar. Reforzada la asociación del
+  perfil a la sesión vigente. Sin cambios backend, dependencias ni lockfiles.
+  Pasan lint/formato/tipos, 83 pruebas frontend, build, 114 backend y copia limpia;
+  recorridos integrados en desarrollo/preview, contenido máximo a 360/1280 px,
+  recursos y recuperación tras fallo real comprobados. Funcionamiento, inventario,
+  capturas y evidencia documentados. Revisión técnica independiente sin hallazgos;
+  revisión final y cierre humano pendientes.
+
+- Aprobadas por el usuario las tareas de FEAT-006 y autorizadas implementación
+  y verificación. Registrada la aprobación en el SDD y actualizados roadmap,
+  README e índice; creada la rama `codex/FEAT-006-dashboard-inicio`, conservando
+  cambios previos. Contexto detallado y captura de Figma rechazados por falta
+  de acceso de edición; comprobada la identidad del conector y registrado el
+  impedimento de T01 en tareas. La continuación conserva la autorización y
+  requiere resolver ese prerrequisito. Sin dashboard implementado, suites ni
+  builds por este avance documental y de acceso.
+
+- Aprobado expresamente el plan de FEAT-006 y autorizada la preparación exclusiva
+  de `tasks.md` desde spec y plan. Preparadas 38 tareas pendientes, con resultados
+  observables, dependencias anteriores y cobertura de doce criterios, sin
+  decisiones nuevas. Actualizados SDD, roadmap e índices; tareas en borrador,
+  sin implementación autorizada. El acceso detallado a Figma permanece como
+  prerrequisito del trabajo visual, sin presentarlo como realizado.
+  Revisión independiente del SDD completo sin hallazgos ni decisiones nuevas
+  necesarias; informe registrado en el plan. Verificados formato, enlaces,
+  dependencias sin ciclos y cobertura; sin pruebas de aplicación por esta etapa.
+
+- Aprobada expresamente la especificación completa de FEAT-006 y autorizada
+  exclusivamente la preparación del plan técnico de alto nivel, previa consulta
+  de decisiones relevantes. El usuario confirmó reutilizar la API del perfil sin
+  endpoint nuevo ni cambios de base de datos y panel lateral superpuesto en móvil.
+  Preparado `plan.md` en borrador con límites de presentación, integración,
+  adaptación, recursos y verificación, sin repetir el catálogo de producto.
+  Registrada la aprobación y actualizados estados y referencias. Sin tareas,
+  implementación ni dependencias nuevas; acceso detallado a Figma pendiente.
+  Revisión técnica independiente acotada sin hallazgos, redundancia sustancial
+  ni decisiones adicionales necesarias; informe en el plan. Comprobados formato,
+  205 enlaces locales/anclas y diff; sin pruebas de aplicación por esta preparación.
+
+- Aceptadas por el usuario las seis propuestas de contenido e interacción de
+  FEAT-006: campos del resumen sin nacimiento/edad, tres entradas por sección,
+  recuento de medicamentos declarados, edición mediante `/perfil`, recordatorio
+  según estado del recorrido y diseño aplicado al dashboard. Registradas como
+  aclaraciones confirmadas, manteniendo la spec completa en borrador y sin
+  autorizar plan, tareas ni implementación.
+
+- Iniciada por solicitud del usuario la especificación de FEAT-006, dashboard
+  de inicio. Revisado en lectura el frame «MacBook Air - 1» de Figma; confirmados
+  máxima fidelidad visual con adaptación de contenido/tamaño y conservación
+  de funciones futuras como «Próximamente», sin datos ni acciones ficticias.
+  Preparado solo `spec.md` en borrador con resumen propio, navegación, estados
+  y criterios propuestos. Actualizados roadmap e índices, sin plan, tareas ni
+  implementación autorizada. La extracción detallada por el conector Figma
+  sigue limitada por permisos; la inspección visual no acredita sus recursos.
+
+- Registrada la aprobación final del usuario y el cierre de FEAT-004 y FEAT-005.
+  Conservadas las revisiones técnicas sin hallazgos pendientes y la evidencia
+  existente: FEAT-004, 34 pruebas frontend y 68 backend; FEAT-005, 114 backend
+  y 63 frontend, con controles y copia limpia. Actualizados roadmap, SDD,
+  README, índice y guías. Windows, matriz real y restauración bfcache no
+  acreditada conservan sus limitaciones. Sin cambios de código ni repetición
+  de suites por este cierre documental; no se inicia otra feature.
+
+- Reorganizado el roadmap con vista general y desglose por fases: objetivo,
+  estado, dependencias y pendientes. Sustituido el historial repetido de
+  aprobaciones por resúmenes y enlaces al SDD; conservados orden, acuerdos,
+  estados y validaciones diferidas. Actualizado el enlace de FEAT-001 a la
+  fase de fundación técnica. Cambio documental, sin iniciar otra feature.
+
 ## 2026-11-02
 
 - Aprobadas las tareas de FEAT-005 y autorizada su implementación. Incorporados

@@ -14,7 +14,7 @@ ejecutar y comprobar de forma reproducible antes de desarrollar las pantallas
 del producto.
 
 Esta feature corresponde al primer paso de la fundación técnica del
-[roadmap](../../constitution/roadmap.md#5-secuencia-dentro-de-las-etapas).
+[roadmap](../../constitution/roadmap.md#fase-1--fundación-técnica).
 Su resultado será una base técnica verificable con el stack aprobado.
 
 Esta especificación define el alcance y los criterios aprobados. El enfoque
