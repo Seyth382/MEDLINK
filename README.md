@@ -12,18 +12,34 @@ alcance ajustado; el [cierre](spec/features/FEAT-003-identidad-acceso/tasks.md#1
 conserva la evidencia y las comprobaciones diferidas.
 [FEAT-004, navegación por rutas](spec/features/FEAT-004-navegacion-rutas/spec.md),
 tiene spec, plan y [tareas](spec/features/FEAT-004-navegacion-rutas/tasks.md)
-aprobados el 2026-11-01. Su implementación y comprobaciones están disponibles;
-la revisión final del usuario permanece pendiente. Está integrada en `main`
-mediante PR #3, sin inferir su cierre. [FEAT-005, configuración inicial del perfil](spec/features/FEAT-005-perfil-resumen-inicial/spec.md),
+aprobados el 2026-11-01. Quedó completada con aprobación final del usuario
+el 2026-11-03; el [cierre](spec/features/FEAT-004-navegacion-rutas/tasks.md#15-revisión-final-y-cierre--2026-11-03)
+conserva evidencia y límites. Está integrada en `main` mediante PR #3. [FEAT-005, configuración inicial del perfil](spec/features/FEAT-005-perfil-resumen-inicial/spec.md),
 tiene spec, plan y [tareas](spec/features/FEAT-005-perfil-resumen-inicial/tasks.md)
 aprobados el 2026-11-02. Implementa cuestionario opcional, revisión y edición
-privada por paso, con persistencia y control de conflictos. Su revisión final
-humana está pendiente. El [funcionamiento y la API](docs/modules/profiles.md)
-explican recuperación, sesión y límites. Dashboard y su recordatorio quedan
-para otra feature. Documentos se especificará cuando corresponda;
+privada por paso, con persistencia y control de conflictos. Quedó completada
+con aprobación final del usuario el 2026-11-03; el
+[cierre](spec/features/FEAT-005-perfil-resumen-inicial/tasks.md#15-revisión-final-y-cierre--2026-11-03)
+conserva la evidencia y las comprobaciones diferidas. El [funcionamiento y la API](docs/modules/profiles.md)
+explican recuperación, sesión y límites. El perfil se integra con el dashboard
+de FEAT-006. Documentos se especificará cuando corresponda;
 sus confirmaciones parciales se conservan en la misión.
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
+
+[FEAT-006 — Dashboard de inicio](spec/features/FEAT-006-dashboard-inicio/spec.md)
+tiene especificación aprobada el 2026-11-03, con Figma como referencia visual
+y funciones futuras identificadas como «Próximamente». Su
+[plan técnico](spec/features/FEAT-006-dashboard-inicio/plan.md) también está
+aprobado. Las [tareas](spec/features/FEAT-006-dashboard-inicio/tasks.md) quedaron
+aprobadas el mismo día, con implementación y verificación autorizadas.
+El [dashboard implementado](docs/modules/dashboard.md) muestra el resumen propio,
+estados declarados, indicador de medicamentos y recordatorio voluntario, con
+recursos originales de Figma y menú móvil accesible. Las capacidades futuras
+indican «Próximamente». Pasan 83 pruebas frontend y 114 backend, controles y
+copia limpia; capturas y límites en tareas, sección 12. Revisión técnica
+independiente sin hallazgos. El usuario aprobó el resultado y cerró FEAT-006
+el 2026-11-03; registro en [tareas, sección 15](spec/features/FEAT-006-dashboard-inicio/tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## Desarrollo integrado con Docker Compose
 

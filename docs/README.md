@@ -60,8 +60,9 @@ conserva la evidencia. El seguimiento de la validación diferida está en roadma
 [FEAT-004 — Navegación por rutas](../spec/features/FEAT-004-navegacion-rutas/spec.md)
 tiene spec, [plan](../spec/features/FEAT-004-navegacion-rutas/plan.md) y
 [tareas](../spec/features/FEAT-004-navegacion-rutas/tasks.md) aprobados el 2026-11-01.
-La implementación y sus controles están disponibles, con revisión final humana
-pendiente. La [guía de navegación](development/frontend-navigation.md) explica
+La implementación y sus controles están disponibles; revisión final y cierre
+aprobados por el usuario el 2026-11-03, con registro en la sección 15 de tareas.
+La [guía de navegación](development/frontend-navigation.md) explica
 rutas, coordinación persistente, recuperación de página y separación HTTP.
 Las tareas conservan evidencia y límites de las pruebas y de la copia limpia.
 
@@ -69,16 +70,27 @@ Documentos se planificará cuando corresponda, por solicitud del usuario del
 2026-11-01. Su borrador previo se retiró de SDD y no tiene nuevo identificador;
 los acuerdos parciales de formatos, tamaño y metadatos se conservan en la misión.
 
-## Feature activa
-
 [FEAT-005 — Configuración inicial del perfil](../spec/features/FEAT-005-perfil-resumen-inicial/spec.md)
 tiene spec, [plan](../spec/features/FEAT-005-perfil-resumen-inicial/plan.md) y
 [tareas](../spec/features/FEAT-005-perfil-resumen-inicial/tasks.md) aprobados el
 2026-11-02, con implementación y verificación autorizadas. El
 [perfil implementado](modules/profiles.md) permite cuestionario, revisión y
-edición privada. Revisión final humana pendiente; dashboard y recordatorio
-quedan para otra feature. FEAT-004 sigue integrada en `main` mediante PR #3,
-con su propia revisión final pendiente.
+edición privada. Revisión final y cierre aprobados por el usuario el 2026-11-03,
+con registro en la sección 15 de tareas. Su resumen y recorrido se integran con
+el dashboard de FEAT-006. FEAT-004 está integrada en `main` mediante PR #3.
+
+## Última feature completada
+
+[FEAT-006 — Dashboard de inicio](../spec/features/FEAT-006-dashboard-inicio/spec.md)
+tiene especificación, [plan técnico](../spec/features/FEAT-006-dashboard-inicio/plan.md)
+y [tareas](../spec/features/FEAT-006-dashboard-inicio/tasks.md) aprobados el
+2026-11-03. El [dashboard implementado](modules/dashboard.md) integra resumen
+propio, estados, procedencia, recordatorio y edición mediante perfil, con
+recursos originales y navegación móvil modal. Controles: 83 pruebas frontend,
+114 backend y copia limpia; evidencia y límites en tareas, sección 12.
+Revisión técnica independiente sin hallazgos. Revisión final y cierre aprobados
+por el usuario el 2026-11-03; registro en la sección 15 de tareas. Documentos
+mantiene su preparación futura en el roadmap.
 
 ## Organización de la documentación
 
@@ -103,4 +115,5 @@ apoyarán la continuidad del trabajo.
 
 [Funcionamiento y API del perfil](modules/profiles.md): cuestionario opcional,
 persistencia privada por paso, concurrencia y recuperación de operaciones de
-FEAT-005, autorizada el 2026-11-02. Revisión final humana pendiente.
+FEAT-005, implementada desde la autorización del 2026-11-02 y cerrada con
+aprobación final del usuario el 2026-11-03.

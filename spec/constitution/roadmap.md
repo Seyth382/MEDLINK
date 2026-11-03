@@ -2,382 +2,328 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-02.
+Última actualización: 2026-11-03 (organización y cierre de FEAT-006).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
-## 1. Propósito y fuentes
+## 1. Vista general
 
-Definir el orden de desarrollo de MEDLINK, sus dependencias y los resultados
-esperados de cada etapa. El roadmap será la fuente del estado global de las
-features; no reemplaza su preparación SDD ni autoriza a implementarlas.
+**Punto actual:** seis features completadas, con revisión final del usuario
+registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03.
+El dashboard propio de FEAT-006 conserva controles, evidencia visual y revisión
+técnica sin hallazgos. Documentos todavía no tiene una feature activa. La constitución completa cuenta con aprobación
+del usuario.
 
-Fuentes: [`mission.md`](mission.md), [`tech-stack.md`](tech-stack.md),
-[`architecture.md`](architecture.md), [`conventions.md`](conventions.md)
-y [`AGENTS.md`](../../AGENTS.md). Los documentos conservan sus estados propios.
-Los detalles pendientes de producto se resuelven antes de implementar la
-funcionalidad correspondiente, sin inventar reglas desde este roadmap.
+| Fase | Estado actual | Resultado esperado |
+|---|---|---|
+| [0. Definición](#fase-0--definición) | Constitución aprobada. | Producto, arquitectura y forma de trabajo acordados. |
+| [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
+| [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso y navegación completados: FEAT-003 y FEAT-004. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
+| [3. Documentos e historial](#fase-3--documentos-e-historial) | Pendiente de preparación SDD. | Originales privados, datos revisados e historial trazable. |
+| [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
+| [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
+| [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
+| [7. Integración y entrega](#fase-7--integración-y-entrega) | Pendiente. | MVP demostrable, verificado y documentado. |
 
-Las etapas siguientes establecen el orden de trabajo acordado. No constituyen
-fechas, asignaciones de responsables ni features con alcance ya aprobado.
+Las fases agrupan el trabajo; no equivalen a features ni aprueban su alcance.
+Se conserva su numeración original. El perfil inicial de la fase 4 se adelantó
+a documentos por aprobación del usuario del 2026-11-02; esto no adelanta el
+resto de esa fase.
 
-## 2. Estado actual
+**Siguiente paso:** acordar el próximo alcance del roadmap antes de iniciar
+otra feature. El dashboard conserva su alcance separado del cuestionario;
+Documentos mantiene sus acuerdos parciales en la misión y su preparación futura.
 
-Al actualizar este documento el 2026-11-02:
+## 2. Desglose por fases
 
-- Misión, stack, arquitectura, convenciones y roadmap cuentan con aprobación del usuario.
-- FEAT-001, inicialización del frontend, tiene `spec.md` y `plan.md` aprobados
-  el 2026-10-26. El usuario aprobó también las tareas y autorizó implementar
-  la feature en esa fecha. La base está implementada y sus controles y recorrido
-  desde copia limpia pasan en macOS con navegador integrado. El 2026-10-27
-  aprobó reducir el alcance de cierre a esa inicialización técnica; la instalación
-  global con instaladores específicos deja de ser requisito y Windows y la
-  matriz de navegadores y teléfonos se difieren. El 2026-10-28 aprobó el resultado
-  y solicitó cerrar la feature; la revisión técnica independiente de código no
-  identificó hallazgos ni bloqueos en el alcance reducido.
-- Las decisiones detalladas pendientes se resolverán mediante SDD antes de
-  implementar el comportamiento que dependa de ellas.
-- FEAT-001 está completada: criterios del alcance reducido cubiertos, evidencia
-  y revisión técnica registradas, documentación actualizada y aprobación final
-  del usuario del 2026-10-28.
-- FEAT-002, inicialización del backend, entra a preparación SDD por solicitud
-  del usuario del 2026-10-28. Su especificación quedó aprobada ese mismo día,
-  incluido el entorno de cierre en macOS con Windows diferido. Cuenta también
-  con el plan técnico aprobado por el usuario tras confirmar las decisiones previas.
-  Las tareas derivadas exclusivamente de especificación y plan fueron aprobadas
-  por el usuario el 2026-10-28, después de la revisión técnica del diseño sin
-  hallazgos. La implementación está disponible y verificada en macOS, con revisión técnica
-  de código y evidencia consolidada. El usuario aprobó el resultado y solicitó
-  cerrar la feature el 2026-10-29; FEAT-002 está completada.
-- FEAT-003, identidad y acceso, entra a preparación SDD por solicitud del usuario
-  del 2026-10-29. `spec.md` quedó aprobado el 2026-10-29, incluidas sus políticas. El usuario
-  respondió las consultas sobre contadores, límites y navegación y aprobó el
-  plan técnico el 2026-10-29. Las tareas y la implementación fueron aprobadas el 2026-10-30, tras revisión
-  del diseño por `technical-reviewer` sin hallazgos. Registro, sesiones, CSRF y
-  cuotas están implementados y verificados con 68 pruebas backend, 10 frontend
-  y recorridos integrados en macOS. El 2026-10-31 el usuario retiró Windows y la
-  matriz real de los requisitos de cierre y avance; se conservan como validación
-  diferida y se mantiene el diseño adaptable. Posteriormente ese mismo día
-  aprobó el resultado y solicitó completar FEAT-003; la feature está completada
-  en su alcance ajustado, con revisiones técnicas y evidencia registradas.
-- El 2026-11-01 el usuario confirmó que quiere navegación por rutas para la app.
-  Se registra la decisión en ADR-001 y prepara `spec.md` de FEAT-004, navegación
-  por rutas, como feature activa. Posteriormente aprobó la especificación
-  completa, incluidas sus URLs y reglas, y solicitó preparar el plan técnico.
-  El usuario solicitó usar FEAT-004 para navegación y planificar documentos cuando
-  llegue el momento: se retiró su borrador prematuro, sin nuevo identificador.
-  Las confirmaciones parciales de formatos, límite y metadatos se conservan en
-  la misión. FEAT-003 conserva su cierre. El usuario aprobó después el plan de
-  navegación y las tareas, y autorizó implementar el 2026-11-01. FEAT-004
-  está en progreso; la revisión final del resultado sigue pendiente. Documentos no ha vuelto a entrar
-  a preparación SDD. La navegación está integrada en `main` mediante PR #3;
-  esa integración no equivale a revisión final ni cierre.
-- FEAT-005, configuración inicial del perfil, entra a
-  preparación de especificación por solicitud del usuario del 2026-11-02 de
-  planificar el recorrido tras crear la cuenta. Confirmados nombre para mostrar
-  y posibilidad de omitir y completar después. Después aceptó la propuesta de
-  preguntas amigables, incluidos nacimiento y grupo sanguíneo opcionales y
-  preguntas independientes para medicamentos y otras terapias. El usuario confirmó
-  después separar el dashboard principal en otra feature; FEAT-005 conserva
-  cuestionario, revisión/edición y acceso mínimo desde el inicio básico existente.
-  Aceptó después guardado por paso, límites, privacidad y reanudación desde el
-  siguiente paso al último guardado. El cuestionario se ofrece automáticamente
-  solo al primer ingreso; omitirlo deja un recordatorio para el futuro dashboard,
-  sin repetirlo. Posteriormente aprobó la especificación completa el 2026-11-02
-  y autorizó el plan técnico. Tras consultar y confirmar registros relacionados
-  en PostgreSQL y versiones por paso, se preparó `plan.md` de alto nivel en
-  borrador. Posteriormente el usuario aprobó el plan completo el 2026-11-02 y
-  autorizó preparar tareas exclusivamente desde spec y plan, sin código.
-  Preparadas 47 tareas pendientes con resultados observables, dependencias y
-  cobertura de catorce criterios. Posteriormente aprobadas las tareas y autorizada
-  la implementación el mismo día.
-  Revisión técnica acotada del plan sin redundancia sustancial con la spec y
-  revisión posterior del SDD completo sin hallazgos ni decisiones adicionales
-  necesarias; informe en el plan. Implementación y controles disponibles;
-  evidencia en tareas y revisión final humana pendiente.
+### Fase 0 — Definición
 
-Las aprobaciones de los documentos se verifican en cada fuente. La sección de
-features registra su entrada a preparación formal y el avance de implementación.
+**Objetivo:** acordar el producto, sus límites y la dirección técnica.
 
-## 3. Estados y entrada al flujo SDD
+Misión, stack, arquitectura, convenciones y roadmap aprobados por el usuario
+el 2026-10-22, con sus aclaraciones posteriores registradas en cada fuente.
+Las decisiones detalladas de futuras funcionalidades se resuelven mediante SDD.
 
-Asignar un identificador `FEAT-XXX` consecutivo cuando una funcionalidad entre
-formalmente a preparación SDD. Las capacidades futuras todavía sin especificar
-no reciben identificadores ni se presentan como features aprobadas.
+**Resultado:** constitución aprobada como base del desarrollo.
 
-| Estado de feature | Significado |
+### Fase 1 — Fundación técnica
+
+**Objetivo:** disponer de una base que el equipo pueda instalar, ejecutar y comprobar.
+
+| Feature | Estado | Documentación y evidencia |
+|---|---|---|
+| [FEAT-001 — Inicialización del frontend](../features/FEAT-001-inicializacion-frontend/spec.md) | Completada el 2026-10-28. | [Plan](../features/FEAT-001-inicializacion-frontend/plan.md) · [Tareas y cierre](../features/FEAT-001-inicializacion-frontend/tasks.md) |
+| [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | Completada el 2026-10-29. | [Plan](../features/FEAT-002-inicializacion-backend/plan.md) · [Tareas y cierre](../features/FEAT-002-inicializacion-backend/tasks.md) |
+
+Secuencia realizada: frontend → backend con usuario personalizado desde sus
+primeras migraciones → PostgreSQL y Docker Compose → controles integrados.
+Versiones, lockfiles y comandos reproducibles definidos, con verificaciones
+en macOS y revisiones técnicas registradas.
+
+FEAT-001 tiene spec, plan y tareas aprobados el 2026-10-26, reducción del alcance
+de cierre aprobada el 2026-10-27 y cierre humano el 2026-10-28. FEAT-002 tiene
+su SDD e implementación aprobados el 2026-10-28 y cierre humano el 2026-10-29.
+La compatibilidad no comprobada continúa en el seguimiento diferido.
+
+### Fase 2 — Identidad y acceso
+
+**Objetivo:** permitir el registro, ingreso y salida de la cuenta, con operaciones
+protegidas y navegación por rutas.
+
+| Feature | Estado | Documentación y evidencia |
+|---|---|---|
+| [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | Completada el 2026-10-31. | [Plan](../features/FEAT-003-identidad-acceso/plan.md) · [Tareas y cierre](../features/FEAT-003-identidad-acceso/tasks.md) |
+| [FEAT-004 — Navegación por rutas](../features/FEAT-004-navegacion-rutas/spec.md) | Completada el 2026-11-03. | [Plan](../features/FEAT-004-navegacion-rutas/plan.md) · [Tareas y cierre](../features/FEAT-004-navegacion-rutas/tasks.md) |
+
+FEAT-003 tiene spec y plan aprobados el 2026-10-29; tareas e implementación,
+el 2026-10-30. Su cierre del 2026-10-31 conserva el ajuste aprobado de
+compatibilidad y las revisiones técnicas sin bloqueos pendientes.
+
+FEAT-004 tiene spec, plan y tareas aprobados el 2026-11-01. Implementación,
+controles, copia limpia y revisión técnica disponibles; integrada en `main`
+mediante PR #3. La decisión de rutas está en [ADR-001](../../docs/decisions/ADR-001-navegacion-por-rutas.md).
+Revisión final y cierre aprobados por el usuario el 2026-11-03;
+registro en la sección 15 de sus tareas.
+
+**Pendiente:** recuperación de cuentas, asignación de roles y funciones del
+personal, que se especificarán según su alcance futuro;
+no se consideran cubiertas por el acceso básico.
+
+### Fase 3 — Documentos e historial
+
+**Objetivo:** conservar originales privados y relacionarlos con antecedentes revisados.
+
+**Dependencias:** identidad, autorización por recurso y almacenamiento privado.
+No hay feature ni borrador SDD activos. El borrador previo se retiró el
+2026-11-01 por solicitud del usuario; sus confirmaciones parciales se conservan
+en la [misión](mission.md#7-límites-y-decisiones-pendientes).
+
+Secuencia prevista:
+
+1. Cargar, listar y recuperar originales privados, con titularidad y estados
+   de guardado correctos. Este recorrido puede funcionar sin extracción automática.
+2. Definir documentos ficticios de prueba y resultados esperados para evaluar
+   extracción, antes de elegir motor, formatos procesables y modo de ejecución.
+3. Incorporar intentos de extracción y borradores que el titular pueda revisar,
+   corregir y confirmar.
+4. Consultar el historial confirmado con trazabilidad al documento original.
+
+**Por resolver:** reglas detalladas de carga, guardados incompletos o repetidos,
+campos extraíbles, evaluación, fallos y reprocesamiento. Un proveedor externo
+requiere revisar su tratamiento de datos antes de utilizarlo.
+
+### Fase 4 — Resumen y perfiles
+
+**Objetivo:** gestionar el perfil y consultar un resumen de salud con procedencia
+y visibilidad controladas.
+
+**Dependencias:** identidad y definición de la procedencia de los datos.
+El perfil básico puede avanzar tras identidad; un resumen alimentado por
+extracciones depende también del recorrido documental.
+
+| Feature | Estado | Documentación y evidencia |
+|---|---|---|
+| [FEAT-005 — Configuración inicial del perfil](../features/FEAT-005-perfil-resumen-inicial/spec.md) | Completada el 2026-11-03. | [Plan](../features/FEAT-005-perfil-resumen-inicial/plan.md) · [Tareas y cierre](../features/FEAT-005-perfil-resumen-inicial/tasks.md) |
+| [FEAT-006 — Dashboard de inicio](../features/FEAT-006-dashboard-inicio/spec.md) | Completada el 2026-11-03 con aprobación final del usuario. | [Plan](../features/FEAT-006-dashboard-inicio/plan.md) · [Tareas y cierre](../features/FEAT-006-dashboard-inicio/tasks.md#15-revisión-final-y-cierre--2026-11-03), con evidencia de 83 pruebas frontend, 114 backend, copia limpia y capturas. |
+
+FEAT-005 tiene spec, plan, tareas e implementación aprobados el 2026-11-02. Cuestionario
+opcional y amigable, guardado por paso, reanudación y revisión/edición privada
+implementados. El plan aprobado concreta registros relacionados en PostgreSQL
+y control de versiones por paso. Controles registrados: 114 pruebas backend
+y 63 frontend, copia limpia y revisión independiente sin hallazgos pendientes
+tras las correcciones. Revisión final y cierre aprobados por el usuario el
+2026-11-03; registro en la sección 15 de sus tareas.
+
+FEAT-006, solicitada el 2026-11-03 y completada el mismo día. El usuario compartió
+un diseño Figma y confirmó máxima fidelidad visual adaptando contenido y tamaño,
+con funciones futuras como «Próximamente» sin datos ni acciones ficticias.
+Posteriormente aceptó las seis propuestas de contenido e interacción: catálogo
+del resumen, listas de tres entradas, indicador de medicamentos, edición en
+`/perfil`, recordatorio y cambio visual limitado al dashboard; registro en la spec.
+El usuario aprobó después la especificación completa el 2026-11-03 y autorizó
+preparar un plan técnico de alto nivel, previa consulta de decisiones relevantes.
+Confirmó reutilizar la API del perfil sin endpoint nuevo ni cambios de base de
+datos y navegación móvil con panel lateral superpuesto. Después aprobó el plan
+completo el mismo día y autorizó preparar tareas exclusivamente desde spec y plan.
+Preparadas 38 tareas pendientes con dependencias y resultados observables, sin
+decisiones nuevas. Revisión independiente del SDD completo sin hallazgos ni
+decisiones adicionales necesarias; informe en el plan. El usuario aprobó las
+tareas y autorizó implementar el mismo día. Tras resolver los permisos, se
+obtuvieron contexto detallado, captura y originales de Figma. Implementados
+resumen propio, estados, indicador declarado, recordatorio y menú móvil modal.
+Pasan controles, 83 pruebas frontend, 114 backend y copia limpia; recorridos en
+desarrollo/preview, capturas y límites en tareas, sección 12. Sin cambios backend,
+dependencias nuevas ni lockfiles modificados. Revisión técnica independiente
+sin hallazgos; informe en tareas, sección 13. Revisión final y cierre aprobados
+por el usuario el 2026-11-03; registro en la sección 15 de tareas.
+
+Trabajo restante de la fase:
+
+- Evolución del resumen desde fuentes documentales y visibilidad, según su SDD futuro.
+- Perfil con profesión declarada, identificación y búsqueda entre cuentas con
+  sesión; visibilidad de salud elegida por el titular.
+
+**Pendiente:** resumen visible entre cuentas con sesión, visibilidad y búsqueda,
+con preparación futura según el orden acordado. Dashboard propio completado.
+La consulta en emergencias usa el panel propio o los campos visibles del perfil
+entre cuentas autenticadas, respetando los permisos.
+
+### Fase 5 — Colaboración
+
+**Objetivo:** permitir consulta selectiva y aportes con aceptación del titular.
+
+**Dependencias:** documentos, identidad, localización del destinatario e historial.
+Pendiente de preparación SDD.
+
+1. Compartir recursos concretos con permisos de consulta y revocación.
+2. Autorizar por separado la propuesta de informes.
+3. Revisar y aceptar aportes antes de incorporarlos al historial, conservando
+   autoría y contenido aceptado.
+
+**Por resolver:** vigencia, revocación, solicitudes repetidas, propuestas
+pendientes, rechazo, corrección y efecto de cambios de permisos. Compartir no
+concede acceso general ni recíproco al historial.
+
+### Fase 6 — Soporte y administración
+
+**Objetivo:** atender incidencias y gestionar la plataforma con acciones diferenciadas.
+
+**Dependencias:** roles, operaciones reales y estados técnicos de las funciones
+implementadas. Pendiente de preparación SDD.
+
+- Soporte: atención de incidencias, consulta de estados técnicos y escalamiento.
+- Administrador: gestión de cuentas, roles del personal y supervisión administrativa.
+- Auditoría de las actuaciones sensibles desde que se implementen.
+
+**Por resolver:** catálogo de acciones, información consultable y permisos
+concretos de los tres roles provisionales: Usuario, Soporte y Administrador.
+El personal no obtiene acceso general a documentos privados ni permiso para
+aceptar informes en nombre del titular.
+
+### Fase 7 — Integración y entrega
+
+**Objetivo:** demostrar el MVP completo con evidencia y limitaciones documentadas.
+
+**Dependencias:** capacidades anteriores requeridas para el MVP.
+
+1. Verificar los recorridos completos de la sección 5 con datos ficticios.
+2. Consolidar documentación, resultados y limitaciones de las verificaciones.
+3. Preparar el entorno de entrega cuando se acuerde su alcance.
+
+**Por resolver para un despliegue:** alojamiento, HTTPS, almacenamiento privado,
+secretos, respaldos y restauración. No hay calendario ni responsables asignados.
+La seguridad, las pruebas y la documentación se trabajan en cada feature desde
+su inicio; esta fase consolida esa evidencia.
+
+## 3. Decisiones pendientes
+
+Esta tabla reúne decisiones que se resolverán al preparar el trabajo afectado.
+Los acuerdos ya confirmados se conservan en la misión y en el SDD de cada feature.
+
+| Área | Decisiones a concretar |
 |---|---|
-| `[ ]` Pendiente | Registrada para SDD; todavía no comienza su implementación. |
-| `[~]` En progreso | Especificación, plan y tareas aprobados, con implementación iniciada. |
-| `[x]` Completada | Criterios comprobados, documentación actualizada y revisión final del usuario. |
-
-En cada registro se enlazarán los documentos y se indicará la situación de su
-revisión. Un borrador SDD no convierte la feature en `En progreso`. Que el código
-esté disponible o las tareas estén marcadas no sustituye la revisión final.
-La publicación o integración tampoco se deduce del estado de implementación.
-
-El roadmap conserva el estado global. Las aprobaciones documentales y evidencias
-detalladas quedan en la feature; `tasks.md` conserva el avance individual.
-
-## 4. Etapas acordadas
-
-| Etapa | Trabajo previsto | Resultado comprobable | Dependencia principal |
-|---|---|---|---|
-| 0. Definición | Revisar la constitución y acordar el orden de desarrollo. | Fuentes coherentes, decisiones confirmadas y pendientes identificados. | Documentación y aclaraciones del usuario. |
-| 1. Fundación técnica | Inicializar frontend y backend, PostgreSQL, Compose y controles de calidad. | El equipo puede instalar, ejecutar y comprobar una base reproducible. | Stack y arquitectura aprobados; SDD de cada inicialización. |
-| 2. Identidad y acceso | Registro, sesiones, estado de cuenta y base de roles/permisos. | Un usuario entra y sale de su cuenta; las operaciones quedan protegidas. | Fundación técnica y modelo de usuario definido. |
-| 3. Documentos e historial | Carga privada, consulta, procesamiento acotado, revisión e historial trazable. | El titular conserva originales, revisa datos y consulta antecedentes confirmados. | Identidad, permisos y almacenamiento disponible. |
-| 4. Resumen y perfiles | Perfil con profesión declarada, resumen de salud, visibilidad y búsqueda. | El titular consulta su resumen; otros usuarios solo ven los campos permitidos. | Identidad y definición de la procedencia de los datos del resumen. |
-| 5. Colaboración | Compartición de documentos, permisos de aporte y aceptación de informes. | Dos cuentas colaboran sin conceder acceso general ni incorporar aportes sin aceptación. | Documentos, identidad, localización de destinatarios e historial. |
-| 6. Soporte y administración | Atención de incidencias, gestión de cuentas/roles y vistas administrativas. | Los tres roles tienen acciones diferenciadas y límites comprobados. | Roles, estados técnicos y auditoría de las funciones implementadas. |
-| 7. Integración y entrega | Verificación de recorridos, demostración, documentación y entorno de entrega. | MVP demostrable con resultados de pruebas y limitaciones documentadas. | Capacidades anteriores requeridas para el MVP. |
-
-La seguridad, las pruebas y la documentación se trabajan desde la primera
-feature pertinente. La etapa final integra esa evidencia; no posterga los
-controles de acceso o la integridad hasta el cierre del proyecto.
-
-Con la decisión de navegación del 2026-11-01, preparar primero el recorrido
-de acceso e inicio por rutas y después integrar documentos. Este orden de
-preparación no aprueba especificaciones ni implementaciones. Por solicitud
-posterior del usuario del mismo día, navegación queda como FEAT-004; documentos
-recibirá identificador cuando vuelva a entrar formalmente a SDD.
-
-Preparación aprobada en FEAT-005, 2026-11-02: configuración inicial del perfil
-antes de documentos para completar el recorrido del primer ingreso.
-Se concreta en su spec aprobada como siguiente recorrido; no adelanta el
-dashboard ni la etapa completa de resumen, búsqueda y visibilidad de perfiles.
-El dashboard principal queda para otra feature por confirmación posterior del
-usuario ese día; todavía no recibe identificador ni entra a preparación SDD.
-
-## 5. Secuencia dentro de las etapas
-
-### Fundación técnica
-
-Preparar primero la inicialización del frontend. Después, la del backend y la
-integración de PostgreSQL y Docker Compose; la preparación documental puede
-avanzar en paralelo cuando no dependa de decisiones pendientes.
-
-El backend debe definir el usuario personalizado antes de sus primeras
-migraciones, conforme a la arquitectura. La feature de inicialización debe
-resolver los campos de identidad mínimos necesarios sin anticipar pantallas
-de autenticación o reglas de negocio completas.
-
-Incorporar los chequeos mínimos de cada inicialización y completar la base de
-pruebas y calidad antes de las features de negocio. Fijar versiones y lockfiles,
-comprobar frontend/backend/base de datos y documentar comandos reales.
-
-### Compatibilidad diferida de FEAT-001
-
-Por aprobación del usuario del 2026-10-27, la inicialización del frontend no
-requiere instalación global mediante instaladores específicos ni verificación
-completa en todos los equipos. Conserva la evidencia de macOS con versiones
-fijadas en entorno temporal y navegador integrado. Las comprobaciones no
-ejecutadas no se consideran exitosas.
-
-El 2026-10-31 el usuario aprueba retirar de los requisitos actuales la repetición
-desde copia limpia en Windows/PowerShell y la matriz real de escritorio y
-teléfonos. Sustituye el compromiso de exigirlas al primer recorrido funcional:
-quedan como validación diferida, sin bloquear el cierre de FEAT-003 ni el avance
-de las siguientes features. Se conserva el diseño adaptable y su comprobación
-en el entorno disponible; no se declara compatibilidad completa.
-
-Retomar cuando se acuerde su ejecución y haya equipos: Chrome, Edge, Firefox y
-Safari en macOS; Chrome, Edge y Firefox en Windows; Chrome en Android y Safari
-en iPhone. Registrar versiones y entornos reales, desarrollo y previsualización,
-contenido, estilos, consola y desbordamiento a 360 y 1280 px en escritorio y al
-ancho nativo en teléfonos. Los procedimientos de referencia se conservan como
-T38–T42 diferidas en las [tareas de FEAT-003](../features/FEAT-003-identidad-acceso/tasks.md#validación-diferida-fuera-del-cierre--decisión-del-2026-10-31)
-y como T16–T20 diferidas en las
-[tareas de FEAT-001](../features/FEAT-001-inicializacion-frontend/tasks.md).
-La preparación de futuros entornos comprobará las versiones requeridas sin
-imponer un instalador específico como criterio de aceptación de la aplicación.
-
-### Documentos e historial
-
-Comenzar por cargar, listar y recuperar originales privados con titularidad y
-estados de guardado correctos. Este recorrido puede funcionar antes de disponer
-de extracción automática.
-
-Al especificar documentos, elegir tempranamente un conjunto ficticio de prueba
-y los resultados esperados para evaluar extracción. Esa evaluación precede a
-la elección de motor, formatos procesables y modo inmediato o en segundo plano.
-Las decisiones que impliquen un proveedor externo requieren revisión de su
-tratamiento de datos antes de utilizarlo.
-
-Después, integrar intentos de extracción, borradores revisables y consulta del
-historial confirmado, sin confundir guardado, procesamiento y revisión.
-
-### Resumen, perfiles y colaboración
-
-El perfil básico puede avanzar tras identidad. El resumen requiere acordar
-campos, procedencia, actualización y visibilidad inicial. Si se alimenta de
-extracciones, depende de ese recorrido; si admite ingreso manual, esa capacidad
-debe aprobarse en su especificación antes de implementarla.
-
-FEAT-005 prepara este último recorrido con confirmaciones parciales: nombre para
-mostrar, configuración omitible que puede completarse después y propuesta de
-preguntas amigables aceptada, incluidos nacimiento y grupo sanguíneo opcionales.
-Spec aprobada completa el 2026-11-02. El plan concreta registros relacionados
-en PostgreSQL y control de versiones por paso, confirmados por el usuario;
-el plan completo fue aprobado el 2026-11-02. Tareas e implementación aprobadas
-posteriormente ese día; implementación y verificaciones disponibles, sin cierre.
-El dashboard queda fuera de FEAT-005 por confirmación del usuario: esta feature
-almacenará antecedentes declarados y permitirá revisarlos/editar el perfil;
-el panel principal se especificará después y consumirá esos datos sin exigir
-volver a responder el cuestionario.
-En esa futura feature, las cuentas que omitieron el cuestionario tendrán un
-mensaje para completar el perfil. El cuestionario automático queda limitado al
-primer ingreso y no se repite tras la omisión; FEAT-005 prepara ese estado,
-sin implementar el mensaje del dashboard.
-
-La consulta para emergencias utiliza el panel propio y los campos visibles del
-perfil entre cuentas autenticadas. No requiere una ruta que eluda los permisos.
-
-Desarrollar primero los permisos de consulta compartida y después los aportes,
-incluyendo la aceptación por el titular. Los informes aceptados deben integrarse
-en el historial preservando autor y contenido aceptado. Antes de implementar,
-resolver revocación, propuestas pendientes, cambios y solicitudes repetidas.
-
-### Personal de la plataforma
-
-La base de roles se define en identidad. Las funciones sensibles deben generar
-los registros técnicos y de auditoría que necesiten desde su implementación.
-Los paneles de Soporte y Administrador se incorporan cuando existan datos y
-operaciones reales para gestionarlos.
-
-El catálogo de acciones debe mantener diferenciados los tres roles. Las cuentas
-del personal no obtienen por su función acceso general a documentos privados
-ni permiso para aceptar informes en nombre del titular.
-
-## 6. Decisiones a resolver por área
-
-| Antes de implementar | Decisiones necesarias |
-|---|---|
-| Inicialización backend | Modelo de usuario, identidad de acceso y primeras migraciones. |
-| Cuentas y acceso | Registro, estado de cuenta, sesiones, asignación de roles y recuperación según alcance. |
-| Documentos | Formatos, límites, metadatos y tratamiento de guardados incompletos o repetidos. |
-| Procesamiento | Documentos de prueba, campos, motor, evaluación, duración, fallos y reprocesamiento. |
-| Resumen y perfil | Procedencia de datos, campos visibles, valores ausentes, identificación y búsqueda. |
-| Compartición | Selección de recursos, operaciones, vigencia, revocación y descubrimiento del destinatario. |
-| Informes | Contenido, presentación, aceptación, rechazo, corrección y efecto de cambios de permisos. |
-| Soporte y administración | Operaciones concretas, información técnica consultable y registro de actuaciones. |
+| Cuentas y personal | Recuperación de cuentas, asignación de roles y acciones fuera del acceso básico. |
+| Documentos | Validación detallada, ciclo de guardado y tratamiento de cargas incompletas o repetidas. Formatos, límite y metadatos tienen acuerdos parciales en la misión. |
+| Procesamiento | Casos ficticios, campos, motor, evaluación, duración, fallos y reprocesamiento. |
+| Dashboard y perfiles | Presentación del resumen, procedencia, actualización, campos visibles, identificación y búsqueda. |
+| Compartición e informes | Recursos, operaciones, vigencia, revocación, aceptación, rechazo y correcciones. |
+| Soporte y administración | Operaciones, información técnica consultable y registro de actuaciones. |
 | Eliminación | Retención, tratamiento de originales y referencias, y trazabilidad. |
 | Entrega desplegada | Alojamiento, HTTPS, almacenamiento privado, secretos, respaldos y restauración. |
 
-No es necesario resolver ahora cada fila. Una decisión pendiente impide
-implementar el comportamiento que dependa de ella, sin detener trabajo
-independiente ya autorizado.
+Una decisión pendiente impide implementar el comportamiento que dependa de ella,
+sin detener trabajo independiente ya autorizado.
 
-## 7. Recorridos de demostración del MVP
+## 4. Validaciones diferidas
+
+### Compatibilidad diferida de FEAT-001
+
+Por reducción aprobada el 2026-10-27, el cierre de la base frontend admite la
+evidencia macOS con versiones fijadas en entorno temporal y navegador integrado,
+sin exigir instalación global mediante instaladores específicos.
+
+Por ajuste aprobado el 2026-10-31, Windows/PowerShell y la matriz real de
+navegadores y teléfonos quedan fuera de los requisitos actuales de cierre y
+avance. Sustituye el compromiso previo de exigirlas al primer recorrido funcional.
+Se mantiene el diseño adaptable y su comprobación en el entorno disponible;
+las verificaciones no ejecutadas no se consideran exitosas.
+
+Retomar cuando se acuerde su ejecución y haya equipos:
+
+| Entorno | Navegadores objetivo |
+|---|---|
+| macOS | Chrome, Edge, Firefox y Safari. |
+| Windows | Chrome, Edge y Firefox; recorrido con PowerShell. |
+| Android | Chrome. |
+| iPhone | Safari. |
+
+Registrar versiones reales, desarrollo y previsualización, contenido, estilos,
+consola y desbordamiento a 360 y 1280 px en escritorio y al ancho nativo en
+móviles. Los procedimientos están en T16–T20 de las
+[tareas de FEAT-001](../features/FEAT-001-inicializacion-frontend/tasks.md)
+y T38–T42 de las
+[tareas de FEAT-003](../features/FEAT-003-identidad-acceso/tasks.md#validación-diferida-fuera-del-cierre--decisión-del-2026-10-31).
+Los futuros entornos comprobarán las versiones requeridas sin imponer un
+instalador específico como criterio de aceptación.
+
+## 5. Recorridos de demostración del MVP
 
 La entrega debe permitir comprobar, con cuentas y documentos ficticios:
 
 1. Registro e inicio/cierre de sesión, sin acceso a recursos privados ajenos.
 2. Carga y recuperación de un original, incluidos errores de almacenamiento.
-3. Procesamiento de los casos seleccionados, revisión de datos y trazabilidad
-   desde el historial al documento original.
-4. Resumen de salud propio y consulta de campos visibles desde otra cuenta,
-   comprobando que no se entregan campos o documentos privados.
+3. Procesamiento de casos seleccionados, revisión y trazabilidad desde el
+   historial hasta el documento original.
+4. Resumen propio y consulta de campos visibles desde otra cuenta, sin entregar
+   datos o documentos privados.
 5. Compartición selectiva, cambios de permisos y consulta limitada al alcance.
-6. Propuesta de informe, aceptación del titular e incorporación con autoría,
-   evitando duplicados y manteniendo pendientes fuera del historial aceptado.
-7. Atención de una incidencia por Soporte y acciones de Administrador con
-   permisos diferenciados, sin acceso clínico administrativo implícito.
+6. Propuesta, aceptación e incorporación de informes con autoría, sin duplicados
+   ni propuestas pendientes dentro del historial aceptado.
+7. Atención de incidencias y acciones administrativas con permisos diferenciados.
 
-Los casos y criterios detallados se mantendrán en sus features. La evidencia
-debe distinguir resultados comprobados, pruebas manuales y limitaciones.
+Los criterios detallados y su evidencia pertenecen a cada feature. Distinguir
+pruebas automatizadas, recorridos manuales y limitaciones.
 
-## 8. Features registradas y siguiente preparación
+## 6. Seguimiento y fuentes
 
-| Feature | Estado global | Revisión documental |
-|---|---|---|
-| [FEAT-001 — Inicialización del frontend](../features/FEAT-001-inicializacion-frontend/spec.md) | `[x]` Completada el 2026-10-28, con aprobación final del usuario. | `spec.md`, [plan técnico](../features/FEAT-001-inicializacion-frontend/plan.md) y [tareas](../features/FEAT-001-inicializacion-frontend/tasks.md) aprobados el 2026-10-26 y ajustados por reducción de alcance aprobada el 2026-10-27. Revisión técnica de código del 2026-10-28 sin hallazgos; informe y cierre registrados en las tareas. Evidencia de macOS con navegador integrado conservada; Windows y matriz completa diferidos. |
-| [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | `[x]` Completada el 2026-10-29, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-002-inicializacion-backend/plan.md) aprobados el 2026-10-28. [Tareas](../features/FEAT-002-inicializacion-backend/tasks.md) aprobadas el 2026-10-28; diseño SDD completo revisado por `technical-reviewer` sin hallazgos. Implementación y controles disponibles en macOS, incluido recorrido desde copia limpia; evidencia en las tareas. Revisión técnica sin bloqueos; revisión final y cierre aprobados por el usuario el 2026-10-29. |
-| [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | `[x]` Completada el 2026-10-31, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-003-identidad-acceso/plan.md) aprobados el 2026-10-29; [tareas](../features/FEAT-003-identidad-acceso/tasks.md) e implementación aprobadas el 2026-10-30. Diseño y código revisados por `technical-reviewer` sin hallazgos demostrables. Ajuste aprobado el 2026-10-31: Windows y matriz real fuera del cierre y avance, con seguimiento diferido; diseño adaptable y evidencia macOS conservados. Cierre registrado en la sección 16 de tareas. |
-| [FEAT-004 — Navegación por rutas](../features/FEAT-004-navegacion-rutas/spec.md) | `[~]` En progreso: implementación y verificación autorizadas. | Spec, [plan técnico](../features/FEAT-004-navegacion-rutas/plan.md) y [tareas](../features/FEAT-004-navegacion-rutas/tasks.md) aprobados por el usuario el 2026-11-01; diseño SDD completo revisado por `technical-reviewer` sin bloqueos. Implementación y controles disponibles (34 pruebas frontend, 68 backend), copia limpia aislada y revisión técnica sin bloqueos tras corregir hallazgos; revisión final humana pendiente. |
-| [FEAT-005 — Configuración inicial del perfil](../features/FEAT-005-perfil-resumen-inicial/spec.md) | `[~]` En progreso: implementación y verificación autorizadas el 2026-11-02. | Spec y [plan técnico](../features/FEAT-005-perfil-resumen-inicial/plan.md) aprobados el 2026-11-02. [Tareas](../features/FEAT-005-perfil-resumen-inicial/tasks.md) aprobadas posteriormente el 2026-11-02; implementación, migraciones aditivas y controles disponibles. Diseño y código revisados independientemente; dos hallazgos medios corregidos y revisión posterior sin pendientes. Controles: 114 pruebas backend y 63 frontend, copia limpia y recorridos locales; evidencia en tareas. Revisión final humana pendiente. Dashboard y su recordatorio permanecen para otra feature. |
+### Estados de las features
 
-La primera feature busca una base técnica verificable con React, TypeScript,
-Vite, Tailwind y pnpm según el stack aprobado. Su alcance no incluye
-autenticación, historial ni pantallas de negocio definitivas por anticipación.
-El alcance aprobado está implementado y cerrado.
+| Estado | Significado |
+|---|---|
+| Pendiente | Registrada para SDD, sin implementación iniciada. |
+| En progreso | Spec, plan y tareas aprobados, con implementación iniciada. Puede estar pendiente de revisión final. |
+| Completada | Criterios comprobados, documentación actualizada y aprobación final del usuario. |
 
-FEAT-002 está completada con aprobación final del usuario del 2026-10-29.
-Las tareas conservan evidencia de controles, copia limpia y revisión técnica
-independiente, con su observación corregida.
+Asignar un identificador consecutivo `FEAT-XXX` solo al entrar formalmente a SDD.
+Las capacidades futuras sin especificar no reciben identificadores. Un borrador,
+la integración en `main` o las tareas ejecutadas no sustituyen aprobaciones.
 
-FEAT-003 está completada por aprobación final del usuario del 2026-10-31 en su
-alcance ajustado, con revisión técnica independiente sin bloqueos pendientes.
-Windows, navegadores y teléfonos se retoman por separado cuando se acuerde y
-haya equipos; no son requisitos de cierre ni de avance y no se acreditan por
-inferencia. FEAT-004 cuenta con spec, plan y tareas aprobados e implementación
-disponible del primer recorrido de acceso e inicio por rutas. Controles y evidencia
-están registrados en tareas; el cierre requiere revisión final del usuario. La
-revisión independiente del diseño no identificó bloqueos. FEAT-004 está integrada
-en `main` mediante PR #3, sin inferir su cierre. La preparación activa es ahora
-FEAT-005, con spec, plan y tareas aprobados e implementación autorizada el
-2026-11-02; revisión final humana pendiente. Documentos permanece como
-capacidad futura del roadmap, sin feature ni borrador SDD activos; sus acuerdos
-parciales se conservan en la misión y se retomarán al especificarlo.
+Este roadmap conserva el orden y el estado global. Las aprobaciones y la evidencia
+detallada quedan en el SDD de cada feature; `tasks.md` mantiene su avance individual.
+El historial de cambios queda en [docs/changelog.md](../../docs/changelog.md).
 
-La aprobación de este roadmap acuerda la dirección y el orden de trabajo, sin
-aprobar automáticamente futuras especificaciones ni iniciar implementación.
+Actualizar al registrar una feature, iniciar implementación o cerrar su revisión
+final. Un cambio de alcance se refleja primero en su SDD y después en sus
+dependencias y orden. La reorganización del 2026-11-03 conserva las fases,
+los acuerdos y el orden existentes. El cierre posterior de FEAT-004 y FEAT-005
+se registra por aprobación final del usuario ese mismo día, sin iniciar otra feature.
+Posteriormente el usuario solicitó preparar el dashboard como FEAT-006; su
+entrada a SDD no inició implementación ni aprobó la especificación por sí sola.
+La spec fue aprobada después el mismo día y se autorizó preparar el plan técnico,
+posteriormente aprobado. Después se autorizaron preparar las tareas y, en un
+mensaje posterior, se aprobaron con implementación y verificación autorizadas.
+El acceso de Figma se resolvió después y se obtuvo la referencia completa.
+La implementación y sus controles quedaron disponibles; posteriormente el usuario
+aprobó expresamente el resultado y el cierre el mismo día. No se inicia otra
+feature por este cierre.
 
-## 9. Calendario y evolución
+No se asignan semanas, fechas de entrega ni responsables sin acordar el plazo y
+la disponibilidad del equipo. Trasladar el orden técnico al cronograma académico
+cuando se confirmen esos datos.
 
-No se asignan semanas, fechas de entrega ni responsables sin acordar el plazo
-vigente y la disponibilidad del equipo. Este orden técnico debe trasladarse al
-cronograma académico cuando se confirmen esos datos.
-
-Actualizar el roadmap al registrar una feature, iniciar implementación o cerrar
-su revisión final. Si cambia el alcance, actualizar primero sus documentos SDD
-y reflejar el impacto en dependencias y orden. Conservar las decisiones y la
-evidencia necesarias, evitando duplicar el historial completo del chat.
-
-
-Actualización 2026-10-30: FEAT-003 aprobada para implementar. El usuario confirma
-dejar pendientes las pruebas en equipos no disponibles, sin acreditarlas ni
-cerrar la feature. La implementación y su revisión técnica están disponibles;
-el siguiente paso era la revisión final y completar compatibilidad pendiente.
-
-Actualización 2026-10-31: el usuario retira la compatibilidad real de los
-requisitos actuales y la difiere para más adelante. CA-12 y CA-13 de FEAT-003
-se ajustan al entorno macOS comprobado y CA-14 se retira del cierre. T38–T42
-se conservan sin realizar como validación diferida. En ese momento la revisión
-final del usuario seguía pendiente; se permite avanzar sin exigir esa matriz.
-
-Actualización posterior 2026-10-31: el usuario aprueba el resultado y cierra
-FEAT-003 en su alcance ajustado. Se inició entonces un borrador de documentos
-con numeración provisional, posteriormente retirado por solicitud del usuario.
-Sus confirmaciones parciales de formatos, límite y metadatos se conservan en
-la misión; aquel borrador no llegó a aprobarse ni a autorizar siguientes etapas.
-
-Actualización 2026-11-01: el usuario confirma navegación por rutas. Registrada
-la decisión y preparada spec de navegación con numeración provisional. El usuario
-solicitó después que esta feature fuera FEAT-004 y que documentos se planifique
-cuando corresponda. Se renumeró navegación y retiró el borrador documental, sin
-crear otra feature. El ajuste no aprueba las propuestas específicas ni autoriza
-plan, tareas o implementación.
-
-Actualización posterior 2026-11-01: el usuario indicó «spec aprobada, realiza el
-plan». Registrada la aprobación completa de FEAT-004 y preparado `plan.md` como
-borrador con mecanismo de navegación, coordinación de sesión, resolución HTML y
-verificación. No aprueba el plan por inferencia ni autoriza tareas o código.
-
-Actualización posterior 2026-11-01: el usuario aprueba el plan y solicita continuar
-con tareas. Preparado `tasks.md` con 31 tareas pendientes y trazabilidad de los
-diez criterios, sin decisiones nuevas ni implementación. El desglose y la
-autorización de implementar requieren aprobación humana tras revisión del SDD.
-La revisión independiente del SDD completo terminó sin hallazgos ni bloqueos
-identificados; informe registrado en el plan. No sustituye esas aprobaciones.
-
-Actualización posterior 2026-11-01: el usuario aprueba FEAT-004 y solicita
-marcarla e implementarla. Spec, plan y tareas están aprobados, con revisión
-independiente de diseño registrada. FEAT-004 pasa a en progreso; implementación,
-verificación y revisión técnica de código autorizadas, sin cierre aprobado.
-
-Actualización 2026-11-02: el usuario aprueba FEAT-005 y solicita marcarla e
-implementarla. Tareas aprobadas; implementación, verificación y revisión técnica
-de código autorizadas en la rama existente `codex/FEAT-005-perfil-resumen-inicial`.
-Revisión final humana y cierre pendientes.
+Fuentes: [misión](mission.md), [stack](tech-stack.md),
+[arquitectura](architecture.md), [convenciones](conventions.md)
+y [AGENTS.md](../../AGENTS.md). Cada documento conserva sus aprobaciones propias.
+La aprobación del roadmap acuerda dirección y orden, sin aprobar futuras
+especificaciones ni autorizar su implementación.
