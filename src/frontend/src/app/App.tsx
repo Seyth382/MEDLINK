@@ -2,9 +2,12 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
 import { AccessForm } from '@/features/auth/AccessForm';
 import { useAccess } from '@/features/auth/useAccess';
+import { useProfile } from '@/features/profile/useProfile';
+import { ProfilePage } from '@/features/profile/ProfilePage';
 
 export function App() {
   const access = useAccess();
+  const profile = useProfile(access);
   return (
     <main className="flex min-h-dvh items-center justify-center bg-slate-50 px-5 py-12 text-slate-900 sm:px-8">
       <section
@@ -18,19 +21,33 @@ export function App() {
         <Routes>
           <Route
             path="/"
-            element={<SessionPage access={access} page="entry" />}
+            element={
+              <SessionPage access={access} profile={profile} page="entry" />
+            }
           />
           <Route
             path="/ingresar"
-            element={<SessionPage access={access} page="login" />}
+            element={
+              <SessionPage access={access} profile={profile} page="login" />
+            }
           />
           <Route
             path="/registro"
-            element={<SessionPage access={access} page="register" />}
+            element={
+              <SessionPage access={access} profile={profile} page="register" />
+            }
           />
           <Route
             path="/inicio"
-            element={<SessionPage access={access} page="home" />}
+            element={
+              <SessionPage access={access} profile={profile} page="home" />
+            }
+          />
+          <Route
+            path="/perfil"
+            element={
+              <SessionPage access={access} profile={profile} page="profile" />
+            }
           />
           <Route path="*" element={<NotFound busy={access.busy} />} />
         </Routes>
@@ -42,10 +59,12 @@ export function App() {
 type Access = ReturnType<typeof useAccess>;
 function SessionPage({
   access,
+  profile,
   page,
 }: {
   access: Access;
-  page: 'entry' | 'login' | 'register' | 'home';
+  profile: ReturnType<typeof useProfile>;
+  page: 'entry' | 'login' | 'register' | 'home' | 'profile';
 }) {
   const { session, busy, notice, mutate, retry } = access;
   const location = useLocation();
@@ -59,6 +78,10 @@ function SessionPage({
         to={session.kind === 'account' ? '/inicio' : '/ingresar'}
       />
     );
+  if (page === 'profile') {
+    if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    return <ProfilePage controller={profile} logout={busy} />;
+  }
   if (page === 'home') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     return (
@@ -67,6 +90,7 @@ function SessionPage({
         email={session.account.email}
         busy={busy}
         notice={notice}
+        profile={profile}
         logout={() => mutate('logout', {})}
       />
     );
@@ -129,13 +153,16 @@ function Home({
   email,
   busy,
   notice,
+  profile,
   logout,
 }: {
   email: string;
   busy: boolean;
   notice: string;
   logout: () => Promise<void>;
+  profile: ReturnType<typeof useProfile>;
 }) {
+  const blocked = busy || profile.blocked;
   const [error, setError] = useState('');
   const summary = useRef<HTMLParagraphElement>(null);
   const mounted = useRef(true);
@@ -158,9 +185,41 @@ function Home({
       <p className="mt-4 text-sm text-slate-600">Correo electrónico</p>
       <p className="mt-1 break-all font-medium">{email}</p>
       <p className="mt-6 text-slate-600">
-        Tu sesión está activa. Las funciones de información de salud estarán
-        disponibles en una próxima etapa.
+        Tu sesión está activa. Puedes completar o editar tu perfil cuando
+        quieras.
       </p>
+      <div className="mt-6">
+        {blocked ? (
+          <span aria-disabled="true">Completar o editar perfil</span>
+        ) : (
+          <Link className="text-teal-800 underline" to="/perfil">
+            Completar o editar perfil
+          </Link>
+        )}
+        {profile.error && (
+          <p role="alert" className="notice error">
+            {profile.error}
+          </p>
+        )}
+        {profile.error && (
+          <button
+            className="secondary mt-3"
+            disabled={busy}
+            onClick={profile.retry}
+          >
+            Consultar perfil de nuevo
+          </button>
+        )}
+        {profile.error && !profile.view?.profile.offered_at && (
+          <button
+            className="secondary mt-3"
+            disabled={busy}
+            onClick={profile.retryOffer}
+          >
+            Reintentar ofrecimiento
+          </button>
+        )}
+      </div>
       {notice && (
         <p role="status" className="notice">
           {notice}
@@ -176,7 +235,7 @@ function Home({
       </p>
       <button
         className="primary mt-8 w-full"
-        disabled={busy}
+        disabled={blocked}
         onClick={() => {
           setError('');
           void logout().catch((failure: unknown) => {

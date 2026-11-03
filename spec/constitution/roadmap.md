@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-01.
+Última actualización: 2026-11-02.
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
@@ -24,7 +24,7 @@ fechas, asignaciones de responsables ni features con alcance ya aprobado.
 
 ## 2. Estado actual
 
-Al actualizar este documento el 2026-11-01:
+Al actualizar este documento el 2026-11-02:
 
 - Misión, stack, arquitectura, convenciones y roadmap cuentan con aprobación del usuario.
 - FEAT-001, inicialización del frontend, tiene `spec.md` y `plan.md` aprobados
@@ -71,7 +71,31 @@ Al actualizar este documento el 2026-11-01:
   la misión. FEAT-003 conserva su cierre. El usuario aprobó después el plan de
   navegación y las tareas, y autorizó implementar el 2026-11-01. FEAT-004
   está en progreso; la revisión final del resultado sigue pendiente. Documentos no ha vuelto a entrar
-  a preparación SDD.
+  a preparación SDD. La navegación está integrada en `main` mediante PR #3;
+  esa integración no equivale a revisión final ni cierre.
+- FEAT-005, configuración inicial del perfil, entra a
+  preparación de especificación por solicitud del usuario del 2026-11-02 de
+  planificar el recorrido tras crear la cuenta. Confirmados nombre para mostrar
+  y posibilidad de omitir y completar después. Después aceptó la propuesta de
+  preguntas amigables, incluidos nacimiento y grupo sanguíneo opcionales y
+  preguntas independientes para medicamentos y otras terapias. El usuario confirmó
+  después separar el dashboard principal en otra feature; FEAT-005 conserva
+  cuestionario, revisión/edición y acceso mínimo desde el inicio básico existente.
+  Aceptó después guardado por paso, límites, privacidad y reanudación desde el
+  siguiente paso al último guardado. El cuestionario se ofrece automáticamente
+  solo al primer ingreso; omitirlo deja un recordatorio para el futuro dashboard,
+  sin repetirlo. Posteriormente aprobó la especificación completa el 2026-11-02
+  y autorizó el plan técnico. Tras consultar y confirmar registros relacionados
+  en PostgreSQL y versiones por paso, se preparó `plan.md` de alto nivel en
+  borrador. Posteriormente el usuario aprobó el plan completo el 2026-11-02 y
+  autorizó preparar tareas exclusivamente desde spec y plan, sin código.
+  Preparadas 47 tareas pendientes con resultados observables, dependencias y
+  cobertura de catorce criterios. Posteriormente aprobadas las tareas y autorizada
+  la implementación el mismo día.
+  Revisión técnica acotada del plan sin redundancia sustancial con la spec y
+  revisión posterior del SDD completo sin hallazgos ni decisiones adicionales
+  necesarias; informe en el plan. Implementación y controles disponibles;
+  evidencia en tareas y revisión final humana pendiente.
 
 Las aprobaciones de los documentos se verifican en cada fuente. La sección de
 features registra su entrada a preparación formal y el avance de implementación.
@@ -118,6 +142,13 @@ de acceso e inicio por rutas y después integrar documentos. Este orden de
 preparación no aprueba especificaciones ni implementaciones. Por solicitud
 posterior del usuario del mismo día, navegación queda como FEAT-004; documentos
 recibirá identificador cuando vuelva a entrar formalmente a SDD.
+
+Preparación aprobada en FEAT-005, 2026-11-02: configuración inicial del perfil
+antes de documentos para completar el recorrido del primer ingreso.
+Se concreta en su spec aprobada como siguiente recorrido; no adelanta el
+dashboard ni la etapa completa de resumen, búsqueda y visibilidad de perfiles.
+El dashboard principal queda para otra feature por confirmación posterior del
+usuario ese día; todavía no recibe identificador ni entra a preparación SDD.
 
 ## 5. Secuencia dentro de las etapas
 
@@ -184,6 +215,22 @@ campos, procedencia, actualización y visibilidad inicial. Si se alimenta de
 extracciones, depende de ese recorrido; si admite ingreso manual, esa capacidad
 debe aprobarse en su especificación antes de implementarla.
 
+FEAT-005 prepara este último recorrido con confirmaciones parciales: nombre para
+mostrar, configuración omitible que puede completarse después y propuesta de
+preguntas amigables aceptada, incluidos nacimiento y grupo sanguíneo opcionales.
+Spec aprobada completa el 2026-11-02. El plan concreta registros relacionados
+en PostgreSQL y control de versiones por paso, confirmados por el usuario;
+el plan completo fue aprobado el 2026-11-02. Tareas e implementación aprobadas
+posteriormente ese día; implementación y verificaciones disponibles, sin cierre.
+El dashboard queda fuera de FEAT-005 por confirmación del usuario: esta feature
+almacenará antecedentes declarados y permitirá revisarlos/editar el perfil;
+el panel principal se especificará después y consumirá esos datos sin exigir
+volver a responder el cuestionario.
+En esa futura feature, las cuentas que omitieron el cuestionario tendrán un
+mensaje para completar el perfil. El cuestionario automático queda limitado al
+primer ingreso y no se repite tras la omisión; FEAT-005 prepara ese estado,
+sin implementar el mensaje del dashboard.
+
 La consulta para emergencias utiliza el panel propio y los campos visibles del
 perfil entre cuentas autenticadas. No requiere una ruta que eluda los permisos.
 
@@ -249,6 +296,7 @@ debe distinguir resultados comprobados, pruebas manuales y limitaciones.
 | [FEAT-002 — Inicialización del backend](../features/FEAT-002-inicializacion-backend/spec.md) | `[x]` Completada el 2026-10-29, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-002-inicializacion-backend/plan.md) aprobados el 2026-10-28. [Tareas](../features/FEAT-002-inicializacion-backend/tasks.md) aprobadas el 2026-10-28; diseño SDD completo revisado por `technical-reviewer` sin hallazgos. Implementación y controles disponibles en macOS, incluido recorrido desde copia limpia; evidencia en las tareas. Revisión técnica sin bloqueos; revisión final y cierre aprobados por el usuario el 2026-10-29. |
 | [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | `[x]` Completada el 2026-10-31, con aprobación final del usuario. | `spec.md` y [plan técnico](../features/FEAT-003-identidad-acceso/plan.md) aprobados el 2026-10-29; [tareas](../features/FEAT-003-identidad-acceso/tasks.md) e implementación aprobadas el 2026-10-30. Diseño y código revisados por `technical-reviewer` sin hallazgos demostrables. Ajuste aprobado el 2026-10-31: Windows y matriz real fuera del cierre y avance, con seguimiento diferido; diseño adaptable y evidencia macOS conservados. Cierre registrado en la sección 16 de tareas. |
 | [FEAT-004 — Navegación por rutas](../features/FEAT-004-navegacion-rutas/spec.md) | `[~]` En progreso: implementación y verificación autorizadas. | Spec, [plan técnico](../features/FEAT-004-navegacion-rutas/plan.md) y [tareas](../features/FEAT-004-navegacion-rutas/tasks.md) aprobados por el usuario el 2026-11-01; diseño SDD completo revisado por `technical-reviewer` sin bloqueos. Implementación y controles disponibles (34 pruebas frontend, 68 backend), copia limpia aislada y revisión técnica sin bloqueos tras corregir hallazgos; revisión final humana pendiente. |
+| [FEAT-005 — Configuración inicial del perfil](../features/FEAT-005-perfil-resumen-inicial/spec.md) | `[~]` En progreso: implementación y verificación autorizadas el 2026-11-02. | Spec y [plan técnico](../features/FEAT-005-perfil-resumen-inicial/plan.md) aprobados el 2026-11-02. [Tareas](../features/FEAT-005-perfil-resumen-inicial/tasks.md) aprobadas posteriormente el 2026-11-02; implementación, migraciones aditivas y controles disponibles. Diseño y código revisados independientemente; dos hallazgos medios corregidos y revisión posterior sin pendientes. Controles: 114 pruebas backend y 63 frontend, copia limpia y recorridos locales; evidencia en tareas. Revisión final humana pendiente. Dashboard y su recordatorio permanecen para otra feature. |
 
 La primera feature busca una base técnica verificable con React, TypeScript,
 Vite, Tailwind y pnpm según el stack aprobado. Su alcance no incluye
@@ -266,7 +314,10 @@ haya equipos; no son requisitos de cierre ni de avance y no se acreditan por
 inferencia. FEAT-004 cuenta con spec, plan y tareas aprobados e implementación
 disponible del primer recorrido de acceso e inicio por rutas. Controles y evidencia
 están registrados en tareas; el cierre requiere revisión final del usuario. La
-revisión independiente del diseño no identificó bloqueos. Documentos permanece como
+revisión independiente del diseño no identificó bloqueos. FEAT-004 está integrada
+en `main` mediante PR #3, sin inferir su cierre. La preparación activa es ahora
+FEAT-005, con spec, plan y tareas aprobados e implementación autorizada el
+2026-11-02; revisión final humana pendiente. Documentos permanece como
 capacidad futura del roadmap, sin feature ni borrador SDD activos; sus acuerdos
 parciales se conservan en la misión y se retomarán al especificarlo.
 
@@ -325,3 +376,8 @@ Actualización posterior 2026-11-01: el usuario aprueba FEAT-004 y solicita
 marcarla e implementarla. Spec, plan y tareas están aprobados, con revisión
 independiente de diseño registrada. FEAT-004 pasa a en progreso; implementación,
 verificación y revisión técnica de código autorizadas, sin cierre aprobado.
+
+Actualización 2026-11-02: el usuario aprueba FEAT-005 y solicita marcarla e
+implementarla. Tareas aprobadas; implementación, verificación y revisión técnica
+de código autorizadas en la rama existente `codex/FEAT-005-perfil-resumen-inicial`.
+Revisión final humana y cierre pendientes.

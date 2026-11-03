@@ -1,0 +1,694 @@
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { MemoryRouter, useNavigate } from 'react-router';
+import { App } from '@/app/App';
+import { profileFixture } from '@/test/profileFixture';
+import { resume, STEPS, type Profile, type Step } from './api';
+
+let profile: Profile;
+let account: number | null;
+let readsFail: boolean;
+let mode:
+  'ok' | 'lost' | 'lost-unreadable' | 'conflict' | 'validation' | 'csrf';
+let hold: boolean;
+let release: (() => void) | null;
+let commands: Array<{ path: string; body: Record<string, unknown> }>;
+function json(data: unknown, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+function Probe() {
+  const navigate = useNavigate();
+  return (
+    <>
+      <button onClick={() => void navigate(-1)}>Historial atrás</button>
+      <button onClick={() => void navigate('/inicio')}>Historial inicio</button>
+    </>
+  );
+}
+function mount(path = '/perfil') {
+  return render(
+    <MemoryRouter initialEntries={['/inicio', path]} useTransitions={false}>
+      <App />
+      <Probe />
+    </MemoryRouter>,
+  );
+}
+async function click(name: string) {
+  fireEvent.click(await screen.findByRole('button', { name }));
+}
+async function nameField() {
+  return await screen.findByLabelText('Nombre para mostrar');
+}
+async function skip() {
+  await click('Responder después');
+}
+beforeEach(() => {
+  profile = profileFixture();
+  account = 1;
+  readsFail = false;
+  mode = 'ok';
+  hold = false;
+  release = null;
+  commands = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (input: string, init: RequestInit) => {
+      if (input.startsWith('/api/auth/')) {
+        if (input.endsWith('/csrf/')) return json({ csrf_token: 'ficticio' });
+        if (input.endsWith('/session/'))
+          return json({ authenticated: account !== null });
+        if (input.endsWith('/me/'))
+          return json({ id: account, email: `persona${account}@example.test` });
+        if (input.endsWith('/logout/')) {
+          account = null;
+          return new Response(null, { status: 204 });
+        }
+      }
+      if (init.method === 'GET') {
+        if (readsFail) throw new TypeError('sin conexión');
+        return json(structuredClone(profile));
+      }
+      const body = JSON.parse(String(init.body)) as Record<string, unknown>;
+      commands.push({ path: input, body });
+      if (hold)
+        await new Promise<void>((resolve) => {
+          release = resolve;
+        });
+      if (mode === 'validation')
+        return json(
+          {
+            code: 'validation_error',
+            message: 'Revisa los campos indicados.',
+            errors: { data: ['Respuesta inválida.'] },
+          },
+          400,
+        );
+      if (mode === 'csrf')
+        return json(
+          { code: 'csrf_failed', message: 'Preparar protección.' },
+          403,
+        );
+      if (mode === 'conflict') {
+        profile.steps.name = {
+          ...profile.steps.name,
+          version: 2,
+          data: { display_name: 'Otra vista' },
+          operation_id: 'posterior',
+        };
+        return json({ code: 'version_conflict', message: 'Conflicto' }, 409);
+      }
+      if (input.endsWith('/offer/')) {
+        const granted = !profile.offered_at;
+        if (granted) {
+          profile.offered_at = '2026-11-02T13:00:00Z';
+          profile.offer_operation_id = String(body.operation_id);
+        }
+        if (mode === 'lost') throw new TypeError('respuesta perdida');
+        return json({ granted, profile: structuredClone(profile) });
+      }
+      if (input.endsWith('/journey/')) {
+        profile.journey = {
+          ...profile.journey,
+          version: profile.journey.version + 1,
+          operation_id: String(body.operation_id),
+          action: String(body.action),
+          status:
+            body.action === 'complete' || profile.journey.status === 'completed'
+              ? 'completed'
+              : 'omitted',
+        };
+      } else {
+        const step = input.split('/').at(-2) as Step;
+        // El mock conserva el contrato; la validación y transacción se prueban en PostgreSQL.
+        const data = structuredClone(
+          body.data,
+        ) as Profile['steps'][Step]['data'];
+        for (const value of 'medications' in data
+          ? [data.medications, data.therapies]
+          : 'entries' in data
+            ? [data]
+            : []) {
+          value.entries = value.entries.map((entry) => ({
+            ...entry,
+            id: entry.id ?? crypto.randomUUID(),
+          }));
+          delete value.discard_entries;
+        }
+        profile.steps = {
+          ...profile.steps,
+          [step]: {
+            data,
+            version: Number(body.version) + 1,
+            operation_id: String(body.operation_id),
+            source: 'self_declared',
+            updated_at: '2026-11-02T14:00:00Z',
+          },
+        };
+        profile.journey = {
+          ...profile.journey,
+          version: profile.journey.version + 1,
+          last_saved_step: step,
+          status:
+            profile.journey.status === 'completed'
+              ? 'completed'
+              : 'in_progress',
+          operation_id: null,
+        };
+      }
+      if (mode === 'lost-unreadable') readsFail = true;
+      if (mode === 'lost' || mode === 'lost-unreadable')
+        throw new TypeError('respuesta perdida');
+      return json(structuredClone(profile));
+    }),
+  );
+});
+afterEach(() => vi.unstubAllGlobals());
+
+it('ofrece una sola vez, omite y vuelve voluntariamente sin repetir el comando', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  mount('/inicio');
+  await nameField();
+  expect(
+    commands.filter((command) => command.path.endsWith('/offer/')),
+  ).toHaveLength(1);
+  await click('Omitir por ahora');
+  await screen.findByText('persona1@example.test');
+  expect(profile.journey.status).toBe('omitted');
+  fireEvent.click(
+    screen.getByRole('link', { name: 'Completar o editar perfil' }),
+  );
+  await nameField();
+  expect(
+    commands.filter((command) => command.path.endsWith('/offer/')),
+  ).toHaveLength(1);
+});
+
+it('recupera el ofrecimiento confirmado con respuesta perdida sin otro POST', async () => {
+  profile.offered_at = null;
+  mode = 'lost';
+  mount('/inicio');
+  await nameField();
+  expect(commands).toHaveLength(1);
+});
+
+it('guarda únicamente el paso y continúa, sin guardar al escribir ni duplicar envíos', async () => {
+  mount();
+  fireEvent.change(await nameField(), { target: { value: 'Nombre ficticio' } });
+  expect(commands).toHaveLength(0);
+  hold = true;
+  await click('Guardar y continuar');
+  expect(
+    screen.getByRole('button', { name: 'Guardar y continuar' }),
+  ).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Cerrar sesión' })).toBeDisabled();
+  expect(commands).toHaveLength(1);
+  expect(commands[0].body.data).toEqual({ display_name: 'Nombre ficticio' });
+  await act(async () => release?.());
+  await screen.findByLabelText('Fecha de nacimiento');
+  expect(profile.steps.name.version).toBe(1);
+});
+
+it('ofrece seguir editando, descartar o guardar antes de salir y omitir', async () => {
+  mount();
+  fireEvent.change(await nameField(), {
+    target: { value: 'Borrador ficticio' },
+  });
+  await click('Volver al inicio');
+  await screen.findByRole('group', {
+    name: 'Decidir sobre cambios pendientes',
+  });
+  await click('Seguir editando');
+  expect(await nameField()).toHaveValue('Borrador ficticio');
+  await click('Responder después');
+  await click('Descartar cambios y continuar');
+  await screen.findByLabelText('Fecha de nacimiento');
+  expect(profile.steps.name.data.display_name).toBe('');
+  expect(commands).toHaveLength(0);
+  await click('Volver');
+  fireEvent.change(await nameField(), {
+    target: { value: 'Guardado ficticio' },
+  });
+  await click('Omitir por ahora');
+  await click('Guardar cambios y continuar');
+  await screen.findByText('persona1@example.test');
+  expect(commands.map((command) => command.path)).toEqual([
+    '/api/profile/steps/name/',
+    '/api/profile/journey/',
+  ]);
+  expect(commands[1].body.version).toBe(1);
+  expect(profile.steps.name.data.display_name).toBe('Guardado ficticio');
+});
+
+it.each(['validation', 'csrf'] as const)(
+  'conserva borrador ante error %s y permite envío explícito',
+  async (failure) => {
+    mount();
+    fireEvent.change(await nameField(), { target: { value: 'Se conserva' } });
+    mode = failure;
+    await click('Guardar y continuar');
+    await screen.findByRole('alert');
+    expect(await nameField()).toHaveValue('Se conserva');
+    expect(commands).toHaveLength(1);
+    mode = 'ok';
+    await click('Guardar y continuar');
+    await screen.findByLabelText('Fecha de nacimiento');
+  },
+);
+
+it('reconcilia confirmación perdida y no reenvía', async () => {
+  mount();
+  fireEvent.change(await nameField(), {
+    target: { value: 'Persistido ficticio' },
+  });
+  mode = 'lost';
+  await click('Guardar y continuar');
+  await screen.findByLabelText('Fecha de nacimiento');
+  expect(commands).toHaveLength(1);
+});
+
+it('bloquea otra escritura hasta consultar un resultado incierto', async () => {
+  mount();
+  fireEvent.change(await nameField(), {
+    target: { value: 'Persistido ficticio' },
+  });
+  mode = 'lost-unreadable';
+  await click('Guardar y continuar');
+  await screen.findByRole('alert');
+  expect(
+    screen.getByRole('button', { name: 'Guardar y continuar' }),
+  ).toBeDisabled();
+  readsFail = false;
+  await click('Consultar estado guardado');
+  await screen.findByLabelText('Fecha de nacimiento');
+  expect(commands).toHaveLength(1);
+});
+
+it('detecta conflicto, conserva borrador y recupera la versión vigente explícitamente', async () => {
+  mount();
+  fireEvent.change(await nameField(), { target: { value: 'Borrador' } });
+  mode = 'conflict';
+  await click('Guardar y continuar');
+  await screen.findByRole('button', { name: 'Recuperar la versión vigente' });
+  expect(await nameField()).toHaveValue('Borrador');
+  expect(
+    screen.getByRole('button', { name: 'Guardar y continuar' }),
+  ).toBeDisabled();
+  await click('Recuperar la versión vigente');
+  expect(await nameField()).toHaveValue('Otra vista');
+});
+
+it('retira DOM al revalidar, conserva borrador solo para la misma cuenta y lo destruye al cambiar', async () => {
+  mount();
+  fireEvent.change(await nameField(), {
+    target: { value: 'Privado ficticio' },
+  });
+  fireEvent(window, new Event('focus'));
+  expect(
+    screen.queryByDisplayValue('Privado ficticio'),
+  ).not.toBeInTheDocument();
+  expect(await nameField()).toHaveValue('Privado ficticio');
+  account = 2;
+  profile = profileFixture();
+  fireEvent(window, new Event('focus'));
+  expect(await nameField()).toHaveValue('');
+  expect(
+    screen.queryByDisplayValue('Privado ficticio'),
+  ).not.toBeInTheDocument();
+});
+
+it('pagehide destruye borradores; vencimiento y cierre retiran información privada', async () => {
+  mount();
+  fireEvent.change(await nameField(), { target: { value: 'No restaurar' } });
+  fireEvent(window, new PageTransitionEvent('pagehide', { persisted: true }));
+  expect(screen.queryByDisplayValue('No restaurar')).not.toBeInTheDocument();
+  fireEvent(window, new PageTransitionEvent('pageshow', { persisted: true }));
+  expect(await nameField()).toHaveValue('');
+  account = null;
+  fireEvent(window, new Event('focus'));
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(
+    screen.queryByLabelText('Nombre para mostrar'),
+  ).not.toBeInTheDocument();
+});
+
+it('descarta efectos tardíos al abandonar un guardado con el historial', async () => {
+  mount();
+  fireEvent.change(await nameField(), {
+    target: { value: 'Guardar sin desplazar' },
+  });
+  hold = true;
+  await click('Guardar y continuar');
+  await click('Historial atrás');
+  expect(
+    screen.queryByDisplayValue('Guardar sin desplazar'),
+  ).not.toBeInTheDocument();
+  await act(async () => release?.());
+  await screen.findByText('persona1@example.test');
+  expect(
+    screen.queryByLabelText('Fecha de nacimiento'),
+  ).not.toBeInTheDocument();
+  expect(commands).toHaveLength(1);
+});
+
+it('diferencia estados de listas, pide confirmación y conserva terapias independientes', async () => {
+  profile.journey.last_saved_step = 'birth';
+  profile.steps.allergies.data = {
+    state: 'provided',
+    entries: [{ id: 'entry-1', text: 'Alergia ficticia' }],
+  };
+  mount();
+  await screen.findByText('¿Tienes alguna alergia que conozcas?');
+  fireEvent.click(screen.getByLabelText('No estoy seguro'));
+  expect(screen.getByDisplayValue('Alergia ficticia')).toBeInTheDocument();
+  await click('Confirmar retiro de entradas');
+  expect(
+    screen.queryByDisplayValue('Alergia ficticia'),
+  ).not.toBeInTheDocument();
+  await click('Guardar y continuar');
+  expect(profile.steps.allergies.data).toEqual({
+    state: 'unknown',
+    entries: [],
+  });
+  await skip();
+  const medications = screen.getByRole('group', {
+    name: '¿Tomas algún medicamento actualmente?',
+  });
+  const therapies = screen.getByRole('group', {
+    name: '¿Sigues algún otro tratamiento o terapia?',
+  });
+  fireEvent.click(within(medications).getByLabelText('No que yo sepa'));
+  fireEvent.click(within(therapies).getByLabelText('Sí'));
+  fireEvent.change(within(therapies).getByLabelText('Respuesta 1'), {
+    target: { value: 'Terapia ficticia' },
+  });
+  await click('Guardar y continuar');
+  await screen.findByLabelText('Grupo sanguíneo');
+  expect(profile.steps.treatments.data.medications.state).toBe('none');
+  expect(profile.steps.treatments.data.therapies.entries[0].text).toBe(
+    'Terapia ficticia',
+  );
+});
+
+it('permite completar sin respuestas y muestra procedencia al revisar un perfil completado', async () => {
+  mount();
+  await nameField();
+  for (let index = 0; index < STEPS.length; index++) await skip();
+  await screen.findByRole('heading', { name: 'Revisa tu perfil' });
+  expect(commands).toHaveLength(0);
+  await click('Finalizar');
+  await screen.findByText('persona1@example.test');
+  expect(profile.journey.status).toBe('completed');
+  fireEvent.click(
+    screen.getByRole('link', { name: 'Completar o editar perfil' }),
+  );
+  await screen.findByRole('heading', { name: 'Revisa tu perfil' });
+  await click('Editar nombre para mostrar');
+  fireEvent.change(await nameField(), { target: { value: 'Nombre revisado' } });
+  await click('Guardar y continuar');
+  await screen.findByLabelText('Fecha de nacimiento');
+  expect(profile.journey.status).toBe('completed');
+});
+
+it('una lectura fallida no aparenta un perfil vacío', async () => {
+  readsFail = true;
+  mount();
+  await screen.findByRole('alert');
+  expect(
+    screen.queryByLabelText('Nombre para mostrar'),
+  ).not.toBeInTheDocument();
+  readsFail = false;
+  await click('Consultar de nuevo');
+  await nameField();
+});
+
+it('reanudación deriva del último guardado y del estado completado', () => {
+  expect(resume(profile)).toBe(0);
+  for (const [index, step] of STEPS.entries()) {
+    profile.journey.last_saved_step = step;
+    expect(resume(profile)).toBe(index + 1);
+  }
+  profile.journey.status = 'completed';
+  profile.journey.last_saved_step = 'name';
+  expect(resume(profile)).toBe(STEPS.length);
+});
+
+it('foco, títulos y fecha sin hora se conservan; permite retirar fecha y sangre', async () => {
+  profile.journey.last_saved_step = 'name';
+  profile.steps.birth.data.birth_date = '2000-02-29';
+  mount();
+  expect(await screen.findByLabelText('Fecha de nacimiento')).toHaveValue(
+    '2000-02-29',
+  );
+  expect(
+    screen.getByRole('heading', { name: '¿Cuál es tu fecha de nacimiento?' }),
+  ).toHaveFocus();
+  expect(document.title).toContain('¿Cuál es tu fecha de nacimiento?');
+  await click('Retirar fecha');
+  await click('Guardar y continuar');
+  await screen.findByText('¿Tienes alguna alergia que conozcas?');
+  expect(profile.steps.birth.data.birth_date).toBeNull();
+  await skip();
+  await skip();
+  await skip();
+  fireEvent.change(screen.getByLabelText('Grupo sanguíneo'), {
+    target: { value: 'O-' },
+  });
+  await click('Guardar y continuar');
+  await screen.findByRole('heading', { name: 'Revisa tu perfil' });
+  expect(screen.getByText('O-')).toBeInTheDocument();
+  expect(
+    screen.getAllByText(/Declarado por ti · Última actualización/),
+  ).toHaveLength(2);
+  await click('Editar grupo sanguíneo');
+  await click('Retirar grupo informado');
+  await click('Guardar y continuar');
+  await waitFor(() =>
+    expect(profile.steps.blood.data).toEqual({
+      state: 'unanswered',
+      value: '',
+    }),
+  );
+});
+
+it('conserva el borrador si la consulta manual no confirma un guardado incierto', async () => {
+  mount();
+  fireEvent.change(await nameField(), {
+    target: { value: 'Borrador que no se pierde' },
+  });
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).includes('/steps/')) {
+      readsFail = true;
+      throw new TypeError('fallo antes de llegar al servidor');
+    }
+    return original(input, init);
+  });
+  await click('Guardar y continuar');
+  await screen.findByRole('alert');
+  readsFail = false;
+  await click('Consultar estado guardado');
+  await screen.findByRole('button', { name: 'Recuperar la versión vigente' });
+  expect(await nameField()).toHaveValue('Borrador que no se pierde');
+  expect(
+    screen.getByRole('button', { name: 'Guardar y continuar' }),
+  ).toBeDisabled();
+});
+
+it('cada pregunta empieza sin respuestas preseleccionadas y respeta los límites de listas', async () => {
+  profile.journey.last_saved_step = 'birth';
+  mount();
+  await screen.findByRole('heading', {
+    name: '¿Tienes alguna alergia que conozcas?',
+  });
+  expect(
+    screen
+      .getAllByRole('radio')
+      .every((radio) => !(radio as HTMLInputElement).checked),
+  ).toBe(true);
+  fireEvent.click(screen.getByLabelText('Sí'));
+  for (let index = 1; index < 20; index++) await click('Agregar respuesta');
+  expect(
+    screen.getByRole('button', { name: 'Agregar respuesta' }),
+  ).toBeDisabled();
+  expect(screen.getByLabelText('Respuesta 20')).toHaveAttribute(
+    'maxLength',
+    '200',
+  );
+  await click('Responder después');
+  await click('Descartar cambios y continuar');
+  expect(
+    screen
+      .getAllByRole('radio')
+      .every((radio) => !(radio as HTMLInputElement).checked),
+  ).toBe(true);
+});
+
+it('consultar un ofrecimiento incierto no vuelve a escribir sin acción explícita', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let offers = 0;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/offer/')) {
+      offers++;
+      readsFail = true;
+      throw new TypeError('fallo antes de llegar al servidor');
+    }
+    return original(input, init);
+  });
+  mount('/inicio');
+  await screen.findByRole('alert');
+  readsFail = false;
+  await click('Consultar perfil de nuevo');
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: 'Reintentar ofrecimiento' }),
+    ).toBeEnabled(),
+  );
+  expect(offers).toBe(1);
+  await click('Reintentar ofrecimiento');
+  await waitFor(() => expect(offers).toBe(2));
+});
+
+it('un ofrecimiento tardío no redirige después de cambiar la ubicación con historial', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  hold = true;
+  mount('/inicio');
+  await waitFor(() => expect(release).not.toBeNull());
+  await click('Historial atrás');
+  await act(async () => release?.());
+  await screen.findByRole('heading', { name: 'Tu cuenta' });
+  expect(
+    screen.queryByLabelText('Nombre para mostrar'),
+  ).not.toBeInTheDocument();
+  expect(commands).toHaveLength(1);
+});
+
+it('omitir desde enlace directo sin ofrecimiento previo conserva el inicio', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  mount('/perfil');
+  await nameField();
+  await click('Omitir por ahora');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(
+    screen.getByRole('heading', { name: 'Tu cuenta' }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByLabelText('Nombre para mostrar'),
+  ).not.toBeInTheDocument();
+});
+
+it.each(['focus', 'visibility', 'history'] as const)(
+  'un POST de ofrecimiento fallido con GET sano no se repite ante %s',
+  async (event) => {
+    profile.offered_at = null;
+    profile.offer_operation_id = null;
+    const original = vi.mocked(fetch).getMockImplementation()!;
+    let offers = 0;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (String(input).endsWith('/offer/')) {
+        offers++;
+        throw new TypeError('falló antes de persistir');
+      }
+      return original(input, init);
+    });
+    mount('/inicio');
+    await screen.findByRole('button', { name: 'Reintentar ofrecimiento' });
+    expect(offers).toBe(1);
+    if (event === 'history') await click('Historial atrás');
+    else if (event === 'visibility')
+      fireEvent(document, new Event('visibilitychange'));
+    else fireEvent(window, new Event('focus'));
+    await screen.findByRole('heading', { name: 'Tu cuenta' });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(offers).toBe(1);
+    expect(
+      screen.getByRole('button', { name: 'Reintentar ofrecimiento' }),
+    ).toBeEnabled();
+  },
+);
+
+it.each(['omitted', 'completed'] as const)(
+  'un recorrido %s sin marca de ofrecimiento no se impone al recargar inicio',
+  async (status) => {
+    profile.offered_at = null;
+    profile.offer_operation_id = null;
+    profile.journey.status = status;
+    mount('/inicio');
+    await screen.findByRole('heading', { name: 'Tu cuenta' });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(commands).toHaveLength(0);
+  },
+);
+
+it('finalizar desde enlace directo inicial vuelve al inicio sin reabrirse', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  mount('/perfil');
+  await nameField();
+  for (let i = 0; i < STEPS.length; i++) await skip();
+  await click('Finalizar');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(
+    screen.getByRole('heading', { name: 'Tu cuenta' }),
+  ).toBeInTheDocument();
+  expect(
+    commands.filter((command) => command.path.endsWith('/offer/')),
+  ).toHaveLength(1);
+});
+
+it('un reintento de otra cuenta no autoriza repetir un ofrecimiento antiguo al volver', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  const offers = new Map<number, number>();
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/offer/')) {
+      const owner = account!;
+      offers.set(owner, (offers.get(owner) ?? 0) + 1);
+      throw new TypeError('falló antes de persistir');
+    }
+    return original(input, init);
+  });
+  mount('/inicio');
+  await screen.findByRole('button', { name: 'Reintentar ofrecimiento' });
+  account = 2;
+  fireEvent(window, new Event('focus'));
+  await screen.findByText('persona2@example.test');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  await click('Reintentar ofrecimiento');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(offers.get(2)).toBe(2);
+  account = 1;
+  fireEvent(window, new Event('focus'));
+  await screen.findByText('persona1@example.test');
+  await act(async () => {
+    await Promise.resolve();
+  });
+  expect(offers.get(1)).toBe(1);
+});

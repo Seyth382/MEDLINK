@@ -1,0 +1,62 @@
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_protect
+from rest_framework.exceptions import NotFound
+from rest_framework.response import Response
+
+from apps.accounts.views import AccessView
+
+from .serializers import (
+    PAYLOAD_SERIALIZERS,
+    JourneySerializer,
+    OperationSerializer,
+    StepSerializer,
+)
+from .services import (
+    VersionConflict,
+    change_journey,
+    offer_profile,
+    read_profile,
+    save_step,
+)
+
+
+@method_decorator(csrf_protect, name="dispatch")
+class PrivateProfileView(AccessView):
+    def handle_exception(self, exc):
+        if isinstance(exc, VersionConflict):
+            return Response(
+                {"code": exc.default_code, "message": str(exc.detail)}, status=409
+            )
+        return super().handle_exception(exc)
+
+
+class ProfileView(PrivateProfileView):
+    def get(self, request):
+        return Response(read_profile(request.user))
+
+
+class OfferView(PrivateProfileView):
+    def post(self, request):
+        serializer = OperationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(offer_profile(request.user, **serializer.validated_data))
+
+
+class StepView(PrivateProfileView):
+    def post(self, request, step):
+        if step not in PAYLOAD_SERIALIZERS:
+            raise NotFound()
+        serializer = StepSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        command = serializer.validated_data
+        payload = PAYLOAD_SERIALIZERS[step](data=command["data"])
+        payload.is_valid(raise_exception=True)
+        command["data"] = payload.validated_data
+        return Response(save_step(request.user, step, **command))
+
+
+class JourneyView(PrivateProfileView):
+    def post(self, request):
+        serializer = JourneySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(change_journey(request.user, **serializer.validated_data))

@@ -18,6 +18,8 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 INSTALLED_APPS = [
     # Django busca sobreescrituras de comandos según este orden.
     "apps.accounts.apps.AccountsConfig",
+    "apps.profiles",
+    "apps.health",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",

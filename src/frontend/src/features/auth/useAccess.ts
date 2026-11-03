@@ -282,11 +282,50 @@ export function useAccess() {
     }
   }
 
+  async function privateWrite<T>(work: (csrf: string) => Promise<T>) {
+    if (pending.current)
+      throw new AccessError('Espera la operación pendiente.', 'busy');
+    const origin = current.current.epoch;
+    const valid = () =>
+      current.current.mounted &&
+      !current.current.hidden &&
+      current.current.epoch === origin;
+    pending.current = true;
+    setBusy(true);
+    ++generation.current;
+    try {
+      const value = await work(token.current);
+      if (!valid()) await reconcile();
+      return { value, current: valid() };
+    } catch (error) {
+      if (error instanceof AccessError && error.code === 'csrf_failed') {
+        try {
+          token.current = await prepareCsrf();
+        } catch {
+          /* Sin reenvío. */
+        }
+      }
+      if (
+        !valid() ||
+        (error instanceof AccessError && error.code === 'session_required')
+      )
+        await reconcile();
+      throw error;
+    } finally {
+      pending.current = false;
+      setBusy(false);
+      const deferred = deferredCheck.current;
+      if (deferred && deferred.location === current.current.location)
+        void check(deferred.message);
+    }
+  }
+
   return {
     session: snapshot.location === location ? snapshot.session : CHECKING,
     busy,
     notice: notice.location === location ? notice.message : '',
     mutate,
+    privateWrite,
     retry: () => {
       if (!pending.current) void check();
     },

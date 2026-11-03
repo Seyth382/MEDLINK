@@ -8,6 +8,7 @@ import {
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router';
 import { App } from './App';
+import { profileFixture } from '@/test/profileFixture';
 
 function LocationProbe() {
   const location = useLocation();
@@ -70,6 +71,7 @@ beforeEach(() => {
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url: string, init: RequestInit) => {
+      if (url === '/api/profile/') return json(profileFixture());
       const route = url.split('/').at(-2) ?? '';
       calls.push(`${init.method} ${route}`);
       if (init.method === 'GET') {

@@ -1,0 +1,159 @@
+import hashlib
+import json
+
+from django.contrib.auth import get_user_model
+from django.db import transaction
+from django.utils import timezone
+from rest_framework.exceptions import APIException
+
+from apps.health.services import read_health, save_blood, save_section
+
+from .models import STEPS, Profile, StepRevision
+
+
+class VersionConflict(APIException):
+    status_code = 409
+    default_code = "version_conflict"
+    default_detail = (
+        "El perfil cambió en otra vista. "
+        "Recupera la versión vigente antes de continuar."
+    )
+
+
+def lock_owner(owner):
+    # La cuenta existe antes de toda fila opcional: serializa también la inicialización.
+    get_user_model().objects.select_for_update().get(pk=owner.pk)
+
+
+def snapshot(owner):
+    profile = Profile.objects.filter(owner=owner).first()
+    revisions = {
+        revision.step: revision for revision in StepRevision.objects.filter(owner=owner)
+    }
+    health = read_health(owner)
+    data = {
+        "name": {"display_name": profile.display_name if profile else ""},
+        "birth": {
+            "birth_date": profile.birth_date.isoformat()
+            if profile and profile.birth_date
+            else None
+        },
+        "allergies": health["allergies"],
+        "conditions": health["conditions"],
+        "treatments": {
+            "medications": health["medications"],
+            "therapies": health["therapies"],
+        },
+        "blood": health["blood"],
+    }
+    steps = {}
+    for step in STEPS:
+        revision = revisions.get(step)
+        steps[step] = {
+            "data": data[step],
+            "version": revision.version if revision else 0,
+            "operation_id": str(revision.operation) if revision else None,
+            "updated_at": revision.updated_at.isoformat() if revision else None,
+            "source": "self_declared" if revision else None,
+        }
+    return {
+        "initialized": profile is not None,
+        "offered_at": profile.offered_at.isoformat()
+        if profile and profile.offered_at
+        else None,
+        "offer_operation_id": str(profile.offer_operation)
+        if profile and profile.offer_operation
+        else None,
+        "journey": {
+            "status": profile.status if profile else "pending",
+            "last_saved_step": profile.last_saved_step if profile else "",
+            "version": profile.journey_version if profile else 0,
+            "operation_id": str(profile.journey_operation)
+            if profile and profile.journey_operation
+            else None,
+            "action": profile.journey_action if profile else "",
+        },
+        "steps": steps,
+    }
+
+
+@transaction.atomic
+def read_profile(owner):
+    lock_owner(owner)
+    return snapshot(owner)
+
+
+@transaction.atomic
+def offer_profile(owner, operation_id):
+    lock_owner(owner)
+    profile, _ = Profile.objects.get_or_create(owner=owner)
+    granted = profile.offered_at is None
+    if granted:
+        profile.offered_at = timezone.now()
+        profile.offer_operation = operation_id
+        profile.save(update_fields=["offered_at", "offer_operation"])
+    # Repetir un comando permite consultar, pero no concede otra presentación.
+    return {"granted": granted, "profile": snapshot(owner)}
+
+
+@transaction.atomic
+def save_step(owner, step, version, operation_id, data):
+    lock_owner(owner)
+    profile, _ = Profile.objects.get_or_create(owner=owner)
+    revision, _ = StepRevision.objects.select_for_update().get_or_create(
+        owner=owner, step=step
+    )
+    digest = hashlib.sha256(
+        json.dumps(data, sort_keys=True, default=str).encode()
+    ).hexdigest()
+    if revision.operation == operation_id:
+        if revision.request_digest != digest or version + 1 != revision.version:
+            raise VersionConflict()
+        return snapshot(owner)
+    if revision.version != version:
+        raise VersionConflict()
+    if step == "name":
+        profile.display_name = data["display_name"]
+    elif step == "birth":
+        profile.birth_date = data["birth_date"]
+    elif step in ("allergies", "conditions"):
+        save_section(owner, step, data)
+    elif step == "treatments":
+        save_section(owner, "medications", data["medications"])
+        save_section(owner, "therapies", data["therapies"])
+    elif step == "blood":
+        save_blood(owner, data)
+    revision.version += 1
+    revision.operation = operation_id
+    revision.request_digest = digest
+    revision.updated_at = timezone.now()
+    revision.save()
+    if profile.status != "completed":
+        profile.status = "in_progress"
+    profile.last_saved_step = step
+    profile.journey_version += 1
+    profile.journey_operation = None
+    profile.journey_action = ""
+    profile.save()
+    return snapshot(owner)
+
+
+@transaction.atomic
+def change_journey(owner, version, operation_id, action):
+    lock_owner(owner)
+    profile, _ = Profile.objects.get_or_create(owner=owner)
+    if profile.journey_operation == operation_id:
+        if profile.journey_action != action or version + 1 != profile.journey_version:
+            raise VersionConflict()
+        return snapshot(owner)
+    if profile.journey_version != version:
+        raise VersionConflict()
+    if action == "complete":
+        profile.status = "completed"
+    elif profile.status != "completed":
+        profile.status = "omitted"
+    profile.journey_version += 1
+    profile.journey_operation = operation_id
+    profile.journey_action = action
+    profile.save()
+    return snapshot(owner)

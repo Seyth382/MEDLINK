@@ -1,0 +1,48 @@
+from django.utils import timezone
+from rest_framework import serializers
+
+from apps.health.serializers import BloodSerializer, SectionSerializer, StrictSerializer
+
+
+class NameSerializer(StrictSerializer):
+    display_name = serializers.CharField(
+        max_length=80, allow_blank=True, trim_whitespace=True
+    )
+
+
+class BirthSerializer(StrictSerializer):
+    birth_date = serializers.DateField(allow_null=True, input_formats=["%Y-%m-%d"])
+
+    def validate_birth_date(self, value):
+        if value and value > timezone.now().date():
+            raise serializers.ValidationError("La fecha no puede estar en el futuro.")
+        return value
+
+
+class TreatmentsSerializer(StrictSerializer):
+    medications = SectionSerializer()
+    therapies = SectionSerializer()
+
+
+PAYLOAD_SERIALIZERS = {
+    "name": NameSerializer,
+    "birth": BirthSerializer,
+    "allergies": SectionSerializer,
+    "conditions": SectionSerializer,
+    "treatments": TreatmentsSerializer,
+    "blood": BloodSerializer,
+}
+
+
+class OperationSerializer(StrictSerializer):
+    operation_id = serializers.UUIDField()
+
+
+class StepSerializer(OperationSerializer):
+    version = serializers.IntegerField(min_value=0)
+    data = serializers.DictField()
+
+
+class JourneySerializer(OperationSerializer):
+    version = serializers.IntegerField(min_value=0)
+    action = serializers.ChoiceField(choices=["omit", "complete"])

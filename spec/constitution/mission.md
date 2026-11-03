@@ -2,9 +2,10 @@
 
 Estado: Aprobado como definición de producto.
 Fecha de preparación: 2026-10-15.
-Última actualización: 2026-11-01.
+Última actualización: 2026-11-02.
 Aprobación del documento completo: Usuario, 2026-10-22.
 Aclaraciones parciales sobre carga documental confirmadas: Usuario, 2026-10-31.
+Aclaraciones parciales sobre configuración inicial confirmadas: Usuario, 2026-11-02.
 
 ## 1. Propósito
 
@@ -219,6 +220,29 @@ esas confirmaciones; el borrador previo de documentos se retira de SDD y no se
 le asigna un nuevo identificador. Las demás reglas, incluidas repetición,
 validación detallada y ciclo de guardado, se acordarán en su futura especificación.
 
+El 2026-11-02 el usuario solicitó planificar el recorrido de personalización
+posterior a crear la cuenta y confirmó usar un nombre para mostrar y permitir
+omitir la configuración y completarla después. Estas dos decisiones se retoman
+en el [FEAT-005](../features/FEAT-005-perfil-resumen-inicial/spec.md).
+Después solicitó que todas las preguntas se presenten de forma amigable y
+aceptó la propuesta de nombre, alergias, condiciones, medicamentos, otras
+terapias, grupo sanguíneo y fecha de nacimiento; estos dos últimos datos son
+opcionales. Medicamentos y otras terapias tienen preguntas independientes.
+La propuesta aceptada mantiene cirugías y contacto de emergencia para más
+adelante. Posteriormente confirmó separar el dashboard principal en otra
+feature: FEAT-005 prepara cuestionario, guardado y revisión/edición del perfil,
+con acceso desde el inicio básico existente. Después aceptó las propuestas de
+guardado por paso, límites, privacidad inicial y reanudación en el siguiente
+paso al último guardado. Aclaró que el cuestionario aparece automáticamente solo
+en el primer ingreso; una cuenta que lo omita no vuelve a recibirlo y tendrá
+un mensaje para completar el perfil en el futuro dashboard. Después aprobó la
+especificación completa de FEAT-005 el 2026-11-02 y autorizó preparar el plan
+técnico, previa consulta de decisiones relevantes. Esa aprobación no autoriza
+tareas ni implementación; posteriormente aprobó el plan y autorizó preparar
+el desglose de tareas el mismo día. Posteriormente aprobó las tareas y solicitó
+marcar e implementar FEAT-005, el 2026-11-02; revisión final y cierre pendientes. La evidencia y las
+decisiones técnicas quedan en la feature y su estado global en el roadmap.
+
 No se asumen integraciones con centros médicos, importación automática de fichas,
 agenda de consultas, telemedicina ni aplicación móvil nativa. Ampliar ese alcance
 requiere una especificación aprobada. La demostración utilizará datos ficticios.
@@ -258,6 +282,11 @@ y evaluar esas features.
 | Perfil | Permite indicar una profesión declarada, sin acreditación profesional de MEDLINK ni permisos automáticos. | 2026-10-21. |
 | Prioridad del producto | Historial personal y consulta cuando se necesite, incluidas emergencias; los perfiles e interacción lo complementan. | 2026-10-21. |
 | Resumen de salud | El panel propio muestra datos como alergias, grupo sanguíneo y enfermedades crónicas. | 2026-10-21. |
+| Nombre del perfil | Nombre para mostrar, sin requerir un identificador único. | 2026-11-02; confirmación parcial de FEAT-005. |
+| Configuración inicial | Puede omitirse y completarse después. | 2026-11-02; confirmación parcial de FEAT-005. |
+| Ofrecimiento inicial | Cuestionario automático solo al primer ingreso. Omitir no lo vuelve a abrir: el futuro dashboard mostrará un mensaje para completar el perfil. | 2026-11-02. |
+| Alcance del dashboard | El panel principal se especificará en otra feature; FEAT-005 se limita a configurar y gestionar el perfil. | 2026-11-02. |
+| Preguntas iniciales | Nombre, alergias, condiciones, medicamentos, otras terapias, grupo sanguíneo y fecha de nacimiento; estos dos últimos opcionales. Presentación amigable y preguntas independientes para medicamentos y otras terapias. | 2026-11-02; aceptación de la propuesta de preguntas, sin aprobar la spec completa. |
 | Consulta por perfiles | Otros usuarios con sesión pueden buscar el perfil y ver los datos que el titular haga visibles; documentos privados y aportes conservan permisos específicos. | 2026-10-21. |
 | Exigencia académica | Se requieren como mínimo tres roles. | 2026-10-21. |
 | Roles provisionales | Usuario, Soporte y Administrador aceptados como distribución inicial; permisos y paneles por especificar. | 2026-10-21; aceptación provisional. |
