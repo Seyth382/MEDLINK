@@ -1,10 +1,14 @@
 # FEAT-004 — Tareas de navegación por rutas
 
-Estado del documento: Aprobado; implementación verificada, pendiente de revisión final humana.
+Estado del documento: Aprobado; implementación verificada y revisión final humana aprobada.
 Fecha de preparación: 2026-11-01.
+Última actualización: 2026-11-03.
 Aprobación del documento completo: Usuario, 2026-11-01.
 Base: Spec y plan aprobados por el usuario el 2026-11-01.
-Autorización vigente: Implementar y verificar la feature, usuario, 2026-11-01.
+Autorización de implementación: Implementar y verificar la feature, usuario, 2026-11-01.
+
+Revisión final y cierre: Aprobados por el usuario, 2026-11-03;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## 1. Fuentes y uso
 
@@ -584,3 +588,22 @@ registrar los cambios documentales de FEAT-003 y el trabajo de FEAT-004 en commi
 Conventional Commits y publicar `codex/FEAT-004-navegacion-rutas` en el remoto
 existente. Esta autorización no aprueba el cierre de FEAT-004 ni la integración
 en `main`; la revisión final del resultado permanece pendiente.
+
+## 15. Revisión final y cierre — 2026-11-03
+
+El usuario indicó «prefecto, tambien esta bien la feat004 y 005» después de
+revisar el estado y la reorganización del roadmap. Se registra su aprobación
+final del resultado y el cierre de FEAT-004 en el alcance implementado.
+Los estados pendientes de las entregas anteriores son antecedentes fechados.
+
+T01–T31 realizadas, criterios trazados, documentación actualizada y revisión
+técnica independiente sin hallazgos pendientes tras las correcciones. Se conserva
+la evidencia de las secciones 11 y 12: 34 pruebas frontend y 68 backend, controles
+y copia limpia. No se repitieron suites por este cierre documental.
+
+Windows y la matriz real de navegadores/teléfonos siguen diferidos; la
+restauración real desde bfcache no está acreditada. El cierre no amplía esas
+comprobaciones ni acredita un despliegue de producción.
+
+Se actualizan roadmap, SDD y referencias de estado. Esta aprobación no inicia
+otra feature ni autoriza nuevas publicaciones, integraciones o despliegues.

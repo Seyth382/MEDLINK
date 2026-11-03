@@ -2,9 +2,13 @@
 
 Estado del documento: Aprobado como plan técnico de la feature.
 Fecha de preparación: 2026-11-01.
+Última actualización: 2026-11-03.
 Aprobación del documento completo: Usuario, 2026-11-01.
 Base: Especificación aprobada por el usuario el 2026-11-01.
-Autorización vigente: Implementar y verificar; tareas aprobadas por el usuario el 2026-11-01 (tasks.md, sección 10).
+Autorización de implementación: Implementar y verificar; tareas aprobadas por el usuario el 2026-11-01 (tasks.md, sección 10).
+
+Revisión final y cierre: Aprobados por el usuario, 2026-11-03;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## 1. Base y decisiones técnicas
 
@@ -182,9 +186,10 @@ usuario el 2026-11-01; la incorporación efectiva requiere autorizar la implemen
 El usuario aprobó spec, plan y [tareas](tasks.md) y autorizó implementar el
 2026-11-01. El SDD completo fue revisado independientemente según la sección 7.
 La implementación y las verificaciones están disponibles; evidencia, hallazgos y
-su tratamiento se registran en las tareas. La feature sigue en progreso hasta
-la revisión final del usuario. Las revisiones previas de las secciones siguientes
-son antecedentes fechados y no describen el estado actual de implementación.
+su tratamiento se registran en las tareas. El usuario aprobó el resultado y
+el cierre el 2026-11-03 (sección 15 de tareas). Las revisiones previas de las
+secciones siguientes son antecedentes fechados y no describen el estado actual
+de implementación.
 
 ## 5. Revisión acotada del plan anterior a su aprobación — 2026-11-01
 

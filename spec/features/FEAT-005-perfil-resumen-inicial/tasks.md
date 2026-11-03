@@ -2,17 +2,21 @@
 
 Estado del documento: Aprobado como desglose de tareas de la feature.
 Fecha de preparación: 2026-11-02.
+Última actualización: 2026-11-03.
 Base: [spec.md](spec.md) y [plan.md](plan.md), aprobados el 2026-11-02.
 Aprobación de las tareas: Usuario, 2026-11-02.
-Autorización vigente: Implementar y verificar FEAT-005; autorización expresa
+Autorización de implementación: Implementar y verificar FEAT-005; autorización expresa
 del usuario el 2026-11-02.
+
+Revisión final y cierre: Aprobados por el usuario, 2026-11-03;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## 1. Fuentes y uso
 
 Desglose exclusivo de la spec y el plan aprobados. No añade campos, reglas,
 dependencias, herramientas ni decisiones técnicas. Cada tarea define un resultado
 observable y dependencias anteriores. Las tareas se completan únicamente al ejecutarlas con evidencia; crear este
-documento no las realiza. La autorización vigente consta al inicio.
+documento no las realiza. La autorización de implementación consta al inicio.
 
 Las fuentes por sección remiten al origen del trabajo; la sección 9 relaciona
 los catorce criterios con su verificación prevista, sin acreditar cumplimiento.
@@ -646,3 +650,23 @@ Las suites finales son **114 backend y 63 frontend**. Se entrega el resultado
 al usuario para revisión final. Esta entrega no cierra FEAT-005: el cierre espera
 su aprobación expresa. Dashboard, Windows y matriz diferida conservan su alcance;
 no se publicaron commits, ramas, PR ni despliegues.
+
+## 15. Revisión final y cierre — 2026-11-03
+
+El usuario indicó «prefecto, tambien esta bien la feat004 y 005» después de
+revisar el estado y la reorganización del roadmap. Se registra su aprobación
+final del resultado y el cierre de FEAT-005 en el alcance implementado.
+Los estados pendientes de las entregas anteriores son antecedentes fechados.
+
+T01–T47 realizadas, criterios trazados, documentación actualizada y revisión
+técnica independiente sin hallazgos pendientes tras las correcciones. Se conserva
+la evidencia de las secciones 12 y 13: 114 pruebas backend y 63 frontend, controles
+y copia limpia. No se repitieron suites por este cierre documental.
+
+Windows y la matriz real de navegadores/teléfonos siguen diferidos; la
+restauración real desde bfcache no está acreditada. El cierre no amplía esas
+comprobaciones ni acredita un despliegue de producción.
+Dashboard y su recordatorio permanecen fuera de FEAT-005, para otra feature.
+
+Se actualizan roadmap, SDD y referencias de estado. Esta aprobación no inicia
+otra feature ni autoriza nuevas publicaciones, integraciones o despliegues.

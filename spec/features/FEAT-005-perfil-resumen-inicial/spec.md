@@ -1,9 +1,10 @@
 # FEAT-005 — Configuración inicial del perfil
 
 Estado del documento: Aprobado como especificación de la feature.
-Fecha de preparación y última actualización: 2026-11-02.
+Fecha de preparación: 2026-11-02.
+Última actualización: 2026-11-03.
 Aprobación del documento completo: Usuario, 2026-11-02.
-Autorización vigente: Spec, plan y tareas aprobados; implementar y verificar
+Autorización de implementación: Spec, plan y tareas aprobados; implementar y verificar
 FEAT-005 por instrucción expresa del usuario, 2026-11-02.
 Confirmaciones parciales del usuario, 2026-11-02: nombre para mostrar y
 configuración que puede omitirse y completarse después.
@@ -17,6 +18,9 @@ Reglas aceptadas después, 2026-11-02: guardado por paso, límites propuestos,
 privacidad inicial y reanudación en el siguiente paso al último guardado.
 Primer ingreso aclarado: ofrecimiento automático único; omitir impide repetirlo
 y el recordatorio para completar perfil corresponde al futuro dashboard.
+
+Revisión final y cierre: Aprobados por el usuario, 2026-11-03;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
 ## 1. Problema y objetivo
 
@@ -44,7 +48,7 @@ Su contenido, distribución y presentación se definirán en otra feature.
   sesiones, CSRF y errores. Conserva su cierre aprobado.
 - [FEAT-004](../FEAT-004-navegacion-rutas/spec.md): rutas, enlaces directos,
   retirada de datos privados y recuperación de sesión. Integrada en `main`
-  mediante PR #3; su revisión final humana sigue pendiente en sus documentos.
+  mediante PR #3; revisión final y cierre aprobados el 2026-11-03.
 - [Aplicación actual](../../../src/frontend/src/app/App.tsx) y
   [rutas backend](../../../src/backend/config/urls.py): solo acceso e inicio básico;
   todavía no hay perfil ni resumen implementados.
