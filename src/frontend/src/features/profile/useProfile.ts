@@ -96,6 +96,9 @@ export function useProfile(access: Access) {
   const location = useLocation();
   const navigate = useNavigate();
   const [view, setView] = useState<View | null>(null);
+  const [confirmedSession, setConfirmedSession] = useState<
+    Access['session'] | null
+  >(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [refresh, setRefresh] = useState<{
@@ -127,6 +130,7 @@ export function useProfile(access: Access) {
       try {
         let profile = await readProfile();
         if (!valid()) return;
+        setConfirmedSession(session);
         const previous = latest.current.view;
         if (attempt.current && attempt.current.owner !== account)
           remember(null);
@@ -374,6 +378,7 @@ export function useProfile(access: Access) {
   return {
     view:
       account !== null &&
+      confirmedSession === access.session &&
       view?.owner === account &&
       view.location === location.key
         ? view

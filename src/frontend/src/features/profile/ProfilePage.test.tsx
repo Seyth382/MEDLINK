@@ -569,7 +569,7 @@ it('un ofrecimiento tardío no redirige después de cambiar la ubicación con hi
   await waitFor(() => expect(release).not.toBeNull());
   await click('Historial atrás');
   await act(async () => release?.());
-  await screen.findByRole('heading', { name: 'Tu cuenta' });
+  await screen.findByRole('heading', { name: /^¡Hola/ });
   expect(
     screen.queryByLabelText('Nombre para mostrar'),
   ).not.toBeInTheDocument();
@@ -585,9 +585,7 @@ it('omitir desde enlace directo sin ofrecimiento previo conserva el inicio', asy
   await act(async () => {
     await Promise.resolve();
   });
-  expect(
-    screen.getByRole('heading', { name: 'Tu cuenta' }),
-  ).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /^¡Hola/ })).toBeInTheDocument();
   expect(
     screen.queryByLabelText('Nombre para mostrar'),
   ).not.toBeInTheDocument();
@@ -614,7 +612,7 @@ it.each(['focus', 'visibility', 'history'] as const)(
     else if (event === 'visibility')
       fireEvent(document, new Event('visibilitychange'));
     else fireEvent(window, new Event('focus'));
-    await screen.findByRole('heading', { name: 'Tu cuenta' });
+    await screen.findByRole('heading', { name: /^¡Hola/ });
     await act(async () => {
       await Promise.resolve();
     });
@@ -632,7 +630,7 @@ it.each(['omitted', 'completed'] as const)(
     profile.offer_operation_id = null;
     profile.journey.status = status;
     mount('/inicio');
-    await screen.findByRole('heading', { name: 'Tu cuenta' });
+    await screen.findByRole('heading', { name: /^¡Hola/ });
     await act(async () => {
       await Promise.resolve();
     });
@@ -650,9 +648,7 @@ it('finalizar desde enlace directo inicial vuelve al inicio sin reabrirse', asyn
   await act(async () => {
     await Promise.resolve();
   });
-  expect(
-    screen.getByRole('heading', { name: 'Tu cuenta' }),
-  ).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /^¡Hola/ })).toBeInTheDocument();
   expect(
     commands.filter((command) => command.path.endsWith('/offer/')),
   ).toHaveLength(1);

@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="195" height="152" viewBox="0 0 195 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="examenes">
+<path d="M0 36C0 16.1177 16.1178 0 36 0H159C178.882 0 195 16.1178 195 36V116C195 135.882 178.882 152 159 152H36C16.1177 152 0 135.882 0 116V76V36Z" fill="white"/>
+<mask id="stroke0_0_186" fill="white">
+<path d="M0 36C0 16.1177 16.1178 0 36 0H159C178.882 0 195 16.1178 195 36V116C195 135.882 178.882 152 159 152H36C16.1177 152 0 135.882 0 116V76V36Z"/>
+</mask>
+<path d="M0 76V116C0 135.882 16.1177 152 36 152H159C178.882 152 195 135.882 195 116V36C195 16.1178 178.882 0 159 0H36C16.1177 0 0 16.1177 0 36V76Z" stroke-width="2" stroke="#DFDDDD" mask="url(#stroke0_0_186)"/>
+</g>
+</svg>

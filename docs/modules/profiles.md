@@ -1,7 +1,8 @@
 # Perfil personal y cuestionario
 
 Implementación de [FEAT-005](../../spec/features/FEAT-005-perfil-resumen-inicial/spec.md),
-autorizada el 2026-11-02. La revisión final humana y el cierre siguen pendientes.
+autorizada el 2026-11-02; revisión final y cierre aprobados por el usuario
+el 2026-11-03 (sección 15 de tareas).
 La evidencia y las limitaciones se mantienen en las
 [tareas](../../spec/features/FEAT-005-perfil-resumen-inicial/tasks.md#12-evidencia-de-implementación--2026-11-02).
 
@@ -13,14 +14,16 @@ también lo registra mediante ese comando explícito, sin redirigir otra vez. So
 presentación dirige a `/perfil`, sustituyendo el historial. La operación se
 registra separada de respuestas y avance; abandonar u omitir no vuelve a imponer
 el recorrido. Omitir o finalizar evita imponerlo aun si faltara esa marca. El inicio conserva
-correo, cierre de sesión y enlace voluntario.
+correo, cierre de sesión y enlace voluntario, integrados en el dashboard propio.
 
 `/perfil` permite guardar nombre, nacimiento, alergias, condiciones, medicamentos
 y otras terapias, y grupo sanguíneo, además de consultar y editar lo guardado.
 La secuencia está centralizada en `features/profile/api.ts`. Se retoma después
 del último paso guardado; los perfiles completados abren revisión. Saltar conserva
-respuestas, omitir conserva avances y finalizar admite datos ausentes. El dashboard,
-el recordatorio y el cálculo de edad quedan fuera de este módulo.
+respuestas, omitir conserva avances y finalizar admite datos ausentes. El
+[dashboard de FEAT-006](dashboard.md) consume estos datos y muestra el recordatorio
+voluntario; la edición permanece en este módulo. El cálculo de edad sigue fuera
+del alcance implementado.
 
 `apps.profiles` mantiene datos personales, estado del recorrido y revisiones por
 paso. `apps.health` mantiene sangre, cuatro secciones y filas individuales por
