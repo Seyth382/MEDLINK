@@ -41,6 +41,24 @@ copia limpia; capturas y límites en tareas, sección 12. Revisión técnica
 independiente sin hallazgos. El usuario aprobó el resultado y cerró FEAT-006
 el 2026-11-03; registro en [tareas, sección 15](spec/features/FEAT-006-dashboard-inicio/tasks.md#15-revisión-final-y-cierre--2026-11-03).
 
+[FEAT-007 — Diseño visual del login](spec/features/FEAT-007-diseno-login/spec.md)
+tiene su SDD e implementación autorizados el 2026-11-04. `/ingresar` usa la marca,
+K2D y los colores del dashboard, con presentación adaptable y estados de sesión
+integrados. Conserva el acceso existente; el registro adopta esta presentación
+en FEAT-008 y el perfil mantiene su estilo.
+La [guía de navegación](docs/development/frontend-navigation.md#presentación-del-login)
+y las [tareas](spec/features/FEAT-007-diseno-login/tasks.md) describen el cambio,
+la evidencia y sus límites. Revisión final y cierre aprobados por el usuario el
+2026-11-04; FEAT-007 completada.
+
+[FEAT-008 — Diseño visual de creación de cuenta](spec/features/FEAT-008-diseno-registro/spec.md)
+está implementada y verificada desde la autorización del 2026-11-04. Ingreso y
+registro comparten `AccessLayout` y sus estilos; se mantienen los tres campos,
+la ayuda, validaciones, mensajes y navegación existentes. Pasan controles,
+91 pruebas frontend y build; capturas, API real y estados controlados en sus
+[tareas](spec/features/FEAT-008-diseno-registro/tasks.md). Revisión final y cierre
+aprobados por el usuario el 2026-11-04; FEAT-008 completada.
+
 ## Desarrollo integrado con Docker Compose
 
 Requiere Docker Desktop con motor Linux y Compose. Entorno comprobado: macOS

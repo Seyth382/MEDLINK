@@ -117,3 +117,21 @@ apoyarán la continuidad del trabajo.
 persistencia privada por paso, concurrencia y recuperación de operaciones de
 FEAT-005, implementada desde la autorización del 2026-11-02 y cerrada con
 aprobación final del usuario el 2026-11-03.
+
+## Diseños de acceso completados
+
+[FEAT-007 — Diseño visual del login](../spec/features/FEAT-007-diseno-login/spec.md):
+SDD e implementación autorizados el 2026-11-04. Presentación adaptable disponible
+y verificada, con recursos compartidos y acceso existente. Funcionamiento en la
+[guía de navegación](development/frontend-navigation.md#presentación-del-login);
+[evidencia y tareas](../spec/features/FEAT-007-diseno-login/tasks.md). Revisión
+técnica sin hallazgos. Revisión final y cierre aprobados por el usuario el
+2026-11-04; feature completada.
+
+[FEAT-008 — Diseño visual de creación de cuenta](../spec/features/FEAT-008-diseno-registro/spec.md):
+SDD e implementación autorizados el 2026-11-04. Registro adaptable y contenedor
+compartido con ingreso, conservando el recorrido existente. Funcionamiento en la
+[guía de navegación](development/frontend-navigation.md#presentación-del-login);
+[controles y evidencia](../spec/features/FEAT-008-diseno-registro/tasks.md).
+Implementación verificada y revisada, sin hallazgos pendientes. Revisión final
+y cierre aprobados por el usuario el 2026-11-04; feature completada.

@@ -1,0 +1,13 @@
+{
+  "snapshot": "- banner:\n  - img \"MEDLINK\"\n  - paragraph: Historial médico personal\n- main:\n  - region \"Tu historia de salud, contigo\":\n    - paragraph: TU ESPACIO PERSONAL\n    - heading \"Tu historia de salud, contigo\" [level=1]\n    - paragraph: Un espacio para reunir tu información de salud y tenerla a mano cuando la necesites.\n  - region \"Acceso a MEDLINK\":\n    - heading \"Iniciar sesión\" [level=2]\n    - paragraph: Accede con el correo de tu cuenta.\n    - status: Inicia sesión para acceder a tu cuenta.\n    - paragraph\n    - generic: Correo electrónico\n    - textbox \"Correo electrónico\" [disabled]: <redacted>\n    - generic: Contraseña\n    - textbox \"Contraseña\" [disabled]: <redacted>\n    - button \"Procesando…\" [disabled]\n    - generic: Crear una cuenta",
+  "metrics": {
+    "focusOutline": "rgb(0, 0, 0) none 3px",
+    "focusRole": null,
+    "focusTag": "BODY",
+    "k2d": true,
+    "logoLoaded": true,
+    "scrollWidth": 360,
+    "title": "Iniciar sesión | MEDLINK",
+    "width": 360
+  }
+}

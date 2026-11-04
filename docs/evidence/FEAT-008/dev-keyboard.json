@@ -1,0 +1,42 @@
+[
+  {
+    "focus": "password",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 360
+  },
+  {
+    "focus": "password_confirmation",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 360
+  },
+  {
+    "focus": "Crear tu cuenta",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 360
+  },
+  {
+    "focus": "Ya tengo cuenta. Iniciar sesión",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 360
+  },
+  {
+    "focus": "password",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 1280
+  },
+  {
+    "focus": "password_confirmation",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 1280
+  },
+  {
+    "focus": "Crear tu cuenta",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 1280
+  },
+  {
+    "focus": "Ya tengo cuenta. Iniciar sesión",
+    "outline": "rgb(177, 89, 0) solid 3px",
+    "width": 1280
+  }
+]

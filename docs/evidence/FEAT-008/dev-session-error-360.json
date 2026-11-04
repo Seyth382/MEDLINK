@@ -1,0 +1,22 @@
+{
+  "alerts": [
+    "No se pudo comprobar la sesión. Tu estado de acceso es incierto; vuelve a comprobarlo."
+  ],
+  "buttons": [
+    {
+      "disabled": false,
+      "text": "Comprobar de nuevo"
+    }
+  ],
+  "focusName": null,
+  "focusOutline": "rgb(177, 89, 0) solid 3px",
+  "focusRole": "alert",
+  "focusTag": "P",
+  "inputs": [],
+  "k2d": true,
+  "logoLoaded": true,
+  "scrollWidth": 360,
+  "text": "Historial médico personal\n\nTU ESPACIO PERSONAL\n\nTu historia de salud, contigo\n\nUn espacio para reunir tu información de salud y tenerla a mano cuando la necesites.\n\nNo se pudo comprobar la sesión. Tu estado de acceso es incierto; vuelve a comprobarlo.\n\nComprobar de nuevo",
+  "title": "Comprobar sesión | MEDLINK",
+  "width": 360
+}

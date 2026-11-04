@@ -1,0 +1,86 @@
+[
+  {
+    "bg": "rgb(237, 239, 239)",
+    "border": "rgb(21, 42, 62)",
+    "color": "rgb(21, 42, 62)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 900,
+    "padding": "36px 40px 56px",
+    "radius": "0px",
+    "tag": "DIV",
+    "width": 1280
+  },
+  {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(21, 42, 62)",
+    "color": "rgb(21, 42, 62)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 97.0546875,
+    "padding": "0px 0px 36px",
+    "radius": "0px",
+    "tag": "HEADER",
+    "width": 1160
+  },
+  {
+    "bg": "rgb(2, 60, 119)",
+    "border": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 650,
+    "padding": "48px",
+    "radius": "39px",
+    "tag": "SECTION",
+    "width": 566
+  },
+  {
+    "bg": "rgb(255, 251, 251)",
+    "border": "rgb(223, 221, 221)",
+    "color": "rgb(21, 42, 62)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 568.75,
+    "padding": "44px 48px",
+    "radius": "39px",
+    "tag": "SECTION",
+    "width": 566
+  },
+  {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(139, 147, 155)",
+    "color": "rgb(21, 42, 62)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 52,
+    "padding": "12px 16px",
+    "radius": "12px",
+    "tag": "INPUT",
+    "width": 468
+  },
+  {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(139, 147, 155)",
+    "color": "rgb(21, 42, 62)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 52,
+    "padding": "12px 16px",
+    "radius": "12px",
+    "tag": "INPUT",
+    "width": 468
+  },
+  {
+    "bg": "rgb(2, 60, 119)",
+    "border": "rgb(255, 255, 255)",
+    "color": "rgb(255, 255, 255)",
+    "font": "K2D, sans-serif",
+    "fontSize": "16px",
+    "height": 52,
+    "padding": "14px 20px",
+    "radius": "12px",
+    "tag": "BUTTON",
+    "width": 468
+  }
+]

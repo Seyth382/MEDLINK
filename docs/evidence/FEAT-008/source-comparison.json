@@ -1,0 +1,33 @@
+{
+  "changed": {
+    "src/frontend/src/app/App.test.tsx": {
+      "before": "65db45b441e56b4955728d88b9cf47190b44fe41ac54c1bef24f5d4c24be3692",
+      "after": "805ef46db4809a05b01ff42cde0d3dd6940c84d127aefc3e07b001b3f35010ca"
+    },
+    "src/frontend/src/app/App.tsx": {
+      "before": "54b1ef947e6849c4d4b12df6d434c2bbfcf5ad28afa69c798567969a0fcea949",
+      "after": "a3044ba69f84ee49087c06487882199ba3f754cadad308f06835ac8685aa1cdc"
+    },
+    "src/frontend/src/features/auth/AccessLayout.tsx": {
+      "before": null,
+      "after": "f504e499036447dcf808bc42331c6236be81abab3f5ac84861044768be34dc19"
+    },
+    "src/frontend/src/features/auth/LoginLayout.tsx": {
+      "before": "3836179818d6af6c429f417fe3f8a393b589fc09abc5529686f58f559f86fc40",
+      "after": null
+    },
+    "src/frontend/src/features/auth/access.css": {
+      "before": null,
+      "after": "5f3b1991cf5bd1c0f624a6002b12e8f102147a6320bc57162146af3faa59d6cf"
+    },
+    "src/frontend/src/features/auth/login.css": {
+      "before": "b7426691d61107da69739527af91065e5fd72ea1efa28d1811427886bf5e367b",
+      "after": null
+    },
+    "src/frontend/src/features/profile/ProfilePage.test.tsx": {
+      "before": "c387704d40a94f3705c46d94cc0fc214ef3907483c2641c2fa850d914019fd4a",
+      "after": "7781a0e9b9affd0bb53308675ac3d7f8463a12ac47317a53982c6039a04cd22a"
+    }
+  },
+  "unchanged_source_files": 111
+}

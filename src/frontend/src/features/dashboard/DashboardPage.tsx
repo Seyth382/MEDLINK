@@ -195,7 +195,7 @@ export function DashboardPage({
   }, [open]);
 
   return (
-    <div className="dashboard">
+    <div className="dashboard medlink-visual">
       <header className="dashboard-header">
         <img className="dashboard-logo" src={assets.logo} alt="MEDLINK" />
         <div className="dashboard-search" aria-disabled="true">

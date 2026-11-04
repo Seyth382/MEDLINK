@@ -1,6 +1,14 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router';
+import {
+  Link,
+  matchPath,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router';
 import { AccessForm } from '@/features/auth/AccessForm';
+import { AccessLayout } from '@/features/auth/AccessLayout';
 import { useAccess } from '@/features/auth/useAccess';
 import { useProfile } from '@/features/profile/useProfile';
 import { ProfilePage } from '@/features/profile/ProfilePage';
@@ -41,6 +49,11 @@ export function App() {
   );
   if (location.pathname === '/inicio' && access.session.kind === 'account')
     return routes;
+  if (
+    matchPath('/ingresar', location.pathname) ||
+    matchPath('/registro', location.pathname)
+  )
+    return <AccessLayout>{routes}</AccessLayout>;
   return (
     <main className="flex min-h-dvh items-center justify-center bg-slate-50 px-5 py-12 text-slate-900 sm:px-8">
       <section

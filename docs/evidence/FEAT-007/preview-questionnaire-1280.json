@@ -1,0 +1,13 @@
+{
+  "snapshot": "- main:\n  - region \"Acceso a MEDLINK\":\n    - paragraph: Historial médico personal\n    - heading \"MEDLINK\" [level=1]\n    - paragraph: Tu perfil · Paso 1 de 6\n    - heading \"¿Cómo te gustaría que te llamemos?\" [active] [level=2]\n    - paragraph: Preparemos tu espacio en MEDLINK. Cuéntanos un poco sobre ti para empezar tu resumen de salud. Puedes responder lo que sepas y completar el resto después.\n    - generic: Nombre para mostrar\n    - paragraph: Puede ser tu nombre o el nombre que prefieras usar.\n    - textbox \"Nombre para mostrar\"\n    - status: Solo se guardará al pulsar Guardar y continuar.\n    - button \"Guardar y continuar\"\n    - navigation \"Navegación del perfil\":\n      - button \"Responder después\"\n      - button \"Omitir por ahora\"\n      - button \"Volver al inicio\"\n      - button \"Cerrar sesión\"",
+  "metrics": {
+    "focusOutline": "rgb(15, 118, 110) solid 3px",
+    "focusRole": null,
+    "focusTag": "H2",
+    "k2d": false,
+    "logoLoaded": true,
+    "scrollWidth": 1280,
+    "title": "¿Cómo te gustaría que te llamemos? | MEDLINK",
+    "width": 1280
+  }
+}

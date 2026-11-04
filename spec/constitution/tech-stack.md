@@ -6,6 +6,7 @@ Fecha de preparación: 2026-10-21.
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de verificación aprobado por el usuario: 2026-10-31 (sección 2, sin revisión de versiones).
 Navegación por rutas confirmada por el usuario: 2026-11-01 (sección 2, React Router 8.5.1 en FEAT-004).
+Referencia y trabajo visual confirmados por el usuario: 2026-11-03 (sección 2, dashboard implementado de FEAT-006).
 
 ## 1. Objetivo y estado de las decisiones
 
@@ -34,7 +35,17 @@ Tailwind CSS para estilos.
 
 Se construirá una aplicación web adaptable a escritorio y móvil,
 con TypeScript estricto. Tailwind no determina por sí mismo el diseño visual;
-las pantallas tomarán como referencia los mockups y las especificaciones vigentes.
+por confirmación del usuario del 2026-11-03, las pantallas tomarán como referencia
+el dashboard implementado de [FEAT-006](../features/FEAT-006-dashboard-inicio/spec.md)
+y las especificaciones vigentes. Su estilo se extenderá pantalla por pantalla
+directamente en el proyecto y se revisará en el navegador. Se reutilizarán
+estilos y componentes cuando exista una necesidad real compartida.
+
+Figma queda de lado por ahora; actualizar los mockups no es un prerrequisito
+para continuar. Los diseños anteriores conservan su carácter de antecedentes.
+Este acuerdo establece la referencia y la forma de revisión visual; el alcance,
+el comportamiento y la autorización de implementación de cada cambio siguen
+el flujo SDD vigente.
 
 Los navegadores y versiones objetivo se definirán en la especificación de
 inicialización del frontend, respetando los requisitos de compatibilidad del

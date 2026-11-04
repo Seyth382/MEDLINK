@@ -1,0 +1,13 @@
+{
+  "snapshot": "- main:\n  - region \"Acceso a MEDLINK\":\n    - paragraph: Historial médico personal\n    - heading \"MEDLINK\" [level=1]\n    - heading \"Página no encontrada\" [active] [level=2]\n    - paragraph: La dirección no corresponde a una página disponible.\n    - link \"Volver al inicio\":\n      - /url: /",
+  "metrics": {
+    "focusOutline": "rgb(15, 118, 110) solid 3px",
+    "focusRole": null,
+    "focusTag": "H2",
+    "k2d": false,
+    "logoLoaded": true,
+    "scrollWidth": 1280,
+    "title": "Página no encontrada | MEDLINK",
+    "width": 1280
+  }
+}

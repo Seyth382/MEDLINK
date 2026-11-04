@@ -1,0 +1,72 @@
+[
+  {
+    "bg": "rgb(237, 239, 239)",
+    "border": "rgb(0, 0, 0)",
+    "class": "dashboard",
+    "color": "rgb(0, 0, 0)",
+    "font": "K2D, sans-serif",
+    "height": 1260,
+    "radius": "0px",
+    "width": 1280
+  },
+  {
+    "bg": "rgb(255, 252, 252)",
+    "border": "rgb(0, 0, 0)",
+    "class": "dashboard-header",
+    "color": "rgb(0, 0, 0)",
+    "font": "\"Inter Dashboard\", sans-serif",
+    "height": 128,
+    "radius": "0px",
+    "width": 1280
+  },
+  {
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "rgb(0, 0, 0)",
+    "class": "dashboard-logo",
+    "color": "rgb(0, 0, 0)",
+    "font": "\"Inter Dashboard\", sans-serif",
+    "height": 60.9921875,
+    "radius": "0px",
+    "width": 126.875
+  },
+  {
+    "bg": "rgb(255, 251, 251)",
+    "border": "rgb(223, 221, 221)",
+    "class": "dashboard-panel dashboard-health",
+    "color": "rgb(0, 0, 0)",
+    "font": "K2D, sans-serif",
+    "height": 691,
+    "radius": "39px",
+    "width": 509.7578125
+  },
+  {
+    "bg": "rgb(255, 255, 255)",
+    "border": "rgb(223, 221, 221)",
+    "class": "dashboard-panel dashboard-future dashboard-recent-exams",
+    "color": "rgb(0, 0, 0)",
+    "font": "K2D, sans-serif",
+    "height": 243,
+    "radius": "39px",
+    "width": 467.7578125
+  },
+  {
+    "bg": "rgb(255, 251, 251)",
+    "border": "rgb(223, 221, 221)",
+    "class": "dashboard-panel dashboard-future ",
+    "color": "rgb(0, 0, 0)",
+    "font": "K2D, sans-serif",
+    "height": 403,
+    "radius": "39px",
+    "width": 414.2421875
+  },
+  {
+    "bg": "rgb(255, 251, 251)",
+    "border": "rgb(223, 221, 221)",
+    "class": "dashboard-panel dashboard-future ",
+    "color": "rgb(0, 0, 0)",
+    "font": "K2D, sans-serif",
+    "height": 202,
+    "radius": "39px",
+    "width": 414.2421875
+  }
+]
