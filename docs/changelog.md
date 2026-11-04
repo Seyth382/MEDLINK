@@ -1,6 +1,84 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-04
+
+- Cerradas FEAT-007 (diseño visual del login) y FEAT-008 (diseño visual de creación
+  de cuenta) por aprobación final expresa del usuario: «marca como completadas
+  las features». Actualizados especificaciones, tareas, roadmap, README e índice
+  documental. Se conservan controles, evidencia, revisiones técnicas sin hallazgos
+  pendientes y límites de compatibilidad; no se repiten suites por este cierre
+  documental. No se realizan commits, integración, publicación ni despliegue,
+  y no se inicia otra feature.
+
+- Implementada FEAT-008 tras la aprobación de tareas y autorización del usuario:
+  registro e ingreso comparten `AccessLayout` y estilos acotados, con la ayuda y
+  los estados existentes. Sin cambios de lógica de acceso, backend o dependencias.
+  Pasan controles, 91 pruebas y build; recorridos con API real y estados controlados
+  a 360/1280 px en desarrollo y preview. Corregida una espera en una prueba de
+  perfil que consultaba el enlace antes de terminar la carga. Capturas y límites
+  en tareas. Revisión técnica con una observación baja de evidencia de correo
+  duplicado: repetida con API real y revisada de nuevo, sin hallazgos pendientes
+  ni bloqueos. Resultado entregado para revisión final del usuario; cierre pendiente.
+
+- Registrada la aprobación del plan de FEAT-008 y preparadas 32 tareas pequeñas,
+  ordenadas y verificables desde spec y plan, con resultados observables,
+  dependencias y cobertura de los ocho criterios. Sin decisiones nuevas;
+  revisión independiente del SDD completo sin hallazgos ni bloqueos, registrada
+  en el plan. Tareas en borrador, sin implementación autorizada ni iniciada.
+  Comprobados formato, referencias, dependencias y cobertura documental;
+  sin ejecución de pruebas de aplicación.
+
+- Registrada la aprobación de la especificación de FEAT-008 y preparado su
+  plan técnico de alto nivel: contenedor compartido de acceso, integración por
+  ruta y estados, adaptación del registro y verificación. Sin decisiones técnicas
+  relevantes pendientes de consulta. Revisión preliminar independiente sin
+  hallazgos ni redundancia sustancial; no sustituye la revisión del SDD completo.
+  Plan en borrador, sin tareas ni código.
+
+- Preparada la especificación en borrador de FEAT-008 para aplicar el estilo
+  del login a la creación de cuenta. Conserva campos, validación, ayuda,
+  estados y navegación actuales; incluye criterios visuales y de regresión.
+  Roadmap actualizado. Sin plan, tareas ni cambios de implementación;
+  FEAT-007 conserva pendiente su revisión final.
+
+- Registrada la aprobación de tareas e implementación de FEAT-007. Login
+  adaptable con marca, K2D y valores compartidos con dashboard, panel azul y
+  estados integrados, conservando formulario y coordinación de sesión.
+  Registro, perfil y dashboard mantienen su presentación. Pasan lint, formato,
+  TypeScript, 87 pruebas y build; revisión en navegador a 360/1280 px en
+  desarrollo y preview, API real y estados controlados, con capturas y límites
+  registrados en tareas. Revisión técnica independiente sin hallazgos ni bloqueos;
+  resultado entregado para revisión final del usuario, cierre pendiente.
+
+- Registrada la aprobación del plan de FEAT-007 y preparadas 29 tareas pequeñas,
+  ordenadas y verificables desde spec y plan aprobados, con resultados observables,
+  dependencias y cobertura de los ocho criterios. Sin decisiones nuevas;
+  revisión independiente del SDD completo sin hallazgos ni bloqueos, registrada
+  en el plan. Tareas en borrador e implementación no autorizada ni iniciada.
+  Comprobados formato, referencias, dependencias y cobertura documental;
+  sin ejecución de pruebas de aplicación.
+
+- Registrada la aprobación de la especificación de FEAT-007 y preparado su
+  plan técnico de alto nivel: base visual mínima compartida, contenedor por
+  ruta, presentación del formulario e integración y evidencia. No se identificaron
+  decisiones técnicas relevantes pendientes de consulta. Revisión preliminar
+  independiente del plan sin hallazgos ni redundancia sustancial; no sustituye
+  la revisión del futuro SDD completo. Plan en borrador; sin `tasks.md`,
+  implementación ni nuevas dependencias.
+
+- Preparada la especificación de FEAT-007 para probar el estilo del dashboard
+  implementado en la pantalla de ingreso. Propuesta visual limitada al login,
+  con estados y accesibilidad existentes, y revisión futura en navegador.
+  Actualizado el roadmap. Especificación en borrador; sin plan, tareas ni
+  implementación autorizados. Conservados los cambios documentales previos
+  sobre el enfoque visual del 2026-11-03.
+
 ## 2026-11-03
+
+- Registrado el acuerdo de trabajar las pantallas directamente en el proyecto,
+  usando el dashboard implementado de FEAT-006 como referencia visual y revisión
+  en navegador. Figma queda de lado por ahora. Actualizados stack y roadmap;
+  sin elegir la siguiente pantalla ni iniciar SDD o implementación de otra feature.
 
 - Registrada la aprobación final del usuario y el cierre de FEAT-006. Actualizados
   SDD, roadmap e índices; seis features completadas. Se conserva la evidencia de

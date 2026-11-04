@@ -1,0 +1,13 @@
+{
+  "snapshot": "- banner:\n  - img \"MEDLINK\"\n  - paragraph: Historial médico personal\n- main:\n  - region \"Tu historia de salud, contigo\":\n    - paragraph: TU ESPACIO PERSONAL\n    - heading \"Tu historia de salud, contigo\" [level=1]\n    - paragraph: Un espacio para reunir tu información de salud y tenerla a mano cuando la necesites.\n  - region \"Acceso a MEDLINK\":\n    - alert: No se pudo comprobar la sesión. Tu estado de acceso es incierto; vuelve a comprobarlo.\n    - button \"Comprobar de nuevo\"",
+  "metrics": {
+    "focusOutline": "rgb(0, 0, 0) none 3px",
+    "focusRole": null,
+    "focusTag": "BODY",
+    "k2d": true,
+    "logoLoaded": true,
+    "scrollWidth": 360,
+    "title": "Comprobar sesión | MEDLINK",
+    "width": 360
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "alerts": [],
+  "buttons": [
+    {
+      "disabled": false,
+      "text": "Iniciar sesión"
+    }
+  ],
+  "focusName": null,
+  "focusOutline": "rgb(177, 89, 0) solid 3px",
+  "focusRole": null,
+  "focusTag": "H2",
+  "inputs": [
+    {
+      "autoComplete": "email",
+      "describedBy": null,
+      "disabled": false,
+      "invalid": "false",
+      "name": "email",
+      "type": "email"
+    },
+    {
+      "autoComplete": "current-password",
+      "describedBy": null,
+      "disabled": false,
+      "invalid": "false",
+      "name": "password",
+      "type": "password"
+    }
+  ],
+  "k2d": true,
+  "logoLoaded": true,
+  "scrollWidth": 1280,
+  "text": "Historial médico personal\n\nTU ESPACIO PERSONAL\n\nTu historia de salud, contigo\n\nUn espacio para reunir tu información de salud y tenerla a mano cuando la necesites.\n\n+\nIniciar sesión\n\nAccede con el correo de tu cuenta.\n\nInicia sesión para acceder a tu cuenta.\n\nCorreo electrónico\nContraseña\nIniciar sesión\nCrear una cuenta",
+  "title": "Iniciar sesión | MEDLINK",
+  "width": 1280
+}

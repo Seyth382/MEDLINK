@@ -13,7 +13,7 @@ usuario el 2026-11-03 (sección 15 de tareas).
 un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio, perfil
 y página desconocida. FEAT-006 separa el layout amplio del
 [dashboard](../modules/dashboard.md) y conserva los coordinadores en `App`, fuera
-de ambos layouts. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
+de los layouts. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
 Las redirecciones usan `replace` y destinos constantes. Los enlaces ordinarios
 conservan historial. El título y foco identifican la pantalla resuelta; los
 errores enfocan el resumen. Las rutas no conceden permisos de backend.
@@ -89,3 +89,36 @@ en macOS. Las cuatro pantallas y mensajes largos se inspeccionaron a 360 y
 1280 px en el navegador integrado. Windows y matriz real continúan diferidos.
 El abandono y regreso real no permitió acreditar `pageshow.persisted`: las
 simulaciones de eventos no se presentan como restauración real desde caché.
+
+## Presentación del login
+
+[FEAT-007](../../spec/features/FEAT-007-diseno-login/spec.md) introdujo la presentación
+del login. [FEAT-008](../../spec/features/FEAT-008-diseno-registro/spec.md) la generaliza
+en `AccessLayout` y `access.css`, dentro de `features/auth/`, para `/ingresar` y
+`/registro`, incluyendo comprobación, error y recuperación de sesión. `matchPath`
+mantiene las variantes de URL ya reconocidas. El contenedor conserva su identidad
+entre estados de la misma ruta.
+Los hooks `useAccess` y `useProfile` permanecen en `App`; las claves de ubicación
+de `AccessForm` siguen descartando contraseñas y errores al navegar.
+
+`AccessForm` conserva su marcado, campos, autocompletado y envío. Los estilos
+se aplican mediante el contenedor explícito `.access-card`, incluidos avisos,
+errores, bloqueo y foco visible. El formulario mantiene su encabezado de nivel 2
+bajo el título de presentación de nivel 1. La ayuda de contraseña del registro
+conserva su asociación con el campo; un estilo acotado aplica el color de texto
+secundario. El formulario no cambia sus operaciones ni su marcado. Perfil y
+página desconocida conservan el contenedor anterior; el dashboard conserva sus
+valores visuales.
+
+La marca original, K2D y su licencia se comparten desde
+[shared/assets](../../src/frontend/src/shared/assets/README.md); las fuentes y
+variables comunes se declaran en `shared/visual.css`. `.medlink-visual` limita
+los valores a ingreso, registro y dashboard; no sustituye la tipografía global. La composición
+usa una columna y presentación breve en móvil; desde 900 px usa panel azul y
+formulario en dos columnas. La altura se adapta a avisos y errores completos.
+El motivo decorativo de escritorio se oculta a tecnologías de asistencia.
+
+No se añaden funciones de acceso, almacenamiento, dependencias ni contratos.
+Los resultados y límites de [FEAT-007](../../spec/features/FEAT-007-diseno-login/tasks.md)
+y [FEAT-008](../../spec/features/FEAT-008-diseno-registro/tasks.md) distinguen pruebas
+DOM, navegador, respuestas controladas y API real.

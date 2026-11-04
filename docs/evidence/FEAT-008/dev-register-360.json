@@ -1,0 +1,45 @@
+{
+  "alerts": [],
+  "buttons": [
+    {
+      "disabled": false,
+      "text": "Crear tu cuenta"
+    }
+  ],
+  "focusName": null,
+  "focusOutline": "rgb(0, 0, 0) none 3px",
+  "focusRole": null,
+  "focusTag": "BODY",
+  "inputs": [
+    {
+      "autoComplete": "email",
+      "describedBy": null,
+      "disabled": false,
+      "invalid": "false",
+      "name": "email",
+      "type": "email"
+    },
+    {
+      "autoComplete": "new-password",
+      "describedBy": "_r_0_-policy",
+      "disabled": false,
+      "invalid": "false",
+      "name": "password",
+      "type": "password"
+    },
+    {
+      "autoComplete": "new-password",
+      "describedBy": null,
+      "disabled": false,
+      "invalid": "false",
+      "name": "password_confirmation",
+      "type": "password"
+    }
+  ],
+  "k2d": true,
+  "logoLoaded": true,
+  "scrollWidth": 360,
+  "text": "Historial médico personal\n\nTU ESPACIO PERSONAL\n\nTu historia de salud, contigo\n\nUn espacio para reunir tu información de salud y tenerla a mano cuando la necesites.\n\nCrear tu cuenta\n\nUsa tu correo y una contraseña personal.\n\nCorreo electrónico\nContraseña\nConfirmar contraseña\n\nEntre 12 y 128 caracteres. Puedes usar espacios y Unicode. Evita contraseñas comunes, solo numéricas o similares a tu correo. El correo no se verifica en esta etapa.\n\nCrear tu cuenta\nYa tengo cuenta. Iniciar sesión",
+  "title": "Crear tu cuenta | MEDLINK",
+  "width": 360
+}

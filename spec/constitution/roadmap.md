@@ -2,24 +2,25 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-03 (organización y cierre de FEAT-006).
+Última actualización: 2026-11-04 (FEAT-007 y FEAT-008 completadas con aprobación final del usuario).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** seis features completadas, con revisión final del usuario
-registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03.
-El dashboard propio de FEAT-006 conserva controles, evidencia visual y revisión
-técnica sin hallazgos. Documentos todavía no tiene una feature activa. La constitución completa cuenta con aprobación
-del usuario.
+**Punto actual:** ocho features completadas, con revisión final del usuario
+registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
+FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
+con implementación verificada, evidencia y revisión técnica sin hallazgos
+pendientes. Documentos todavía no tiene una feature activa. La constitución
+completa cuenta con aprobación del usuario.
 
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
 | [0. Definición](#fase-0--definición) | Constitución aprobada. | Producto, arquitectura y forma de trabajo acordados. |
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
-| [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso y navegación completados: FEAT-003 y FEAT-004. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
+| [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
 | [3. Documentos e historial](#fase-3--documentos-e-historial) | Pendiente de preparación SDD. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
@@ -31,9 +32,41 @@ Se conserva su numeración original. El perfil inicial de la fase 4 se adelantó
 a documentos por aprobación del usuario del 2026-11-02; esto no adelanta el
 resto de esa fase.
 
-**Siguiente paso:** acordar el próximo alcance del roadmap antes de iniciar
-otra feature. El dashboard conserva su alcance separado del cuestionario;
-Documentos mantiene sus acuerdos parciales en la misión y su preparación futura.
+**Siguiente paso previsto:** preparación SDD de documentos cuando el usuario la
+solicite. Conserva sus acuerdos parciales en la misión, sin una nueva feature
+iniciada por este cierre. El dashboard conserva su alcance separado del cuestionario.
+
+El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
+en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
+y revisión en navegador, dejando Figma de lado por ahora. El criterio queda en
+el [stack, sección 2](tech-stack.md#2-frontend). El 2026-11-04 eligió probar con
+el login; se preparó FEAT-007 como borrador de especificación. Registro y perfil
+continúan fuera de este primer cambio visual. Después aprobó la especificación
+y el plan; autorizó preparar exclusivamente las tareas sin decisiones nuevas.
+El desglose contiene 29 tareas. El usuario aprobó después las tareas y autorizó
+implementar el 2026-11-04; implementación verificada y cerrada con aprobación final
+del usuario ese mismo día. Revisión técnica independiente del SDD
+completo sin hallazgos, bloqueos ni decisiones faltantes; informe en el plan,
+sección 5. La revisión no sustituye la aprobación humana, registrada posteriormente. Implementación
+disponible con 87 pruebas frontend, controles y capturas a 360/1280 px; revisión
+técnica de código sin hallazgos. Evidencia y límites en tareas, secciones 10–12.
+
+Después, el usuario solicitó hacer lo mismo en la creación de cuenta. Se prepara
+FEAT-008 con propuesta visual para `/registro`, conservando campos, reglas,
+mensajes y navegación vigentes. Posteriormente aprobó su especificación y autorizó
+preparar únicamente el plan técnico, sin tareas ni código. En esa etapa,
+la inspección no identificó decisiones técnicas relevantes pendientes de consulta.
+Revisión preliminar independiente del plan sin hallazgos ni redundancia sustancial;
+informe en el plan. Después, el usuario aprobó el plan y autorizó preparar solo
+las tareas desde spec y plan, sin decisiones nuevas ni código. Preparadas 32
+tareas pendientes; desglose en borrador. Revisión técnica independiente del SDD
+completo sin hallazgos, bloqueos ni decisiones faltantes; informe en el plan,
+sección 4. Después, el usuario aprobó las tareas y autorizó implementar con «implementalo».
+Implementación verificada con 91 pruebas frontend, controles y capturas a 360/1280 px
+en desarrollo y preview. Revisión técnica de código sin hallazgos pendientes tras
+corregir una observación baja de evidencia; registro y límites en tareas,
+secciones 11–14. Finalmente, el usuario solicitó marcar ambas features como
+completadas: revisión final y cierre de FEAT-007 y FEAT-008 aprobados el 2026-11-04.
 
 ## 2. Desglose por fases
 
@@ -75,6 +108,8 @@ protegidas y navegación por rutas.
 |---|---|---|
 | [FEAT-003 — Identidad y acceso](../features/FEAT-003-identidad-acceso/spec.md) | Completada el 2026-10-31. | [Plan](../features/FEAT-003-identidad-acceso/plan.md) · [Tareas y cierre](../features/FEAT-003-identidad-acceso/tasks.md) |
 | [FEAT-004 — Navegación por rutas](../features/FEAT-004-navegacion-rutas/spec.md) | Completada el 2026-11-03. | [Plan](../features/FEAT-004-navegacion-rutas/plan.md) · [Tareas y cierre](../features/FEAT-004-navegacion-rutas/tasks.md) |
+| [FEAT-007 — Diseño visual del login](../features/FEAT-007-diseno-login/spec.md) | Completada el 2026-11-04 con aprobación final del usuario. | [Plan](../features/FEAT-007-diseno-login/plan.md) · [Tareas y cierre](../features/FEAT-007-diseno-login/tasks.md#13-revisión-final-y-cierre--2026-11-04); controles, evidencia y revisión técnica sin hallazgos. |
+| [FEAT-008 — Diseño visual de creación de cuenta](../features/FEAT-008-diseno-registro/spec.md) | Completada el 2026-11-04 con aprobación final del usuario. | [Plan](../features/FEAT-008-diseno-registro/plan.md) · [Tareas y cierre](../features/FEAT-008-diseno-registro/tasks.md#14-revisión-final-y-cierre--2026-11-04); controles, evidencia y revisión técnica sin hallazgos pendientes. |
 
 FEAT-003 tiene spec y plan aprobados el 2026-10-29; tareas e implementación,
 el 2026-10-30. Su cierre del 2026-10-31 conserva el ajuste aprobado de

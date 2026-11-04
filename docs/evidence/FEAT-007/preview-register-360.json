@@ -1,0 +1,13 @@
+{
+  "snapshot": "- main:\n  - region \"Acceso a MEDLINK\":\n    - paragraph: Historial médico personal\n    - heading \"MEDLINK\" [level=1]\n    - heading \"Crear tu cuenta\" [active] [level=2]\n    - paragraph: Usa tu correo y una contraseña personal.\n    - paragraph\n    - generic: Correo electrónico\n    - textbox \"Correo electrónico\"\n    - generic: Contraseña\n    - textbox \"Contraseña\"\n    - generic: Confirmar contraseña\n    - textbox \"Confirmar contraseña\"\n    - paragraph: Entre 12 y 128 caracteres. Puedes usar espacios y Unicode. Evita contraseñas comunes, solo numéricas o similares a tu correo. El correo no se verifica en esta etapa.\n    - button \"Crear tu cuenta\"\n    - link \"Ya tengo cuenta. Iniciar sesión\":\n      - /url: /ingresar",
+  "metrics": {
+    "focusOutline": "rgb(15, 118, 110) solid 3px",
+    "focusRole": null,
+    "focusTag": "H2",
+    "k2d": true,
+    "logoLoaded": true,
+    "scrollWidth": 360,
+    "title": "Crear tu cuenta | MEDLINK",
+    "width": 360
+  }
+}

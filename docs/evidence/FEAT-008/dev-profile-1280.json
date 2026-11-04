@@ -1,0 +1,45 @@
+{
+  "alerts": [],
+  "buttons": [
+    {
+      "disabled": false,
+      "text": "Guardar y continuar"
+    },
+    {
+      "disabled": false,
+      "text": "Responder después"
+    },
+    {
+      "disabled": false,
+      "text": "Omitir por ahora"
+    },
+    {
+      "disabled": false,
+      "text": "Volver al inicio"
+    },
+    {
+      "disabled": false,
+      "text": "Cerrar sesión"
+    }
+  ],
+  "focusName": null,
+  "focusOutline": "rgb(15, 118, 110) solid 3px",
+  "focusRole": null,
+  "focusTag": "H2",
+  "inputs": [
+    {
+      "autoComplete": "off",
+      "describedBy": "name-help",
+      "disabled": false,
+      "invalid": null,
+      "name": "",
+      "type": "text"
+    }
+  ],
+  "k2d": false,
+  "logoLoaded": true,
+  "scrollWidth": 1280,
+  "text": "Historial médico personal\n\nMEDLINK\n\nTu perfil · Paso 1 de 6\n\n¿Cómo te gustaría que te llamemos?\n\nPreparemos tu espacio en MEDLINK. Cuéntanos un poco sobre ti para empezar tu resumen de salud. Puedes responder lo que sepas y completar el resto después.\n\nNombre para mostrar\n\nPuede ser tu nombre o el nombre que prefieras usar.\n\nSolo se guardará al pulsar Guardar y continuar.\n\nGuardar y continuar\nResponder después\nOmitir por ahora\nVolver al inicio\nCerrar sesión",
+  "title": "¿Cómo te gustaría que te llamemos? | MEDLINK",
+  "width": 1280
+}

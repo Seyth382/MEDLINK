@@ -1,0 +1,28 @@
+{
+  "alerts": [],
+  "buttons": [
+    {
+      "disabled": false,
+      "text": "Cerrar sesión"
+    },
+    {
+      "disabled": false,
+      "text": "Menú"
+    },
+    {
+      "disabled": false,
+      "text": "Cerrar menú"
+    }
+  ],
+  "focusName": null,
+  "focusOutline": "rgb(0, 0, 0) none 3px",
+  "focusRole": null,
+  "focusTag": "H1",
+  "inputs": [],
+  "k2d": true,
+  "logoLoaded": true,
+  "scrollWidth": 1280,
+  "text": "Búsqueda · Próximamente\nAyuda\nPróximamente\nMi cuenta\n\nregistro008-preview@example.test\n\nCerrar sesión\nNotificaciones\nPróximamente\nInicio\nResumen · Mi perfil\nHistorial médico\nPróximamente\nExámenes\nPróximamente\nDocumentos\nPróximamente\nMedicamentos\nPróximamente\nConsultas\nPróximamente\nCalendario\nPróximamente\nAlergias y condiciones\nPróximamente\nConfiguración\nPróximamente\n¿Necesitas ayuda?\n\nCentro de ayuda\n\nPróximamente\n¡Hola!\n\nRetoma tu perfil\n\nPuedes completarlo cuando quieras.\n\nCompletar o editar perfil\nDocumentos\n\nPróximamente\n\nExámenes\n\nPróximamente\n\nMedicamentos\n\nSin responder\n\nPróxima consulta\n\nPróximamente\n\nResumen de salud\nVer perfil completo\nCondiciones\n\nSin responder\n\nAlergias\n\nSin responder\n\nMedicamentos\n\nSin responder\n\nOtras terapias\n\nSin responder\n\nGrupo sanguíneo\n\nSin responder\n\nExámenes recientes\n\nPróximamente\n\nAquí podrás consultar tus exámenes cuando esta función esté disponible.\n\nPróximas consultas\n\nPróximamente\n\nLa consulta de citas y el calendario aún no están disponibles.\n\nActividad reciente\n\nPróximamente\n\nEsta sección aún no está disponible.",
+  "title": "Inicio | MEDLINK",
+  "width": 1280
+}

@@ -8,7 +8,8 @@ incorpora datos del mockup ni una segunda copia editable de antecedentes.
 
 [App](../../src/frontend/src/app/App.tsx) mantiene `useAccess` y `useProfile`
 fuera de los layouts. Solo el inicio autenticado usa la composición amplia;
-ingreso, registro, perfil y página desconocida conservan su contenedor anterior.
+perfil y página desconocida conservan su contenedor anterior. FEAT-007 y FEAT-008
+usan un [contenedor compartido para ingreso y registro](../development/frontend-navigation.md#presentación-del-login).
 El catálogo de rutas no cambia.
 
 [DashboardPage](../../src/frontend/src/features/dashboard/DashboardPage.tsx)
@@ -62,8 +63,9 @@ paneles futuros sustituyen los ejemplos del diseño por disponibilidad explícit
 La cabecera adapta las acciones existentes; en móvil se distribuye en dos columnas
 y la búsqueda ocupa una fila completa. No se modificó el archivo Figma.
 
-Los 22 SVG originales y las fuentes se sirven desde
-[assets](../../src/frontend/src/features/dashboard/assets/), con importación por
+La marca y K2D se sirven desde
+[shared/assets](../../src/frontend/src/shared/assets/); los 21 SVG restantes e
+Inter, desde [assets](../../src/frontend/src/features/dashboard/assets/), con importación por
 Vite y sin URLs temporales en ejecución. Los fondos de indicadores se referencian
 desde CSS para permitir la integración de recursos inline de Vite; sus iconos
 conservan las dimensiones originales. El detalle de procedencia y uso está en el
