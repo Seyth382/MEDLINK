@@ -1,0 +1,164 @@
+@import '../../shared/visual.css';
+@reference 'tailwindcss';
+
+.access {
+  min-height: 100dvh;
+  padding: 28px 20px 40px;
+  background: var(--medlink-background);
+  color: #152a3e;
+  font-family: K2D, sans-serif;
+  overflow-wrap: anywhere;
+}
+.access-header {
+  @apply mx-auto flex min-w-0 flex-wrap items-center justify-between gap-4;
+  max-width: 1160px;
+  padding-bottom: 28px;
+}
+.access-header img {
+  flex-shrink: 0;
+}
+.access-header p {
+  @apply text-sm;
+  color: var(--medlink-muted);
+}
+.access-layout {
+  @apply mx-auto grid min-w-0 gap-5;
+  max-width: 1160px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.access-intro {
+  @apply relative min-w-0 overflow-hidden p-6;
+  border-radius: 28px;
+  background: var(--medlink-blue);
+  color: white;
+}
+.access-eyebrow {
+  @apply mb-4 text-xs font-medium tracking-widest;
+  color: #c5dbef;
+}
+.access-intro h1 {
+  max-width: 440px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.access-description {
+  @apply mt-4 text-sm leading-relaxed;
+  max-width: 350px;
+  color: #d8e6f4;
+}
+.access-motif {
+  display: none;
+}
+.access-card {
+  @apply min-w-0 border p-6;
+  border-radius: 28px;
+  border-color: var(--medlink-border);
+  background: var(--medlink-surface);
+}
+.access-card h2 {
+  @apply mt-0 text-3xl font-semibold;
+  letter-spacing: -0.025em;
+  color: var(--medlink-blue);
+}
+.access-card h2 + p {
+  @apply mt-3 leading-relaxed;
+  color: var(--medlink-muted);
+}
+.access-card form {
+  @apply mt-7;
+}
+.access-card label {
+  @apply text-sm font-medium;
+}
+.access-card form > p[id] {
+  color: var(--medlink-muted);
+}
+.access-card input {
+  @apply rounded-xl px-4 py-3;
+  min-height: 52px;
+  border-color: #8b939b;
+  color: #152a3e;
+}
+.access-card input[aria-invalid='true'] {
+  border-color: #991b1b;
+  border-width: 2px;
+}
+.access-card .primary {
+  @apply rounded-xl py-3.5;
+  background: var(--medlink-blue);
+  min-height: 52px;
+}
+.access-card .primary:hover:not(:disabled) {
+  background: #052f5c;
+}
+.access-card .notice {
+  @apply rounded-xl border text-sm;
+  background: #eef4fa;
+  border-color: #cbd9e8;
+  color: #173b60;
+}
+.access-card .notice.error {
+  background: #fef2f2;
+  border-color: #e9c5c5;
+  color: #7f1d1d;
+}
+.access-card a {
+  @apply text-center font-medium;
+  color: var(--medlink-blue);
+}
+.access-card [aria-disabled='true'] {
+  @apply text-center;
+  color: var(--medlink-muted);
+}
+.access :focus-visible {
+  outline: 3px solid #b15900;
+  outline-offset: 4px;
+}
+@media (min-width: 900px) {
+  .access {
+    padding: 36px 40px 56px;
+  }
+  .access-header {
+    padding-bottom: 36px;
+  }
+  .access-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .access-intro,
+  .access-card {
+    border-radius: var(--medlink-radius);
+    padding: 48px;
+  }
+  .access-intro {
+    @apply flex flex-col justify-between;
+    min-height: 650px;
+  }
+  .access-intro h1 {
+    font-size: 52px;
+  }
+  .access-description {
+    @apply mt-6 text-lg;
+  }
+  .access-motif {
+    @apply relative mt-12 flex items-center justify-center self-end rounded-full border;
+    width: 190px;
+    height: 190px;
+    color: #d8e6f4;
+    border-color: #638bb3;
+    box-shadow:
+      0 0 0 36px #ffffff08,
+      0 0 0 72px #ffffff05;
+  }
+  .access-motif span {
+    font-size: 112px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .access-card {
+    align-self: center;
+    padding-block: 44px;
+  }
+}

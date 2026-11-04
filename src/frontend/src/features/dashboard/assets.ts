@@ -1,4 +1,4 @@
-import logo from './assets/5328d.svg';
+import logo from '@/shared/assets/5328d.svg';
 import home from './assets/d7156.svg';
 import summary from './assets/bd89b.svg';
 import history from './assets/9c018.svg';

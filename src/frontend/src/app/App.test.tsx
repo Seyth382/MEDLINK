@@ -158,6 +158,12 @@ it('asocia errores de confirmación y limpia contraseñas al cambiar de formular
   await follow('Ya tengo cuenta. Iniciar sesión');
   expect(screen.getByLabelText('Contraseña')).toHaveValue('');
   expect(screen.getByRole('heading', { name: 'Iniciar sesión' })).toHaveFocus();
+  await follow('Crear una cuenta');
+  expect(screen.getByLabelText('Contraseña', { exact: true })).toHaveValue('');
+  expect(screen.getByLabelText('Confirmar contraseña')).toHaveValue('');
+  expect(
+    screen.queryByText('Las contraseñas no coinciden.'),
+  ).not.toBeInTheDocument();
 });
 
 it('evita envíos duplicados y conserva espacios de contraseña', async () => {
@@ -261,6 +267,103 @@ it('una caída al arrancar se distingue de una sesión visitante', async () => {
     screen.queryByRole('button', { name: 'Iniciar sesión' }),
   ).not.toBeInTheDocument();
 });
+
+it.each([
+  '/ingresar',
+  '/ingresar/',
+  '/INGRESAR',
+  '/registro',
+  '/registro/',
+  '/REGISTRO',
+])(
+  'conserva la presentación pública entre comprobación, error y recuperación en %s',
+  async (path) => {
+    const register = path.toLowerCase().startsWith('/registro');
+    const title = register ? 'Crear tu cuenta' : 'Iniciar sesión';
+    failRead = true;
+    mount(path);
+    const introduction = screen.getByRole('heading', {
+      name: 'Tu historia de salud, contigo',
+      level: 1,
+    });
+    expect(screen.getByText('Comprobando sesión…')).toHaveAttribute(
+      'role',
+      'status',
+    );
+    expect(screen.getByRole('img', { name: 'MEDLINK' })).toBeInTheDocument();
+    await screen.findByRole('button', { name: 'Comprobar de nuevo' });
+    expect(screen.getByRole('alert')).toHaveFocus();
+    expect(document.title).toBe('Comprobar sesión | MEDLINK');
+    expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+    failRead = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Comprobar de nuevo' }));
+    await screen.findByRole('button', { name: title });
+    expect(screen.getByRole('heading', { level: 1 })).toBe(introduction);
+    expect(screen.getByRole('heading', { name: title })).toHaveFocus();
+    expect(document.title).toBe(`${title} | MEDLINK`);
+    expect(calls).toEqual(['GET csrf', 'GET csrf', 'GET session']);
+    await follow(
+      register ? 'Ya tengo cuenta. Iniciar sesión' : 'Crear una cuenta',
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toBe(introduction);
+  },
+);
+
+it.each(['login', 'register'] as const)(
+  'mantiene campos, errores asociados y reenvío explícito en %s',
+  async (mode) => {
+    const register = mode === 'register';
+    const title = register ? 'Crear tu cuenta' : 'Iniciar sesión';
+    const original = vi.mocked(fetch).getMockImplementation()!;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (String(input).endsWith(`/${mode}/`) && init?.method === 'POST')
+        return json(
+          {
+            code: 'validation_error',
+            message: 'Revisa los campos indicados.',
+            errors: { email: ['Introduce un correo válido.'] },
+          },
+          400,
+        );
+      return original(input, init);
+    });
+    mount(register ? '/registro' : '/ingresar');
+    await screen.findByRole('button', { name: title });
+    const email = screen.getByLabelText('Correo electrónico');
+    const password = screen.getByLabelText('Contraseña', { exact: true });
+    expect(email).toHaveAttribute('autocomplete', 'email');
+    expect(password).toHaveAttribute(
+      'autocomplete',
+      register ? 'new-password' : 'current-password',
+    );
+    expect(password).toHaveAttribute('type', 'password');
+    if (register) {
+      const confirmation = screen.getByLabelText('Confirmar contraseña');
+      expect(confirmation).toHaveAttribute('autocomplete', 'new-password');
+      expect(password).toHaveAccessibleDescription(/Entre 12 y 128 caracteres/);
+    }
+    fill(register);
+    fireEvent.click(screen.getByRole('button', { name: title }));
+    const error = await screen.findByRole('alert');
+    expect(error).toHaveFocus();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+    expect(email).toHaveAccessibleDescription('Introduce un correo válido.');
+    expect(screen.getByRole('button', { name: title })).toBeEnabled();
+    expect(
+      screen.getByRole('link', {
+        name: register ? 'Ya tengo cuenta. Iniciar sesión' : 'Crear una cuenta',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(
+          ([url, init]) =>
+            String(url).endsWith(`/${mode}/`) && init?.method === 'POST',
+        ),
+    ).toHaveLength(1);
+  },
+);
 
 it('descarta una respuesta de identidad obsoleta', async () => {
   authenticated = true;

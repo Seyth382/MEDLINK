@@ -186,7 +186,7 @@ it('ofrece una sola vez, omite y vuelve voluntariamente sin repetir el comando',
   await screen.findByText('persona1@example.test');
   expect(profile.journey.status).toBe('omitted');
   fireEvent.click(
-    screen.getByRole('link', { name: 'Completar o editar perfil' }),
+    await screen.findByRole('link', { name: 'Completar o editar perfil' }),
   );
   await nameField();
   expect(
