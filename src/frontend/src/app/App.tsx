@@ -12,6 +12,7 @@ import { AccessLayout } from '@/features/auth/AccessLayout';
 import { useAccess } from '@/features/auth/useAccess';
 import { useProfile } from '@/features/profile/useProfile';
 import { ProfilePage } from '@/features/profile/ProfilePage';
+import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 
 export function App() {
@@ -44,10 +45,29 @@ export function App() {
           <SessionPage access={access} profile={profile} page="profile" />
         }
       />
+      {(['list', 'upload', 'detail'] as const).map((mode) => (
+        <Route
+          key={mode}
+          path={
+            mode === 'list'
+              ? '/documentos'
+              : mode === 'upload'
+                ? '/documentos/nuevo'
+                : '/documentos/:documentId'
+          }
+          element={
+            <SessionPage access={access} profile={profile} page={mode} />
+          }
+        />
+      ))}
       <Route path="*" element={<NotFound busy={access.busy} />} />
     </Routes>
   );
-  if (location.pathname === '/inicio' && access.session.kind === 'account')
+  if (
+    (location.pathname === '/inicio' ||
+      matchPath('/documentos/*', location.pathname)) &&
+    access.session.kind === 'account'
+  )
     return routes;
   if (
     matchPath('/ingresar', location.pathname) ||
@@ -78,7 +98,15 @@ function SessionPage({
 }: {
   access: Access;
   profile: ReturnType<typeof useProfile>;
-  page: 'entry' | 'login' | 'register' | 'home' | 'profile';
+  page:
+    | 'entry'
+    | 'login'
+    | 'register'
+    | 'home'
+    | 'profile'
+    | 'list'
+    | 'upload'
+    | 'detail';
 }) {
   const { session, busy, notice, mutate, retry } = access;
   const location = useLocation();
@@ -92,6 +120,16 @@ function SessionPage({
         to={session.kind === 'account' ? '/inicio' : '/ingresar'}
       />
     );
+  if (page === 'list' || page === 'upload' || page === 'detail') {
+    if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    return (
+      <DocumentsPage
+        key={`${location.key}:${session.account.id}`}
+        access={access}
+        mode={page}
+      />
+    );
+  }
   if (page === 'profile') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     return <ProfilePage controller={profile} logout={busy} />;
