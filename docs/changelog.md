@@ -1,5 +1,68 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-07
+
+- Autorizados por el usuario los commits de FEAT-009 y su publicación en la rama
+  de trabajo de GitHub, conservando el cierre aprobado. El registro está en
+  tareas, sección 17; la integración en `main` mantiene su autorización separada.
+
+- Aprobadas por el usuario la revisión final y el cierre de FEAT-009 — Documentos
+  personales. Actualizados SDD, roadmap, README, índice y documentación del módulo.
+  Conservados los resultados de 163 pruebas backend y 109 frontend, la revisión
+  técnica sin hallazgos y los límites diferidos. Sin cambios de código ni
+  repetición de suites por este cierre documental; sin publicación o integración.
+
+- Aprobadas por el usuario las tareas e implementación de FEAT-009. Incorporados
+  carga, listado paginado, detalle y descarga privada de PDF/JPEG/PNG; validación
+  en proceso acotado con Pillow 13.0.0 y pypdf 7.0.0, storage privado y migración
+  aditiva. Repetición por titular/contenido, comparación de bytes, reservas con
+  vencimiento y comando de diagnóstico/reconciliación sin borrado. Integrados
+  rutas y accesos del dashboard, CSRF, resultados inciertos y contexto de sesión.
+  Pasan 163 pruebas backend y 109 frontend, controles, copia limpia y recorrido
+  real a 360/1280 px. Verificados originales idénticos y persistencia al recrear
+  servicios; evidencia y límites en tareas. Revisión final del usuario pendiente.
+
+- Aprobado expresamente por el usuario el plan de FEAT-009 y preparado
+  `tasks.md` exclusivamente desde spec y plan aprobados: 52 tareas pendientes,
+  pequeñas y ordenadas, con resultados observables, dependencias y cobertura
+  de los trece criterios. No se introducen decisiones nuevas ni se implementa
+  código. Las tareas quedan en borrador para revisión humana. Revisión técnica
+  independiente del SDD completo sin hallazgos, bloqueos ni decisiones adicionales
+  necesarias; informe en el plan. Comprobados siete documentos, 153 enlaces
+  locales/anclas, tareas y dependencias sin ciclos y cobertura de los criterios,
+  sin incidencias; sin pruebas de aplicación ni cambios de fuentes o lockfiles.
+
+- Confirmadas las tres decisiones técnicas consultadas para FEAT-009: validación
+  local síncrona con Pillow/pypdf en proceso separado, límites de píxeles,
+  páginas, tiempo y memoria, y recuperación bajo demanda. Preparado `plan.md`
+  como hoja de ruta técnica de persistencia, validación, guardado, API, interfaz
+  y verificación, sin duplicar reglas de la spec. Seleccionadas Pillow 13.0.0 y
+  pypdf 7.0.0 por consulta oficial; sin instalación ni cambios de lockfiles.
+  Aclaraciones registradas en la spec sin aprobar el plan. Plan en borrador;
+  sin tareas ni código. Revisión preliminar independiente sin hallazgos,
+  redundancia sustancial con la spec ni nuevas decisiones necesarias. Comprobados
+  seis documentos, 146 enlaces locales/anclas, criterios, formato y diff, sin
+  incidencias. Sin pruebas de aplicación; revisión SDD completa pendiente.
+
+- Aprobada expresamente por el usuario la especificación completa de FEAT-009 y
+  autorizada la preparación exclusiva de su plan técnico de alto nivel, con
+  consultas previas de decisiones técnicas relevantes. Registrada la aprobación
+  en la spec y actualizado el estado en roadmap e índices. Planteadas consultas
+  sobre bibliotecas y ejecución de validación, límites de recursos y recuperación
+  de cargas interrumpidas. El plan no se redacta mientras se esperan respuestas;
+  no se generan tareas ni código.
+
+- Preparada por solicitud del usuario la especificación en borrador de FEAT-009,
+  Documentos personales: carga, listado, detalle y descarga privada, con reglas
+  propuestas de validación, permisos, guardado y recuperación y trece criterios
+  de aceptación. Confirmado mostrar el documento existente al repetir el mismo
+  archivo en la cuenta, conservando sus datos, y dejar edición y eliminación
+  para después. El resto del documento queda pendiente de aprobación.
+  Actualizados roadmap e índices; sin plan, tareas ni implementación. Revisión
+  técnica preliminar del borrador sin hallazgos ni bloqueos, sin sustituir la
+  futura revisión SDD completa. Comprobados cinco documentos, 138 enlaces
+  locales/anclas y diff, sin incidencias; sin pruebas de aplicación.
+
 ## 2026-11-04
 
 - Cerradas FEAT-007 (diseño visual del login) y FEAT-008 (diseño visual de creación

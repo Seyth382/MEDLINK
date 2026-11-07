@@ -36,6 +36,10 @@ export async function http(
       'connection_error',
     );
   }
+  return responseJson(response);
+}
+
+export async function responseJson(response: Response) {
   let data: unknown;
   try {
     data = response.status === 204 ? null : await response.json();

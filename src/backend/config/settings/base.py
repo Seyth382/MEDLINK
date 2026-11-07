@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     # Django busca sobreescrituras de comandos según este orden.
     "apps.accounts.apps.AccountsConfig",
     "apps.profiles",
+    "apps.documents",
     "apps.health",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -29,6 +30,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "apps.documents.uploads.DocumentUploadMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",

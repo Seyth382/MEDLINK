@@ -134,7 +134,9 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
     screen
       .getAllByRole('link')
       .every((link) =>
-        ['/inicio', '/perfil'].includes(link.getAttribute('href') ?? ''),
+        ['/inicio', '/perfil', '/documentos'].includes(
+          link.getAttribute('href') ?? '',
+        ),
       ),
   ).toBe(true);
   expect(
@@ -232,7 +234,7 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
     shiftKey: true,
   });
   const mobileProfile = within(screen.getByRole('dialog')).getByRole('link', {
-    name: 'Resumen · Mi perfil',
+    name: 'Documentos',
   });
   expect(mobileProfile).toHaveFocus();
   fireEvent.keyDown(mobileProfile, { key: 'Tab' });

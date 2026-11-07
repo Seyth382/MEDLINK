@@ -2,26 +2,32 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-04 (FEAT-007 y FEAT-008 completadas con aprobación final del usuario).
+Última actualización: 2026-11-07 (revisión final y cierre de FEAT-009 aprobados).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** ocho features completadas, con revisión final del usuario
+**Punto actual:** nueve features completadas, con revisión final del usuario
 registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
-pendientes. Documentos todavía no tiene una feature activa. La constitución
-completa cuenta con aprobación del usuario.
+pendientes. [FEAT-009 — Documentos personales](../features/FEAT-009-documentos-personales/spec.md)
+tiene especificación y
+[plan técnico de alto nivel](../features/FEAT-009-documentos-personales/plan.md)
+aprobados el 2026-11-07. Las
+[tareas](../features/FEAT-009-documentos-personales/tasks.md) fueron aprobadas
+y su implementación autorizada el 2026-11-07. Implementación y verificación
+completadas; revisión final y cierre aprobados por el usuario el 2026-11-07. La constitución completa cuenta
+con aprobación del usuario.
 
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
 | [0. Definición](#fase-0--definición) | Constitución aprobada. | Producto, arquitectura y forma de trabajo acordados. |
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
-| [3. Documentos e historial](#fase-3--documentos-e-historial) | Pendiente de preparación SDD. | Originales privados, datos revisados e historial trazable. |
+| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009 completada con revisión final y cierre aprobados. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
@@ -32,9 +38,9 @@ Se conserva su numeración original. El perfil inicial de la fase 4 se adelantó
 a documentos por aprobación del usuario del 2026-11-02; esto no adelanta el
 resto de esa fase.
 
-**Siguiente paso previsto:** preparación SDD de documentos cuando el usuario la
-solicite. Conserva sus acuerdos parciales en la misión, sin una nueva feature
-iniciada por este cierre. El dashboard conserva su alcance separado del cuestionario.
+**Siguiente paso previsto:** acordar el alcance de la siguiente feature según
+la secuencia documental prevista; su preparación requiere autorización. El dashboard conserva su
+alcance separado del cuestionario.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -130,9 +136,36 @@ no se consideran cubiertas por el acceso básico.
 **Objetivo:** conservar originales privados y relacionarlos con antecedentes revisados.
 
 **Dependencias:** identidad, autorización por recurso y almacenamiento privado.
-No hay feature ni borrador SDD activos. El borrador previo se retiró el
-2026-11-01 por solicitud del usuario; sus confirmaciones parciales se conservan
-en la [misión](mission.md#7-límites-y-decisiones-pendientes).
+El borrador previo se retiró el 2026-11-01 por solicitud del usuario; sus
+confirmaciones parciales se conservan en la
+[misión](mission.md#7-límites-y-decisiones-pendientes).
+
+[FEAT-009 — Documentos personales](../features/FEAT-009-documentos-personales/spec.md)
+inicia su preparación el 2026-11-07, con autorización exclusiva para `spec.md`.
+Propone carga, listado, detalle y descarga privada, antes de extracción e
+historial. El usuario confirmó mostrar el documento existente al repetir el
+mismo archivo en su cuenta, conservando sus datos, y dejar edición y eliminación
+para después. Posteriormente aprobó la especificación completa el mismo día y
+autorizó preparar únicamente el plan técnico de alto nivel, con consultas previas
+sobre decisiones relevantes. Confirmó validación local con Pillow/pypdf en un
+proceso separado, límites de recursos y recuperación bajo demanda; registro en
+la spec, sección 13. Preparado el plan en borrador, sin tareas ni código.
+Revisión preliminar independiente del plan sin hallazgos ni redundancia sustancial
+con la spec; informe en el plan. No sustituye la futura revisión del SDD completo.
+Después, el usuario aprobó el plan y autorizó preparar únicamente tareas desde
+las dos fuentes, sin decisiones nuevas ni código. Preparadas 52 tareas pendientes
+con resultados observables, dependencias y cobertura de los trece criterios;
+el desglose queda en borrador para revisión humana.
+Revisión independiente del SDD completo sin hallazgos, bloqueos ni decisiones
+adicionales necesarias; informe en el plan, sección 6. No sustituye la aprobación
+humana de las tareas ni autoriza implementar.
+Posteriormente, el usuario aprobó las tareas y autorizó implementar el 2026-11-07.
+Documentos privados implementados con validación acotada, repetición, descarga y
+reconciliación bajo demanda. Pasan 163 pruebas backend y 109 frontend, controles,
+copia limpia y recorrido real en desarrollo/preview a 360/1280 px. Evidencia y
+límites en tareas, sección 13. Revisión técnica de código sin hallazgos. El
+usuario aprobó la revisión final y cerró FEAT-009 el 2026-11-07; registro en
+[tareas, sección 16](../features/FEAT-009-documentos-personales/tasks.md#16-revisión-final-y-cierre--2026-11-07).
 
 Secuencia prevista:
 
@@ -144,8 +177,8 @@ Secuencia prevista:
    corregir y confirmar.
 4. Consultar el historial confirmado con trazabilidad al documento original.
 
-**Por resolver:** reglas detalladas de carga, guardados incompletos o repetidos,
-campos extraíbles, evaluación, fallos y reprocesamiento. Un proveedor externo
+**Por resolver:** campos extraíbles, evaluación, fallos de extracción y
+reprocesamiento. FEAT-009 resuelve carga, guardados incompletos y repetición. Un proveedor externo
 requiere revisar su tratamiento de datos antes de utilizarlo.
 
 ### Fase 4 — Resumen y perfiles

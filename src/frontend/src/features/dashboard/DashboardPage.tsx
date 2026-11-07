@@ -14,7 +14,7 @@ const navigation = [
   { label: 'Resumen · Mi perfil', icon: assets.summary, to: '/perfil' },
   { label: 'Historial médico', icon: assets.history },
   { label: 'Exámenes', icon: assets.exams },
-  { label: 'Documentos', icon: assets.documents },
+  { label: 'Documentos', icon: assets.documents, to: '/documentos' },
   { label: 'Medicamentos', icon: assets.medications },
   { label: 'Consultas', icon: assets.appointments },
   { label: 'Calendario', icon: assets.calendar },
@@ -338,7 +338,15 @@ export function DashboardPage({
                 </div>
                 <div>
                   <h2>{item.title}</h2>
-                  {item.color === 'medications' ? (
+                  {item.color === 'documents' ? (
+                    <p className="dashboard-indicator-state">
+                      {blocked ? (
+                        <span aria-disabled="true">Ver documentos</span>
+                      ) : (
+                        <Link to="/documentos">Ver documentos</Link>
+                      )}
+                    </p>
+                  ) : item.color === 'medications' ? (
                     <>
                       <p
                         className={
