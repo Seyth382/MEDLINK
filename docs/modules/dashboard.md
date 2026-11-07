@@ -10,7 +10,7 @@ incorpora datos del mockup ni una segunda copia editable de antecedentes.
 fuera de los layouts. Solo el inicio autenticado usa la composición amplia;
 perfil y página desconocida conservan su contenedor anterior. FEAT-007 y FEAT-008
 usan un [contenedor compartido para ingreso y registro](../development/frontend-navigation.md#presentación-del-login).
-El catálogo de rutas no cambia.
+FEAT-009 añade el [recorrido documental](documents.md) con su composición amplia.
 
 [DashboardPage](../../src/frontend/src/features/dashboard/DashboardPage.tsx)
 recibe el controlador vigente. No tiene cliente HTTP ni almacenamiento propio.
@@ -35,7 +35,8 @@ La edición se realiza en `/perfil`, con su reanudación y guardados existentes.
 
 ## Navegación y funciones futuras
 
-Inicio y perfil son los únicos destinos del dashboard. Documentos, exámenes,
+Inicio, perfil y Documentos son destinos del dashboard. FEAT-009 habilita el
+menú Documentos y «Ver documentos» en su tarjeta, sin contador nuevo. Exámenes,
 historial, medicamentos, consultas, calendario, alergias/condiciones y configuración
 del menú permanecen identificados como «Próximamente», sin enlaces disponibles.
 La búsqueda, ayuda, notificaciones y paneles futuros tampoco envían solicitudes,

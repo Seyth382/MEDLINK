@@ -10,7 +10,7 @@ usuario el 2026-11-03 (sección 15 de tareas).
 
 [`main.tsx`](../../src/frontend/src/main.tsx) monta `BrowserRouter` con
 `useTransitions={false}`. [`App.tsx`](../../src/frontend/src/app/App.tsx) mantiene
-un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio, perfil
+un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio, perfil, documentos
 y página desconocida. FEAT-006 separa el layout amplio del
 [dashboard](../modules/dashboard.md) y conserva los coordinadores en `App`, fuera
 de los layouts. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
@@ -122,3 +122,13 @@ No se añaden funciones de acceso, almacenamiento, dependencias ni contratos.
 Los resultados y límites de [FEAT-007](../../spec/features/FEAT-007-diseno-login/tasks.md)
 y [FEAT-008](../../spec/features/FEAT-008-diseno-registro/tasks.md) distinguen pruebas
 DOM, navegador, respuestas controladas y API real.
+
+## Documentos personales
+
+FEAT-009 incorpora `/documentos`, `/documentos/nuevo` y
+`/documentos/:documentId` bajo la misma política de sesión, historial y enlaces
+directos. Sus vistas se identifican por cuenta y ubicación y se desmontan al
+comprobar sesión. Usan `privateWrite` para multipart con CSRF, sin alterar el
+cliente JSON. Lecturas y descargas se abortan o descartan al abandonar la vista;
+un envío ya recibido puede terminar, y su resultado se recupera por listado.
+El [módulo](../modules/documents.md) documenta los contratos y estados.

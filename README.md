@@ -22,8 +22,14 @@ con aprobación final del usuario el 2026-11-03; el
 [cierre](spec/features/FEAT-005-perfil-resumen-inicial/tasks.md#15-revisión-final-y-cierre--2026-11-03)
 conserva la evidencia y las comprobaciones diferidas. El [funcionamiento y la API](docs/modules/profiles.md)
 explican recuperación, sesión y límites. El perfil se integra con el dashboard
-de FEAT-006. Documentos se especificará cuando corresponda;
-sus confirmaciones parciales se conservan en la misión.
+de FEAT-006. [FEAT-009 — Documentos personales](spec/features/FEAT-009-documentos-personales/spec.md)
+tiene especificación aprobada el 2026-11-07 para carga, listado, detalle y
+descarga privada. Su [plan técnico de alto nivel](spec/features/FEAT-009-documentos-personales/plan.md)
+quedó aprobado el mismo día tras confirmar validación local, límites y recuperación
+bajo demanda. Sus [52 tareas](spec/features/FEAT-009-documentos-personales/tasks.md)
+están completadas; revisión final y cierre aprobados por el usuario el
+2026-11-07, con registro en [tareas, sección 16](spec/features/FEAT-009-documentos-personales/tasks.md#16-revisión-final-y-cierre--2026-11-07). El [módulo documental](docs/modules/documents.md)
+explica API privada, validación, repetición y recuperación.
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 
@@ -105,6 +111,28 @@ monta `src/`, `index.html` y `vite.config.ts`; sus dependencias están en
 `/opt/frontend`. Django recarga cambios Python y Vite actualiza el frontend.
 Cambiar dependencias o configuración de imagen requiere reconstruir y recrear
 el servicio. No copiar dependencias del host al contenedor.
+
+### Documentos personales
+
+Con sesión válida, abrir [Documentos](http://127.0.0.1:5175/documentos) o usar el
+menú y «Ver documentos» del dashboard. Se admite un PDF, JPEG o PNG de hasta
+10 MiB, con título y categoría obligatorios y fecha opcional. El original queda
+privado y se descarga desde su detalle. Repetir los mismos bytes muestra el
+registro existente y conserva sus metadatos. No se requiere completar el perfil.
+
+Para diagnosticar y, de forma explícita, reconciliar cargas vencidas:
+
+```sh
+docker compose exec backend python manage.py check_documents
+docker compose exec backend python manage.py check_documents --reconcile
+```
+
+Consultar [funcionamiento](docs/modules/documents.md) y
+[recuperación operativa](docs/development/documents.md) antes de tratar residuos.
+El comando no borra archivos ni actúa sobre reservas vigentes. Ante un resultado
+incierto en la interfaz, consultar primero el listado; no se reenvía una carga
+automáticamente. Evidencia y límites en las
+[tareas de FEAT-009](spec/features/FEAT-009-documentos-personales/tasks.md).
 
 ### Cuentas internas
 
@@ -210,7 +238,8 @@ docker compose up -d backend frontend
 No añadir `--volumes` ni `-v`: eliminarlos no pertenece al recorrido habitual.
 Para comprobar recreación se puede usar `docker compose up -d --force-recreate`.
 El volumen privado solo se monta en el backend y no tiene rutas públicas;
-no se han implementado carga ni descarga. Un volumen local no es un respaldo.
+la carga y descarga protegidas están implementadas en FEAT-009. Un volumen local
+no es un respaldo.
 
 Si falla el arranque, revisar motor Docker, variables obligatorias, puertos,
 estado de `db`, logs y migraciones pendientes. La ausencia de configuración

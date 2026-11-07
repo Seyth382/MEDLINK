@@ -60,7 +60,9 @@ HTTPS y ajustes de producción se definirán al especificar el despliegue.
 migraciones sin aplicarlas automáticamente. Los volúmenes nombrados conservan
 base y directorio privado al recrear contenedores sin borrarlos. La ruta privada
 no es contenido estático ni está montada en el frontend; solo se usa un archivo
-ficticio de control para verificar persistencia. No existen cargas o descargas.
+ficticio de control para verificar persistencia en FEAT-002. FEAT-009 incorpora
+[carga y descarga privadas](../modules/documents.md), con su diagnóstico y
+recuperación bajo demanda.
 
 El perfil `test` utiliza otro PostgreSQL en una red interna distinta, sin conexión
 con la red de desarrollo. Usa tmpfs para base y archivos privados y no monta los

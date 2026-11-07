@@ -66,9 +66,21 @@ La [guía de navegación](development/frontend-navigation.md) explica
 rutas, coordinación persistente, recuperación de página y separación HTTP.
 Las tareas conservan evidencia y límites de las pruebas y de la copia limpia.
 
-Documentos se planificará cuando corresponda, por solicitud del usuario del
-2026-11-01. Su borrador previo se retiró de SDD y no tiene nuevo identificador;
-los acuerdos parciales de formatos, tamaño y metadatos se conservan en la misión.
+[FEAT-009 — Documentos personales](../spec/features/FEAT-009-documentos-personales/spec.md)
+tiene especificación aprobada por el usuario el 2026-11-07.
+Cubre carga, listado, detalle y descarga privada, retomando los acuerdos de
+formatos, tamaño y metadatos de la misión. El usuario confirmó reutilizar el
+documento ante el mismo archivo y dejar edición y eliminación para después.
+El [plan técnico de alto nivel](../spec/features/FEAT-009-documentos-personales/plan.md)
+quedó aprobado el mismo día tras confirmar validación local con Pillow/pypdf,
+límites y recuperación bajo demanda. Las
+[52 tareas](../spec/features/FEAT-009-documentos-personales/tasks.md) fueron
+completadas; revisión final y cierre aprobados por el usuario el 2026-11-07,
+con registro en [tareas, sección 16](../spec/features/FEAT-009-documentos-personales/tasks.md#16-revisión-final-y-cierre--2026-11-07). El [módulo documental](modules/documents.md) describe el
+recorrido y la API; la [guía operativa](development/documents.md), diagnóstico y
+reconciliación sin borrado. El borrador anterior se retiró
+el 2026-11-01 y
+no se considera una especificación aprobada de esta feature.
 
 [FEAT-005 — Configuración inicial del perfil](../spec/features/FEAT-005-perfil-resumen-inicial/spec.md)
 tiene spec, [plan](../spec/features/FEAT-005-perfil-resumen-inicial/plan.md) y
@@ -89,8 +101,8 @@ propio, estados, procedencia, recordatorio y edición mediante perfil, con
 recursos originales y navegación móvil modal. Controles: 83 pruebas frontend,
 114 backend y copia limpia; evidencia y límites en tareas, sección 12.
 Revisión técnica independiente sin hallazgos. Revisión final y cierre aprobados
-por el usuario el 2026-11-03; registro en la sección 15 de tareas. Documentos
-mantiene su preparación futura en el roadmap.
+por el usuario el 2026-11-03; registro en la sección 15 de tareas. La preparación
+actual de documentos se sigue en FEAT-009 y en el roadmap.
 
 ## Organización de la documentación
 
