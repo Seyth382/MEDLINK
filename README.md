@@ -30,6 +30,20 @@ bajo demanda. Sus [52 tareas](spec/features/FEAT-009-documentos-personales/tasks
 están completadas; revisión final y cierre aprobados por el usuario el
 2026-11-07, con registro en [tareas, sección 16](spec/features/FEAT-009-documentos-personales/tasks.md#16-revisión-final-y-cierre--2026-11-07). El [módulo documental](docs/modules/documents.md)
 explica API privada, validación, repetición y recuperación.
+[FEAT-010 — Preparación de la evaluación de extracción](spec/features/FEAT-010-evaluacion-extraccion/spec.md)
+tiene especificación aprobada el 2026-11-07 para documentos ficticios de laboratorio,
+resultados esperados y reglas de comparación, antes de motor e integración.
+Su [plan técnico de alto nivel](spec/features/FEAT-010-evaluacion-extraccion/plan.md)
+también está aprobado, con generación reproducible local y ReportLab solo como
+dependencia de desarrollo. Las
+[39 tareas](spec/features/FEAT-010-evaluacion-extraccion/tasks.md) y la implementación
+fueron aprobadas el 2026-11-08. Disponible el
+[conjunto ficticio de evaluación](docs/evaluation/laboratory/README.md): doce
+archivos, referencias revisadas, catálogo, guía y plantilla sin resultados de motor.
+Pasan verificador y 13 pruebas; dos generaciones idénticas byte a byte. Revisión
+técnica independiente sin hallazgos; revisión final del usuario pendiente, sin cierre
+de la feature.
+
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 

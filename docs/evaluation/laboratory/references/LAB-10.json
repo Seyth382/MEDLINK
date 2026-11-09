@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "case_id": "LAB-10",
+  "file": "files/LAB-10.png",
+  "state": "unreadable",
+  "condition": {
+    "page": 1,
+    "section": "document",
+    "location": "Tabla degradada bajo el título; caracteres sin valor único verificable."
+  },
+  "emission_date": {
+    "state": "absent",
+    "text": null,
+    "normalized": null,
+    "source": {
+      "page": 1,
+      "section": "header",
+      "location": "No hay fecha de emisión declarada en la página."
+    },
+    "candidates": []
+  },
+  "rows": []
+}

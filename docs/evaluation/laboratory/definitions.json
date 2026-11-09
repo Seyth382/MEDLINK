@@ -1,0 +1,493 @@
+{
+  "dataset_version": "1.0.0",
+  "generator_version": "1.0.0",
+  "layout": {
+    "page_points": [
+      595,
+      842
+    ],
+    "raster_scale": 2,
+    "font": "K2D-Regular.ttf",
+    "columns_points": [
+      40,
+      234,
+      330,
+      410
+    ],
+    "table_header_y": 236,
+    "first_row_y": 280,
+    "row_step": 42,
+    "legend": "Documento ficticio de prueba — sin validez clínica"
+  },
+  "cases": [
+    {
+      "id": "LAB-01",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "filename": "LAB-01.pdf",
+      "format": "PDF",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-02",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "filename": "LAB-02.png",
+      "format": "PNG",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-03",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "filename": "LAB-03.jpg",
+      "format": "JPEG",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {
+        "rotation_degrees": 1.2,
+        "quality": 78
+      }
+    },
+    {
+      "id": "LAB-04",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "filename": "LAB-04.pdf",
+      "format": "PDF",
+      "kind": "raster_pdf",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {
+        "raster_scale": 2,
+        "hidden_text": false
+      }
+    },
+    {
+      "id": "LAB-05",
+      "family": "FAM-05",
+      "version": "1.0.0",
+      "filename": "LAB-05.pdf",
+      "format": "PDF",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        },
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Potasio",
+              "4,2",
+              "mmol/L",
+              "3,5 - 5,1"
+            ],
+            [
+              "Glucosa",
+              "95",
+              "mg/dL",
+              "70 - 100"
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-06",
+      "family": "FAM-06",
+      "version": "1.0.0",
+      "filename": "LAB-06.pdf",
+      "format": "PDF",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Prueba A",
+              "Negativo",
+              null,
+              "Negativo"
+            ],
+            [
+              "Prueba B",
+              "Positivo",
+              null,
+              "Negativo"
+            ],
+            [
+              "Recuento ficticio",
+              "0",
+              "U/L",
+              "0 - 5"
+            ],
+            [
+              "Señal ficticia",
+              "<0,10",
+              "mg/L",
+              "<0,50"
+            ],
+            [
+              "Índice ficticio",
+              "+1.25",
+              null,
+              "-2.00 - +2.00"
+            ],
+            [
+              "Detección ficticia",
+              "No detectado",
+              null,
+              "No detectado"
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-07",
+      "family": "FAM-07",
+      "version": "1.0.0",
+      "filename": "LAB-07.png",
+      "format": "PNG",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              null,
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              null
+            ],
+            [
+              "Prueba A",
+              "Negativo",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-08",
+      "family": "FAM-08",
+      "version": "1.0.0",
+      "filename": "LAB-08.pdf",
+      "format": "PDF",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de muestra",
+              "text": "12 de octubre de 2026"
+            },
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-09",
+      "family": "FAM-09",
+      "version": "1.0.0",
+      "filename": "LAB-09.pdf",
+      "format": "PDF",
+      "kind": "empty",
+      "pages": [
+        {}
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-10",
+      "family": "FAM-10",
+      "version": "1.0.0",
+      "filename": "LAB-10.png",
+      "format": "PNG",
+      "kind": "unreadable",
+      "pages": [
+        {
+          "dates": [],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {
+        "table_box_points": [
+          35,
+          225,
+          560,
+          420
+        ],
+        "downsample_pixels": [
+          35,
+          13
+        ],
+        "blur_radius": 5
+      }
+    },
+    {
+      "id": "LAB-11",
+      "family": "FAM-11",
+      "version": "1.0.0",
+      "filename": "LAB-11.pdf",
+      "format": "PDF",
+      "kind": "prescription",
+      "pages": [
+        {}
+      ],
+      "transformations": {}
+    },
+    {
+      "id": "LAB-12",
+      "family": "FAM-12",
+      "version": "1.0.0",
+      "filename": "LAB-12.pdf",
+      "format": "PDF",
+      "kind": "laboratory",
+      "pages": [
+        {
+          "dates": [
+            {
+              "label": "Fecha de emisión",
+              "text": "14 de octubre de 2026"
+            },
+            {
+              "label": "Fecha de emisión",
+              "text": "15 de octubre de 2026"
+            }
+          ],
+          "rows": [
+            [
+              "Glucosa",
+              "92",
+              "mg/dL",
+              "70 - 100"
+            ],
+            [
+              "Creatinina",
+              "0,80",
+              "mg/dL",
+              "0,50 - 1,20"
+            ],
+            [
+              "Sodio",
+              "140",
+              "mmol/L",
+              "135 - 145"
+            ]
+          ]
+        }
+      ],
+      "transformations": {}
+    }
+  ]
+}

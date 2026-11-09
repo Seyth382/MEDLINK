@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "generator_version": "1.0.0",
+  "definitions": "definitions.json",
+  "definitions_sha256": "cffbe9293e9b3db00fdc12dc219ab8f2249f48194c3ef474077afbd91d8de6c4",
+  "tools": {
+    "python": "3.13.18",
+    "uv": "0.13.6",
+    "pillow": "13.0.0",
+    "pypdf": "7.0.0",
+    "reportlab": "5.1.0"
+  },
+  "environment": {
+    "platform": "Linux-7.0.12-linuxkit-aarch64-with-glibc2.36",
+    "freetype": "2.14.3",
+    "jpeg": "6.2",
+    "zlib": "1.2.13",
+    "image_id": "sha256:cdbc98fbdd22d24c870594ed8fd9a47040d6ccd286393ba56f1186b25dd3101b"
+  },
+  "rendering": {
+    "pdf_invariant": 1,
+    "pdf_page_compression": 1,
+    "png_compress_level": 9,
+    "png_optimize": false,
+    "jpeg_subsampling": 0,
+    "jpeg_optimize": false,
+    "jpeg_progressive": false,
+    "metadata": "PDF invariant; sin fecha variable ni EXIF en imágenes"
+  },
+  "inputs": [
+    {
+      "path": "src/backend/tools/laboratory_evaluation/generate.py",
+      "sha256": "e9f829414bc81dc4e7d41d22e346ab7b562b316b336fb58e61dc8190c712c9e5"
+    },
+    {
+      "path": "src/backend/tools/laboratory_evaluation/common.py",
+      "sha256": "ba5d5e0c5762b56ab5f46a63eae934f5c5fbe2f3df76f15825c269f46b3dfa10"
+    },
+    {
+      "path": "src/frontend/src/shared/assets/K2D-Regular.ttf",
+      "sha256": "bfab1193b93b9200455119c968f0ccac24b68d2408d26a8123a4c3c01fb11821"
+    },
+    {
+      "path": "src/frontend/src/shared/assets/OFL.txt",
+      "sha256": "4dc0127b438f733a25c6bd4d4171576e30ab30c2773fa8d2006fb194f1349e7d"
+    },
+    {
+      "path": "src/backend/uv.lock",
+      "sha256": "1c2420381f2ee4b77e35efe58ac876d636b14e7ea53daad566f098c4657b216c"
+    },
+    {
+      "path": "src/backend/pyproject.toml",
+      "sha256": "b0b6ac8ec9d0bc0e849284e433b4307a7878ab4234f3a3ae8f6ad53d67e93e59"
+    }
+  ],
+  "cases": [
+    {
+      "id": "LAB-01",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "file": "files/LAB-01.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+      "reference": "references/LAB-01.json",
+      "reference_sha256": "8031bb25a9587c3be3549e17ae9ee90dfdb954f23cc23d130b266261ad388e72",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-01",
+      "transformations": {},
+      "purpose": "Tabla básica completa"
+    },
+    {
+      "id": "LAB-02",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "file": "files/LAB-02.png",
+      "format": "PNG",
+      "pages": 1,
+      "sha256": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+      "reference": "references/LAB-02.json",
+      "reference_sha256": "0a6dd5f966d953ce9dcfd53d9c676e76736f822e2cd88bf9bc2c5970eeebcdf3",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-02",
+      "transformations": {},
+      "purpose": "Variante PNG de FAM-01"
+    },
+    {
+      "id": "LAB-03",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "file": "files/LAB-03.jpg",
+      "format": "JPEG",
+      "pages": 1,
+      "sha256": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+      "reference": "references/LAB-03.json",
+      "reference_sha256": "1d3acfeee491b04627ed48eac0155780dd53c3790f907ea79e768e762624b7a7",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-03",
+      "transformations": {
+        "rotation_degrees": 1.2,
+        "quality": 78
+      },
+      "purpose": "JPEG inclinado y comprimido de FAM-01"
+    },
+    {
+      "id": "LAB-04",
+      "family": "FAM-01",
+      "version": "1.0.0",
+      "file": "files/LAB-04.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+      "reference": "references/LAB-04.json",
+      "reference_sha256": "3853acab2e8837d234841e0f88e02ff022794d9d73e88f77b73b462c05aad62c",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-04",
+      "transformations": {
+        "raster_scale": 2,
+        "hidden_text": false
+      },
+      "purpose": "PDF rasterizado sin texto oculto de FAM-01"
+    },
+    {
+      "id": "LAB-05",
+      "family": "FAM-05",
+      "version": "1.0.0",
+      "file": "files/LAB-05.pdf",
+      "format": "PDF",
+      "pages": 2,
+      "sha256": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+      "reference": "references/LAB-05.json",
+      "reference_sha256": "2543c40b8cbbc35392837e42ca05347063710000efca9138c8fa776351ec8864",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-05",
+      "transformations": {},
+      "purpose": "Continuación y encabezados repetidos; dos observaciones Glucosa"
+    },
+    {
+      "id": "LAB-06",
+      "family": "FAM-06",
+      "version": "1.0.0",
+      "file": "files/LAB-06.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+      "reference": "references/LAB-06.json",
+      "reference_sha256": "f918b1078a8080b66bec9835bb8f0434bcf8a48dd93905b1c5b9b6779b3467ca",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-06",
+      "transformations": {},
+      "purpose": "Resultados literales, cualitativos, cero y signos"
+    },
+    {
+      "id": "LAB-07",
+      "family": "FAM-07",
+      "version": "1.0.0",
+      "file": "files/LAB-07.png",
+      "format": "PNG",
+      "pages": 1,
+      "sha256": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+      "reference": "references/LAB-07.json",
+      "reference_sha256": "7386bc21f7adbeb168dd639b6222bb9a429a64bc3bb75cf6ac5f286f8e36b0c6",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-07",
+      "transformations": {},
+      "purpose": "Unidades y referencias omitidas"
+    },
+    {
+      "id": "LAB-08",
+      "family": "FAM-08",
+      "version": "1.0.0",
+      "file": "files/LAB-08.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+      "reference": "references/LAB-08.json",
+      "reference_sha256": "88fbb193df6cddc4592f319855434a38bcd468a6ecb30287131fd2a583076cda",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-08",
+      "transformations": {},
+      "purpose": "Fecha de emisión distinta de muestra"
+    },
+    {
+      "id": "LAB-09",
+      "family": "FAM-09",
+      "version": "1.0.0",
+      "file": "files/LAB-09.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+      "reference": "references/LAB-09.json",
+      "reference_sha256": "f2db6aee7681c106ec8e19d17a3856d5a9360787813542a2d88f2e6bccac65fc",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-09",
+      "transformations": {},
+      "purpose": "Sin contenido útil, solo leyenda"
+    },
+    {
+      "id": "LAB-10",
+      "family": "FAM-10",
+      "version": "1.0.0",
+      "file": "files/LAB-10.png",
+      "format": "PNG",
+      "pages": 1,
+      "sha256": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+      "reference": "references/LAB-10.json",
+      "reference_sha256": "94030b526efa62b0fd5f6bdaccc6a2c68b63486d6bce639e768cfe4fcd4869a5",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-10",
+      "transformations": {
+        "table_box_points": [
+          35,
+          225,
+          560,
+          420
+        ],
+        "downsample_pixels": [
+          35,
+          13
+        ],
+        "blur_radius": 5
+      },
+      "purpose": "Tabla ilegible y leyenda legible"
+    },
+    {
+      "id": "LAB-11",
+      "family": "FAM-11",
+      "version": "1.0.0",
+      "file": "files/LAB-11.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+      "reference": "references/LAB-11.json",
+      "reference_sha256": "43ace4179e2975e45b16663f5db0df81eaab477ab02f0c88c511853143173803",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-11",
+      "transformations": {},
+      "purpose": "Receta fuera del tipo inicial"
+    },
+    {
+      "id": "LAB-12",
+      "family": "FAM-12",
+      "version": "1.0.0",
+      "file": "files/LAB-12.pdf",
+      "format": "PDF",
+      "pages": 1,
+      "sha256": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+      "reference": "references/LAB-12.json",
+      "reference_sha256": "5d19861986f57a34b2acfbfda8a0774a09d035719f23fd06fd4e102d30693a73",
+      "origin": "generated_from_scratch",
+      "definition": "definitions.json#cases/LAB-12",
+      "transformations": {},
+      "purpose": "Conflicto de emisión con filas legibles"
+    }
+  ]
+}

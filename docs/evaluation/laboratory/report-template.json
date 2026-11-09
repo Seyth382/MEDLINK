@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "catalog_sha256": "b34379edfe34ca09738267c0e5aa3c5c3d162ba334695e9da6521eeb07bb70ef",
+  "execution_status": "not_run",
+  "tool": null,
+  "tool_version": null,
+  "configuration": null,
+  "environment": null,
+  "started_at": null,
+  "finished_at": null,
+  "total_duration_seconds": null,
+  "errors": null,
+  "engine_acceptance_thresholds": null,
+  "maximum_duration_seconds": null,
+  "cases": [
+    {
+      "case_id": "LAB-01",
+      "format": "PDF",
+      "family": "FAM-01",
+      "file_sha256": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+      "reference_sha256": "8031bb25a9587c3be3549e17ae9ee90dfdb954f23cc23d130b266261ad388e72",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-02",
+      "format": "PNG",
+      "family": "FAM-01",
+      "file_sha256": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+      "reference_sha256": "0a6dd5f966d953ce9dcfd53d9c676e76736f822e2cd88bf9bc2c5970eeebcdf3",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-03",
+      "format": "JPEG",
+      "family": "FAM-01",
+      "file_sha256": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+      "reference_sha256": "1d3acfeee491b04627ed48eac0155780dd53c3790f907ea79e768e762624b7a7",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-04",
+      "format": "PDF",
+      "family": "FAM-01",
+      "file_sha256": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+      "reference_sha256": "3853acab2e8837d234841e0f88e02ff022794d9d73e88f77b73b462c05aad62c",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-05",
+      "format": "PDF",
+      "family": "FAM-05",
+      "file_sha256": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+      "reference_sha256": "2543c40b8cbbc35392837e42ca05347063710000efca9138c8fa776351ec8864",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-06",
+      "format": "PDF",
+      "family": "FAM-06",
+      "file_sha256": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+      "reference_sha256": "f918b1078a8080b66bec9835bb8f0434bcf8a48dd93905b1c5b9b6779b3467ca",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-07",
+      "format": "PNG",
+      "family": "FAM-07",
+      "file_sha256": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+      "reference_sha256": "7386bc21f7adbeb168dd639b6222bb9a429a64bc3bb75cf6ac5f286f8e36b0c6",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-08",
+      "format": "PDF",
+      "family": "FAM-08",
+      "file_sha256": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+      "reference_sha256": "88fbb193df6cddc4592f319855434a38bcd468a6ecb30287131fd2a583076cda",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-09",
+      "format": "PDF",
+      "family": "FAM-09",
+      "file_sha256": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+      "reference_sha256": "f2db6aee7681c106ec8e19d17a3856d5a9360787813542a2d88f2e6bccac65fc",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-10",
+      "format": "PNG",
+      "family": "FAM-10",
+      "file_sha256": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+      "reference_sha256": "94030b526efa62b0fd5f6bdaccc6a2c68b63486d6bce639e768cfe4fcd4869a5",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-11",
+      "format": "PDF",
+      "family": "FAM-11",
+      "file_sha256": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+      "reference_sha256": "43ace4179e2975e45b16663f5db0df81eaab477ab02f0c88c511853143173803",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    },
+    {
+      "case_id": "LAB-12",
+      "format": "PDF",
+      "family": "FAM-12",
+      "file_sha256": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+      "reference_sha256": "5d19861986f57a34b2acfbfda8a0774a09d035719f23fd06fd4e102d30693a73",
+      "status": null,
+      "duration_seconds": null,
+      "error": null,
+      "rows": null,
+      "fields": null,
+      "precision": null,
+      "recall": null,
+      "provenance": null,
+      "absence_fidelity": null,
+      "ambiguity_fidelity": null,
+      "strict_match": null
+    }
+  ],
+  "by_format": [
+    {
+      "format": "PDF",
+      "case_ids": [
+        "LAB-01",
+        "LAB-04",
+        "LAB-05",
+        "LAB-06",
+        "LAB-08",
+        "LAB-09",
+        "LAB-11",
+        "LAB-12"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "format": "PNG",
+      "case_ids": [
+        "LAB-02",
+        "LAB-07",
+        "LAB-10"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "format": "JPEG",
+      "case_ids": [
+        "LAB-03"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    }
+  ],
+  "by_family": [
+    {
+      "family": "FAM-01",
+      "case_ids": [
+        "LAB-01",
+        "LAB-02",
+        "LAB-03",
+        "LAB-04"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-05",
+      "case_ids": [
+        "LAB-05"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-06",
+      "case_ids": [
+        "LAB-06"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-07",
+      "case_ids": [
+        "LAB-07"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-08",
+      "case_ids": [
+        "LAB-08"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-09",
+      "case_ids": [
+        "LAB-09"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-10",
+      "case_ids": [
+        "LAB-10"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-11",
+      "case_ids": [
+        "LAB-11"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    },
+    {
+      "family": "FAM-12",
+      "case_ids": [
+        "LAB-12"
+      ],
+      "counts": null,
+      "precision": null,
+      "recall": null,
+      "strict_match": null
+    }
+  ]
+}
