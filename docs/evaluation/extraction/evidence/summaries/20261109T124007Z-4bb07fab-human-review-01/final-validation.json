@@ -1,0 +1,19 @@
+{
+  "dataset_preserved": true,
+  "code_preserved": true,
+  "source_run": "20261109T124007Z-4bb07fab",
+  "source_manifest_sha256": "265236a0cf92d2add87c5035c3307cb97677d1915f8efc96674d7996be3a50c8",
+  "derivation_kind": "review_only_no_new_extraction",
+  "attempts_preserved": 72,
+  "human_confirmed_unique_maps": 17,
+  "human_confirmed_correspondences": 72,
+  "overlay_files_preserved": 18,
+  "report_count": 6,
+  "raw_outputs_and_execution_hashes_preserved": true,
+  "mapping_pairs_unchanged": true,
+  "all_case_metrics_unchanged": true,
+  "all_aggregate_metrics_unchanged": true,
+  "recommendation": "rapidocr",
+  "human_approval_record": "human-approval.json",
+  "integration_authorized": false
+}

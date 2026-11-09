@@ -2,14 +2,14 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-08 (FEAT-010 aprobada e implementada; revisión final pendiente).
+Última actualización: 2026-11-09 (FEAT-011 completada con revisión humana y aprobación final).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** nueve features completadas, con revisión final del usuario
+**Punto actual:** once features completadas, con revisión final del usuario
 registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
@@ -29,14 +29,32 @@ aprobados el 2026-11-07. Sus
 fueron aprobadas el 2026-11-08. Disponible el conjunto de doce archivos ficticios,
 referencias revisadas y herramientas locales con ReportLab de desarrollo.
 Verificador, 13 pruebas y reproducibilidad correctos; revisión técnica independiente
-sin hallazgos. Revisión final pendiente.
+sin hallazgos. Revisión final y cierre aprobados por el usuario el 2026-11-08;
+39 tareas completadas, con registro en
+[tareas, sección 15](../features/FEAT-010-evaluacion-extraccion/tasks.md#15-revisión-final-y-cierre--2026-11-08).
+
+El usuario aprobó el 2026-11-08 la especificación de
+[FEAT-011 — Evaluación local de herramientas de extracción de laboratorio](../features/FEAT-011-evaluacion-motores-extraccion/spec.md).
+Confirmado el uso exclusivo de herramientas locales, sin enviar archivos a
+terceros. La aprobación incluye protocolo y umbrales. Confirmados Tesseract
+frente a RapidOCR, lectura directa de PDF con
+texto, entorno Docker/uv separado y 2 CPU/4 GiB. El
+[plan](../features/FEAT-011-evaluacion-motores-extraccion/plan.md) quedó aprobado
+el mismo día y se autorizó exclusivamente preparar las
+[49 tareas](../features/FEAT-011-evaluacion-motores-extraccion/tasks.md) desde
+spec y plan. El usuario aprobó las tareas y autorizó implementar el 2026-11-09;
+la implementación está completada. El usuario confirma revisión humana y
+aprobación final el mismo día; 49/49 tareas. El informe final mantiene RapidOCR
+36/36 estrictos y Tesseract 24/36 en 72 intentos reales; 34 pruebas y Ruff
+correctos, con seis informes recalculados y evidencia previa conservada.
+La integración se definirá en una feature posterior.
 
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
 | [0. Definición](#fase-0--definición) | Constitución aprobada. | Producto, arquitectura y forma de trabajo acordados. |
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
-| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009 completada; FEAT-010 en progreso, implementada y verificada; revisión final pendiente. | Originales privados, datos revisados e historial trazable. |
+| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009, FEAT-010 y FEAT-011 completadas; evaluación local cerrada con revisión humana y aprobación final. Integración e historial pendientes. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
@@ -47,9 +65,10 @@ Se conserva su numeración original. El perfil inicial de la fase 4 se adelantó
 a documentos por aprobación del usuario del 2026-11-02; esto no adelanta el
 resto de esa fase.
 
-**Siguiente paso previsto:** revisar la entrega final de FEAT-010. La feature dispone de archivos ficticios,
-referencias de resultados y reglas de evaluación, antes del motor y su
-integración. El dashboard conserva su alcance separado del cuestionario.
+**Siguiente paso previsto:** preparar, cuando se autorice, el SDD de extracción
+integrada y revisión del titular, utilizando la evaluación de FEAT-011 como
+base para decidir la adopción. El cierre de evaluación no inicia esa feature.
+El dashboard conserva su alcance separado del cuestionario.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -199,7 +218,57 @@ Preparados doce originales ficticios, referencias revisadas visualmente, catálo
 guía, plantilla y herramientas aisladas. Pasan 13 pruebas y verificador; dos
 generaciones idénticas al conjunto. Evidencia y límites en tareas, sección 11.
 Revisión técnica independiente sin hallazgos ni evidencia pendiente; informe en
-tareas, sección 12. Revisión final y cierre del usuario pendientes.
+tareas, sección 12. Posteriormente, el usuario aprobó la revisión final y el
+cierre el 2026-11-08; 39 tareas completadas, con registro en
+[tareas, sección 15](../features/FEAT-010-evaluacion-extraccion/tasks.md#15-revisión-final-y-cierre--2026-11-08).
+
+[FEAT-011 — Evaluación local de herramientas de extracción de laboratorio](../features/FEAT-011-evaluacion-motores-extraccion/spec.md)
+inicia exclusivamente `spec.md` el 2026-11-08 por solicitud del usuario. Confirmó
+solo herramientas locales y sin enviar archivos a terceros. Se propone comparar
+dos alternativas completas con las referencias de FEAT-010, tres pasadas por
+caso y un informe que recomiende una candidata o declare que ninguna cumple.
+Coincidencia estricta en los doce casos, CPU local y máximo de 30 segundos por
+documento son propuestas pendientes de aprobación, no requisitos ya aceptados.
+No se crean plan, tareas ni herramientas de extracción; la feature permanece
+pendiente, en preparación de especificación. Revisión técnica preliminar
+independiente sin hallazgos ni bloqueos; informe en la spec, sección 12. No
+sustituye la revisión del SDD completo ni la aprobación humana.
+
+Posteriormente el usuario aprobó la especificación completa el 2026-11-08 y
+autorizó únicamente preparar el plan como hoja de ruta técnica de alto nivel,
+consultando las decisiones relevantes antes de redactarlo y evitando redundancia
+con la spec. La aprobación incluye protocolo y umbrales; no autoriza tareas ni
+código. Antes de redactarlo confirmó Tesseract frente a RapidOCR, lectura directa
+de PDF con texto y reglas comunes, proyecto uv e imagen Docker separados y
+2 CPU/4 GiB por ejecución. Preparado el
+[plan](../features/FEAT-011-evaluacion-motores-extraccion/plan.md) en borrador con
+entorno, separación de extracción/comparación, rutas trazables, protocolo e
+informe. Su aprobación queda pendiente; no se crean tareas ni código.
+Revisión preliminar independiente del plan sin hallazgos, bloqueos, decisiones
+adicionales indispensables ni redundancia sustancial con la spec; informe en
+el plan, sección 5. No sustituye la posterior revisión del SDD completo.
+
+Después el usuario aprobó el plan completo el 2026-11-08 y autorizó únicamente
+preparar `tasks.md` desde spec y plan aprobados, sin decisiones nuevas ni código.
+Preparadas 49 tareas pendientes con resultados observables, dependencias y
+cobertura de los diez criterios; el desglose queda en borrador para aprobación
+humana, sin implementación iniciada.
+Revisión técnica independiente del SDD completo sin hallazgos, bloqueos ni
+decisiones adicionales indispensables; informe en el plan, sección 7. No
+sustituye la aprobación humana de las tareas ni autoriza implementar.
+
+El 2026-11-09 el usuario aprueba FEAT-011 y autoriza implementarla. SDD completo
+aprobado; en ese momento se inició la implementación, todavía sin aprobación
+final ni cierre.
+
+Herramienta y [guía](../../docs/evaluation/extraction/README.md) disponibles.
+El [informe final](../../docs/evaluation/extraction/report.md) conserva
+72 intentos de local-v2 y seis informes recalculados tras confirmación humana
+explícita del usuario el 2026-11-09, sin cambios en pares, predicciones o métricas.
+Aprobación final y cierre registrados: 49/49 tareas de FEAT-011, con
+[evidencia](../features/FEAT-011-evaluacion-motores-extraccion/tasks.md#17-revisión-humana-informes-finales-y-cierre--2026-11-09).
+RapidOCR es la recomendación de evaluación para una futura integración, que
+requiere su propio SDD y autorización.
 
 Secuencia prevista:
 
@@ -207,9 +276,11 @@ Secuencia prevista:
    de guardado correctos. Este recorrido puede funcionar sin extracción automática.
 2. Definir documentos ficticios de prueba y resultados esperados para evaluar
    extracción, antes de elegir motor, formatos procesables y modo de ejecución.
-3. Incorporar intentos de extracción y borradores que el titular pueda revisar,
+3. Comparar herramientas locales contra ese conjunto y documentar resultados
+   y recomendación, antes de elegir una para integrar.
+4. Incorporar intentos de extracción y borradores que el titular pueda revisar,
    corregir y confirmar.
-4. Consultar el historial confirmado con trazabilidad al documento original.
+5. Consultar el historial confirmado con trazabilidad al documento original.
 
 **Por resolver:** campos extraíbles, evaluación, fallos de extracción y
 reprocesamiento. FEAT-009 resuelve carga, guardados incompletos y repetición. Un proveedor externo

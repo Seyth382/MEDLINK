@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "id": "20261109T123400Z-09ed30ee",
+  "dataset_version": "1.0.0",
+  "dataset": {
+    "README.md": "f3313a628f9e6c2528ce71747ccd9557a9ef737b12a20be392ff43c8b2b603ff",
+    "catalog.json": "b34379edfe34ca09738267c0e5aa3c5c3d162ba334695e9da6521eeb07bb70ef",
+    "definitions.json": "cffbe9293e9b3db00fdc12dc219ab8f2249f48194c3ef474077afbd91d8de6c4",
+    "files/LAB-01.pdf": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+    "files/LAB-02.png": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+    "files/LAB-03.jpg": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+    "files/LAB-04.pdf": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+    "files/LAB-05.pdf": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+    "files/LAB-06.pdf": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+    "files/LAB-07.png": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+    "files/LAB-08.pdf": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+    "files/LAB-09.pdf": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+    "files/LAB-10.png": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+    "files/LAB-11.pdf": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+    "files/LAB-12.pdf": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+    "references/LAB-01.json": "8031bb25a9587c3be3549e17ae9ee90dfdb954f23cc23d130b266261ad388e72",
+    "references/LAB-02.json": "0a6dd5f966d953ce9dcfd53d9c676e76736f822e2cd88bf9bc2c5970eeebcdf3",
+    "references/LAB-03.json": "1d3acfeee491b04627ed48eac0155780dd53c3790f907ea79e768e762624b7a7",
+    "references/LAB-04.json": "3853acab2e8837d234841e0f88e02ff022794d9d73e88f77b73b462c05aad62c",
+    "references/LAB-05.json": "2543c40b8cbbc35392837e42ca05347063710000efca9138c8fa776351ec8864",
+    "references/LAB-06.json": "f918b1078a8080b66bec9835bb8f0434bcf8a48dd93905b1c5b9b6779b3467ca",
+    "references/LAB-07.json": "7386bc21f7adbeb168dd639b6222bb9a429a64bc3bb75cf6ac5f286f8e36b0c6",
+    "references/LAB-08.json": "88fbb193df6cddc4592f319855434a38bcd468a6ecb30287131fd2a583076cda",
+    "references/LAB-09.json": "f2db6aee7681c106ec8e19d17a3856d5a9360787813542a2d88f2e6bccac65fc",
+    "references/LAB-10.json": "94030b526efa62b0fd5f6bdaccc6a2c68b63486d6bce639e768cfe4fcd4869a5",
+    "references/LAB-11.json": "43ace4179e2975e45b16663f5db0df81eaab477ab02f0c88c511853143173803",
+    "references/LAB-12.json": "5d19861986f57a34b2acfbfda8a0774a09d035719f23fd06fd4e102d30693a73",
+    "report-template.json": "6ae5503aa2e9823fd7f1a6b7b704b30cc10e3bf2639efa39c124849969c0455e",
+    "review/captures/LAB-01-1.png": "2b7d5f42540da36a8e95d1f2c871812a2ccdcd23b5ca26a7008dd14014b6c390",
+    "review/captures/LAB-02-1.png": "518ecdc352c5f03eb0bfa4fce64cae998fd7c3290fea34b4d4859c56b2ff2fc7",
+    "review/captures/LAB-03-1.png": "399b2f97be1291faebd325805d70abcc84ea9bc1023989b6f2796d627bf65a3c",
+    "review/captures/LAB-04-1.png": "35f82fa930d2b9d7543e6c9e440d2406ff842d2891855a311b295643ff195b82",
+    "review/captures/LAB-05-1.png": "53c42f497e42d584e0e844164b1cf9e503bf28221065ae589a4deae53cd59cf6",
+    "review/captures/LAB-05-2.png": "3df0684b0a78a78ac329adb9363c1e29ed7ef2e7b4a47510662284af244479b1",
+    "review/captures/LAB-06-1.png": "ef32b68a5a4b7ee3f135e4c9bbe2681febfacec52ed708804bdd2b499cb77455",
+    "review/captures/LAB-07-1.png": "aef21a941b8ff8a54ddf50880d5870c4329cc83e018c65b947a52928de34c7e2",
+    "review/captures/LAB-08-1.png": "a0d73960d075efdc910b25d75cc8ff6f7f26fe8162cc2f232bded95cefc0ac90",
+    "review/captures/LAB-09-1.png": "7aafe9d214e931e51175fd5108e968e993eabd1a0583d168de2fb8e79d952e69",
+    "review/captures/LAB-10-1.png": "6964aad4f4bcaab0276a0ce087be762f3384e8a119c15de4eef3d5f593ebd0d8",
+    "review/captures/LAB-11-1.png": "21663fe43b5c4af5ea6e4faf2e2d930bc52d22aa196fd0b315c0120bf49e49fd",
+    "review/captures/LAB-12-1.png": "da8e67a4e7a0faa34f89d469389ec91b92f8ebbd72091c81cdc17247403e08c7",
+    "review/visual-review.json": "76ab0dbb2edc81a987d53698d1031b7ba65f8baafa34839cf71c5a5d7478e9e7"
+  },
+  "code": {
+    ".dockerignore": "e71bc4dfc5fafdf28466370f38966fa6d7a341e972e79565b0d29a695cb4b0e4",
+    ".python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+    "Dockerfile": "480fe11adf00f394928402fa57f0ca65b099fa06015ee893d5894e8e153ec3a4",
+    "assets.lock.json": "381cf68d65c08871ebde43b8921d44a12f7a118a3e9d1aa6aebdb61da519275f",
+    "check_runtime.py": "73aca0e0e8a14049d5db6781ff9f466bd1d8bd2a08b74b7ee82bcfb8bb7d3f70",
+    "compare.py": "cbace155b75f748d236e111d63c5b96eb19c43e778fd9e68611942cfb9afe10e",
+    "config.json": "be915a3dcb23d9232ca16e03374eefc14278b60d8d1131a5d6bf80a3c6a332fd",
+    "contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+    "coordinator.py": "0cbad4a453df2891778d9134ea6f519deced348e6fd555c4197d11dd650e5d21",
+    "extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+    "extractor/readers.py": "171fe62da59bee79509e535e89cb79b9761af78be8156e2969a8145e988600e7",
+    "extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+    "prepare_assets.py": "d5d1cbc084a2b78971a24279e92be83e48948ce3e4190b5e25fb12b9dcb7078b",
+    "pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+    "review.py": "3edb8eb2757c5ae0c36e91ad50d4d5fd34a37e556616fb9fea83e533209f8054",
+    "tests/test_evaluation.py": "bc4e9d97e656e5a931fcd4e7f54587c7d2578bad8f18d12d59ba754e2aa0a69f",
+    "tests/test_structure.py": "1a07f3d3ecba631f674a0a086aeb99e43d732c099cfb80c3739f7472e262ae2b",
+    "uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+    "worker.py": "ca423165677ab51f2420591fac927ad2bfd3c3a02df8fc258db133a8f855084c"
+  },
+  "image": "sha256:72aaff0bae90884c554d5c5e145e0d8a030884edeb701dfeb84cb9c707d364f0",
+  "host": "macOS-14.6.1-arm64-arm-64bit-Mach-O",
+  "host_python": "3.13.18",
+  "machine": "arm64",
+  "host_cpu": "Apple M1",
+  "host_memory_bytes": 8589934592,
+  "configuration": {
+    "schema_version": 1,
+    "configuration_id": "local-v1",
+    "render_dpi": 300,
+    "orientation": false,
+    "threads": 2,
+    "tesseract": {
+      "languages": "spa+eng",
+      "oem": 1,
+      "psm": 6
+    },
+    "rapidocr": {
+      "Global.use_cls": false,
+      "Global.text_score": 0.5,
+      "Det.ocr_version": "PP-OCRv5",
+      "Det.model_type": "mobile",
+      "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+      "Rec.ocr_version": "PP-OCRv5",
+      "Rec.lang_type": "latin",
+      "Rec.model_type": "mobile",
+      "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+      "Rec.rec_keys_path": "/models/latin_dict.txt",
+      "EngineConfig.onnxruntime.intra_op_num_threads": 2,
+      "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+      "EngineConfig.onnxruntime.use_cuda": false
+    }
+  },
+  "docker_info": {
+    "KernelVersion": "7.0.12-linuxkit",
+    "OperatingSystem": "Docker Desktop",
+    "OSType": "linux",
+    "Architecture": "aarch64",
+    "NCPU": 8,
+    "MemTotal": 4106604544,
+    "ServerVersion": "29.8.0"
+  },
+  "started_at": "2026-11-09T12:34:01.698068+00:00",
+  "attempts": [
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-01",
+      "path": "tesseract/1/LAB-01",
+      "status": "completed",
+      "duration_seconds": 0.1690796250004496,
+      "execution_sha256": "a47964e87defb38707a9d76030087a9df1c9fdf178aed40f2fe5706e36ec1e0d"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-02",
+      "path": "tesseract/1/LAB-02",
+      "status": "completed",
+      "duration_seconds": 0.9494204590009758,
+      "execution_sha256": "6d831ba10ae15a53e5d94d8dad351d40198b53733dfcd29336bd41aff734482f"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-03",
+      "path": "tesseract/1/LAB-03",
+      "status": "completed",
+      "duration_seconds": 1.0214579589992354,
+      "execution_sha256": "0c5f3ebd80d294726fd4f6dc767f8215851124a5625bdfe7535c738e390d49bf"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-04",
+      "path": "tesseract/1/LAB-04",
+      "status": "completed",
+      "duration_seconds": 1.6734460000006948,
+      "execution_sha256": "49d0ed4d74a6b6f4c65b8e4ee11c9055ea2ff5f46f86e2d0a08b57b39b817a97"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-05",
+      "path": "tesseract/1/LAB-05",
+      "status": "completed",
+      "duration_seconds": 0.2487329169998702,
+      "execution_sha256": "f7eac64e309a151e3564017b3e1381e24771adad4ef572ea6db32448bac55147"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-06",
+      "path": "tesseract/1/LAB-06",
+      "status": "completed",
+      "duration_seconds": 0.15540287499970873,
+      "execution_sha256": "95aafc4a140ff2efe6ed781f77e0d15215ae8489b687215b1acf85de578b8d1a"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-07",
+      "path": "tesseract/1/LAB-07",
+      "status": "completed",
+      "duration_seconds": 0.961883834002947,
+      "execution_sha256": "83b15cc72732dcd1979cecd22ebf86bf5114775b72e4d9359bba31c9fabd861f"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-08",
+      "path": "tesseract/1/LAB-08",
+      "status": "completed",
+      "duration_seconds": 0.16218587500043213,
+      "execution_sha256": "ddf302bf7085f84c74c6f2cff633e9e07df2e3c2fad2b67a6049c2b0b6a4fa14"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-09",
+      "path": "tesseract/1/LAB-09",
+      "status": "completed",
+      "duration_seconds": 0.1772151670011226,
+      "execution_sha256": "229071502365ef6f4914a0674ce70bf37d4b04b3b3084add2ff93b5cb21416f9"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-10",
+      "path": "tesseract/1/LAB-10",
+      "status": "completed",
+      "duration_seconds": 0.7057234590029111,
+      "execution_sha256": "c5308ffe7ae2114bb839bed0174f2ceb4ba52d11a88c0bcf0ef41991a0e0e0f0"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-11",
+      "path": "tesseract/1/LAB-11",
+      "status": "completed",
+      "duration_seconds": 0.30830758399679326,
+      "execution_sha256": "b0cfe47ac829e11c91f137b73bae9949db5c3138573ca3b9f141be93482ce51d"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 1,
+      "case_id": "LAB-12",
+      "path": "tesseract/1/LAB-12",
+      "status": "completed",
+      "duration_seconds": 0.1927400829990802,
+      "execution_sha256": "b2247d95b45c4a99ba54b56797225a30de02e23db3621ce3e1bc4312663d95bb"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-01",
+      "path": "tesseract/2/LAB-01",
+      "status": "completed",
+      "duration_seconds": 0.1617245420020481,
+      "execution_sha256": "25de2c81f048207dad38b60c389721bbb4d37c74336d8769ebca03fb8ced7c57"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-02",
+      "path": "tesseract/2/LAB-02",
+      "status": "completed",
+      "duration_seconds": 1.136861625000165,
+      "execution_sha256": "ae4fc0e6aa1b3f3f39f0782828fdb02eeb2ad61e64fa6279cf41f62c5da2dbc8"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-03",
+      "path": "tesseract/2/LAB-03",
+      "status": "completed",
+      "duration_seconds": 0.9723202920031326,
+      "execution_sha256": "3f0224615f1f79d8642cbf0c24ff7e8f93f0bda3e6d681574de8ee051d7e0b1e"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-04",
+      "path": "tesseract/2/LAB-04",
+      "status": "completed",
+      "duration_seconds": 1.7452639590010222,
+      "execution_sha256": "44ff9830b278b2594d8d641613549dcd40cd069cb91d89159574cb3091bd073a"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-05",
+      "path": "tesseract/2/LAB-05",
+      "status": "completed",
+      "duration_seconds": 0.2905637919975561,
+      "execution_sha256": "4dbe1e41251da8d4362e5a1929fb64f4b01fc6b6b736948acb3e66aa0fca3562"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-06",
+      "path": "tesseract/2/LAB-06",
+      "status": "completed",
+      "duration_seconds": 0.2413903750020836,
+      "execution_sha256": "367022f7133eb985eca3daac24b0b9bb305de50131a68a76df5adf73b4659568"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-07",
+      "path": "tesseract/2/LAB-07",
+      "status": "completed",
+      "duration_seconds": 0.915383875999396,
+      "execution_sha256": "b131d421a6ea1d1763136190e38d5aafd0dd8abd2d020cebd7fd9f775ed93512"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-08",
+      "path": "tesseract/2/LAB-08",
+      "status": "completed",
+      "duration_seconds": 0.20671624999886262,
+      "execution_sha256": "3242422ddbaeb08b2ada7089cce2cfc2e5ba219d8e7f42e6c39b674de6b1acee"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-09",
+      "path": "tesseract/2/LAB-09",
+      "status": "completed",
+      "duration_seconds": 0.15311279199886485,
+      "execution_sha256": "9ae98fa96de7c0646bd64274c2428cf83df2b71e97d778aef83809771067e5b3"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-10",
+      "path": "tesseract/2/LAB-10",
+      "status": "completed",
+      "duration_seconds": 0.622356875002879,
+      "execution_sha256": "50b0a2e572d51623da0479ca0fe38a7c87c78bcee367ab8d8bf1baf3934ed3e1"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-11",
+      "path": "tesseract/2/LAB-11",
+      "status": "completed",
+      "duration_seconds": 0.15971779200117453,
+      "execution_sha256": "932bde5ba399f84c40dcf36c226b97b28a1316124c4c28cbb94c483ed64434e1"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 2,
+      "case_id": "LAB-12",
+      "path": "tesseract/2/LAB-12",
+      "status": "completed",
+      "duration_seconds": 0.2495050830002583,
+      "execution_sha256": "6787c082210e0284796117eb0773c4ef35ffbff6aaa3eb276411bfde0737ae67"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-01",
+      "path": "tesseract/3/LAB-01",
+      "status": "completed",
+      "duration_seconds": 0.20041275100084022,
+      "execution_sha256": "2e5a81c6d970605e504f9eaebc340d85d2dfdaf9bea5daa4bdacd07117e02a66"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-02",
+      "path": "tesseract/3/LAB-02",
+      "status": "completed",
+      "duration_seconds": 0.8908366250034305,
+      "execution_sha256": "56da5dcc06379673c9c91ecb41a1d959cf416412b1af118d6a6a395d704a7788"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-03",
+      "path": "tesseract/3/LAB-03",
+      "status": "completed",
+      "duration_seconds": 1.1005388329976995,
+      "execution_sha256": "0d61e8f4256de9336d8aa91f9d9835642f7a1362e7d2545bae9df7c22a3418c1"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-04",
+      "path": "tesseract/3/LAB-04",
+      "status": "completed",
+      "duration_seconds": 1.4543203339999309,
+      "execution_sha256": "887240093e328fb39c31e6aef731df7dedeaa33e40b2c3da3a600d603d952a76"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-05",
+      "path": "tesseract/3/LAB-05",
+      "status": "completed",
+      "duration_seconds": 0.159051124999678,
+      "execution_sha256": "06eb805bb181d0ff8d784b86435f1999371c814f9d04fa0c30a09b6bc08f85d2"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-06",
+      "path": "tesseract/3/LAB-06",
+      "status": "completed",
+      "duration_seconds": 0.1930770830003894,
+      "execution_sha256": "bdff010928cc285d680969a0bae6ccb767f2be0bb3f3e3ebbca3c7db6ca9f041"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-07",
+      "path": "tesseract/3/LAB-07",
+      "status": "completed",
+      "duration_seconds": 0.8237900839994836,
+      "execution_sha256": "dadf52e55fcc65996c7943c20b76f7b0c592aca95481579890f110261b94f336"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-08",
+      "path": "tesseract/3/LAB-08",
+      "status": "completed",
+      "duration_seconds": 0.19030537599974195,
+      "execution_sha256": "4783f60df892c50429e633f95448b3b4bcdad7b41c7e465db50055c51dd48e2f"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-09",
+      "path": "tesseract/3/LAB-09",
+      "status": "completed",
+      "duration_seconds": 0.1859125419978227,
+      "execution_sha256": "75a817cb79c31179033e397f747c834ab4ed5697798d24b3f79374ba65edd9b7"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-10",
+      "path": "tesseract/3/LAB-10",
+      "status": "completed",
+      "duration_seconds": 0.7332290419981291,
+      "execution_sha256": "8bff08ffafcca514d6f63b8a9b5a1a7dd43ab11cde028a614438930e03d6c675"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-11",
+      "path": "tesseract/3/LAB-11",
+      "status": "completed",
+      "duration_seconds": 0.26282233300298685,
+      "execution_sha256": "3dd48bf16765d93b45fae646fcedcb4e5db2d83989a5fc7d4a917bd7da635049"
+    },
+    {
+      "engine": "tesseract",
+      "repetition": 3,
+      "case_id": "LAB-12",
+      "path": "tesseract/3/LAB-12",
+      "status": "completed",
+      "duration_seconds": 0.17959304199757753,
+      "execution_sha256": "03a62222344e7c839d7f3596e8a5290d1197df4a60b666bf9a8039451c7b413a"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-01",
+      "path": "rapidocr/1/LAB-01",
+      "status": "completed",
+      "duration_seconds": 0.18880191700009163,
+      "execution_sha256": "50a37dfc23ef8208ca059e87cbe107bc35ea0b270e52026d0e7e0fb4179e9c49"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-02",
+      "path": "rapidocr/1/LAB-02",
+      "status": "completed",
+      "duration_seconds": 6.06986446099836,
+      "execution_sha256": "bfd856d546df2b6cafcc643927e4d019d2ed257f2dcf2dece2711ce4e0152d50"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-03",
+      "path": "rapidocr/1/LAB-03",
+      "status": "completed",
+      "duration_seconds": 5.589126294002199,
+      "execution_sha256": "c4ceb6d418e17d1d03da6dd50e4c7ab3bf22165e8e6588c81c08e027a7dc2ee2"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-04",
+      "path": "rapidocr/1/LAB-04",
+      "status": "completed",
+      "duration_seconds": 8.418962212999759,
+      "execution_sha256": "a9a48dfca67c24a2940791b52b117c2ae7d10f67b5d043eada599abd747b289e"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-05",
+      "path": "rapidocr/1/LAB-05",
+      "status": "completed",
+      "duration_seconds": 0.24586754199845018,
+      "execution_sha256": "4f6bad1ef876f99df7c08c57a6d1a702544e43c53ae6d1d6ac35c8de74d7be96"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-06",
+      "path": "rapidocr/1/LAB-06",
+      "status": "completed",
+      "duration_seconds": 0.21610408299966366,
+      "execution_sha256": "98231c49d482484ed56b31f2fca46e3941feb20d5179a164e2c056ea93bcd58b"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-07",
+      "path": "rapidocr/1/LAB-07",
+      "status": "completed",
+      "duration_seconds": 5.421662168999319,
+      "execution_sha256": "f65edc0226e420c213b0e87ff1f87c3a0d10745f88a488dbe22bba2399374f55"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-08",
+      "path": "rapidocr/1/LAB-08",
+      "status": "completed",
+      "duration_seconds": 0.18610729099964374,
+      "execution_sha256": "e227ed3ddc7d8b552b3a857e05c7fd251b7db4074c2a6dc8d3de430d61261d07"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-09",
+      "path": "rapidocr/1/LAB-09",
+      "status": "completed",
+      "duration_seconds": 0.19279270799961523,
+      "execution_sha256": "55a7627c038f8fe89ad5e0544c1e07f068d3b004be278fd8df4f7d55263190f0"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-10",
+      "path": "rapidocr/1/LAB-10",
+      "status": "completed",
+      "duration_seconds": 4.2359364190015185,
+      "execution_sha256": "278ecd1fc9b24670d4a521b9d1eb8d3c2756c1a8b3e6c0c1de392c83f663489e"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-11",
+      "path": "rapidocr/1/LAB-11",
+      "status": "completed",
+      "duration_seconds": 0.16840370899808477,
+      "execution_sha256": "de430c2001f8e30100d2433713068cbae299332d4b657393dbd339b616b237d4"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 1,
+      "case_id": "LAB-12",
+      "path": "rapidocr/1/LAB-12",
+      "status": "completed",
+      "duration_seconds": 0.20802583300246624,
+      "execution_sha256": "a2a8ba972152f52cf2224cd5168c513777305233fcad85c178d062a7d5c4eab2"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-01",
+      "path": "rapidocr/2/LAB-01",
+      "status": "completed",
+      "duration_seconds": 0.21706470800199895,
+      "execution_sha256": "4c621375e9148b370b9e4592c8690fde3dc97cb6f2bccf793ea65de0d5e5cf32"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-02",
+      "path": "rapidocr/2/LAB-02",
+      "status": "completed",
+      "duration_seconds": 5.430250085002626,
+      "execution_sha256": "2fac52a38e89ad0d703fac5646642a44e5f171a2d7b71a98a75357789087b806"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-03",
+      "path": "rapidocr/2/LAB-03",
+      "status": "completed",
+      "duration_seconds": 5.37875500300288,
+      "execution_sha256": "c4f60f717ba1876c0d937926c3f5b5cc3158e40d0d8be0a04724aa9b7f9bc408"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-04",
+      "path": "rapidocr/2/LAB-04",
+      "status": "completed",
+      "duration_seconds": 7.027965920002316,
+      "execution_sha256": "32483128e67881da72256cd420e61501ac55d98fefc4bf97b0c72dd754cc88ae"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-05",
+      "path": "rapidocr/2/LAB-05",
+      "status": "completed",
+      "duration_seconds": 0.15548624999792082,
+      "execution_sha256": "33cef0abd8fecf6e45c3cb20741a90e44f67505d2db406fe8fbd17769c886766"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-06",
+      "path": "rapidocr/2/LAB-06",
+      "status": "completed",
+      "duration_seconds": 0.14694445900022401,
+      "execution_sha256": "27229675f4b1004ad22edc4aae00c342dcd73bdbdc8f7d787127a5c472548107"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-07",
+      "path": "rapidocr/2/LAB-07",
+      "status": "completed",
+      "duration_seconds": 5.395612419000827,
+      "execution_sha256": "996b284af66d9cfa7d98cea0f8c38a87e871db5f6bd079ccbb9afd9732236953"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-08",
+      "path": "rapidocr/2/LAB-08",
+      "status": "completed",
+      "duration_seconds": 0.195237707997876,
+      "execution_sha256": "d835f3ffa08f8551826770f36eee1369942dbbbfb1f27b975d895cc88a550d79"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-09",
+      "path": "rapidocr/2/LAB-09",
+      "status": "completed",
+      "duration_seconds": 0.22661008300201502,
+      "execution_sha256": "12cb84841e9af2d0b50c8fa4532a94edc95646da1ea6e73dd9f3387d4b6f26ae"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-10",
+      "path": "rapidocr/2/LAB-10",
+      "status": "completed",
+      "duration_seconds": 4.047307042998,
+      "execution_sha256": "bee2118afebe6bb13746daf312dcbbb99d2a033fb4861454b3cf0134c0cc5fcb"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-11",
+      "path": "rapidocr/2/LAB-11",
+      "status": "completed",
+      "duration_seconds": 0.165617333001137,
+      "execution_sha256": "8b8960f35c1be93b19a138662cdf667885014bc41517f2addf97c4d27119b71b"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 2,
+      "case_id": "LAB-12",
+      "path": "rapidocr/2/LAB-12",
+      "status": "completed",
+      "duration_seconds": 0.17525045799993677,
+      "execution_sha256": "daf3a063a63a060248f5953036e65ce4ac66f7970ef2fdc3d1b634dc6554bcb6"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-01",
+      "path": "rapidocr/3/LAB-01",
+      "status": "completed",
+      "duration_seconds": 0.19862341699990793,
+      "execution_sha256": "56e6cd8f3c10491616c550a9423eb80d871ff67e1a75ebe81d113d6341426530"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-02",
+      "path": "rapidocr/3/LAB-02",
+      "status": "completed",
+      "duration_seconds": 5.617658211001981,
+      "execution_sha256": "2f7a9d242582c5e3adf63a42fad90a8fdb3ae22740ed83717589af112a1821b7"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-03",
+      "path": "rapidocr/3/LAB-03",
+      "status": "completed",
+      "duration_seconds": 5.4080328780000855,
+      "execution_sha256": "9a0ec4e47bc860bec664e6c1539d0be828b5976ff90032764361d5a14852a610"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-04",
+      "path": "rapidocr/3/LAB-04",
+      "status": "completed",
+      "duration_seconds": 6.951184420002392,
+      "execution_sha256": "41abc33b07f31bd852b1c029c24f3cfe7b1d352bd42fb4162a2bb247cb6f1ce2"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-05",
+      "path": "rapidocr/3/LAB-05",
+      "status": "completed",
+      "duration_seconds": 0.14936374999888358,
+      "execution_sha256": "c301be885d30c1b6f4ebf5e4781309a87ddc4f8fa83eaf40339b2515e01f9f48"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-06",
+      "path": "rapidocr/3/LAB-06",
+      "status": "completed",
+      "duration_seconds": 0.14901624999765772,
+      "execution_sha256": "9a38e405e306dec710272dcf8044ae21d1877facb8f0688e30affc352b3cd848"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-07",
+      "path": "rapidocr/3/LAB-07",
+      "status": "completed",
+      "duration_seconds": 5.192577002002508,
+      "execution_sha256": "d055eb2cfeed014ba3e71b5e4b08a1559e0d88b0a133abad2987fa31c0a8d938"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-08",
+      "path": "rapidocr/3/LAB-08",
+      "status": "completed",
+      "duration_seconds": 0.16110775000197464,
+      "execution_sha256": "15c81cf8bf6fdbbbeb24e8fffc7bc6a387cba969ba46c71622f7dbcec3369a6b"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-09",
+      "path": "rapidocr/3/LAB-09",
+      "status": "completed",
+      "duration_seconds": 0.16769154199937475,
+      "execution_sha256": "20d8c3787e0cc07672d0cafd9e4c4a3731b6a1f091537146976be8ce2585cb2f"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-10",
+      "path": "rapidocr/3/LAB-10",
+      "status": "completed",
+      "duration_seconds": 4.326706334999471,
+      "execution_sha256": "26affd0284c235ba7137c456b8c22e311a4f0c5613e4ffb00a41ea3a2db64908"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-11",
+      "path": "rapidocr/3/LAB-11",
+      "status": "completed",
+      "duration_seconds": 0.20615399999951478,
+      "execution_sha256": "ec6e6580c4fbd2cc40e85bf089dde696bd1e4cd7b1daded1cb84652b5acb2334"
+    },
+    {
+      "engine": "rapidocr",
+      "repetition": 3,
+      "case_id": "LAB-12",
+      "path": "rapidocr/3/LAB-12",
+      "status": "completed",
+      "duration_seconds": 0.20499754200136522,
+      "execution_sha256": "0632acabdf2a9a90497b56619a37364e06b00d0afa53f0ce1f22125f9dd98aee"
+    }
+  ],
+  "finished_at": "2026-11-09T12:36:36.930386+00:00",
+  "dataset_preserved": true
+}

@@ -1,0 +1,42 @@
+2026-11-09 — Python 3.13.18, Ruff 0.17.3, medlink-extraction-python.
+Comando interno: ruff check --no-cache . && ruff format --check --no-cache . && python -m unittest discover -s tests -v
+Docker: --network none --read-only --tmpfs /tmp; herramientas montadas readonly.
+Primer bloque de salida: All checks passed!; 14 files already formatted; pruebas create, cleanup y protocol iniciadas.
+Salida restante real:
+ok
+test_absence_does_not_increase_expected_values (test_evaluation.ComparisonTests.test_absence_does_not_increase_expected_values) ... ok
+test_abstention_on_readable_rows_is_not_correct (test_evaluation.ComparisonTests.test_abstention_on_readable_rows_is_not_correct) ... ok
+test_choosing_conflicting_date_adds_unbacked_value (test_evaluation.ComparisonTests.test_choosing_conflicting_date_adds_unbacked_value) ... ok
+test_conflict_candidates_not_counted_as_values (test_evaluation.ComparisonTests.test_conflict_candidates_not_counted_as_values) ... ok
+test_duplicate_never_adds_hits (test_evaluation.ComparisonTests.test_duplicate_never_adds_hits) ... ok
+test_empty_negative_requires_right_content_state (test_evaluation.ComparisonTests.test_empty_negative_requires_right_content_state) ... ok
+test_exact_match (test_evaluation.ComparisonTests.test_exact_match) ... ok
+test_false_normalized_date_is_not_accepted (test_evaluation.ComparisonTests.test_false_normalized_date_is_not_accepted) ... ok
+test_invalid_region_rejected (test_evaluation.ComparisonTests.test_invalid_region_rejected) ... ok
+test_reusing_expected_or_prediction_rejected (test_evaluation.ComparisonTests.test_reusing_expected_or_prediction_rejected) ... ok
+test_same_analyte_in_two_positions_stays_two_rows (test_evaluation.ComparisonTests.test_same_analyte_in_two_positions_stays_two_rows) ... ok
+test_sample_date_is_incorrect_when_emission_expected (test_evaluation.ComparisonTests.test_sample_date_is_incorrect_when_emission_expected) ... ok
+test_swapped_candidate_normalizations_fail_ambiguity (test_evaluation.ComparisonTests.test_swapped_candidate_normalizations_fail_ambiguity) ... ok
+test_unbacked_text_rejected (test_evaluation.ComparisonTests.test_unbacked_text_rejected) ... ok
+test_unit_case_is_significant (test_evaluation.ComparisonTests.test_unit_case_is_significant) ... ok
+test_unreviewed_mapping_rejected (test_evaluation.ComparisonTests.test_unreviewed_mapping_rejected) ... ok
+test_unsupported_retains_expected_denominator (test_evaluation.ComparisonTests.test_unsupported_retains_expected_denominator) ... ok
+test_value_in_absent_cell_is_additional (test_evaluation.ComparisonTests.test_value_in_absent_cell_is_additional) ... ok
+test_whitespace_only_normalization (test_evaluation.ComparisonTests.test_whitespace_only_normalization) ... ok
+test_wrong_decimal_counted_once_in_each_denominator (test_evaluation.ComparisonTests.test_wrong_decimal_counted_once_in_each_denominator) ... ok
+test_wrong_provenance_is_incorrect_even_with_right_text (test_evaluation.ComparisonTests.test_wrong_provenance_is_incorrect_even_with_right_text) ... ok
+test_duplicate_attempt_does_not_replace_missing_case (test_evaluation.DecisionTests.test_duplicate_attempt_does_not_replace_missing_case) ... ok
+test_inconsistent_repetitions_are_ineligible (test_evaluation.DecisionTests.test_inconsistent_repetitions_are_ineligible) ... ok
+test_no_eligible_when_one_attempt_fails (test_evaluation.DecisionTests.test_no_eligible_when_one_attempt_fails) ... ok
+test_timeout_ineligible (test_evaluation.DecisionTests.test_timeout_ineligible) ... ok
+test_worst_time_then_median_then_tie (test_evaluation.DecisionTests.test_worst_time_then_median_then_tie) ... ok
+test_conflicting_explicit_dates_remain_candidates (test_structure.StructureTests.test_conflicting_explicit_dates_remain_candidates) ... ok
+test_invalid_calendar_not_invented (test_structure.StructureTests.test_invalid_calendar_not_invented) ... ok
+test_negative_content_states (test_structure.StructureTests.test_negative_content_states) ... ok
+test_sample_date_does_not_become_emission (test_structure.StructureTests.test_sample_date_does_not_become_emission) ... ok
+test_table_keeps_repeated_rows_and_literal_values (test_structure.StructureTests.test_table_keeps_repeated_rows_and_literal_values) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.034s
+
+OK

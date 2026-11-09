@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "conclusion_status": "final",
+  "review_kind": "human_visual",
+  "human_review_status": "confirmed",
+  "human_confirmation_basis": "Declaración explícita del usuario en el chat; revisión completa y aprobación final de FEAT-011 el 2026-11-09.",
+  "approval_record": "human-approval.json",
+  "approval_sha256": "41d59f8d0c8e7d61ca178c95a4081a8c630cb78fd1b544aeb01aae6112b23f6a",
+  "comparison_sha256": "f2b37e0e04c01bf06e83f806c016c4782255cffe885351df7f13c3518dfccd89",
+  "computed": {
+    "recommendation": "rapidocr",
+    "alternatives": {
+      "tesseract": {
+        "eligible": false,
+        "content_consistent": true,
+        "maximum_seconds": 1.4620092090008256,
+        "median_seconds": 0.23188122899955488,
+        "strict_cases": 24,
+        "attempts": 36
+      },
+      "rapidocr": {
+        "eligible": true,
+        "content_consistent": true,
+        "maximum_seconds": 7.032802336998429,
+        "median_seconds": 0.19773287550015084,
+        "strict_cases": 36,
+        "attempts": 36
+      }
+    },
+    "by_alternative": {
+      "tesseract": {
+        "counts": {
+          "expected": 372,
+          "produced": 360,
+          "correct": 348,
+          "incorrect": 12,
+          "omitted": 12,
+          "additional": 0
+        },
+        "rows": {
+          "expected": 93,
+          "correct": 78,
+          "incorrect": 12,
+          "omitted": 3,
+          "additional": 0,
+          "duplicated": 0
+        },
+        "precision": 0.9666666666666667,
+        "recall": 0.9354838709677419,
+        "precision_reason": null,
+        "recall_reason": null,
+        "strict_match": false
+      },
+      "rapidocr": {
+        "counts": {
+          "expected": 372,
+          "produced": 372,
+          "correct": 372,
+          "incorrect": 0,
+          "omitted": 0,
+          "additional": 0
+        },
+        "rows": {
+          "expected": 93,
+          "correct": 93,
+          "incorrect": 0,
+          "omitted": 0,
+          "additional": 0,
+          "duplicated": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_reason": null,
+        "recall_reason": null,
+        "strict_match": true
+      }
+    },
+    "dataset_preserved": true,
+    "comparison_seconds": 0.7705674589997216,
+    "comparison_started_at": "2026-11-09T14:29:55.675389+00:00",
+    "comparison_finished_at": "2026-11-09T14:29:56.445957+00:00"
+  },
+  "integration_authorized": false
+}

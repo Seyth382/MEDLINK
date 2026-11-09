@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "configuration_id": "local-v2",
+  "render_dpi": 300,
+  "orientation": false,
+  "threads": 2,
+  "tesseract": {"languages": "spa+eng", "oem": 1, "psm": 6},
+  "rapidocr": {
+    "Global.use_cls": false,
+    "Global.text_score": 0.5,
+    "Det.ocr_version": "PP-OCRv5",
+    "Det.model_type": "mobile",
+    "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+    "Rec.ocr_version": "PP-OCRv5",
+    "Rec.lang_type": "latin",
+    "Rec.model_type": "mobile",
+    "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+    "Rec.rec_keys_path": "/models/latin_dict.txt",
+    "EngineConfig.onnxruntime.intra_op_num_threads": 2,
+    "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+    "EngineConfig.onnxruntime.use_cuda": false
+  }
+}

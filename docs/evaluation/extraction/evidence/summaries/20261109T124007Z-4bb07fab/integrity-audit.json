@@ -1,0 +1,13 @@
+{
+  "dataset_preserved": true,
+  "code_preserved": true,
+  "attempts": 72,
+  "all_containers_collected": true,
+  "all_image_ids_match": true,
+  "raw_pages_verified": 78,
+  "raw_regions_verified": 3003,
+  "raw_text_and_coordinates_match": true,
+  "aggregate_counts_recalculated": true,
+  "review_kind": "agent_visual",
+  "human_review_status": "pending"
+}

@@ -1,0 +1,10 @@
+{
+  "review_kind": "human_visual",
+  "human_review_status": "confirmed",
+  "source_run": "20261109T124007Z-4bb07fab",
+  "no_new_extractions": true,
+  "instructions": "Revisión humana confirmada y seis informes recalculados. Destinos exclusivos ocupados; una revisión posterior requiere otra copia derivada.",
+  "human_confirmation_record": "human-approval.json",
+  "confirmed_at": "2026-11-09T14:29:43.917587+00:00",
+  "evaluation_status": "final"
+}

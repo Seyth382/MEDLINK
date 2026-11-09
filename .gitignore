@@ -20,3 +20,10 @@ __pycache__/
 *.egg-info/
 private/
 *.sqlite3
+
+# Artefactos locales de la evaluación OCR (fuera del producto)
+tools/laboratory_extraction/downloads/
+tools/laboratory_extraction/models/
+
+# Salidas OCR locales; evidencia de FEAT-011 conservada en evidence/*.zip
+/docs/evaluation/extraction/runs/

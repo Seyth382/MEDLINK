@@ -1,6 +1,6 @@
 # FEAT-010 — Tareas de preparación de la evaluación de extracción
 
-Estado del documento: Aprobado; implementación verificada y revisada técnicamente, revisión final pendiente.
+Estado del documento: Aprobado; 39 tareas completadas, revisión final y cierre aprobados por el usuario el 2026-11-08.
 Fecha de preparación: 2026-11-07.
 Base: [spec.md](spec.md) y [plan.md](plan.md), aprobados por el usuario el 2026-11-07.
 Aprobación de tareas e implementación: Usuario, 2026-11-08.
@@ -274,11 +274,12 @@ Fuentes: plan §2, etapa 5; spec §3, §7 y §8, CA-09–CA-10.
   referencias, guía, plantilla y evidencia de los criterios, con resultados y
   limitaciones explícitos; la entrega no se registra por sí sola como cierre.
 
-- [ ] **T39 — Registrar la revisión final y el cierre cuando se aprueben.**
+- [x] **T39 — Registrar la revisión final y el cierre cuando se aprueben.**
   Dependencias: T38.
   Resultado observable: la aprobación final real del usuario queda registrada
   con fecha y estado documental actualizado. Sin esa aprobación la tarea y el
   cierre permanecen pendientes; la implementación disponible no la sustituye.
+  Aprobación final del usuario registrada el 2026-11-08 en la sección 15.
 
 ## 8. Cobertura de criterios de aceptación
 
@@ -394,7 +395,7 @@ referencia por esta corrección del inspector estructural.
 | CA-07 | Guía con reglas, fórmulas, categorías excluyentes y ejemplos declarados de cálculo; 31 filas y 124 valores esperados en referencias. |
 | CA-08 | Plantilla vinculada al catálogo; herramienta, resultados, tiempos y errores nulos, por caso/formato/familia. |
 | CA-09 | Cambios limitados a herramientas, dependencia dev y material/documentación; sin motor, endpoints, migraciones, datos, permisos o interfaz nuevos. |
-| CA-10 | SDD revisado antes de autorización; controles reales arriba; revisión independiente y revisión final se registrarán al ocurrir. |
+| CA-10 | SDD revisado antes de autorización; controles reales arriba; revisión independiente en sección 12 y revisión final del usuario en sección 15. |
 
 Límites: no se ejecutó ningún motor ni se midió calidad o tiempo de extracción.
 No se promete identidad binaria en otros sistemas o versiones nativas; Windows
@@ -481,3 +482,26 @@ Commit de herramientas y artefactos creado: `703eecc`
 doce originales del índice idénticos al catálogo. El segundo commit reúne SDD,
 aprobaciones, documentación de estado y evidencia. La publicación se realiza en
 la rama autorizada; el resultado se verifica contra su referencia remota.
+
+## 15. Revisión final y cierre — 2026-11-08
+
+El usuario indica «aprueba el cierre de feat10». Se registra la aprobación final
+de la entrega y el cierre de FEAT-010. T39 queda completada: **39 tareas de 39**.
+Los criterios de aceptación cuentan con la evidencia de la sección 11, la revisión
+técnica independiente sin hallazgos ni evidencia pendiente de la sección 12 y
+esta aprobación humana.
+
+Se conservan el verificador correcto, las 13 pruebas de integridad, los controles
+de formato y la reproducibilidad byte a byte de los doce originales. No se
+ejecutó ningún motor ni se midieron calidad o tiempos de extracción; Windows y
+la identidad binaria en otros entornos conservan los límites ya documentados.
+No se repiten suites de aplicación por este cierre exclusivamente documental.
+
+La implementación ya está integrada en `main` mediante PR #8, según el historial
+Git local (`c5c5d2d`); esa integración no sustituía la aprobación final ahora
+registrada. El cierre actualiza SDD, roadmap, README, índice y changelog. No
+inicia otra feature ni ejecuta commits, publicación, integración o despliegue.
+
+Comprobación documental del cierre: siete documentos UTF-8/LF, salto final y
+ausencia de espacios finales correctos; 181 enlaces/anclas locales válidos y
+secuencia T01–T39 completada sin tareas pendientes. `git diff --check` correcto.

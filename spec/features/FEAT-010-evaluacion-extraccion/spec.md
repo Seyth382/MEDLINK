@@ -4,7 +4,7 @@ Estado del documento: Aprobado como especificación de la feature.
 Fecha de preparación: 2026-11-07.
 Aprobación del documento completo: Usuario, 2026-11-07.
 Autorización vigente: Tareas e implementación aprobadas por el usuario el 2026-11-08.
-Estado de la feature: En progreso; implementación disponible, revisión final pendiente.
+Estado de la feature: Completada; revisión final y cierre aprobados por el usuario el 2026-11-08.
 Confirmaciones parciales del usuario: Evaluación antes de motor e integración;
 exámenes de laboratorio como primer tipo documental (2026-11-07, sección 10).
 
@@ -335,3 +335,12 @@ aprobación de las 39 tareas y la autorización para implementar y verificar el
 alcance de spec y plan aprobados. La revisión técnica del SDD ya consta en el
 plan, sección 5. Esta autorización no sustituye la revisión final ni cierra la
 feature.
+
+## 16. Revisión final y cierre — 2026-11-08
+
+El usuario indica «aprueba el cierre de feat10». Se registra su aprobación final
+de la entrega y el cierre de FEAT-010, con las 39 tareas completadas. La evidencia,
+la revisión técnica independiente sin hallazgos y los límites se conservan en
+[tareas, secciones 11–12 y 15](tasks.md#15-revisión-final-y-cierre--2026-11-08).
+El cierre corresponde al conjunto ficticio y sus herramientas; no acredita
+extracción automática ni autoriza iniciar otra feature.
