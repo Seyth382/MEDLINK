@@ -5,7 +5,7 @@ Fecha de preparación: 2026-11-07.
 Base: [spec.md](spec.md), aprobada por el usuario el 2026-11-07.
 Aprobación del plan completo: Usuario, 2026-11-07.
 Autorización vigente: Tareas e implementación aprobadas por el usuario el 2026-11-08.
-Estado de la feature: En progreso; implementación disponible, revisión final pendiente.
+Estado de la feature: Completada; revisión final y cierre aprobados por el usuario el 2026-11-08.
 
 ## 1. Enfoque y decisiones técnicas
 
