@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "revisions": {
+    "tesseract": "7e548e6eff172f38f97664afe7f7ce40db36c8d6",
+    "tessdata_best": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec"
+  },
+  "assets": {
+    "tesseract.tar.gz": {
+      "url": "https://codeload.github.com/tesseract-ocr/tesseract/tar.gz/7e548e6eff172f38f97664afe7f7ce40db36c8d6",
+      "license": "Apache-2.0",
+      "directory": "downloads",
+      "sha256": "445603ab1d0a63df552e193a600d9d5c4021aff36e144f3091af149e5efb381a",
+      "bytes": 1971321
+    },
+    "TESSERACT-LICENSE": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tesseract/7e548e6eff172f38f97664afe7f7ce40db36c8d6/LICENSE",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    "tessdata/spa.traineddata": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/spa.traineddata",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "e2c1ffdad8b30f26c45d4017a9183d3a7f9aa69e59918be4f88b126fac99ab2c",
+      "bytes": 13570187
+    },
+    "tessdata/eng.traineddata": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+      "bytes": 15400601
+    },
+    "TESSDATA-LICENSE": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/LICENSE",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+      "bytes": 10173
+    },
+    "PP-OCRv5_mobile_det.onnx": {
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "bytes": 4819576
+    },
+    "latin_PP-OCRv5_mobile_rec.onnx": {
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile.onnx",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a",
+      "bytes": 7904513
+    },
+    "RAPIDOCR-LICENSE": {
+      "url": "https://raw.githubusercontent.com/RapidAI/RapidOCR/v3.10.0/LICENSE",
+      "license": "Apache-2.0",
+      "directory": "models",
+      "sha256": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+      "bytes": 11422
+    },
+    "MODEL_LICENSES.md": {
+      "directory": "models",
+      "origin": "rapidocr 3.10.0 wheel, locked in uv.lock",
+      "sha256": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+      "bytes": 8398
+    },
+    "latin_dict.txt": {
+      "directory": "models",
+      "origin": "character metadata of latin_PP-OCRv5_mobile_rec.onnx",
+      "sha256": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+      "bytes": 1634,
+      "license": "Apache-2.0"
+    }
+  }
+}

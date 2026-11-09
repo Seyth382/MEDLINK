@@ -1,0 +1,15 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!.python-version
+!downloads/
+!downloads/tesseract.tar.gz
+!models/
+!models/**
+!assets.lock.json
+!config.json
+!extractor/
+!extractor/**
+!contract.py
+!worker.py
