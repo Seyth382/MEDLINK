@@ -91,7 +91,23 @@ edición privada. Revisión final y cierre aprobados por el usuario el 2026-11-0
 con registro en la sección 15 de tareas. Su resumen y recorrido se integran con
 el dashboard de FEAT-006. FEAT-004 está integrada en `main` mediante PR #3.
 
-## Última feature completada
+## Preparación actual
+
+[FEAT-010 — Preparación de la evaluación de extracción](../spec/features/FEAT-010-evaluacion-extraccion/spec.md):
+especificación aprobada el 2026-11-07 para casos ficticios de laboratorio,
+referencias con procedencia y reglas de evaluación antes de motor e integración.
+Su [plan técnico](../spec/features/FEAT-010-evaluacion-extraccion/plan.md)
+también está aprobado. Las
+[39 tareas](../spec/features/FEAT-010-evaluacion-extraccion/tasks.md) derivan
+exclusivamente de spec y plan, con dependencias y resultados verificables;
+fueron aprobadas con implementación el 2026-11-08. Disponible el
+[conjunto de laboratorio](evaluation/laboratory/README.md), con doce archivos,
+referencias, revisión visual, catálogo, guía y plantilla. Verificador y 13 pruebas
+correctos; generaciones idénticas byte a byte. Revisión técnica independiente sin
+hallazgos; revisión final y cierre pendientes.
+FEAT-009 conserva su cierre.
+
+## Dashboard de inicio completado
 
 [FEAT-006 — Dashboard de inicio](../spec/features/FEAT-006-dashboard-inicio/spec.md)
 tiene especificación, [plan técnico](../spec/features/FEAT-006-dashboard-inicio/plan.md)
@@ -102,7 +118,7 @@ recursos originales y navegación móvil modal. Controles: 83 pruebas frontend,
 114 backend y copia limpia; evidencia y límites en tareas, sección 12.
 Revisión técnica independiente sin hallazgos. Revisión final y cierre aprobados
 por el usuario el 2026-11-03; registro en la sección 15 de tareas. La preparación
-actual de documentos se sigue en FEAT-009 y en el roadmap.
+actual de evaluación de extracción se sigue en FEAT-010 y en el roadmap.
 
 ## Organización de la documentación
 

@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-07 (revisión final y cierre de FEAT-009 aprobados).
+Última actualización: 2026-11-08 (FEAT-010 aprobada e implementada; revisión final pendiente).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
@@ -20,14 +20,23 @@ aprobados el 2026-11-07. Las
 [tareas](../features/FEAT-009-documentos-personales/tasks.md) fueron aprobadas
 y su implementación autorizada el 2026-11-07. Implementación y verificación
 completadas; revisión final y cierre aprobados por el usuario el 2026-11-07. La constitución completa cuenta
-con aprobación del usuario.
+con aprobación del usuario. Se inicia
+[FEAT-010 — Preparación de la evaluación de extracción](../features/FEAT-010-evaluacion-extraccion/spec.md)
+con especificación y
+[plan técnico de alto nivel](../features/FEAT-010-evaluacion-extraccion/plan.md)
+aprobados el 2026-11-07. Sus
+[39 tareas](../features/FEAT-010-evaluacion-extraccion/tasks.md) e implementación
+fueron aprobadas el 2026-11-08. Disponible el conjunto de doce archivos ficticios,
+referencias revisadas y herramientas locales con ReportLab de desarrollo.
+Verificador, 13 pruebas y reproducibilidad correctos; revisión técnica independiente
+sin hallazgos. Revisión final pendiente.
 
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
 | [0. Definición](#fase-0--definición) | Constitución aprobada. | Producto, arquitectura y forma de trabajo acordados. |
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
-| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009 completada con revisión final y cierre aprobados. | Originales privados, datos revisados e historial trazable. |
+| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009 completada; FEAT-010 en progreso, implementada y verificada; revisión final pendiente. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
@@ -38,9 +47,9 @@ Se conserva su numeración original. El perfil inicial de la fase 4 se adelantó
 a documentos por aprobación del usuario del 2026-11-02; esto no adelanta el
 resto de esa fase.
 
-**Siguiente paso previsto:** acordar el alcance de la siguiente feature según
-la secuencia documental prevista; su preparación requiere autorización. El dashboard conserva su
-alcance separado del cuestionario.
+**Siguiente paso previsto:** revisar la entrega final de FEAT-010. La feature dispone de archivos ficticios,
+referencias de resultados y reglas de evaluación, antes del motor y su
+integración. El dashboard conserva su alcance separado del cuestionario.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -166,6 +175,31 @@ copia limpia y recorrido real en desarrollo/preview a 360/1280 px. Evidencia y
 límites en tareas, sección 13. Revisión técnica de código sin hallazgos. El
 usuario aprobó la revisión final y cerró FEAT-009 el 2026-11-07; registro en
 [tareas, sección 16](../features/FEAT-009-documentos-personales/tasks.md#16-revisión-final-y-cierre--2026-11-07).
+
+[FEAT-010 — Preparación de la evaluación de extracción](../features/FEAT-010-evaluacion-extraccion/spec.md)
+inicia su especificación por solicitud del usuario el 2026-11-07. Confirmó
+preparar primero la evaluación y comenzar por exámenes de laboratorio; motor e
+integración quedan para después. El borrador propone doce archivos ficticios
+con sus resultados esperados, procedencia y reglas de comparación. El usuario
+aprobó después la especificación completa y autorizó únicamente su plan técnico,
+previa consulta de decisiones relevantes. Confirmó generación reproducible con
+scripts Python y ReportLab solo para desarrollo, sin servicios externos.
+Preparado el plan como hoja de ruta de alto nivel. Revisión preliminar independiente sin hallazgos demostrables
+ni redundancia sustancial con la spec; registro en el plan. No sustituye la
+revisión posterior del SDD completo. Después, el usuario aprobó el plan y autorizó
+preparar únicamente tareas desde las dos fuentes, sin decisiones nuevas ni código.
+Preparadas 39 tareas pendientes con resultados observables, dependencias y
+cobertura de los diez criterios. El desglose queda en borrador para aprobación
+humana. Revisión técnica independiente del SDD completo sin hallazgos demostrables,
+bloqueos ni decisiones adicionales necesarias; informe en el plan, sección 5.
+No sustituye la aprobación de las tareas ni autoriza implementar. No hay archivos
+de evaluación generados ni implementación iniciada.
+Posteriormente, el usuario aprobó las tareas y autorizó implementar el 2026-11-08.
+Preparados doce originales ficticios, referencias revisadas visualmente, catálogo,
+guía, plantilla y herramientas aisladas. Pasan 13 pruebas y verificador; dos
+generaciones idénticas al conjunto. Evidencia y límites en tareas, sección 11.
+Revisión técnica independiente sin hallazgos ni evidencia pendiente; informe en
+tareas, sección 12. Revisión final y cierre del usuario pendientes.
 
 Secuencia prevista:
 

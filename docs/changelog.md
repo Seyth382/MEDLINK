@@ -1,6 +1,58 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-08
+
+- Autorizados por el usuario los commits de FEAT-010 y su publicación en la rama
+  de trabajo de GitHub. Se conserva la revisión final y el cierre pendientes;
+  la integración en `main` requiere autorización separada. Registro en tareas,
+  sección 14. Comprobados diff, enlaces e identidad de los artefactos antes de
+  versionar, sin repetir suites por esta operación. Declarados los PDF como
+  binarios en Git para preservar sus bytes y evitar normalización de finales de línea.
+
+- El usuario aprobó las tareas de FEAT-010 y autorizó implementar. Preparados doce
+  documentos ficticios de laboratorio, doce referencias con procedencia y trece
+  capturas de revisión visual, catálogo con hashes y familias, guía de comparación
+  y plantilla de informe futuro sin resultados de motor. Incorporadas herramientas
+  locales separadas de Django y ReportLab 5.1.0 solo en desarrollo, con lockfile.
+  Pasan verificador, 13 pruebas de integridad y Ruff; instalación limpia y dos
+  generaciones idénticas byte a byte. Ejecución final sin red, credenciales ni
+  volúmenes de aplicación. Sin cambios de producto ni motor. Evidencia, corrección
+  estructural de PDF y límites en tareas. Revisión técnica independiente sin
+  hallazgos ni evidencia pendiente; revisión final y cierre pendientes.
+
 ## 2026-11-07
+
+- Aprobado por el usuario el plan de FEAT-010 y autorizada exclusivamente la
+  preparación de `tasks.md` desde spec y plan aprobados. Preparadas 39 tareas
+  pendientes, ordenadas por dependencias, con resultados observables y cobertura
+  de los diez criterios, sin decisiones nuevas. Las tareas están en borrador para
+  aprobación humana; no se instala ni implementa código ni se generan archivos
+  de evaluación. Actualizados estados y referencias documentales.
+  Revisión independiente del SDD completo sin hallazgos demostrables, bloqueos
+  ni decisiones adicionales necesarias; registro en el plan. Comprobados formato,
+  enlaces, secuencia, dependencias y cobertura documental; sin pruebas de aplicación.
+
+- Aprobada por el usuario la especificación completa de FEAT-010 y autorizada
+  exclusivamente la preparación de su plan técnico de alto nivel. Antes de
+  redactarlo confirmó generación reproducible con scripts Python locales y
+  ReportLab solo como dependencia de desarrollo, sin servicios externos.
+  Preparado `plan.md` en borrador con organización del conjunto, generación,
+  referencias revisadas y verificación, sin repetir el catálogo de campos,
+  casos o métricas de la spec. No se generan tareas ni se instala o implementa
+  código; la aprobación del plan sigue pendiente.
+  Verificados seis documentos, 163 enlaces locales/anclas, formato y diff;
+  revisión preliminar independiente sin hallazgos demostrables ni redundancia
+  sustancial. No sustituye la revisión posterior del SDD completo.
+
+- Iniciada por solicitud del usuario la especificación de FEAT-010 — Preparación
+  de la evaluación de extracción. Confirmados preparar la evaluación antes de
+  motor e integración y comenzar por exámenes de laboratorio. El borrador propone
+  doce archivos ficticios, campos esperados con procedencia y reglas de comparación;
+  esas propuestas requieren aprobación del documento completo. Actualizados estado
+  e índices, sin plan, tareas, archivos generados ni cambios en la aplicación.
+  Verificados cinco documentos, 154 enlaces locales/anclas, formato y diff;
+  revisión preliminar independiente sin hallazgos demostrables ni bloqueos, con
+  dos precisiones opcionales incorporadas. No sustituye la revisión del SDD completo.
 
 - Autorizados por el usuario los commits de FEAT-009 y su publicación en la rama
   de trabajo de GitHub, conservando el cierre aprobado. El registro está en
