@@ -91,7 +91,7 @@ edición privada. Revisión final y cierre aprobados por el usuario el 2026-11-0
 con registro en la sección 15 de tareas. Su resumen y recorrido se integran con
 el dashboard de FEAT-006. FEAT-004 está integrada en `main` mediante PR #3.
 
-## Preparación actual
+## Evaluación de extracción preparada
 
 [FEAT-010 — Preparación de la evaluación de extracción](../spec/features/FEAT-010-evaluacion-extraccion/spec.md):
 especificación aprobada el 2026-11-07 para casos ficticios de laboratorio,
@@ -104,8 +104,34 @@ fueron aprobadas con implementación el 2026-11-08. Disponible el
 [conjunto de laboratorio](evaluation/laboratory/README.md), con doce archivos,
 referencias, revisión visual, catálogo, guía y plantilla. Verificador y 13 pruebas
 correctos; generaciones idénticas byte a byte. Revisión técnica independiente sin
-hallazgos; revisión final y cierre pendientes.
-FEAT-009 conserva su cierre.
+hallazgos. Revisión final y cierre aprobados por el usuario el 2026-11-08;
+39 tareas completadas, con registro en
+[tareas, sección 15](../spec/features/FEAT-010-evaluacion-extraccion/tasks.md#15-revisión-final-y-cierre--2026-11-08).
+El conjunto no incluye ejecución ni selección de un motor de extracción.
+
+## Preparación actual
+
+[FEAT-011 — Evaluación local de herramientas de extracción de laboratorio](../spec/features/FEAT-011-evaluacion-motores-extraccion/spec.md)
+tiene especificación aprobada por el usuario el 2026-11-08: dos alternativas
+locales, tres pasadas de los doce casos, coincidencia estricta y máximo de 30
+segundos por documento para recomendar una futura integración; también admite
+concluir que ninguna cumple. Sin envío de archivos a terceros. Confirmó
+Tesseract frente a RapidOCR, lectura directa
+de PDF con texto, proyecto uv e imagen Docker separados y 2 CPU/4 GiB por
+ejecución. El [plan](../spec/features/FEAT-011-evaluacion-motores-extraccion/plan.md)
+quedó aprobado el mismo día, con autorización exclusiva para preparar las
+[49 tareas](../spec/features/FEAT-011-evaluacion-motores-extraccion/tasks.md)
+desde spec y plan. El usuario aprobó las tareas y autorizó implementar el
+2026-11-09; revisión humana y aprobación final confirmadas ese mismo día;
+revisión técnica independiente del SDD completo sin hallazgos, bloqueos ni
+decisiones adicionales necesarias, registrada en el plan, sección 7.
+Disponibles [guía](evaluation/extraction/README.md),
+[informe final](evaluation/extraction/report.md), 72 intentos reales y
+34 pruebas con Ruff correctos. Recalculados seis informes tras confirmación
+humana; conservados originales, predicciones y evidencia provisional.
+[Evidencia compactada](evaluation/extraction/evidence/README.md) con informes
+accesibles y restauración completa verificada. FEAT-011 cerrada el 2026-11-09, 49/49 tareas. Integración del motor pendiente de
+una feature posterior; [cierre](../spec/features/FEAT-011-evaluacion-motores-extraccion/tasks.md#17-revisión-humana-informes-finales-y-cierre--2026-11-09).
 
 ## Dashboard de inicio completado
 
@@ -117,8 +143,9 @@ propio, estados, procedencia, recordatorio y edición mediante perfil, con
 recursos originales y navegación móvil modal. Controles: 83 pruebas frontend,
 114 backend y copia limpia; evidencia y límites en tareas, sección 12.
 Revisión técnica independiente sin hallazgos. Revisión final y cierre aprobados
-por el usuario el 2026-11-03; registro en la sección 15 de tareas. La preparación
-actual de evaluación de extracción se sigue en FEAT-010 y en el roadmap.
+por el usuario el 2026-11-03; registro en la sección 15 de tareas. El conjunto
+de evaluación de extracción está preparado en FEAT-010; el trabajo futuro
+se sigue en el roadmap.
 
 ## Organización de la documentación
 

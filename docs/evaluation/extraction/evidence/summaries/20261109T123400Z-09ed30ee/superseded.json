@@ -1,0 +1,5 @@
+{
+  "configuration": "local-v1",
+  "reason": "Corrida inicial conservada íntegra. Revisión independiente detectó cuatro defectos medios del evaluador; se corrigen en local-v2 y se repiten los 72 intentos, sin modificar lecturas para mejorar puntuación. Esta corrida no fundamenta la recomendación final.",
+  "next_configuration": "local-v2"
+}

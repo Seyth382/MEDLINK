@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reviewer": "Usuario de esta conversación",
+  "review_date": "2026-11-09",
+  "recorded_at": "2026-11-09T14:29:43.917587+00:00",
+  "declaration": "ok, aprobado y revision completa",
+  "scope": "Confirmación de revisión humana de las correspondencias presentadas y aprobación final de FEAT-011, en respuesta al siguiente paso T41/T42/T44/T49 explicado en el chat.",
+  "confirmation_basis": "Declaración explícita del usuario en el chat; no se atribuyen al agente observaciones humanas adicionales ni una hora de inspección no informada.",
+  "review_status": "confirmed",
+  "mapping_corrections_requested": false,
+  "unique_reviewed_outputs": 17,
+  "overlays": 18,
+  "extraction_attempts": 72,
+  "source_run": "20261109T124007Z-4bb07fab",
+  "derived_run": "20261109T124007Z-4bb07fab-human-review-01",
+  "integration_authorized": false
+}

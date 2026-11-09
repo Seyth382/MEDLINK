@@ -41,8 +41,31 @@ fueron aprobadas el 2026-11-08. Disponible el
 [conjunto ficticio de evaluación](docs/evaluation/laboratory/README.md): doce
 archivos, referencias revisadas, catálogo, guía y plantilla sin resultados de motor.
 Pasan verificador y 13 pruebas; dos generaciones idénticas byte a byte. Revisión
-técnica independiente sin hallazgos; revisión final del usuario pendiente, sin cierre
-de la feature.
+técnica independiente sin hallazgos. Revisión final y cierre aprobados por el
+usuario el 2026-11-08; las 39 tareas están completadas, con registro en
+[tareas, sección 15](spec/features/FEAT-010-evaluacion-extraccion/tasks.md#15-revisión-final-y-cierre--2026-11-08).
+
+[FEAT-011 — Evaluación local de herramientas de extracción de laboratorio](spec/features/FEAT-011-evaluacion-motores-extraccion/spec.md)
+tiene especificación aprobada el 2026-11-08 para comparar dos alternativas
+locales con los doce casos de FEAT-010, sin enviar archivos a terceros, y
+entregar una recomendación o concluir que ninguna cumple. Su
+[plan](spec/features/FEAT-011-evaluacion-motores-extraccion/plan.md) quedó aprobado
+el mismo día: Tesseract frente a RapidOCR, lectura directa de PDF con texto,
+entorno Docker/uv separado y 2 CPU/4 GiB. Las
+[49 tareas](spec/features/FEAT-011-evaluacion-motores-extraccion/tasks.md) derivan
+exclusivamente de spec y plan y fueron aprobadas el 2026-11-09, con
+autorización para implementar. Revisión técnica independiente del SDD completo
+sin hallazgos ni bloqueos. Implementación disponible: 72 intentos reales sin
+errores técnicos, 34 pruebas y Ruff correctos, con aislamiento verificado.
+[Informe final](docs/evaluation/extraction/report.md): RapidOCR 36/36
+estrictos frente a Tesseract 24/36. El usuario confirmó revisión humana completa
+y aprobación final el 2026-11-09; se recalcularon seis informes conservando
+predicciones, métricas y evidencia provisional. Revisión técnica de implementación
+sin defectos técnicos pendientes. **FEAT-011 completada: 49/49 tareas**; registro
+en [tareas, sección 17](spec/features/FEAT-011-evaluacion-motores-extraccion/tasks.md#17-revisión-humana-informes-finales-y-cierre--2026-11-09).
+La integración del motor corresponde a una feature posterior. La
+[evidencia compactada](docs/evaluation/extraction/evidence/README.md) conserva
+las corridas completas con hashes y procedimiento de restauración.
 
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).

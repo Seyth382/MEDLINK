@@ -1,0 +1,28 @@
+{
+  "isolation": true,
+  "timeout_with_descendant": true,
+  "partial_preserved": true,
+  "error_recorded": true,
+  "smoke": [
+    {
+      "engine": "tesseract",
+      "file": "LAB-01.pdf",
+      "status": "completed"
+    },
+    {
+      "engine": "tesseract",
+      "file": "LAB-02.png",
+      "status": "completed"
+    },
+    {
+      "engine": "rapidocr",
+      "file": "LAB-01.pdf",
+      "status": "completed"
+    },
+    {
+      "engine": "rapidocr",
+      "file": "LAB-02.png",
+      "status": "completed"
+    }
+  ]
+}

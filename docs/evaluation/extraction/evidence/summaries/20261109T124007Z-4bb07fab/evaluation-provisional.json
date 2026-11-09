@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "review_kind": "agent_visual",
+  "human_review_status": "pending",
+  "conclusion_status": "provisional",
+  "human_confirmation_required": "Plan FEAT-011 §2.4 y T41: confirmar visualmente correspondencias; revisión final general no sustituye este control.",
+  "computed_comparison_sha256": "54d262d5c542ab9186c220eb349c8c7980214f62501498fad99f1b9011d3eed7",
+  "computed": {
+    "recommendation": "rapidocr",
+    "alternatives": {
+      "tesseract": {
+        "eligible": false,
+        "content_consistent": true,
+        "maximum_seconds": 1.4620092090008256,
+        "median_seconds": 0.23188122899955488,
+        "strict_cases": 24,
+        "attempts": 36
+      },
+      "rapidocr": {
+        "eligible": true,
+        "content_consistent": true,
+        "maximum_seconds": 7.032802336998429,
+        "median_seconds": 0.19773287550015084,
+        "strict_cases": 36,
+        "attempts": 36
+      }
+    },
+    "by_alternative": {
+      "tesseract": {
+        "counts": {
+          "expected": 372,
+          "produced": 360,
+          "correct": 348,
+          "incorrect": 12,
+          "omitted": 12,
+          "additional": 0
+        },
+        "rows": {
+          "expected": 93,
+          "correct": 78,
+          "incorrect": 12,
+          "omitted": 3,
+          "additional": 0,
+          "duplicated": 0
+        },
+        "precision": 0.9666666666666667,
+        "recall": 0.9354838709677419,
+        "precision_reason": null,
+        "recall_reason": null,
+        "strict_match": false
+      },
+      "rapidocr": {
+        "counts": {
+          "expected": 372,
+          "produced": 372,
+          "correct": 372,
+          "incorrect": 0,
+          "omitted": 0,
+          "additional": 0
+        },
+        "rows": {
+          "expected": 93,
+          "correct": 93,
+          "incorrect": 0,
+          "omitted": 0,
+          "additional": 0,
+          "duplicated": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_reason": null,
+        "recall_reason": null,
+        "strict_match": true
+      }
+    },
+    "dataset_preserved": true,
+    "comparison_seconds": 0.5498613330018998,
+    "comparison_started_at": "2026-11-09T12:51:44.274774+00:00",
+    "comparison_finished_at": "2026-11-09T12:51:44.824631+00:00"
+  }
+}

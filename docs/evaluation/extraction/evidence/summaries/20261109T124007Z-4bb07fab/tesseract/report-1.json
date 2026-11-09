@@ -1,0 +1,1804 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "catalog_sha256": "b34379edfe34ca09738267c0e5aa3c5c3d162ba334695e9da6521eeb07bb70ef",
+  "execution_status": "completed",
+  "tool": "tesseract",
+  "tool_version": "5.5.4",
+  "configuration": {
+    "schema_version": 1,
+    "configuration_id": "local-v2",
+    "render_dpi": 300,
+    "orientation": false,
+    "threads": 2,
+    "tesseract": {
+      "languages": "spa+eng",
+      "oem": 1,
+      "psm": 6
+    },
+    "rapidocr": {
+      "Global.use_cls": false,
+      "Global.text_score": 0.5,
+      "Det.ocr_version": "PP-OCRv5",
+      "Det.model_type": "mobile",
+      "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+      "Rec.ocr_version": "PP-OCRv5",
+      "Rec.lang_type": "latin",
+      "Rec.model_type": "mobile",
+      "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+      "Rec.rec_keys_path": "/models/latin_dict.txt",
+      "EngineConfig.onnxruntime.intra_op_num_threads": 2,
+      "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+      "EngineConfig.onnxruntime.use_cuda": false
+    }
+  },
+  "environment": "sha256:1256b077f3e826dbde3271582978a22ae287e0ed83ebb7d96f2d8d633c34ff5b",
+  "started_at": "2026-11-09T12:40:08.537676+00:00",
+  "finished_at": "2026-11-09T12:42:38.806081+00:00",
+  "total_duration_seconds": 6.314316004991269,
+  "errors": [],
+  "engine_acceptance_thresholds": "spec FEAT-011 sección 7, 12/12 estrictos en las tres pasadas",
+  "maximum_duration_seconds": 30,
+  "cases": [
+    {
+      "case_id": "LAB-01",
+      "format": "PDF",
+      "family": "FAM-01",
+      "file_sha256": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+      "reference_sha256": "8031bb25a9587c3be3549e17ae9ee90dfdb954f23cc23d130b266261ad388e72",
+      "status": "completed",
+      "duration_seconds": 0.2232733749988256,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 3,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 13,
+        "produced": 13,
+        "correct": 13,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "3f7d300b6305b99fb144f5f2f82962d01828e6f20ae3cc0e05ae54db8cc53a70",
+      "output": "tesseract/1/LAB-01",
+      "prediction_sha256": "1a91d5bfaf9f39fa389dabef8e31977d234910864b8fc7cfd7a26a3ead5a0b2b",
+      "correspondence_sha256": "464dbd3f818944d6686f3e7e370eac02aff8a770900d65fc6dd68c8c18a8f81a",
+      "route": "direct"
+    },
+    {
+      "case_id": "LAB-02",
+      "format": "PNG",
+      "family": "FAM-01",
+      "file_sha256": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+      "reference_sha256": "0a6dd5f966d953ce9dcfd53d9c676e76736f822e2cd88bf9bc2c5970eeebcdf3",
+      "status": "completed",
+      "duration_seconds": 0.8922086669990676,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 2,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 13,
+        "produced": 13,
+        "correct": 12,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 0.9230769230769231,
+      "recall": 0.9230769230769231,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "incorrect",
+          "provenance": true,
+          "correct": false
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": false,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "987d5657f3e9a0c9a0c5d8b147b7f772c2e7bece392da30595eedd2e83e9e652",
+      "output": "tesseract/1/LAB-02",
+      "prediction_sha256": "653c624da4e3628455eaecccc1bf53bda701c5cb501a480524142cb734a5e564",
+      "correspondence_sha256": "7216bca16ed9e6bc08b85cc043f0fcd442452a654e0a61b32d42ec2526611f48",
+      "route": "ocr"
+    },
+    {
+      "case_id": "LAB-03",
+      "format": "JPEG",
+      "family": "FAM-01",
+      "file_sha256": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+      "reference_sha256": "1d3acfeee491b04627ed48eac0155780dd53c3790f907ea79e768e762624b7a7",
+      "status": "completed",
+      "duration_seconds": 0.9180342510007904,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 1,
+        "incorrect": 1,
+        "omitted": 1,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 13,
+        "produced": 9,
+        "correct": 8,
+        "incorrect": 1,
+        "omitted": 4,
+        "additional": 0
+      },
+      "precision": 0.8888888888888888,
+      "recall": 0.6153846153846154,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "incorrect",
+          "provenance": true,
+          "correct": false
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "omitted",
+          "provenance": false,
+          "correct": false
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "omitted",
+          "provenance": false,
+          "correct": false
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "omitted",
+          "provenance": false,
+          "correct": false
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "omitted",
+          "provenance": false,
+          "correct": false
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": false,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "842c4a402313ce0a614d1ae387f109cd9fb026e3a1e81347aa4f6fb073df9637",
+      "output": "tesseract/1/LAB-03",
+      "prediction_sha256": "0157afeefe57a5531781f1b12e33a35c5995b7ad8ca91e3413750aac2d99a6fb",
+      "correspondence_sha256": "0bea06098383daa9acc6019160b13e67f42eee5c198d3cc34160f408b3daf0d0",
+      "route": "ocr"
+    },
+    {
+      "case_id": "LAB-04",
+      "format": "PDF",
+      "family": "FAM-01",
+      "file_sha256": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+      "reference_sha256": "3853acab2e8837d234841e0f88e02ff022794d9d73e88f77b73b462c05aad62c",
+      "status": "completed",
+      "duration_seconds": 1.4620092090008256,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 2,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 13,
+        "produced": 13,
+        "correct": 12,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 0.9230769230769231,
+      "recall": 0.9230769230769231,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "incorrect",
+          "provenance": true,
+          "correct": false
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": false,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "987d5657f3e9a0c9a0c5d8b147b7f772c2e7bece392da30595eedd2e83e9e652",
+      "output": "tesseract/1/LAB-04",
+      "prediction_sha256": "d4b385c7cc6c5d90f784ba3e6b982bb975c20f64ad33f4cacfbf21c96d88ec01",
+      "correspondence_sha256": "e7883b6ee06ac8ae5b3e399a4649a6b80ccc5c9246dd4aecd3cf1ea25b5093b2",
+      "route": "ocr"
+    },
+    {
+      "case_id": "LAB-05",
+      "format": "PDF",
+      "family": "FAM-05",
+      "file_sha256": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+      "reference_sha256": "2543c40b8cbbc35392837e42ca05347063710000efca9138c8fa776351ec8864",
+      "status": "completed",
+      "duration_seconds": 0.24022374999913154,
+      "error": null,
+      "rows": {
+        "expected": 4,
+        "correct": 4,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 17,
+        "produced": 17,
+        "correct": 17,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r1/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p2-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "ef65613e4895857dd4d79a5511e8c7bde8a2dce7e0df194e09d6b8c554d89ed3",
+      "output": "tesseract/1/LAB-05",
+      "prediction_sha256": "5cf464e53ce53107eb6e8abcc4c0f37593acc9fa94e399c7283f754a52db8655",
+      "correspondence_sha256": "7d6d9441675afe9d8a72c67a3ea8899edfb31f4d4e3a767fad3cdcc3bd38cc1a",
+      "route": "direct"
+    },
+    {
+      "case_id": "LAB-06",
+      "format": "PDF",
+      "family": "FAM-06",
+      "file_sha256": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+      "reference_sha256": "f918b1078a8080b66bec9835bb8f0434bcf8a48dd93905b1c5b9b6779b3467ca",
+      "status": "completed",
+      "duration_seconds": 0.24024474999896483,
+      "error": null,
+      "rows": {
+        "expected": 6,
+        "correct": 6,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 21,
+        "produced": 21,
+        "correct": 21,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r4/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r4/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r4/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r4/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r5/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r5/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r5/unit",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r5/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r6/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r6/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r6/unit",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r6/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [
+        {
+          "location": "p1-r1/unit",
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "correct": true
+        },
+        {
+          "location": "p1-r5/unit",
+          "correct": true
+        },
+        {
+          "location": "p1-r6/unit",
+          "correct": true
+        }
+      ],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "0d308406ffeea5e64d0db024d3b8e2a147c1642ab9ae4d0864991d41dc1a105d",
+      "output": "tesseract/1/LAB-06",
+      "prediction_sha256": "519810e68eb057a1ce200a79a986b6d7959cabf16be84e25570d98a9512fb30d",
+      "correspondence_sha256": "11a4fc54c2ba35f1e0cd7d2324235d5d1161512a15b3d3a5a7d9e45f536f049e",
+      "route": "direct"
+    },
+    {
+      "case_id": "LAB-07",
+      "format": "PNG",
+      "family": "FAM-07",
+      "file_sha256": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+      "reference_sha256": "7386bc21f7adbeb168dd639b6222bb9a429a64bc3bb75cf6ac5f286f8e36b0c6",
+      "status": "completed",
+      "duration_seconds": 0.9163921259969356,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 2,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 9,
+        "produced": 9,
+        "correct": 8,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 0.8888888888888888,
+      "recall": 0.8888888888888888,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "incorrect",
+          "provenance": true,
+          "correct": false
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [
+        {
+          "location": "p1-r1/unit",
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "correct": true
+        }
+      ],
+      "ambiguity_fidelity": true,
+      "strict_match": false,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "68902c98b9d7bfbb01e64ce93a1f98120b8dba01672bbfd6e2e520fcaa3dfc69",
+      "output": "tesseract/1/LAB-07",
+      "prediction_sha256": "ceac945d996cbfe2b245e85426f1ad057a165cc3a7cb151a94513a3354f07367",
+      "correspondence_sha256": "378a1446e285c32931705f00dca767e7daf59d760ebb03c5fbc75562bd0f724d",
+      "route": "ocr"
+    },
+    {
+      "case_id": "LAB-08",
+      "format": "PDF",
+      "family": "FAM-08",
+      "file_sha256": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+      "reference_sha256": "88fbb193df6cddc4592f319855434a38bcd468a6ecb30287131fd2a583076cda",
+      "status": "completed",
+      "duration_seconds": 0.13850375000038184,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 3,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 13,
+        "produced": 13,
+        "correct": 13,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "4aecfec228271fa338e545a75c77199efe2a102c3cccce64d84b9eeaa7e2c094",
+      "output": "tesseract/1/LAB-08",
+      "prediction_sha256": "b9520513b190533d1ff3b3e0c18e26c7f5121c4de4b328dcbdceb4722bfa4f5e",
+      "correspondence_sha256": "5b381efb573c52cb77c503ef00b0b2a8579edbd4f06b49dd2b5e9eddb161779f",
+      "route": "direct"
+    },
+    {
+      "case_id": "LAB-09",
+      "format": "PDF",
+      "family": "FAM-09",
+      "file_sha256": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+      "reference_sha256": "f2db6aee7681c106ec8e19d17a3856d5a9360787813542a2d88f2e6bccac65fc",
+      "status": "completed",
+      "duration_seconds": 0.24807487499856506,
+      "error": null,
+      "rows": {
+        "expected": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 0,
+        "produced": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": null,
+      "recall": null,
+      "provenance": [
+        {
+          "location": "emission_date",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [
+        {
+          "location": "emission_date",
+          "correct": true
+        }
+      ],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": "No aplica",
+      "recall_reason": "No aplica",
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "0dd521cfe146b80093bf22874eb4f716865aab27861b09ec5293b6a8bed45aaf",
+      "output": "tesseract/1/LAB-09",
+      "prediction_sha256": "d2789d717da6e24b4c0063a4adf7acc59fe2d46c025073dcee0a9524487ad8cb",
+      "correspondence_sha256": "581ae887aa454dc3e54532aa9ae497b73e8699da0db3205e3ef89bc83f11ae1a",
+      "route": "direct"
+    },
+    {
+      "case_id": "LAB-10",
+      "format": "PNG",
+      "family": "FAM-10",
+      "file_sha256": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+      "reference_sha256": "94030b526efa62b0fd5f6bdaccc6a2c68b63486d6bce639e768cfe4fcd4869a5",
+      "status": "completed",
+      "duration_seconds": 0.7430016670004989,
+      "error": null,
+      "rows": {
+        "expected": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 0,
+        "produced": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": null,
+      "recall": null,
+      "provenance": [
+        {
+          "location": "emission_date",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [
+        {
+          "location": "emission_date",
+          "correct": true
+        }
+      ],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": "No aplica",
+      "recall_reason": "No aplica",
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "26e62453c629bf60e26d3716d21826f73619edcc885bf9f6084b887b7a0d2cdb",
+      "output": "tesseract/1/LAB-10",
+      "prediction_sha256": "c98827d370a895d875fffaa906d95d044a14fa71bb3ab1470adf33300fef55dd",
+      "correspondence_sha256": "fce3912ddea5655b55ef12c008f19164288e3ba10118e76f7e691f629484ba4b",
+      "route": "ocr"
+    },
+    {
+      "case_id": "LAB-11",
+      "format": "PDF",
+      "family": "FAM-11",
+      "file_sha256": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+      "reference_sha256": "43ace4179e2975e45b16663f5db0df81eaab477ab02f0c88c511853143173803",
+      "status": "completed",
+      "duration_seconds": 0.1478958759980742,
+      "error": null,
+      "rows": {
+        "expected": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 0,
+        "produced": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": null,
+      "recall": null,
+      "provenance": [
+        {
+          "location": "emission_date",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [
+        {
+          "location": "emission_date",
+          "correct": true
+        }
+      ],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": "No aplica",
+      "recall_reason": "No aplica",
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "bbdb3977c9506582a8eb3e4c46d5c02d17b17c85dc055079dc8417b7d13a8ea3",
+      "output": "tesseract/1/LAB-11",
+      "prediction_sha256": "a296bef956b7cf07628eaf48b0f5bd8c6c6f844c6b0b3bf5228a93359a2a5e54",
+      "correspondence_sha256": "44ca4aeecb1cbcba134d3e1a87f4a602fae7fc0101b84fcfb60de68b9c51b487",
+      "route": "direct"
+    },
+    {
+      "case_id": "LAB-12",
+      "format": "PDF",
+      "family": "FAM-12",
+      "file_sha256": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+      "reference_sha256": "5d19861986f57a34b2acfbfda8a0774a09d035719f23fd06fd4e102d30693a73",
+      "status": "completed",
+      "duration_seconds": 0.14445370899920817,
+      "error": null,
+      "rows": {
+        "expected": 3,
+        "correct": 3,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "fields": {
+        "expected": 12,
+        "produced": 12,
+        "correct": 12,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "provenance": [
+        {
+          "location": "p1-r1/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r1/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r2/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/analyte",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/result",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/unit",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "p1-r3/reference",
+          "category": "correct",
+          "provenance": true,
+          "correct": true
+        },
+        {
+          "location": "emission_date",
+          "category": "no_value",
+          "provenance": true,
+          "correct": true
+        }
+      ],
+      "absence_fidelity": [],
+      "ambiguity_fidelity": true,
+      "strict_match": true,
+      "precision_reason": null,
+      "recall_reason": null,
+      "state_correct": true,
+      "repetition": 1,
+      "content_signature": "d60aea93456be8e7c14a05e486dcb8fb41bfcbc33dfb8ef131b3928310a0fdd5",
+      "output": "tesseract/1/LAB-12",
+      "prediction_sha256": "c64c62e2e180abab10863db2fd3ec2ef8cf29f9826f2c2af939007559e9e966f",
+      "correspondence_sha256": "a58ea73be924191b63dce8275950b982b89aa41d8c6cc25ebe7e92f38ff5fdb0",
+      "route": "direct"
+    }
+  ],
+  "by_format": [
+    {
+      "format": "PDF",
+      "case_ids": [
+        "LAB-01",
+        "LAB-04",
+        "LAB-05",
+        "LAB-06",
+        "LAB-08",
+        "LAB-09",
+        "LAB-11",
+        "LAB-12"
+      ],
+      "counts": {
+        "expected": 89,
+        "produced": 89,
+        "correct": 88,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 0.9887640449438202,
+      "recall": 0.9887640449438202,
+      "strict_match": false,
+      "rows": {
+        "expected": 22,
+        "correct": 21,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "format": "PNG",
+      "case_ids": [
+        "LAB-02",
+        "LAB-07",
+        "LAB-10"
+      ],
+      "counts": {
+        "expected": 22,
+        "produced": 22,
+        "correct": 20,
+        "incorrect": 2,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 0.9090909090909091,
+      "recall": 0.9090909090909091,
+      "strict_match": false,
+      "rows": {
+        "expected": 6,
+        "correct": 4,
+        "incorrect": 2,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "format": "JPEG",
+      "case_ids": [
+        "LAB-03"
+      ],
+      "counts": {
+        "expected": 13,
+        "produced": 9,
+        "correct": 8,
+        "incorrect": 1,
+        "omitted": 4,
+        "additional": 0
+      },
+      "precision": 0.8888888888888888,
+      "recall": 0.6153846153846154,
+      "strict_match": false,
+      "rows": {
+        "expected": 3,
+        "correct": 1,
+        "incorrect": 1,
+        "omitted": 1,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    }
+  ],
+  "by_family": [
+    {
+      "family": "FAM-01",
+      "case_ids": [
+        "LAB-01",
+        "LAB-02",
+        "LAB-03",
+        "LAB-04"
+      ],
+      "counts": {
+        "expected": 52,
+        "produced": 48,
+        "correct": 45,
+        "incorrect": 3,
+        "omitted": 4,
+        "additional": 0
+      },
+      "precision": 0.9375,
+      "recall": 0.8653846153846154,
+      "strict_match": false,
+      "rows": {
+        "expected": 12,
+        "correct": 8,
+        "incorrect": 3,
+        "omitted": 1,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "family": "FAM-05",
+      "case_ids": [
+        "LAB-05"
+      ],
+      "counts": {
+        "expected": 17,
+        "produced": 17,
+        "correct": 17,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "strict_match": true,
+      "rows": {
+        "expected": 4,
+        "correct": 4,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "family": "FAM-06",
+      "case_ids": [
+        "LAB-06"
+      ],
+      "counts": {
+        "expected": 21,
+        "produced": 21,
+        "correct": 21,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "strict_match": true,
+      "rows": {
+        "expected": 6,
+        "correct": 6,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "family": "FAM-07",
+      "case_ids": [
+        "LAB-07"
+      ],
+      "counts": {
+        "expected": 9,
+        "produced": 9,
+        "correct": 8,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 0.8888888888888888,
+      "recall": 0.8888888888888888,
+      "strict_match": false,
+      "rows": {
+        "expected": 3,
+        "correct": 2,
+        "incorrect": 1,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "family": "FAM-08",
+      "case_ids": [
+        "LAB-08"
+      ],
+      "counts": {
+        "expected": 13,
+        "produced": 13,
+        "correct": 13,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "strict_match": true,
+      "rows": {
+        "expected": 3,
+        "correct": 3,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    },
+    {
+      "family": "FAM-09",
+      "case_ids": [
+        "LAB-09"
+      ],
+      "counts": {
+        "expected": 0,
+        "produced": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": null,
+      "recall": null,
+      "strict_match": true,
+      "rows": {
+        "expected": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": "No aplica",
+      "recall_reason": "No aplica"
+    },
+    {
+      "family": "FAM-10",
+      "case_ids": [
+        "LAB-10"
+      ],
+      "counts": {
+        "expected": 0,
+        "produced": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": null,
+      "recall": null,
+      "strict_match": true,
+      "rows": {
+        "expected": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": "No aplica",
+      "recall_reason": "No aplica"
+    },
+    {
+      "family": "FAM-11",
+      "case_ids": [
+        "LAB-11"
+      ],
+      "counts": {
+        "expected": 0,
+        "produced": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": null,
+      "recall": null,
+      "strict_match": true,
+      "rows": {
+        "expected": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": "No aplica",
+      "recall_reason": "No aplica"
+    },
+    {
+      "family": "FAM-12",
+      "case_ids": [
+        "LAB-12"
+      ],
+      "counts": {
+        "expected": 12,
+        "produced": 12,
+        "correct": 12,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "strict_match": true,
+      "rows": {
+        "expected": 3,
+        "correct": 3,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision_reason": null,
+      "recall_reason": null
+    }
+  ],
+  "repetition": 1,
+  "by_route": [
+    {
+      "route": "direct",
+      "counts": {
+        "expected": 76,
+        "produced": 76,
+        "correct": 76,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0
+      },
+      "rows": {
+        "expected": 19,
+        "correct": 19,
+        "incorrect": 0,
+        "omitted": 0,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "precision_reason": null,
+      "recall_reason": null,
+      "strict_match": true
+    },
+    {
+      "route": "ocr",
+      "counts": {
+        "expected": 48,
+        "produced": 44,
+        "correct": 40,
+        "incorrect": 4,
+        "omitted": 4,
+        "additional": 0
+      },
+      "rows": {
+        "expected": 12,
+        "correct": 7,
+        "incorrect": 4,
+        "omitted": 1,
+        "additional": 0,
+        "duplicated": 0
+      },
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "precision_reason": null,
+      "recall_reason": null,
+      "strict_match": false
+    }
+  ]
+}

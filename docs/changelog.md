@@ -1,6 +1,104 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-09
+
+- Autorizados por el usuario los commits y su publicación en GitHub para la rama
+  codex/FEAT-011-evaluacion-motores-extraccion. Separado el cierre documental
+  previo de FEAT-010 (7631b9a) de la herramienta OCR de FEAT-011 (2249a1b) y de
+  su documentación/evidencia compactada. Revisados índices, formato, enlaces e
+  identidades de artefactos; sin cambios de código ni repetición de motores.
+  Se conserva el cierre aprobado; integración en main y despliegue fuera de
+  esta autorización. Registro en tareas de FEAT-011, sección 19.
+
+- Compactación de evidencia de FEAT-011 autorizada por el usuario. Guardados
+  2.008 archivos de corridas y cinco textos anteriores en ZIP de 4.910.340 bytes,
+  con manifiesto SHA-256, índice y 35 resúmenes idénticos para consulta directa.
+  Verificados todos los miembros, reconstrucción determinista y restauración
+  completa; código, conjunto y resultados intactos. Corridas descomprimidas
+  locales ignoradas por Git; enlaces actualizados y ZIP declarado binario.
+  Cambios visibles reducidos de 2.044 a 75. Cierre y 49/49 tareas conservados;
+  sin cambios al producto, reglas de evaluación, commits o publicación.
+
+- Confirmadas por el usuario la revisión humana completa y la aprobación final
+  de FEAT-011 con «ok, aprobado y revision completa». Registrados 17 mapas
+  confirmados y 72 correspondencias en la copia derivada; recalculados seis
+  informes sin repetir OCR ni cambiar pares, predicciones o métricas. Resultado
+  final: RapidOCR 36/36 estrictos, Tesseract 24/36; evidencia provisional íntegra.
+  Verificados hashes de código/conjunto/ejecuciones/artefactos y equivalencia
+  de casos/agrupaciones. Informe final, guía, SDD, roadmap e índices actualizados.
+  Completadas T41/T42/T44/T49: 49/49 tareas; FEAT-011 cerrada el 2026-11-09.
+  La integración del motor corresponde a otra feature. Sin cambios de código,
+  dependencias, commits, publicación, integración de ramas o despliegue.
+
+- Disponible la implementación separada de FEAT-011 y su comparación provisional.
+  Fijados Python/uv, dependencias, Tesseract compilado, modelos/diccionario,
+  snapshot nativo e imagen, sin cambiar producto. Pasan 34 pruebas y Ruff;
+  comprobados aislamiento, tiempo agotado con descendiente, salida parcial y
+  recogida. Cuatro hallazgos medios independientes corregidos con regresiones;
+  local-v1 conservada y 72 intentos repetidos con local-v2, sin errores técnicos.
+  Cálculo provisional: RapidOCR 36/36 estrictos frente a Tesseract 24/36;
+  máximos 7,033/1,462 s. Inspeccionadas por IA 18 superposiciones/17 salidas
+  únicas; auditadas 78 páginas/3.003 regiones y conservación del conjunto.
+  Guía, seis informes, crudas, predicciones y correspondencias disponibles.
+  Revisión independiente final sin defectos técnicos pendientes; preparada copia
+  derivada con mapas draft y destinos libres para revisión humana y recálculo
+  sin sobrescritura. 45 tareas completadas; T41/T42/T44/T49 pendientes.
+  Pendientes revisión humana de correspondencias exigida por plan, conclusiones
+  definitivas y aprobación final. Sin adoptar motor, integrar ni cerrar feature.
+
+- Aprobadas las tareas de FEAT-011 y autorizada su implementación por el usuario.
+  Registrado el inicio en SDD, roadmap, README e índice, conservando el cierre
+  de FEAT-010 y todos los cambios previos. Revisión final y cierre pendientes.
+
 ## 2026-11-08
+
+- Aprobado por el usuario el plan completo de FEAT-011 y autorizada exclusivamente
+  la preparación de `tasks.md` desde spec y plan. Preparadas 49 tareas pendientes,
+  ordenadas por dependencias y con resultados observables y cobertura de los diez
+  criterios, sin decisiones nuevas. Actualizados spec, plan, roadmap, README e
+  índice. Las tareas quedan en borrador; sin código, instalaciones ni ejecución.
+  Revisión independiente del SDD completo sin hallazgos, bloqueos ni decisiones
+  adicionales necesarias; informe en el plan. Verificados diez documentos,
+  213 enlaces/anclas locales, formato, secuencia T01–T49, 114 dependencias sin
+  ciclos y matriz con todas las tareas relacionadas a los diez criterios.
+  `git diff --check` correcto; sin pruebas de aplicación por el cambio documental.
+
+- Confirmadas las decisiones técnicas de FEAT-011 antes de redactar el plan:
+  Tesseract frente a RapidOCR con lectura directa de PDF con texto y reglas
+  compartidas; entorno Docker con proyecto uv y lockfile propios; 2 CPU y 4 GiB
+  por ejecución. Preparado `plan.md` como hoja de ruta técnica de alto nivel,
+  con dependencias seleccionadas documentalmente, aislamiento y evaluación
+  trazable, remitiendo a la spec para reglas y criterios. Plan en borrador;
+  sin tareas, código, instalaciones ni evaluación ejecutada.
+  Revisión preliminar independiente sin hallazgos, bloqueos, decisiones
+  adicionales indispensables ni redundancia sustancial con la spec. Verificados
+  nueve documentos, 207 enlaces/anclas locales, estados y alcance documental;
+  `git diff --check` correcto. La revisión del SDD completo corresponde después.
+
+- Aprobada por el usuario la especificación completa de FEAT-011, incluidos
+  protocolo y umbrales, y autorizada exclusivamente la preparación de `plan.md`
+  como hoja de ruta técnica de alto nivel. Planteadas consultas sobre herramientas,
+  aislamiento de dependencias y recursos antes de redactarlo. Actualizados spec,
+  roadmap, README e índice. Sin plan, tareas, código ni ejecución de motores.
+
+- Iniciada por solicitud del usuario exclusivamente la especificación de
+  FEAT-011 — Evaluación local de herramientas de extracción de laboratorio.
+  Confirmadas herramientas locales sin envío de archivos a terceros. El borrador
+  propone comparar dos alternativas sobre los doce casos de FEAT-010, con
+  protocolo, umbrales y recomendación verificables, incluida la conclusión de
+  que ninguna cumple. Actualizados roadmap, README e índice. La spec está
+  pendiente de aprobación; sin plan, tareas, dependencias o motores ejecutados.
+  Revisión técnica preliminar independiente sin hallazgos ni bloqueos; informe
+  y límites en la spec. Comprobados ocho documentos y 201 enlaces/anclas locales,
+  formato, criterios y alcance de archivos; `git diff --check` correcto.
+
+- Aprobadas por el usuario la revisión final y el cierre de FEAT-010 con
+  «aprueba el cierre de feat10». Completada T39: 39 tareas de 39. Actualizados
+  SDD, roadmap, README e índice; conservadas la evidencia de las 13 pruebas,
+  reproducibilidad y revisión técnica sin hallazgos y sus límites. La
+  implementación ya está integrada en `main` mediante PR #8 según el historial
+  Git local. Sin cambios de código ni repetición de suites por este cierre
+  documental; no se inicia otra feature ni se realizan commits o publicación.
 
 - Autorizados por el usuario los commits de FEAT-010 y su publicación en la rama
   de trabajo de GitHub. Se conserva la revisión final y el cierre pendientes;
