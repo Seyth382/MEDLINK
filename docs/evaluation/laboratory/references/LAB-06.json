@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "case_id": "LAB-06",
+  "file": "files/LAB-06.pdf",
+  "state": "readable",
+  "condition": {
+    "page": 1,
+    "section": "document",
+    "location": "Tabla de laboratorio bajo encabezado y fecha de emisión."
+  },
+  "emission_date": {
+    "state": "present",
+    "text": "14 de octubre de 2026",
+    "normalized": "2026-10-14",
+    "source": {
+      "page": 1,
+      "section": "header",
+      "location": "Fecha de emisión, primera línea"
+    },
+    "candidates": []
+  },
+  "rows": [
+    {
+      "id": "p1-r1",
+      "page": 1,
+      "row": 1,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Prueba A",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Determinación",
+            "row": 1,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "Negativo",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Resultado",
+            "row": 1,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Unidad",
+            "row": 1,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "Negativo",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Referencia",
+            "row": 1,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r2",
+      "page": 1,
+      "row": 2,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Prueba B",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Determinación",
+            "row": 2,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "Positivo",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Resultado",
+            "row": 2,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Unidad",
+            "row": 2,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "Negativo",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Referencia",
+            "row": 2,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r3",
+      "page": 1,
+      "row": 3,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Recuento ficticio",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Determinación",
+            "row": 3,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "0",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Resultado",
+            "row": 3,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "present",
+          "text": "U/L",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Unidad",
+            "row": 3,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "0 - 5",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Referencia",
+            "row": 3,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r4",
+      "page": 1,
+      "row": 4,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Señal ficticia",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 4, columna Determinación",
+            "row": 4,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "<0,10",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 4, columna Resultado",
+            "row": 4,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "present",
+          "text": "mg/L",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 4, columna Unidad",
+            "row": 4,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "<0,50",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 4, columna Referencia",
+            "row": 4,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r5",
+      "page": 1,
+      "row": 5,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Índice ficticio",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 5, columna Determinación",
+            "row": 5,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "+1.25",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 5, columna Resultado",
+            "row": 5,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 5, columna Unidad",
+            "row": 5,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "-2.00 - +2.00",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 5, columna Referencia",
+            "row": 5,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r6",
+      "page": 1,
+      "row": 6,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Detección ficticia",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 6, columna Determinación",
+            "row": 6,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "No detectado",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 6, columna Resultado",
+            "row": 6,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 6, columna Unidad",
+            "row": 6,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "No detectado",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 6, columna Referencia",
+            "row": 6,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    }
+  ]
+}

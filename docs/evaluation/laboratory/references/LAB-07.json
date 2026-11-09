@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "case_id": "LAB-07",
+  "file": "files/LAB-07.png",
+  "state": "readable",
+  "condition": {
+    "page": 1,
+    "section": "document",
+    "location": "Tabla de laboratorio bajo encabezado y fecha de emisión."
+  },
+  "emission_date": {
+    "state": "present",
+    "text": "14 de octubre de 2026",
+    "normalized": "2026-10-14",
+    "source": {
+      "page": 1,
+      "section": "header",
+      "location": "Fecha de emisión, primera línea"
+    },
+    "candidates": []
+  },
+  "rows": [
+    {
+      "id": "p1-r1",
+      "page": 1,
+      "row": 1,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Glucosa",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Determinación",
+            "row": 1,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "92",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Resultado",
+            "row": 1,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Unidad",
+            "row": 1,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "present",
+          "text": "70 - 100",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 1, columna Referencia",
+            "row": 1,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r2",
+      "page": 1,
+      "row": 2,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Creatinina",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Determinación",
+            "row": 2,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "0,80",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Resultado",
+            "row": 2,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "present",
+          "text": "mg/dL",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Unidad",
+            "row": 2,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 2, columna Referencia",
+            "row": 2,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "p1-r3",
+      "page": 1,
+      "row": 3,
+      "fields": {
+        "analyte": {
+          "state": "present",
+          "text": "Prueba A",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Determinación",
+            "row": 3,
+            "column": 1
+          },
+          "candidates": []
+        },
+        "result": {
+          "state": "present",
+          "text": "Negativo",
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Resultado",
+            "row": 3,
+            "column": 2
+          },
+          "candidates": []
+        },
+        "unit": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Unidad",
+            "row": 3,
+            "column": 3
+          },
+          "candidates": []
+        },
+        "reference": {
+          "state": "absent",
+          "text": null,
+          "normalized": null,
+          "source": {
+            "page": 1,
+            "section": "table",
+            "location": "Tabla, fila de datos 3, columna Referencia",
+            "row": 3,
+            "column": 4
+          },
+          "candidates": []
+        }
+      }
+    }
+  ]
+}

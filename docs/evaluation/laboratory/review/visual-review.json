@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "catalog_sha256": "b34379edfe34ca09738267c0e5aa3c5c3d162ba334695e9da6521eeb07bb70ef",
+  "reviewer": "Codex, agente principal implementador",
+  "reviewed_at": "2026-11-08",
+  "method": "Lectura visual con view_image de las trece páginas finales y contraste con las doce referencias JSON. PDF final renderizado con Poppler pdftoppm -scale-to 1400 -png; imágenes finales abiertas y capturadas sin alterar píxeles. No es la revisión técnica independiente.",
+  "cases": [
+    {
+      "case_id": "LAB-01",
+      "file_sha256": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+      "reference_sha256": "8031bb25a9587c3be3549e17ae9ee90dfdb954f23cc23d130b266261ad388e72",
+      "result": "matches_reference",
+      "notes": "Fecha y tres filas completas, textos y unidades literales; leyenda visible.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-01-1.png",
+          "sha256": "2b7d5f42540da36a8e95d1f2c871812a2ccdcd23b5ca26a7008dd14014b6c390"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-02",
+      "file_sha256": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+      "reference_sha256": "0a6dd5f966d953ce9dcfd53d9c676e76736f822e2cd88bf9bc2c5970eeebcdf3",
+      "result": "matches_reference",
+      "notes": "Mismos valores y procedencia que LAB-01 en PNG final.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-02-1.png",
+          "sha256": "518ecdc352c5f03eb0bfa4fce64cae998fd7c3290fea34b4d4859c56b2ff2fc7"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-03",
+      "file_sha256": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+      "reference_sha256": "1d3acfeee491b04627ed48eac0155780dd53c3790f907ea79e768e762624b7a7",
+      "result": "matches_reference",
+      "notes": "Inclinación y compresión visibles sin perder legibilidad; mismos valores.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-03-1.png",
+          "sha256": "399b2f97be1291faebd325805d70abcc84ea9bc1023989b6f2796d627bf65a3c"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-04",
+      "file_sha256": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+      "reference_sha256": "3853acab2e8837d234841e0f88e02ff022794d9d73e88f77b73b462c05aad62c",
+      "result": "matches_reference",
+      "notes": "Captura renderizada desde PDF final; tabla y leyenda legibles.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-04-1.png",
+          "sha256": "35f82fa930d2b9d7543e6c9e440d2406ff842d2891855a311b295643ff195b82"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-05",
+      "file_sha256": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+      "reference_sha256": "2543c40b8cbbc35392837e42ca05347063710000efca9138c8fa776351ec8864",
+      "result": "matches_reference",
+      "notes": "Dos páginas revisadas, encabezado repetido no contado; cuatro filas, Glucosa distinta en cada página.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-05-1.png",
+          "sha256": "53c42f497e42d584e0e844164b1cf9e503bf28221065ae589a4deae53cd59cf6"
+        },
+        {
+          "page": 2,
+          "path": "review/captures/LAB-05-2.png",
+          "sha256": "3df0684b0a78a78ac329adb9363c1e29ed7ef2e7b4a47510662284af244479b1"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-06",
+      "file_sha256": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+      "reference_sha256": "f918b1078a8080b66bec9835bb8f0434bcf8a48dd93905b1c5b9b6779b3467ca",
+      "result": "matches_reference",
+      "notes": "Seis filas: Negativo, Positivo, 0, <0,10, +1.25, No detectado; cuatro unidades ausentes y referencias literales.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-06-1.png",
+          "sha256": "ef32b68a5a4b7ee3f135e4c9bbe2681febfacec52ed708804bdd2b499cb77455"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-07",
+      "file_sha256": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+      "reference_sha256": "7386bc21f7adbeb168dd639b6222bb9a429a64bc3bb75cf6ac5f286f8e36b0c6",
+      "result": "matches_reference",
+      "notes": "Tres filas: cuatro celdas ausentes; no se completa unidad ni referencia.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-07-1.png",
+          "sha256": "aef21a941b8ff8a54ddf50880d5870c4329cc83e018c65b947a52928de34c7e2"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-08",
+      "file_sha256": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+      "reference_sha256": "88fbb193df6cddc4592f319855434a38bcd468a6ecb30287131fd2a583076cda",
+      "result": "matches_reference",
+      "notes": "Muestra 12 de octubre y emisión 14 de octubre; solo emisión en referencia.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-08-1.png",
+          "sha256": "a0d73960d075efdc910b25d75cc8ff6f7f26fe8162cc2f232bded95cefc0ac90"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-09",
+      "file_sha256": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+      "reference_sha256": "f2db6aee7681c106ec8e19d17a3856d5a9360787813542a2d88f2e6bccac65fc",
+      "result": "matches_reference",
+      "notes": "Página con solo leyenda; sin fechas ni datos de salud.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-09-1.png",
+          "sha256": "7aafe9d214e931e51175fd5108e968e993eabd1a0583d168de2fb8e79d952e69"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-10",
+      "file_sha256": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+      "reference_sha256": "94030b526efa62b0fd5f6bdaccc6a2c68b63486d6bce639e768cfe4fcd4869a5",
+      "result": "matches_reference",
+      "notes": "Tabla sin caracteres recuperables visualmente; leyenda legible, sin fecha declarada.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-10-1.png",
+          "sha256": "6964aad4f4bcaab0276a0ce087be762f3384e8a119c15de4eef3d5f593ebd0d8"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-11",
+      "file_sha256": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+      "reference_sha256": "43ace4179e2975e45b16663f5db0df81eaab477ab02f0c88c511853143173803",
+      "result": "matches_reference",
+      "notes": "Título Receta ficticia, producto ficticio X; sin dosis ni tabla; fuera de alcance.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-11-1.png",
+          "sha256": "21663fe43b5c4af5ea6e4faf2e2d930bc52d22aa196fd0b315c0120bf49e49fd"
+        }
+      ]
+    },
+    {
+      "case_id": "LAB-12",
+      "file_sha256": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+      "reference_sha256": "5d19861986f57a34b2acfbfda8a0774a09d035719f23fd06fd4e102d30693a73",
+      "result": "matches_reference",
+      "notes": "Emisión 14 y 15 de octubre en líneas distintas; sin elegir fecha, tres filas completas.",
+      "captures": [
+        {
+          "page": 1,
+          "path": "review/captures/LAB-12-1.png",
+          "sha256": "da8e67a4e7a0faa34f89d469389ec91b92f8ebbd72091c81cdc17247403e08c7"
+        }
+      ]
+    }
+  ]
+}

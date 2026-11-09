@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "case_id": "LAB-09",
+  "file": "files/LAB-09.pdf",
+  "state": "no_content",
+  "condition": {
+    "page": 1,
+    "section": "document",
+    "location": "Únicamente leyenda ficticia en margen superior; resto de la página vacío."
+  },
+  "emission_date": {
+    "state": "absent",
+    "text": null,
+    "normalized": null,
+    "source": {
+      "page": 1,
+      "section": "header",
+      "location": "No hay fecha de emisión declarada en la página."
+    },
+    "candidates": []
+  },
+  "rows": []
+}

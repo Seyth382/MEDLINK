@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset_version": "1.0.0",
+  "case_id": "LAB-11",
+  "file": "files/LAB-11.pdf",
+  "state": "out_of_scope",
+  "condition": {
+    "page": 1,
+    "section": "document",
+    "location": "Título Receta ficticia e indicación de producto ficticio; sin tabla de laboratorio."
+  },
+  "emission_date": {
+    "state": "absent",
+    "text": null,
+    "normalized": null,
+    "source": {
+      "page": 1,
+      "section": "header",
+      "location": "No hay fecha de emisión declarada en la página."
+    },
+    "candidates": []
+  },
+  "rows": []
+}
