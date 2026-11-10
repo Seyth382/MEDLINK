@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!.python-version
+!models/
+!models/**
+!assets.lock.json
+!config.json
+!extractor/
+!extractor/**
+!contract.py
+!protocol.py
+!limits.py
+!worker.py
+!supervisor.py

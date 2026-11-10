@@ -93,6 +93,19 @@ La escritura usa `useAccess.privateWrite`; bloqueo, CSRF y reconciliación de
 sesión continúan en el coordinador existente. No se guardan metadatos o archivos
 en URL, historial o almacenamiento web.
 
+El borrador del formulario usa `useDocumentUpload`, identificado por cuenta y
+ubicación, junto al coordinador de acceso. Si el selector nativo devuelve el
+foco antes de entregar el archivo, la comprobación de sesión retira igualmente
+la vista, pero conserva en memoria exclusivamente esa selección en curso y sus
+metadatos hasta comprobar la misma cuenta. Un listener directo del input recibe
+el `change` aunque el formulario se haya desmontado; el nuevo formulario recupera
+la selección solo con la cuenta y ubicación originales comprobadas. Se descarta
+ante otra cuenta, sesión denegada, error de comprobación, navegación, ocultación
+o abandono.
+Cancelar el selector no envía una carga. El foco normal conserva su política de
+retirada e invalidación: no se omiten comprobaciones de sesión.
+
+
 Ante un resultado incierto, el formulario bloquea otro envío y ofrece consultar
 el listado; el usuario puede volver después a cargar explícitamente. No hay
 reenvíos automáticos. Una descarga comprueba estado, tipo y tamaño, y solo una

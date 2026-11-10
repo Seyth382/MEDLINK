@@ -67,6 +67,23 @@ La integración del motor corresponde a una feature posterior. La
 [evidencia compactada](docs/evaluation/extraction/evidence/README.md) conserva
 las corridas completas con hashes y procedimiento de restauración.
 
+[FEAT-012 — Extracción de laboratorio y revisión del titular](spec/features/FEAT-012-extraccion-revision-laboratorio/spec.md)
+tiene spec, plan y tareas aprobados por el usuario el 2026-11-09, con autorización
+para implementar. Disponible la extracción manual local desde cualquier categoría,
+borradores corregibles, descarte y confirmación privada inmutable por documento.
+No alimenta el perfil ni el historial cronológico. El [módulo y contrato](docs/modules/processing.md)
+y la [guía operativa](docs/development/processing.md) describen uso, preparación,
+permisos y recuperación. Dos corridas reales: 12/12 casos ficticios cada una;
+232 pruebas backend, 131 frontend y 17 del supervisor/protocolo, con controles
+correctos. Evidencia en las [tareas](spec/features/FEAT-012-extraccion-revision-laboratorio/tasks.md).
+Revisión técnica de implementación completada, con los tres hallazgos resueltos
+y seguimiento sin pendientes. Revisión final y cierre aprobados por el usuario
+el 2026-11-10: FEAT-012 completada, 60/60 tareas.
+Pulido visual posterior disponible: revisión más compacta, procedencia desplegable
+y confirmados legibles como texto, con acceso circular «+» al pie del listado.
+137 pruebas frontend y controles correctos, revisión técnica sin hallazgos
+pendientes; revisión visual aprobada por el usuario el 2026-11-10.
+
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 
@@ -117,16 +134,19 @@ y de las imágenes. Los puertos 5175 y 8000 deben estar libres; se pueden cambia
 con `FRONTEND_PORT` y `BACKEND_PORT`. No modificar credenciales de una base ya
 inicializada esperando que PostgreSQL cambie su contraseña automáticamente.
 
+Antes de construir `laboratory`, preparar los modelos locales verificados según
+la [guía del extractor](docs/development/processing.md#preparar-el-motor).
+
 Ejecutar en este orden, también válido para PowerShell:
 
 ```sh
 docker version
 docker compose version
 docker compose config --quiet
-docker compose build backend frontend
+docker compose build backend frontend laboratory
 docker compose up -d --wait db
 docker compose run --rm backend python manage.py migrate --noinput
-docker compose up -d backend frontend
+docker compose up -d laboratory backend frontend
 docker compose ps
 ```
 
@@ -268,7 +288,7 @@ docker compose --profile test rm -f test-db
 docker compose logs --tail 50 backend frontend
 docker compose down
 docker compose up -d --wait db
-docker compose up -d backend frontend
+docker compose up -d laboratory backend frontend
 ```
 
 `down` conserva los volúmenes nombrados de PostgreSQL y archivos privados.

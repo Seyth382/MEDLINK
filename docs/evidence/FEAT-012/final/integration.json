@@ -1,0 +1,954 @@
+{
+  "date": "2026-11-09",
+  "transport": "HTTP API + Unix IPC",
+  "cases": [
+    {
+      "id": "LAB-01",
+      "document_id": "ebd76619-40b8-42c7-93fb-05841bb8371a",
+      "attempt_id": "35ad27a3-6a32-4214-b488-8bc77d4029d3",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 0.3916760010033613,
+      "http_seconds": 0.5312844169966411,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+      "artifact_manifest": [
+        {
+          "key": "ebd76619-40b8-42c7-93fb-05841bb8371a/35ad27a3-6a32-4214-b488-8bc77d4029d3/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 32247,
+          "digest": "9a1de531a0015fb5155f0ecdde9169027de967b23a58391bd56e0c0de67674c9"
+        },
+        {
+          "key": "ebd76619-40b8-42c7-93fb-05841bb8371a/35ad27a3-6a32-4214-b488-8bc77d4029d3/prediction.json",
+          "name": "prediction.json",
+          "size": 8119,
+          "digest": "62d27086ce23dbec1b779b14e45e4ebf54db5c477b6f646f344126da77fee41f"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-02",
+      "document_id": "100f0787-f2a4-498e-92df-491b52bb7f0c",
+      "attempt_id": "33dda246-ff0d-46c7-aab7-4c5c7bd12051",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 5.707342086003337,
+      "http_seconds": 5.874004128003435,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+      "artifact_manifest": [
+        {
+          "key": "100f0787-f2a4-498e-92df-491b52bb7f0c/33dda246-ff0d-46c7-aab7-4c5c7bd12051/page-1-rapidocr.json",
+          "name": "page-1-rapidocr.json",
+          "size": 1945,
+          "digest": "c82ba33d97a5446b9c9e9382db8afa364197b64e5bc47f66105cad3bc16f38b2"
+        },
+        {
+          "key": "100f0787-f2a4-498e-92df-491b52bb7f0c/33dda246-ff0d-46c7-aab7-4c5c7bd12051/prediction.json",
+          "name": "prediction.json",
+          "size": 4120,
+          "digest": "cc34c1c3b1351ca3cabbb223f068a473a53441585b9659251a19a17c7f1ab086"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-03",
+      "document_id": "2425c932-cfa4-43ca-9e79-d7cf115bb7b1",
+      "attempt_id": "cda947db-7550-4c81-bbcf-b420276878dc",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 5.477015793992905,
+      "http_seconds": 5.680415001996153,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+      "artifact_manifest": [
+        {
+          "key": "2425c932-cfa4-43ca-9e79-d7cf115bb7b1/cda947db-7550-4c81-bbcf-b420276878dc/page-1-rapidocr.json",
+          "name": "page-1-rapidocr.json",
+          "size": 1948,
+          "digest": "7ccbb8287298851481f55fe57697f780b3ca6e65024ccfb55b3267af7384bb1e"
+        },
+        {
+          "key": "2425c932-cfa4-43ca-9e79-d7cf115bb7b1/cda947db-7550-4c81-bbcf-b420276878dc/prediction.json",
+          "name": "prediction.json",
+          "size": 4123,
+          "digest": "d9fe208dd7da971a60aad189a46e0e798ffdc5a6989cba82d09de15b04f3484e"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-04",
+      "document_id": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22",
+      "attempt_id": "d0f346fd-1d89-47d2-80b3-925ad6722655",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 6.385368627998105,
+      "http_seconds": 6.562910461005231,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+      "artifact_manifest": [
+        {
+          "key": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22/d0f346fd-1d89-47d2-80b3-925ad6722655/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 76,
+          "digest": "692f2057099d55f5d68b61405d9b36d13e72d171321c6032c76b3d7c0cc4b766"
+        },
+        {
+          "key": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22/d0f346fd-1d89-47d2-80b3-925ad6722655/page-1-rapidocr.json",
+          "name": "page-1-rapidocr.json",
+          "size": 3977,
+          "digest": "a2fea712d9074f61f039f6d6ac5eb65252fd0a661fc182b1dcced00f1044066f"
+        },
+        {
+          "key": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22/d0f346fd-1d89-47d2-80b3-925ad6722655/prediction.json",
+          "name": "prediction.json",
+          "size": 5121,
+          "digest": "3d18704e2f31502d335dbbdced1c779b9e506e509ce66dbf4de6e50180e599b0"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-05",
+      "document_id": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8",
+      "attempt_id": "75553723-6c19-4042-96ef-88fbad8b0d2b",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 0.22883229100261815,
+      "http_seconds": 0.3566551670010085,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+      "artifact_manifest": [
+        {
+          "key": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8/75553723-6c19-4042-96ef-88fbad8b0d2b/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 28415,
+          "digest": "610c038ad18836b3a4a4ca97b3c181fd07bb80fef889267941240fccecc65060"
+        },
+        {
+          "key": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8/75553723-6c19-4042-96ef-88fbad8b0d2b/page-2-pdfium.json",
+          "name": "page-2-pdfium.json",
+          "size": 28641,
+          "digest": "5a581351dc77c82bcfde282eafc2c03c9e7cb8e822aa2a966dcbd55e6cb25441"
+        },
+        {
+          "key": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8/75553723-6c19-4042-96ef-88fbad8b0d2b/prediction.json",
+          "name": "prediction.json",
+          "size": 13371,
+          "digest": "ad81049cae031fd0248f4973e0d43384133db4e5c28041a174e23eea8ff5eb98"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-06",
+      "document_id": "a7a2ec20-8029-48d1-93b1-703a1adf46f1",
+      "attempt_id": "c7a0a93c-c496-4cd9-90b1-439e562793dd",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 0.23360420799872372,
+      "http_seconds": 0.3739692080052919,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+      "artifact_manifest": [
+        {
+          "key": "a7a2ec20-8029-48d1-93b1-703a1adf46f1/c7a0a93c-c496-4cd9-90b1-439e562793dd/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 44504,
+          "digest": "7b6a878c70aec309df949eb8c59761116e3ce22dc53877cedc181faa97628b3a"
+        },
+        {
+          "key": "a7a2ec20-8029-48d1-93b1-703a1adf46f1/c7a0a93c-c496-4cd9-90b1-439e562793dd/prediction.json",
+          "name": "prediction.json",
+          "size": 11350,
+          "digest": "3052da795efbcfed44dcc39378ca86bd8bff68805a270eb8cd423d81d8f48720"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-07",
+      "document_id": "5b11420d-df13-4325-aa6c-87f4ae0d81ea",
+      "attempt_id": "259447e3-a50e-4f83-bcc0-2e75d3539d61",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 5.4538902929998585,
+      "http_seconds": 5.624049127000035,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+      "artifact_manifest": [
+        {
+          "key": "5b11420d-df13-4325-aa6c-87f4ae0d81ea/259447e3-a50e-4f83-bcc0-2e75d3539d61/page-1-rapidocr.json",
+          "name": "page-1-rapidocr.json",
+          "size": 1606,
+          "digest": "1c5e72e82193453f6a9944a627b0db72cf1eebf1361f60385a9080fbad24de10"
+        },
+        {
+          "key": "5b11420d-df13-4325-aa6c-87f4ae0d81ea/259447e3-a50e-4f83-bcc0-2e75d3539d61/prediction.json",
+          "name": "prediction.json",
+          "size": 3686,
+          "digest": "4f67e18690c5b3207171ff07755b73fd44296c8c271cef4aee917ff146592310"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-08",
+      "document_id": "3ee3fbda-264a-49b5-9f2d-131f86cc45eb",
+      "attempt_id": "ca2486b0-2482-4829-bd70-5bd969491d1c",
+      "state": "completed",
+      "content_state": "readable",
+      "error_code": "",
+      "duration_seconds": 0.38377862500055926,
+      "http_seconds": 0.5246853330027079,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+      "artifact_manifest": [
+        {
+          "key": "3ee3fbda-264a-49b5-9f2d-131f86cc45eb/ca2486b0-2482-4829-bd70-5bd969491d1c/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 36776,
+          "digest": "d872ac0a84e7dba8b5ce4b8377c324912b1c28a38b33d37538d1adb6b676eee4"
+        },
+        {
+          "key": "3ee3fbda-264a-49b5-9f2d-131f86cc45eb/ca2486b0-2482-4829-bd70-5bd969491d1c/prediction.json",
+          "name": "prediction.json",
+          "size": 9091,
+          "digest": "9e06b083d1826ded9ddd36154ca27076bfc63e6f3253ec58fb80fe611af54cd1"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-09",
+      "document_id": "f4df3157-4fd7-449d-ac67-c5222747a5b1",
+      "attempt_id": "a3939e42-c45e-424d-bddf-292551ba7243",
+      "state": "completed",
+      "content_state": "no_content",
+      "error_code": "",
+      "duration_seconds": 0.2317152920004446,
+      "http_seconds": 0.3532140419993084,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+      "artifact_manifest": [
+        {
+          "key": "f4df3157-4fd7-449d-ac67-c5222747a5b1/a3939e42-c45e-424d-bddf-292551ba7243/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 5606,
+          "digest": "52e03d476222e6a4e2b4bee3033ce8321dd995e98f054c449d354392c27444e0"
+        },
+        {
+          "key": "f4df3157-4fd7-449d-ac67-c5222747a5b1/a3939e42-c45e-424d-bddf-292551ba7243/prediction.json",
+          "name": "prediction.json",
+          "size": 1377,
+          "digest": "31a7579152b9a6e450a402cc56c594dbdb96373a30f80731584e6db76a6cad66"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-10",
+      "document_id": "57829fd0-836e-48f2-b825-1bfcfeb8d550",
+      "attempt_id": "973d282a-cc49-478e-bd47-48f2d00727da",
+      "state": "completed",
+      "content_state": "unreadable",
+      "error_code": "",
+      "duration_seconds": 4.590001127005962,
+      "http_seconds": 4.779721211001743,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+      "artifact_manifest": [
+        {
+          "key": "57829fd0-836e-48f2-b825-1bfcfeb8d550/973d282a-cc49-478e-bd47-48f2d00727da/page-1-rapidocr.json",
+          "name": "page-1-rapidocr.json",
+          "size": 460,
+          "digest": "9b942d05fb61b01cc6123df419f1e84f93370b2d529a47ec79dfa9cbe32bfe6d"
+        },
+        {
+          "key": "57829fd0-836e-48f2-b825-1bfcfeb8d550/973d282a-cc49-478e-bd47-48f2d00727da/prediction.json",
+          "name": "prediction.json",
+          "size": 902,
+          "digest": "a9cf071d11a3ea4d785fdbeaa157e0ef1ea69736ca7e0d6254e537dbc0bb7617"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-11",
+      "document_id": "e8126b4e-ba22-4b8d-ab3d-2e2853746c76",
+      "attempt_id": "3cc2d77a-0e8e-48c7-b933-9f72db075e77",
+      "state": "completed",
+      "content_state": "out_of_scope",
+      "error_code": "",
+      "duration_seconds": 0.1818881670042174,
+      "http_seconds": 0.2823090419988148,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+      "artifact_manifest": [
+        {
+          "key": "e8126b4e-ba22-4b8d-ab3d-2e2853746c76/3cc2d77a-0e8e-48c7-b933-9f72db075e77/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 22039,
+          "digest": "1c90e6e16055a89fbc5914cf803dcb77c4fbfc4ee68135ed39938b5a25ef9acf"
+        },
+        {
+          "key": "e8126b4e-ba22-4b8d-ab3d-2e2853746c76/3cc2d77a-0e8e-48c7-b933-9f72db075e77/prediction.json",
+          "name": "prediction.json",
+          "size": 4059,
+          "digest": "11510e5ad0333bd8e209734026642b2f7e17bb10f700c067f4b40682e57895d5"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    },
+    {
+      "id": "LAB-12",
+      "document_id": "7423bd93-1d49-4bd7-8284-08afc846ee30",
+      "attempt_id": "46189895-afaf-470c-b315-1ba582a9a3cd",
+      "state": "completed",
+      "content_state": "date_conflict",
+      "error_code": "",
+      "duration_seconds": 0.2962199999965378,
+      "http_seconds": 0.48472250099439407,
+      "strict_match": true,
+      "differences": [],
+      "original_digest": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+      "artifact_manifest": [
+        {
+          "key": "7423bd93-1d49-4bd7-8284-08afc846ee30/46189895-afaf-470c-b315-1ba582a9a3cd/page-1-pdfium.json",
+          "name": "page-1-pdfium.json",
+          "size": 36723,
+          "digest": "8b02f87340a25a8560c9e1cbcb7faf116ab5da45c0b45d3ed52b8900d864129e"
+        },
+        {
+          "key": "7423bd93-1d49-4bd7-8284-08afc846ee30/46189895-afaf-470c-b315-1ba582a9a3cd/prediction.json",
+          "name": "prediction.json",
+          "size": 9387,
+          "digest": "88e2e10d984df189221283ee1c4a549ccddfd27e8961236c997ee3517a462aa8"
+        }
+      ],
+      "identity": {
+        "hashes": {
+          "/tool/uv.lock": "f9182941d65aa0a96f9c48ca7df5df4dd87ef72f0fa7fdbe395120f17af61739",
+          "/tool/limits.py": "cfe1f486d95da7fb2262d9b290e6fb98bc8e093ad798f5fb2f09014a0aa74faf",
+          "/tool/worker.py": "a687b8b8ae2429dd1421825c5991bbf464beabfdc5c92a06ca819e45db9de06a",
+          "/tool/config.json": "9890e1f5ce8394d3bd3f6771839cba6ab9b428b8143bbafb683830726f1edd9f",
+          "/tool/contract.py": "13a443a85bd1b2c2e51b7774e10993bb1b5b7a999f95530ead522bcf6a643fe6",
+          "/tool/protocol.py": "9913eaa57d5fac54f687a28ff7eeddc56e978fa770a12b6599da503f359ad181",
+          "/tool/supervisor.py": "1beae39e1825e4d8672a2f94d40025028d8cbf0700ce9d3a3f9fabff58ad792e",
+          "/tool/pyproject.toml": "8a33acee0e6868345aa8bd201ef84409a39eb7a9e0b64a6b08824802c62e0746",
+          "/tool/.python-version": "57de572f10b591d6dcd9e25db9f59db260aa11f7afa3d6a4ddec4f00bb5f8838",
+          "/models/latin_dict.txt": "3c0a8a79b612653c25f765271714f71281e4e955962c153e272b7b8c1d2b13ff",
+          "/tool/assets.lock.json": "b16451246a10a80a5bf903e6f756e1c7c79b9a89bddcd77a61d6345d6d8a210d",
+          "/models/RAPIDOCR-LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+          "/models/MODEL_LICENSES.md": "c5fd0e8603d3df743355b546121e6fe0f4ef8ff455c5a85c1681fd3ae520e153",
+          "/tool/extractor/readers.py": "9ab67382c89ad54ade310f3b41e7361521b6adeb60fb095daadc780b0f39250a",
+          "/tool/extractor/__init__.py": "64e233f756a84c8b336af72eb1353d83ca7c53343c15b578c6bb6b9c6547c877",
+          "/tool/extractor/structure.py": "b3ee112b25aac985082c124ba1a21bc19ac0e616d9028e78fa44f31a97dcc0ee",
+          "/models/PP-OCRv5_mobile_det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "/models/latin_PP-OCRv5_mobile_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a"
+        },
+        "python": "3.13.18",
+        "packages": {
+          "Pillow": "13.0.0",
+          "rapidocr": "3.10.0",
+          "pypdfium2": "5.15.1",
+          "onnxruntime": "1.31.1"
+        },
+        "configuration": {
+          "threads": 2,
+          "rapidocr": {
+            "Rec.lang_type": "latin",
+            "Det.model_path": "/models/PP-OCRv5_mobile_det.onnx",
+            "Det.model_type": "mobile",
+            "Global.use_cls": false,
+            "Rec.model_path": "/models/latin_PP-OCRv5_mobile_rec.onnx",
+            "Rec.model_type": "mobile",
+            "Det.ocr_version": "PP-OCRv5",
+            "Rec.ocr_version": "PP-OCRv5",
+            "Global.text_score": 0.5,
+            "Rec.rec_keys_path": "/models/latin_dict.txt",
+            "EngineConfig.onnxruntime.use_cuda": false,
+            "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            "EngineConfig.onnxruntime.intra_op_num_threads": 2
+          },
+          "render_dpi": 300,
+          "orientation": false,
+          "schema_version": 1,
+          "configuration_id": "product-v1"
+        }
+      }
+    }
+  ]
+}

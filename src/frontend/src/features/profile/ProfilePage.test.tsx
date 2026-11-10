@@ -410,7 +410,7 @@ it('permite completar sin respuestas y muestra procedencia al revisar un perfil 
   await screen.findByText('persona1@example.test');
   expect(profile.journey.status).toBe('completed');
   fireEvent.click(
-    screen.getByRole('link', { name: 'Completar o editar perfil' }),
+    await screen.findByRole('link', { name: 'Completar o editar perfil' }),
   );
   await screen.findByRole('heading', { name: 'Revisa tu perfil' });
   await click('Editar nombre para mostrar');

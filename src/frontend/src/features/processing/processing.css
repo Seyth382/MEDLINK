@@ -1,0 +1,255 @@
+@reference 'tailwindcss';
+.processing {
+  @apply mt-8 border-t pt-8;
+  border-color: var(--medlink-border);
+}
+.processing-heading {
+  @apply flex flex-wrap items-start justify-between gap-4;
+}
+.processing-heading h2 {
+  @apply mb-0 mt-0 text-2xl;
+}
+.processing-heading .documents-private {
+  @apply rounded-lg border-0 px-3 py-2 text-xs font-semibold;
+  color: #235c64;
+  background: #e8f2f2;
+}
+.processing-intro {
+  @apply mb-6 mt-3 max-w-2xl leading-relaxed;
+}
+.processing h3 {
+  @apply text-lg font-semibold;
+}
+.processing-state {
+  @apply my-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950;
+}
+.processing-review-link {
+  @apply mx-3 my-5 inline-block;
+}
+.processing .processing-secondary {
+  @apply my-1 rounded-lg px-4 py-2 text-sm;
+  color: var(--medlink-muted);
+}
+.processing-grid {
+  @apply grid min-w-0 gap-x-5 gap-y-2 sm:grid-cols-2;
+}
+.processing-grid > div,
+.processing-grid > label {
+  min-width: 0;
+}
+.processing-date {
+  @apply my-7 rounded-2xl border p-5 sm:p-6;
+  border-color: #dbe5ed;
+  background: #f7fafc;
+}
+.processing-section-title {
+  @apply flex items-center gap-3;
+}
+.processing-section-mark {
+  @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold;
+  background: #e4eef7;
+  color: var(--medlink-blue);
+}
+.processing-date > p:not(.processing-date-value) {
+  @apply mt-3 text-sm leading-relaxed;
+  color: var(--medlink-muted);
+}
+.processing-date label {
+  @apply mt-4 text-sm;
+}
+.processing-date .processing-date-value {
+  @apply mb-0 mt-4 text-sm;
+}
+.processing-results-heading {
+  @apply mb-2 flex flex-wrap items-center justify-between gap-3;
+}
+.processing-count {
+  @apply rounded-full bg-slate-100 px-3 py-1 text-xs font-medium;
+  color: var(--medlink-muted);
+}
+.processing-results-heading + .documents-help {
+  @apply mb-5 mt-2 text-sm;
+}
+.processing-row {
+  @apply my-4 min-w-0 rounded-2xl border bg-white p-4 sm:p-5;
+  border-color: #dbe3e9;
+}
+.processing-row-excluded {
+  @apply border-dashed;
+  background: #fafafa;
+}
+.processing-row-heading {
+  @apply mb-4 flex flex-wrap items-start justify-between gap-3 border-b pb-4;
+  border-color: #edf0f3;
+}
+.processing-row-identity {
+  @apply flex min-w-0 items-start gap-3;
+}
+.processing-row-identity > div {
+  @apply min-w-0;
+}
+.processing-row-number {
+  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold;
+  background: #edf3f8;
+  color: var(--medlink-blue);
+}
+.processing-row h4 {
+  @apply text-base font-semibold leading-snug;
+}
+.processing-row-identity p {
+  @apply mt-1 text-xs;
+  color: var(--medlink-muted);
+}
+.documents .processing-checkbox {
+  @apply my-3 flex items-center gap-2 text-xs font-normal;
+  color: var(--medlink-muted);
+}
+.documents .processing-checkbox input {
+  @apply m-0 h-4 w-4 shrink-0 rounded p-0;
+  accent-color: var(--medlink-blue);
+}
+.documents .processing-include {
+  @apply m-0 rounded-lg bg-slate-50 px-3 py-2;
+  color: #28475c;
+}
+.processing-inclusion {
+  @apply rounded-lg bg-slate-50 px-3 py-2 text-xs;
+  color: var(--medlink-muted);
+}
+.processing-row-grid label:not(.processing-checkbox) {
+  @apply mb-2 mt-0 text-xs font-semibold;
+  color: #435a6a;
+}
+.processing-row-grid input:not([type='checkbox']) {
+  @apply rounded-lg px-3 py-2.5;
+  border-color: #bccad6;
+}
+.processing-row-grid input:disabled {
+  color: #536676;
+}
+.processing-row-grid input::placeholder {
+  color: #6e7b85;
+  opacity: 1;
+}
+.processing .processing-change {
+  @apply mt-2 text-xs font-medium;
+  color: #85510a;
+}
+.processing-provenance {
+  @apply mt-3 border-t pt-3;
+  border-color: #edf0f3;
+}
+.processing summary {
+  @apply cursor-pointer text-sm font-medium;
+  color: var(--medlink-blue);
+}
+.processing-source-page {
+  @apply ml-3 text-xs font-normal;
+  color: var(--medlink-muted);
+}
+.processing-provenance[open] summary {
+  @apply mb-4;
+}
+.processing-source {
+  @apply mt-2 text-xs leading-relaxed;
+  color: var(--medlink-muted);
+}
+.processing-provenance-grid {
+  @apply mb-0 mt-4 grid gap-5 sm:grid-cols-2;
+}
+.processing-provenance-grid dt {
+  @apply text-xs;
+}
+.processing-provenance-grid dd {
+  @apply mt-1 text-sm;
+}
+.documents .processing-add-row {
+  @apply mb-1 mt-2 border-dashed bg-white text-sm;
+  color: var(--medlink-blue);
+}
+.processing-actions {
+  @apply mb-6 mt-3 flex flex-wrap items-center gap-3;
+}
+.processing .processing-save-status {
+  @apply mt-5 text-sm;
+  color: #4c6559;
+}
+.processing .processing-unsaved {
+  color: #85510a;
+}
+.processing .processing-discard {
+  @apply border-transparent px-3 text-sm font-medium;
+  color: #83565a;
+}
+.processing-confirm {
+  @apply mt-7 rounded-2xl border p-5 sm:p-6;
+  border-color: #d7e4ec;
+  background: #f1f7fb;
+}
+.processing-confirm h3 {
+  @apply mb-3 mt-0;
+}
+.processing-confirm > p:not(.documents-eyebrow) {
+  @apply max-w-2xl text-sm leading-relaxed;
+  color: #4d616e;
+}
+.documents .processing-confirm .processing-checkbox {
+  @apply my-5 items-start text-sm;
+  color: #253f51;
+}
+.processing-confirm .processing-checkbox input {
+  @apply mt-1;
+}
+.processing button {
+  @apply my-2;
+}
+.processing fieldset:disabled input,
+.processing fieldset:disabled select {
+  @apply text-slate-800 opacity-100;
+  background: #f6f9fc;
+}
+.processing-readonly .processing-row-grid input {
+  @apply rounded-none border-0 bg-transparent px-0 py-1 font-medium;
+}
+.processing-readonly .processing-row-grid input:disabled {
+  background: transparent;
+  color: #142c43;
+}
+@media (min-width: 1100px) {
+  .processing-row-grid {
+    grid-template-columns: 1.4fr 1fr 0.8fr 1.4fr;
+  }
+}
+
+.processing .processing-heading h2 {
+  @apply mb-0 mt-0;
+}
+.processing .processing-provenance-grid {
+  @apply mb-0 mt-4 gap-5;
+}
+.processing-date-source {
+  @apply mt-3;
+}
+.processing-date-source summary {
+  @apply text-xs;
+}
+.processing-date-source[open] {
+  @apply mb-4 rounded-xl border bg-white p-3;
+  border-color: #dbe5ed;
+}
+.processing-date-candidate {
+  @apply mt-4 rounded-xl border bg-white p-3 text-sm;
+  border-color: #dbe5ed;
+}
+.processing .processing-field-label {
+  @apply mb-2 text-xs font-semibold;
+  color: #435a6a;
+}
+.processing .processing-value {
+  @apply text-base font-medium leading-relaxed;
+  overflow-wrap: anywhere;
+}
+.processing-manual-location {
+  @apply mb-4 text-sm leading-relaxed;
+  color: var(--medlink-muted);
+}

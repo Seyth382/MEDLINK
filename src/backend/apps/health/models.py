@@ -67,3 +67,20 @@ class BloodGroup(models.Model):
                 name="health_valid_blood",
             ),
         ]
+
+
+class LaboratoryRecord(models.Model):
+    """Instantánea confirmada; no se modifica mediante comandos de producto."""
+
+    document = models.OneToOneField(
+        "documents.Document", on_delete=models.PROTECT, primary_key=True
+    )
+    attempt = models.OneToOneField("processing.Attempt", on_delete=models.PROTECT)
+    draft = models.OneToOneField("processing.Draft", on_delete=models.PROTECT)
+    content = models.JSONField()
+    confirmed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="laboratory_confirmations",
+    )
+    confirmed_at = models.DateTimeField(auto_now_add=True)

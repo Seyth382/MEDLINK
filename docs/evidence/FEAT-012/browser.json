@@ -1,0 +1,26 @@
+{
+  "browser": "158.0.8127.18",
+  "widths": [
+    {
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    }
+  ],
+  "actions": [
+    "Corrección persistida y recuperada tras recarga",
+    "Foco por teclado: BUTTON",
+    "Enlace y Atrás cancelados conservan cambios locales",
+    "Atrás/Adelante y enlace directo conservan documento",
+    "Conflicto explícito sin resolver confirmado, sin edición/reproceso",
+    "Descarte explícito conservado",
+    "Negativo diferenciado sin ingreso manual desde cero",
+    "Respuesta perdida recuperada mediante GET, sin reenviar POST",
+    "Almacenamiento web vacío",
+    "Reintento manual real desde detalle; negativo sin crear borrador"
+  ],
+  "errors": []
+}

@@ -1,0 +1,394 @@
+{
+  "rows": [
+    {
+      "id": "p1-r1",
+      "page": 1,
+      "fields": {
+        "unit": {
+          "text": "mg/dL",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t11"
+          ]
+        },
+        "result": {
+          "text": "92",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t10"
+          ]
+        },
+        "analyte": {
+          "text": "Glucosa",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t9"
+          ]
+        },
+        "reference": {
+          "text": "70 - 100",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t12"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p1-r2",
+      "page": 1,
+      "fields": {
+        "unit": {
+          "text": "mg/dL",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t15"
+          ]
+        },
+        "result": {
+          "text": "0,80",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t14"
+          ]
+        },
+        "analyte": {
+          "text": "Creatinina",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t13"
+          ]
+        },
+        "reference": {
+          "text": "0,50 - 1,20",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t16"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p1-r3",
+      "page": 1,
+      "fields": {
+        "unit": {
+          "text": "mmol/L",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t19"
+          ]
+        },
+        "result": {
+          "text": "140",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t18"
+          ]
+        },
+        "analyte": {
+          "text": "Sodio",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t17"
+          ]
+        },
+        "reference": {
+          "text": "135 - 145",
+          "state": "present",
+          "candidates": [],
+          "normalized": null,
+          "region_ids": [
+            "p1-t20"
+          ]
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "route": "ocr",
+      "scale": 4.166666666666667,
+      "width": 595.0,
+      "height": 842.0,
+      "regions": [
+        {
+          "id": "p1-t1",
+          "box": [
+            39.736362304687496,
+            32.260162353515625,
+            339.45,
+            46.26786254882812
+          ],
+          "text": "Documento ficticio de prueba — sin validez clínica",
+          "confidence": 0.99931
+        },
+        {
+          "id": "p1-t2",
+          "box": [
+            38.04545288085937,
+            83.19725830078124,
+            276.0408984375,
+            108.24133300781249
+          ],
+          "text": "Laboratorio de prueba",
+          "confidence": 0.99988
+        },
+        {
+          "id": "p1-t3",
+          "box": [
+            38.89090942382812,
+            122.249033203125,
+            225.73636230468747,
+            136.2567333984375
+          ],
+          "text": "LAB-O4 / Paciente ficticio ALFA",
+          "confidence": 0.9659
+        },
+        {
+          "id": "p1-t4",
+          "box": [
+            39.313637695312494,
+            160.45185058593748,
+            256.59544921875,
+            172.761650390625
+          ],
+          "text": "Fecha de emisión: 14 de octubre de 2026",
+          "confidence": 0.98536
+        },
+        {
+          "id": "p1-t5",
+          "box": [
+            38.89090942382812,
+            233.88616699218747,
+            120.05454345703124,
+            247.89386718749998
+          ],
+          "text": "Determinación",
+          "confidence": 0.99996
+        },
+        {
+          "id": "p1-t6",
+          "box": [
+            233.34544921875,
+            233.88616699218747,
+            289.14544921875,
+            247.04493164062498
+          ],
+          "text": "Resultado",
+          "confidence": 0.99996
+        },
+        {
+          "id": "p1-t7",
+          "box": [
+            328.4591015625,
+            233.037216796875,
+            370.30910156249996,
+            247.469384765625
+          ],
+          "text": "Unidad",
+          "confidence": 0.99997
+        },
+        {
+          "id": "p1-t8",
+          "box": [
+            409.622724609375,
+            233.88616699218747,
+            468.381826171875,
+            247.04493164062498
+          ],
+          "text": "Referencia",
+          "confidence": 0.99995
+        },
+        {
+          "id": "p1-t9",
+          "box": [
+            38.89090942382812,
+            277.60716796875,
+            89.19545654296874,
+            291.61488281249996
+          ],
+          "text": "Glucosa",
+          "confidence": 0.99985
+        },
+        {
+          "id": "p1-t10",
+          "box": [
+            232.07727539062498,
+            277.18271484375,
+            252.36817382812498,
+            292.039365234375
+          ],
+          "text": "92",
+          "confidence": 0.99999
+        },
+        {
+          "id": "p1-t11",
+          "box": [
+            326.768173828125,
+            275.90926757812497,
+            373.268173828125,
+            295.85964843749997
+          ],
+          "text": "mg/dL",
+          "confidence": 0.99955
+        },
+        {
+          "id": "p1-t12",
+          "box": [
+            408.35455078125,
+            276.758232421875,
+            463.73182617187496,
+            292.46384765625
+          ],
+          "text": "70 - 100",
+          "confidence": 0.94463
+        },
+        {
+          "id": "p1-t13",
+          "box": [
+            39.313637695312494,
+            319.630283203125,
+            103.99090576171874,
+            334.06245117187495
+          ],
+          "text": "Creatinina",
+          "confidence": 0.99997
+        },
+        {
+          "id": "p1-t14",
+          "box": [
+            232.07727539062498,
+            318.78134765625,
+            265.472724609375,
+            335.760380859375
+          ],
+          "text": "0,80",
+          "confidence": 0.99991
+        },
+        {
+          "id": "p1-t15",
+          "box": [
+            327.1908984375,
+            317.93238281249995,
+            372.84544921875,
+            337.45828124999997
+          ],
+          "text": "mg/dL",
+          "confidence": 0.99952
+        },
+        {
+          "id": "p1-t16",
+          "box": [
+            408.777275390625,
+            319.20580078125,
+            477.25910156249995,
+            334.911416015625
+          ],
+          "text": "0,50 - 1,20",
+          "confidence": 0.98136
+        },
+        {
+          "id": "p1-t17",
+          "box": [
+            37.199999999999996,
+            359.955498046875,
+            73.977275390625,
+            376.08556640625
+          ],
+          "text": "Sodio",
+          "confidence": 0.99995
+        },
+        {
+          "id": "p1-t18",
+          "box": [
+            231.65455078124998,
+            360.80443359375,
+            257.863623046875,
+            376.510048828125
+          ],
+          "text": "140",
+          "confidence": 0.99965
+        },
+        {
+          "id": "p1-t19",
+          "box": [
+            327.613623046875,
+            360.37995117187495,
+            378.76362304687495,
+            376.93453124999996
+          ],
+          "text": "mmol/L",
+          "confidence": 0.9998
+        },
+        {
+          "id": "p1-t20",
+          "box": [
+            408.777275390625,
+            360.80443359375,
+            464.57727539062495,
+            375.236630859375
+          ],
+          "text": "135 - 145",
+          "confidence": 0.95341
+        },
+        {
+          "id": "p1-t21",
+          "box": [
+            38.468181152343746,
+            786.9781640624999,
+            104.8363623046875,
+            802.6837499999999
+          ],
+          "text": "Página 1 de 1",
+          "confidence": 0.99697
+        }
+      ],
+      "raw_path": "page-1-rapidocr.json",
+      "transformation": [
+        0.24,
+        0,
+        0,
+        0.24,
+        0,
+        0
+      ],
+      "coordinate_system": "original top-left, x right, y down"
+    }
+  ],
+  "state": "readable",
+  "emission_date": {
+    "text": "Fecha de emisión: 14 de octubre de 2026",
+    "state": "present",
+    "candidates": [],
+    "normalized": "2026-10-14",
+    "region_ids": [
+      "p1-t4"
+    ]
+  },
+  "schema_version": 1,
+  "execution_status": "completed"
+}

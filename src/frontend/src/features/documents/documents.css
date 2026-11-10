@@ -117,6 +117,16 @@
 .documents-open {
   @apply text-sm;
 }
+.documents-add-footer {
+  @apply mt-6 flex justify-center;
+}
+.documents .documents-add {
+  @apply flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-4xl font-normal leading-none text-white no-underline;
+  background: var(--medlink-blue);
+}
+.documents a.documents-add:hover {
+  background: #154d85;
+}
 .documents-form-intro {
   @apply mb-8;
 }
@@ -193,4 +203,36 @@
 }
 .documents-detail > p[role='status'] {
   @apply mt-4;
+}
+
+.documents-review-source {
+  @apply flex min-w-0 flex-wrap items-center justify-between gap-5;
+}
+.documents-review-source > div {
+  @apply min-w-0;
+}
+.documents-review-source .documents-eyebrow {
+  @apply mb-2;
+}
+.documents-review-source h2 {
+  @apply mb-2 mt-0 text-xl;
+}
+.documents-review-source .documents-muted {
+  @apply text-sm;
+}
+.documents-review-source button {
+  @apply shrink-0 rounded-xl px-4 py-2.5 text-sm;
+}
+.documents-source-details {
+  @apply mt-5 text-sm;
+}
+.documents-source-details > summary {
+  @apply cursor-pointer font-medium;
+  color: var(--medlink-muted);
+}
+.documents-source-details dl {
+  @apply mb-0 mt-5 rounded-xl bg-slate-50 p-4;
+}
+.documents-review > .processing {
+  @apply mt-6 pt-6;
 }

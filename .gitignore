@@ -27,3 +27,6 @@ tools/laboratory_extraction/models/
 
 # Salidas OCR locales; evidencia de FEAT-011 conservada en evidence/*.zip
 /docs/evaluation/extraction/runs/
+
+# Modelos locales de producto, preparados antes de construir
+tools/laboratory_processor/models/

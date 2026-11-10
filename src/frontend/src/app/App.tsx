@@ -12,40 +12,73 @@ import { AccessLayout } from '@/features/auth/AccessLayout';
 import { useAccess } from '@/features/auth/useAccess';
 import { useProfile } from '@/features/profile/useProfile';
 import { ProfilePage } from '@/features/profile/ProfilePage';
+import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 
 export function App() {
   const access = useAccess();
   const profile = useProfile(access);
+  const upload = useDocumentUpload(access);
   const location = useLocation();
   const routes = (
     <Routes>
       <Route
         path="/"
-        element={<SessionPage access={access} profile={profile} page="entry" />}
+        element={
+          <SessionPage
+            access={access}
+            profile={profile}
+            upload={upload}
+            page="entry"
+          />
+        }
       />
       <Route
         path="/ingresar"
-        element={<SessionPage access={access} profile={profile} page="login" />}
+        element={
+          <SessionPage
+            access={access}
+            profile={profile}
+            upload={upload}
+            page="login"
+          />
+        }
       />
       <Route
         path="/registro"
         element={
-          <SessionPage access={access} profile={profile} page="register" />
+          <SessionPage
+            access={access}
+            profile={profile}
+            upload={upload}
+            page="register"
+          />
         }
       />
       <Route
         path="/inicio"
-        element={<SessionPage access={access} profile={profile} page="home" />}
+        element={
+          <SessionPage
+            access={access}
+            profile={profile}
+            upload={upload}
+            page="home"
+          />
+        }
       />
       <Route
         path="/perfil"
         element={
-          <SessionPage access={access} profile={profile} page="profile" />
+          <SessionPage
+            access={access}
+            profile={profile}
+            upload={upload}
+            page="profile"
+          />
         }
       />
-      {(['list', 'upload', 'detail'] as const).map((mode) => (
+      {(['list', 'upload', 'detail', 'review'] as const).map((mode) => (
         <Route
           key={mode}
           path={
@@ -53,10 +86,17 @@ export function App() {
               ? '/documentos'
               : mode === 'upload'
                 ? '/documentos/nuevo'
-                : '/documentos/:documentId'
+                : mode === 'review'
+                  ? '/documentos/:documentId/revision'
+                  : '/documentos/:documentId'
           }
           element={
-            <SessionPage access={access} profile={profile} page={mode} />
+            <SessionPage
+              access={access}
+              profile={profile}
+              upload={upload}
+              page={mode}
+            />
           }
         />
       ))}
@@ -94,10 +134,12 @@ type Access = ReturnType<typeof useAccess>;
 function SessionPage({
   access,
   profile,
+  upload,
   page,
 }: {
   access: Access;
   profile: ReturnType<typeof useProfile>;
+  upload: ReturnType<typeof useDocumentUpload>;
   page:
     | 'entry'
     | 'login'
@@ -106,7 +148,8 @@ function SessionPage({
     | 'profile'
     | 'list'
     | 'upload'
-    | 'detail';
+    | 'detail'
+    | 'review';
 }) {
   const { session, busy, notice, mutate, retry } = access;
   const location = useLocation();
@@ -120,13 +163,19 @@ function SessionPage({
         to={session.kind === 'account' ? '/inicio' : '/ingresar'}
       />
     );
-  if (page === 'list' || page === 'upload' || page === 'detail') {
+  if (
+    page === 'list' ||
+    page === 'upload' ||
+    page === 'detail' ||
+    page === 'review'
+  ) {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     return (
       <DocumentsPage
         key={`${location.key}:${session.account.id}`}
         access={access}
         mode={page}
+        upload={upload}
       />
     );
   }

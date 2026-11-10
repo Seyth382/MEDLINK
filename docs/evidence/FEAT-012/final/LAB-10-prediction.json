@@ -1,0 +1,78 @@
+{
+  "rows": [],
+  "pages": [
+    {
+      "page": 1,
+      "route": "ocr",
+      "scale": 1.0,
+      "width": 1190,
+      "height": 1684,
+      "regions": [
+        {
+          "id": "p1-t1",
+          "box": [
+            78.0,
+            64.0,
+            678.0,
+            93.0
+          ],
+          "text": "Documento ficticio de prueba — sin validez clínica",
+          "confidence": 0.9978
+        },
+        {
+          "id": "p1-t2",
+          "box": [
+            74.0,
+            166.0,
+            553.0,
+            217.0
+          ],
+          "text": "Laboratorio de prueba",
+          "confidence": 0.98882
+        },
+        {
+          "id": "p1-t3",
+          "box": [
+            76.0,
+            243.0,
+            443.0,
+            273.0
+          ],
+          "text": "LAB-10 / Paciente ficticio ALFA",
+          "confidence": 0.99269
+        },
+        {
+          "id": "p1-t4",
+          "box": [
+            75.0,
+            1573.0,
+            209.0,
+            1607.0
+          ],
+          "text": "Página 1 de 1",
+          "confidence": 0.98131
+        }
+      ],
+      "raw_path": "page-1-rapidocr.json",
+      "transformation": [
+        1.0,
+        0,
+        0,
+        1.0,
+        0,
+        0
+      ],
+      "coordinate_system": "original top-left, x right, y down"
+    }
+  ],
+  "state": "unreadable",
+  "emission_date": {
+    "text": null,
+    "state": "absent",
+    "candidates": [],
+    "normalized": null,
+    "region_ids": []
+  },
+  "schema_version": 1,
+  "execution_status": "completed"
+}

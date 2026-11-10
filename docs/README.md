@@ -109,7 +109,7 @@ hallazgos. Revisión final y cierre aprobados por el usuario el 2026-11-08;
 [tareas, sección 15](../spec/features/FEAT-010-evaluacion-extraccion/tasks.md#15-revisión-final-y-cierre--2026-11-08).
 El conjunto no incluye ejecución ni selección de un motor de extracción.
 
-## Preparación actual
+## Evaluación local completada
 
 [FEAT-011 — Evaluación local de herramientas de extracción de laboratorio](../spec/features/FEAT-011-evaluacion-motores-extraccion/spec.md)
 tiene especificación aprobada por el usuario el 2026-11-08: dos alternativas
@@ -132,6 +132,20 @@ humana; conservados originales, predicciones y evidencia provisional.
 [Evidencia compactada](evaluation/extraction/evidence/README.md) con informes
 accesibles y restauración completa verificada. FEAT-011 cerrada el 2026-11-09, 49/49 tareas. Integración del motor pendiente de
 una feature posterior; [cierre](../spec/features/FEAT-011-evaluacion-motores-extraccion/tasks.md#17-revisión-humana-informes-finales-y-cierre--2026-11-09).
+
+## Extracción de laboratorio implementada
+
+[FEAT-012 — Extracción de laboratorio y revisión del titular](../spec/features/FEAT-012-extraccion-revision-laboratorio/spec.md)
+tiene SDD completo aprobado e implementación autorizada el 2026-11-09.
+Disponible extracción manual local, revisión/correcciones y confirmado inmutable
+por documento. El [módulo](modules/processing.md) explica estados y contrato;
+la [guía operativa](development/processing.md), preparación y diagnóstico.
+Evidencia y revisiones en las [tareas](../spec/features/FEAT-012-extraccion-revision-laboratorio/tasks.md).
+Implementación y revisión técnica completadas, con hallazgos resueltos y
+seguimiento sin pendientes. Revisión final y cierre aprobados por el usuario
+el 2026-11-10; FEAT-012 completada, 60/60 tareas. El pulido visual posterior
+está implementado/verificado, revisado técnicamente y aprobado visualmente por
+el usuario el 2026-11-10, con registro separado en tareas §17.
 
 ## Dashboard de inicio completado
 

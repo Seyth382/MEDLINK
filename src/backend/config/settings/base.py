@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "apps.profiles",
     "apps.documents",
     "apps.health",
+    "apps.processing",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -84,3 +85,5 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+LABORATORY_SOCKET = os.environ.get("LABORATORY_SOCKET", "/ipc/laboratory.sock")

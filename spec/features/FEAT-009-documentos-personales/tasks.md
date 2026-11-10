@@ -615,3 +615,46 @@ los commits de FEAT-009 con Conventional Commits y publicarlos en la rama
 backend, frontend y documentación/evidencia en tres commits coherentes. Esta
 autorización posterior no cambia el cierre aprobado ni habilita integrar en
 `main` o desplegar.
+
+## 18. Corrección del selector nativo — 2026-11-10
+
+El usuario informa que no puede subir el documento y confirma que el bloqueo
+ocurre al seleccionar el archivo. Los logs técnicos muestran revalidaciones de
+sesión sin POST de carga. Se identifica el desmontaje del formulario al volver
+el foco desde el selector: se perdían archivo y metadatos antes del envío.
+
+Corrección dentro del recorrido aprobado de carga: borrador temporal por cuenta
+y ubicación junto a `useAccess`, conservado solo durante la devolución del
+selector. No se evita la comprobación de sesión ni se muestra el formulario
+mientras está pendiente. Se recibe la selección del input original, incluso
+si ya está fuera del DOM, y se restaura únicamente tras comprobar la misma
+cuenta. Una cuenta distinta, fallo/salida de sesión, navegación, ocultación o
+abandono elimina la selección y los listeners pendientes. No hay almacenamiento
+web, persistencia nueva, reenvíos ni cambios de API/backend.
+
+Prueba real en Chromium con LAB-01.pdf, cuenta y base ficticias separadas:
+abrir selector, devolver foco antes de entregar archivo, recuperar selección y
+metadatos, y completar el guardado HTTP. Captura en evidencia de FEAT-012:
+`docs/evidence/FEAT-012/upload-picker-fixed.png`. Se añaden siete regresiones de
+selección tras revalidación, cambio de cuenta, visitante, error, navegación,
+pagehide y cancelación. Controles y revisión independiente se registrarán al
+completar la verificación. Se conserva el cierre histórico de FEAT-009.
+
+Resultado de controles: **131 pruebas frontend correctas** (25 documentales),
+ESLint, Prettier, tipos estrictos y build correctos. El primer pase posterior al
+ajuste detectó una llamada redundante a cleanup sobre un valor ya nulo; corregida
+antes de ejecutar la suite final. No se repitieron pruebas backend: no hubo
+cambios de sus fuentes ni contratos. Verificador real reproducible en
+`tools/laboratory_processor/verify_upload_picker.cjs`, con Playwright temporal
+ya autorizado. Revisión técnica independiente focalizada solicitada.
+
+Revisión independiente focalizada por `technical-reviewer`: **sin defectos
+confirmados ni bloqueos técnicos**. Inspeccionó hook, integración, formulario,
+pruebas, fuentes SDD, documentación, verificador y captura; no ejecutó suites o
+operaciones con efectos. Confirmó preservación de retirada visual, pertenencia
+de cuenta/ubicación, limpieza de listeners y ausencia de persistencia web/reenvíos.
+Su límite explícito: el verificador usa Chromium y filechooser de Playwright con
+foco inyectado antes de entregar el archivo; acredita ese orden y la carga HTTP,
+sin cubrir todos los diálogos nativos de sistemas/navegadores. Se conserva la
+compatibilidad diferida. Se incorporó su sugerencia documental de aclarar la
+excepción transitoria en plan §2.5. No aprueba ni cierra features nuevas.
