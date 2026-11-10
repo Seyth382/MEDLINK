@@ -178,6 +178,16 @@ beforeEach(() => {
           : new Response('abc', {
               headers: { 'Content-Type': 'image/png', 'Content-Length': '3' },
             });
+      if (input.endsWith('/processing/'))
+        return json({
+          document_id: document.id,
+          version: 0,
+          source_status: 'available',
+          attempt: null,
+          draft: null,
+          confirmed: null,
+          history: [],
+        });
       if (input.startsWith('/api/documents/'))
         return missing
           ? json(
@@ -214,6 +224,22 @@ it('muestra listado propio, metadatos y detalle con fecha ausente', async () => 
   expect(screen.getByText('Sin fecha')).toBeInTheDocument();
   expect(screen.getByText(document.original_name)).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
+});
+it('permite cargar otro documento desde el acceso al pie del listado', async () => {
+  documents = [document];
+  mount();
+  await screen.findByRole('link', { name: document.title });
+  const upload = screen.getByRole('link', { name: 'Cargar documento' });
+  expect(upload.closest('section')).toHaveAccessibleName(
+    'Documentos guardados',
+  );
+  expect(upload.closest('nav')).toBeNull();
+  fireEvent.click(upload);
+  await screen.findByLabelText('Título (obligatorio)');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+    'Cargar documento',
+  );
+  expect(posts()).toHaveLength(0);
 });
 it('retira todo contenido mientras comprueba la sesión y redirige al visitante', async () => {
   authenticated = false;
@@ -513,4 +539,136 @@ it('valida contratos de metadata, multipart y descarga truncada sin alterar JSON
   await expect(readDocuments()).rejects.toMatchObject({
     code: 'invalid_response',
   });
+});
+
+it('conserva la elección y metadatos al volver del selector con la misma cuenta, retirando la vista durante la comprobación', async () => {
+  mount('/documentos/nuevo');
+  await screen.findByLabelText('Archivo (obligatorio)');
+  fireEvent.change(screen.getByLabelText('Título (obligatorio)'), {
+    target: { value: 'Selección ficticia' },
+  });
+  fireEvent.change(screen.getByLabelText('Categoría (obligatoria)'), {
+    target: { value: 'informe' },
+  });
+  const input = screen.getByLabelText<HTMLInputElement>(
+    'Archivo (obligatorio)',
+  );
+  fireEvent.click(input);
+  const original = fetch;
+  let finish: ((response: Response) => void) | undefined;
+  let intercept = true;
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url: string, init?: RequestInit) => {
+      if (url === '/api/auth/me/' && intercept) {
+        intercept = false;
+        return new Promise<Response>((resolve) => {
+          finish = resolve;
+        });
+      }
+      return original(url, init);
+    }),
+  );
+  fireEvent(window, new Event('focus'));
+  expect(
+    screen.queryByLabelText('Archivo (obligatorio)'),
+  ).not.toBeInTheDocument();
+  await waitFor(() => expect(finish).toBeDefined());
+  fireEvent.change(input, {
+    target: {
+      files: [
+        new File(['abc'], 'prueba-ficticia.pdf', { type: 'application/pdf' }),
+      ],
+    },
+  });
+  expect(screen.queryByText(/Archivo seleccionado:/)).not.toBeInTheDocument();
+  await act(async () =>
+    finish?.(json({ id: 1, email: 'persona1@example.test' })),
+  );
+  await screen.findByText('Archivo seleccionado: prueba-ficticia.pdf');
+  expect(screen.getByLabelText('Título (obligatorio)')).toHaveValue(
+    'Selección ficticia',
+  );
+  expect(screen.getByLabelText('Categoría (obligatoria)')).toHaveValue(
+    'informe',
+  );
+  fireEvent.submit(
+    screen.getByRole('button', { name: 'Guardar documento' }).closest('form')!,
+  );
+  await screen.findByText('Documento guardado.');
+  expect(posts()).toHaveLength(1);
+  expect((posts()[0].init.body as FormData).get('file')).toBeInstanceOf(File);
+  expect(((posts()[0].init.body as FormData).get('file') as File).size).toBe(3);
+});
+
+it.each(['account', 'guest', 'error', 'leave', 'pagehide'])(
+  'descarta una selección tardía si cambia el contexto durante el selector: %s',
+  async (reason) => {
+    mount('/documentos/nuevo');
+    const input = await screen.findByLabelText<HTMLInputElement>(
+      'Archivo (obligatorio)',
+    );
+    fireEvent.change(screen.getByLabelText('Título (obligatorio)'), {
+      target: { value: 'Metadato privado' },
+    });
+    fireEvent.click(input);
+    if (reason === 'account') account = 2;
+    if (reason === 'guest') authenticated = false;
+    if (reason === 'error') {
+      const original = fetch;
+      vi.stubGlobal(
+        'fetch',
+        vi.fn((url: string, init?: RequestInit) =>
+          url === '/api/auth/session/'
+            ? Promise.reject(new TypeError('controlled'))
+            : original(url, init),
+        ),
+      );
+    }
+    if (reason === 'leave')
+      fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
+    else if (reason === 'pagehide')
+      act(() => window.dispatchEvent(new Event('pagehide')));
+    else fireEvent(window, new Event('focus'));
+    fireEvent.change(input, {
+      target: {
+        files: [
+          new File(['abc'], 'selección-privada.pdf', {
+            type: 'application/pdf',
+          }),
+        ],
+      },
+    });
+    if (reason === 'account') {
+      await screen.findByLabelText('Archivo (obligatorio)');
+      expect(screen.getByLabelText('Título (obligatorio)')).toHaveValue('');
+    } else if (reason === 'guest')
+      await screen.findByRole('button', { name: 'Iniciar sesión' });
+    else if (reason === 'error')
+      await screen.findByRole('button', { name: 'Comprobar de nuevo' });
+    else if (reason === 'leave')
+      await screen.findByRole('heading', { name: 'Mis documentos' });
+    expect(
+      screen.queryByText('Archivo seleccionado: selección-privada.pdf'),
+    ).not.toBeInTheDocument();
+    expect(posts()).toHaveLength(0);
+  },
+);
+
+it('cancelar el selector conserva los metadatos y no envía una carga', async () => {
+  mount('/documentos/nuevo');
+  const input = await screen.findByLabelText<HTMLInputElement>(
+    'Archivo (obligatorio)',
+  );
+  fireEvent.change(screen.getByLabelText('Título (obligatorio)'), {
+    target: { value: 'Título ficticio' },
+  });
+  fireEvent.click(input);
+  fireEvent(window, new Event('focus'));
+  fireEvent(input, new Event('cancel'));
+  await screen.findByLabelText('Archivo (obligatorio)');
+  expect(screen.getByLabelText('Título (obligatorio)')).toHaveValue(
+    'Título ficticio',
+  );
+  expect(posts()).toHaveLength(0);
 });

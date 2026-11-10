@@ -1,0 +1,45 @@
+{
+  "image": "sha256:deb4f2cd384cc23bfe7059ae3340168ec95c2f00171538d2c949dcb5238c802e",
+  "restart_count": 0,
+  "resources": {
+    "NetworkMode": "none",
+    "ReadonlyRootfs": true,
+    "Memory": 4294967296,
+    "MemorySwap": 4294967296,
+    "NanoCpus": 2000000000,
+    "PidsLimit": 128,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "Tmpfs": {
+      "/tmp": "size=536870912,mode=1777"
+    }
+  },
+  "mounts": [
+    {
+      "destination": "/ipc",
+      "type": "volume"
+    }
+  ],
+  "probe": {
+    "uid": 65532,
+    "interfaces": {
+      "tunl0": "down",
+      "lo": "unknown",
+      "ip6gre0": "down",
+      "sit0": "down",
+      "gretap0": "down",
+      "erspan0": "down",
+      "gre0": "down",
+      "ip6_vti0": "down",
+      "ip6tnl0": "down",
+      "ip_vti0": "down"
+    },
+    "temporary_files": [],
+    "socket_mode": "0o660"
+  },
+  "logs_empty": true
+}

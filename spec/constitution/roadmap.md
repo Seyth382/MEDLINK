@@ -2,14 +2,14 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-09 (FEAT-011 completada con revisión humana y aprobación final).
+Última actualización: 2026-11-10 (FEAT-012 completada con revisión final del usuario).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** once features completadas, con revisión final del usuario
+**Punto actual:** doce features completadas, con revisión final del usuario
 registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
@@ -49,12 +49,23 @@ aprobación final el mismo día; 49/49 tareas. El informe final mantiene RapidOC
 correctos, con seis informes recalculados y evidencia previa conservada.
 La integración se definirá en una feature posterior.
 
+[FEAT-012 — Extracción de laboratorio y revisión del titular](../features/FEAT-012-extraccion-revision-laboratorio/spec.md)
+fue aprobada íntegramente por el usuario el 2026-11-09, incluidas las tareas,
+y se autorizó su implementación. Disponible extracción local manual, borradores,
+correcciones, descarte y confirmados inmutables por documento. Dos corridas
+reales de doce casos, controles backend/frontend y persistencia verificados;
+la evidencia y los pendientes permanecen en las
+[tareas](../features/FEAT-012-extraccion-revision-laboratorio/tasks.md).
+Revisión técnica de implementación completada, con los tres hallazgos resueltos
+y seguimiento sin pendientes. Revisión final y cierre aprobados por el usuario
+el 2026-11-10: FEAT-012 completada, 60/60 tareas.
+
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
 | [0. Definición](#fase-0--definición) | Constitución aprobada. | Producto, arquitectura y forma de trabajo acordados. |
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
-| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009, FEAT-010 y FEAT-011 completadas; evaluación local cerrada con revisión humana y aprobación final. Integración e historial pendientes. | Originales privados, datos revisados e historial trazable. |
+| [3. Documentos e historial](#fase-3--documentos-e-historial) | FEAT-009–FEAT-012 completadas. Historial cronológico pendiente de especificación. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
@@ -65,10 +76,16 @@ Se conserva su numeración original. El perfil inicial de la fase 4 se adelantó
 a documentos por aprobación del usuario del 2026-11-02; esto no adelanta el
 resto de esa fase.
 
-**Siguiente paso previsto:** preparar, cuando se autorice, el SDD de extracción
-integrada y revisión del titular, utilizando la evaluación de FEAT-011 como
-base para decidir la adopción. El cierre de evaluación no inicia esa feature.
-El dashboard conserva su alcance separado del cuestionario.
+El usuario solicita después un pulido visual de FEAT-012 el 2026-11-10.
+Iteración de presentación implementada y verificada, con revisión técnica sin
+hallazgos pendientes y revisión visual aprobada por el usuario. Evidencia en tareas
+§17; se conserva el cierre funcional de la feature.
+
+El usuario autoriza el commit y la publicación de la rama de FEAT-012 en GitHub
+el 2026-11-10. **Siguiente paso previsto:** integrar FEAT-012 en `main` mediante
+pull request cuando se autorice. El siguiente desarrollo previsto es la consulta del
+historial cronológico, comenzando por su especificación cuando el usuario lo
+solicite; no hay documentos de esa feature preparados ni aprobados.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -282,8 +299,18 @@ Secuencia prevista:
    corregir y confirmar.
 5. Consultar el historial confirmado con trazabilidad al documento original.
 
-**Por resolver:** campos extraíbles, evaluación, fallos de extracción y
-reprocesamiento. FEAT-009 resuelve carga, guardados incompletos y repetición. Un proveedor externo
+FEAT-012 cuenta con SDD completo aprobado e implementación autorizada el
+2026-11-09. La revisión independiente del diseño no identificó hallazgos.
+La implementación integra RapidOCR aislado mediante IPC, con los presupuestos
+aprobados, revisión corregible y confirmados privados inmutables por documento.
+La [evidencia](../features/FEAT-012-extraccion-revision-laboratorio/tasks.md)
+registra integración real, pruebas, persistencia, revisión técnica y aprobación
+final del usuario del 2026-11-10; 60/60 tareas completadas.
+
+**Por resolver:** preparar la especificación del historial cronológico cuando
+se autorice y gestionar la integración de FEAT-012 según el flujo Git acordado. La evaluación de FEAT-011 está cerrada; la adopción
+en cuentas quedó aprobada separadamente en la spec de FEAT-012.
+FEAT-009 resuelve carga, guardados incompletos y repetición. Un proveedor externo
 requiere revisar su tratamiento de datos antes de utilizarlo.
 
 ### Fase 4 — Resumen y perfiles
@@ -398,7 +425,7 @@ Los acuerdos ya confirmados se conservan en la misión y en el SDD de cada featu
 |---|---|
 | Cuentas y personal | Recuperación de cuentas, asignación de roles y acciones fuera del acceso básico. |
 | Documentos | Validación detallada, ciclo de guardado y tratamiento de cargas incompletas o repetidas. Formatos, límite y metadatos tienen acuerdos parciales en la misión. |
-| Procesamiento | Casos ficticios, campos, motor, evaluación, duración, fallos y reprocesamiento. |
+| Procesamiento | FEAT-010 y FEAT-011 completaron conjunto y evaluación. FEAT-012 completada el 2026-11-10; historial cronológico pendiente. |
 | Dashboard y perfiles | Presentación del resumen, procedencia, actualización, campos visibles, identificación y búsqueda. |
 | Compartición e informes | Recursos, operaciones, vigencia, revocación, aceptación, rechazo y correcciones. |
 | Soporte y administración | Operaciones, información técnica consultable y registro de actuaciones. |

@@ -29,15 +29,36 @@ services:
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
       PRIVATE_STORAGE_ROOT: /var/lib/medlink/private
+      LABORATORY_SOCKET: /ipc/laboratory.sock
     volumes:
       - ./src/backend:/app
       - private-data:/var/lib/medlink/private
+      - laboratory-ipc:/ipc
     ports:
       - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
     networks: [development]
     depends_on:
       db:
         condition: service_healthy
+      laboratory:
+        condition: service_started
+  laboratory:
+    image: medlink-laboratory-product
+    build: ./tools/laboratory_processor
+    network_mode: none
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    cpus: 2
+    mem_limit: 4g
+    memswap_limit: 4g
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:size=536870912,mode=1777
+    volumes:
+      - laboratory-ipc:/ipc
   frontend:
     build: ./src/frontend
     environment:
@@ -89,6 +110,7 @@ services:
 volumes:
   postgres-data:
   private-data:
+  laboratory-ipc:
 
 networks:
   development:

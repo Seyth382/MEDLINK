@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
+import { ProcessingPanel } from '@/features/processing/ProcessingPanel';
 import type { useAccess } from '@/features/auth/useAccess';
 import logo from '@/shared/assets/5328d.svg';
 import { AccessError, type FieldErrors } from '@/shared/http';
@@ -12,10 +13,11 @@ import {
   uploadDocument,
   type MedicalDocument,
 } from './api';
+import type { useDocumentUpload } from './useDocumentUpload';
 import './documents.css';
 
 type Access = ReturnType<typeof useAccess>;
-type Mode = 'list' | 'upload' | 'detail';
+type Mode = 'list' | 'upload' | 'detail' | 'review';
 function failureMessage(error: unknown) {
   return error instanceof Error
     ? error.message
@@ -44,16 +46,20 @@ function size(bytes: number) {
 export function DocumentsPage({
   access,
   mode,
+  upload,
 }: {
   access: Access;
   mode: Mode;
+  upload: ReturnType<typeof useDocumentUpload>;
 }) {
   const title =
     mode === 'upload'
       ? 'Cargar documento'
-      : mode === 'detail'
-        ? 'Detalle del documento'
-        : 'Mis documentos';
+      : mode === 'review'
+        ? 'Revisión de laboratorio'
+        : mode === 'detail'
+          ? 'Detalle del documento'
+          : 'Mis documentos';
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     document.title = `${title} | MEDLINK`;
@@ -76,7 +82,8 @@ export function DocumentsPage({
       <main className="documents-main">
         <nav aria-label="Documentos">
           {navigation('/documentos', 'Mis documentos')}
-          {navigation('/documentos/nuevo', 'Cargar documento')}
+          {mode !== 'list' &&
+            navigation('/documentos/nuevo', 'Cargar documento')}
         </nav>
         <div className="documents-heading">
           <div>
@@ -84,16 +91,20 @@ export function DocumentsPage({
             <h1 tabIndex={-1} ref={heading}>
               {title}
             </h1>
-            <p>Guarda tus originales y encuéntralos cuando los necesites.</p>
+            <p>
+              {mode === 'review'
+                ? 'Revisa cada resultado y conserva su vínculo con el original.'
+                : 'Guarda tus originales y encuéntralos cuando los necesites.'}
+            </p>
           </div>
           <span className="documents-private">Acceso privado</span>
         </div>
         {mode === 'list' ? (
           <DocumentList access={access} />
         ) : mode === 'upload' ? (
-          <UploadForm access={access} />
+          <UploadForm access={access} upload={upload} />
         ) : (
-          <DetailLoader access={access} />
+          <DetailLoader access={access} review={mode === 'review'} />
         )}
       </main>
     </div>
@@ -223,10 +234,38 @@ function DocumentList({ access }: { access: Access }) {
           Ver documentos anteriores
         </button>
       )}
+      {(documents.length > 0 || error) && (
+        <div className="documents-add-footer">
+          {access.busy ? (
+            <span
+              className="documents-add"
+              aria-disabled="true"
+              aria-label="Cargar documento"
+            >
+              <span aria-hidden="true">+</span>
+            </span>
+          ) : (
+            <Link
+              className="documents-add"
+              to="/documentos/nuevo"
+              aria-label="Cargar documento"
+              title="Cargar documento"
+            >
+              <span aria-hidden="true">+</span>
+            </Link>
+          )}
+        </div>
+      )}
     </section>
   );
 }
-function UploadForm({ access }: { access: Access }) {
+function UploadForm({
+  access,
+  upload,
+}: {
+  access: Access;
+  upload: ReturnType<typeof useDocumentUpload>;
+}) {
   const [error, setError] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [uncertain, setUncertain] = useState(false);
@@ -236,6 +275,19 @@ function UploadForm({ access }: { access: Access }) {
   const mounted = useRef(false);
   const pending = useRef(false);
   const summary = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  useLayoutEffect(() => {
+    const input = fileInput.current;
+    const file = upload.fields.file;
+    if (!input || input.files?.[0] === file) return;
+    if (!file) input.value = '';
+    else if (typeof DataTransfer !== 'undefined') {
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+    }
+  }, [upload.fields.file]);
+
   useLayoutEffect(() => {
     mounted.current = true;
     return () => {
@@ -254,7 +306,13 @@ function UploadForm({ access }: { access: Access }) {
   async function submit(form: HTMLFormElement) {
     if (pending.current || access.busy || uncertain) return;
     const body = new FormData(form);
-    const file = body.get('file');
+    const file = upload.fields.file;
+    if (!file) {
+      setErrors({ file: ['Selecciona un archivo.'] });
+      setError('Revisa los campos indicados.');
+      return;
+    }
+    body.set('file', file);
     if (file instanceof File && (file.size === 0 || file.size > MAX_BYTES)) {
       setErrors({ file: ['Selecciona un archivo no vacío de hasta 10 MiB.'] });
       setError('Revisa los campos indicados.');
@@ -338,10 +396,15 @@ function UploadForm({ access }: { access: Access }) {
           </label>
           <div className="documents-file-input">
             <input
+              ref={fileInput}
               id="document-file"
               name="file"
               type="file"
-              required
+              onClick={(event) => upload.openPicker(event.currentTarget)}
+              onChange={(event) =>
+                upload.change({ file: event.currentTarget.files?.[0] ?? null })
+              }
+              required={!upload.fields.file}
               accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png"
               aria-describedby={`file-help${errors.file ? ' file-error' : ''}`}
               aria-invalid={!!errors.file}
@@ -351,12 +414,17 @@ function UploadForm({ access }: { access: Access }) {
               o protegidos por contraseña.
             </p>
           </div>
+          {upload.fields.file && (
+            <p role="status">Archivo seleccionado: {upload.fields.file.name}</p>
+          )}
           {fieldError('file')}
           <label htmlFor="document-title">
             Título <span>(obligatorio)</span>
           </label>
           <input
             id="document-title"
+            value={upload.fields.title}
+            onChange={(event) => upload.change({ title: event.target.value })}
             name="title"
             required
             maxLength={160}
@@ -374,7 +442,13 @@ function UploadForm({ access }: { access: Access }) {
                 id="document-category"
                 name="category"
                 required
-                defaultValue=""
+                value={upload.fields.category}
+                onChange={(event) =>
+                  upload.change({
+                    category: event.target
+                      .value as typeof upload.fields.category,
+                  })
+                }
                 aria-invalid={!!errors.category}
                 aria-describedby={
                   errors.category ? 'category-error' : undefined
@@ -397,6 +471,10 @@ function UploadForm({ access }: { access: Access }) {
               </label>
               <input
                 id="document-date"
+                value={upload.fields.documentDate}
+                onChange={(event) =>
+                  upload.change({ documentDate: event.target.value })
+                }
                 name="document_date"
                 type="date"
                 aria-invalid={!!errors.document_date}
@@ -426,7 +504,13 @@ function UploadForm({ access }: { access: Access }) {
     </section>
   );
 }
-function DetailLoader({ access }: { access: Access }) {
+function DetailLoader({
+  access,
+  review = false,
+}: {
+  access: Access;
+  review?: boolean;
+}) {
   const { documentId = '' } = useParams();
   const [document, setDocument] = useState<MedicalDocument | null>(null);
   const [error, setError] = useState('');
@@ -471,7 +555,7 @@ function DetailLoader({ access }: { access: Access }) {
       </ErrorNotice>
     );
   return document ? (
-    <DocumentDetail document={document} access={access} />
+    <DocumentDetail document={document} access={access} review={review} />
   ) : (
     <p role="status">Cargando documento…</p>
   );
@@ -479,9 +563,11 @@ function DetailLoader({ access }: { access: Access }) {
 function DocumentDetail({
   document,
   access,
+  review = false,
 }: {
   document: MedicalDocument;
   access: Access;
+  review?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -533,41 +619,72 @@ function DocumentDetail({
       if (current.current) setBusy(false);
     }
   }
+  const metadata = (
+    <dl>
+      {[
+        ['Fecha del documento', date(document.document_date)],
+        ['Nombre original', document.original_name],
+        ['Formato', document.format],
+        ['Tamaño', size(document.size)],
+        ['Fecha de carga', uploaded(document.uploaded_at)],
+      ].map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const downloadAction = (
+    <button
+      className="documents-action"
+      disabled={busy || access.busy}
+      onClick={() => void download()}
+    >
+      {busy ? 'Descargando…' : 'Descargar original'}
+    </button>
+  );
   return (
-    <article className="documents-panel documents-detail">
-      <span className="documents-category">
-        {CATEGORIES[document.category]}
-      </span>
-      <h2>{document.title}</h2>
-      <dl>
-        {[
-          ['Fecha del documento', date(document.document_date)],
-          ['Nombre original', document.original_name],
-          ['Formato', document.format],
-          ['Tamaño', size(document.size)],
-          ['Fecha de carga', uploaded(document.uploaded_at)],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <button
-        className="documents-action"
-        disabled={busy || access.busy}
-        onClick={() => {
-          void download();
-        }}
-      >
-        {busy ? 'Descargando…' : 'Descargar original'}
-      </button>
+    <article
+      className={`documents-panel documents-detail${review ? ' documents-review' : ''}`}
+    >
+      {review ? (
+        <>
+          <header className="documents-review-source">
+            <div>
+              <p className="documents-eyebrow">DOCUMENTO DE ORIGEN</p>
+              <h2>{document.title}</h2>
+              <p className="documents-muted">
+                {CATEGORIES[document.category]} · {document.format} ·{' '}
+                {size(document.size)}
+              </p>
+            </div>
+            {downloadAction}
+          </header>
+          <details className="documents-source-details">
+            <summary>Información del documento</summary>
+            {metadata}
+          </details>
+        </>
+      ) : (
+        <>
+          <span className="documents-category">
+            {CATEGORIES[document.category]}
+          </span>
+          <h2>{document.title}</h2>
+          {metadata}
+          {downloadAction}
+        </>
+      )}
       {busy && <p role="status">Descargando original…</p>}
       {message && <p role="status">{message}</p>}
       {error && <ErrorNotice message={error} />}
-      <p className="documents-help">
-        Original privado. No se han extraído ni incorporado datos al historial.
-      </p>
+      <ProcessingPanel
+        key={document.id}
+        documentId={document.id}
+        access={access}
+        review={review}
+      />
     </article>
   );
 }

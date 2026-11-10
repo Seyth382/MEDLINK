@@ -129,6 +129,15 @@ respuesta incierta por listado y permitir después un reenvío explícito. Desca
 mediante `fetch` autenticado, comprobar estado y tamaño y generar un Blob solo
 si sigue vigente el contexto; liberar la URL temporal al terminar o desmontar.
 
+Corrección de implementación del 2026-11-10, tras el bloqueo reportado por el
+usuario ([tareas, sección 18](tasks.md#18-corrección-del-selector-nativo--2026-11-10)):
+la selección nativa en curso y sus metadatos se conservan transitoriamente en
+memoria durante la revalidación causada por el retorno del selector. La vista
+se retira igualmente y solo se restaura tras comprobar la misma cuenta y
+ubicación. Otras causas de salida, error o cambio de contexto invalidan el
+borrador y los listeners pendientes; no se omiten comprobaciones de sesión.
+
+
 ### 6. Verificar y documentar el recorrido integrado
 
 Usar pytest/pytest-django con PostgreSQL y storage aislados para permisos, CSRF,

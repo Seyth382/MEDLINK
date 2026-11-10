@@ -1,0 +1,28 @@
+{
+  "browser": "158.0.8127.18",
+  "states": [
+    {
+      "width": 1280,
+      "scroll": 1280,
+      "button": {
+        "x": 612,
+        "y": 2364.5,
+        "width": 56,
+        "height": 56
+      },
+      "navigation": "keyboard Enter opens upload"
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "button": {
+        "x": 152,
+        "y": 3374.5,
+        "width": 56,
+        "height": 56
+      },
+      "navigation": "keyboard Enter opens upload"
+    }
+  ],
+  "errors": []
+}

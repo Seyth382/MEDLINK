@@ -1,6 +1,98 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-10
+
+- Aprobado por el usuario el resultado visual actual de FEAT-012, incluido el
+  acceso circular de carga. Registrada la revisión visual y autorizados commit
+  y publicación de la rama de trabajo en GitHub.
+
+- Ajustado «Mis documentos» a petición del usuario: el acceso superior a carga
+  pasa a un círculo azul con «+» centrado debajo del listado. Conserva la ruta
+  de carga, nombre accesible y operación por teclado. Comprobado a 360/1280 px;
+  controles frontend, 137 pruebas y build correctos en la corrida final.
+  Revisión independiente focalizada sin hallazgos; aceptación visual registrada.
+
+- Disponible para revisión del usuario un pulido visual de FEAT-012: cabecera de
+  fuente compacta, metadatos/procedencia desplegables, resultados más compactos
+  y confirmados legibles como texto. Se conservan los datos y operaciones del
+  alcance aprobado. Controles frontend y 136 pruebas correctos; comprobación
+  visual a 360/1280 px sin overflow. Revisión independiente y seguimiento de un
+  hallazgo bajo de mensajes completados sin pendientes; aprobación visual del
+  usuario registrada el mismo día.
+
+- Revisión final y cierre de FEAT-012 aprobados por el usuario después de probar
+  la entrega y la corrección de carga: 60/60 tareas completadas. Actualizados
+  SDD, roadmap, README e índice. Se conservan evidencia y limitaciones; el
+  historial cronológico sigue pendiente de especificación. Cierre documental,
+  sin cambios de código ni nuevas ejecuciones de pruebas de aplicación.
+
+- Corregida la pérdida de archivo/metadatos al volver del selector nativo de
+  carga documental. Se mantiene la comprobación de sesión, se conserva en memoria
+  solo la selección en curso y se descarta ante cambios de cuenta o contexto.
+  Prueba con original ficticio, retorno de foco inyectado y carga HTTP correcta;
+  131 pruebas frontend, controles y build correctos. Revisión independiente
+  focalizada sin defectos confirmados ni bloqueos; límites registrados en tareas.
+
 ## 2026-11-09
+
+- FEAT-012: SDD completo aprobado e implementación autorizada por el usuario.
+  Integrados extractor RapidOCR aislado por socket Unix, reservas/versiones,
+  salidas privadas con hashes, borradores, revisión/correcciones, descarte y
+  confirmados inmutables en salud. Pantalla de revisión y consulta por documento.
+  Dos corridas reales de doce casos: 12/12 cada una; 232 pruebas backend,
+  124 frontend y 17 del supervisor/protocolo, controles y persistencia correctos.
+  Verificados plazo real de 30 s y fallos de recursos sin publicar parciales.
+  Corregida una espera asíncrona en una prueba de perfil. Documentación de módulo,
+  operación y evidencia incorporadas. Revisión técnica completada, hallazgos
+  resueltos y seguimiento sin pendientes; revisión final/cierre pendientes.
+
+- Aprobado por el usuario el plan completo de FEAT-012 y autorizada exclusivamente
+  la preparación de `tasks.md` desde spec y plan, sin decisiones nuevas ni código.
+  Preparadas sesenta tareas pendientes con dependencias, resultados observables
+  y matriz de cobertura de CA-01–CA-12. Registrados aprobación y estado en spec,
+  plan, roadmap, README e índice. El desglose queda en borrador; implementación
+  sin iniciar. Revisión independiente del SDD completo sin hallazgos, bloqueos
+  ni decisiones adicionales indispensables; informe en el plan, sección 6.
+  Comprobados siete documentos, 206 enlaces/anclas, secuencia T01–T60 pendiente,
+  163 dependencias sin ciclos y matriz de los doce criterios; formato correcto
+  y `git diff --check`. Sin pruebas de producto por el cambio documental.
+
+- Confirmadas antes de redactar el plan de FEAT-012: ejecución durante la
+  solicitud, contenedor extractor dedicado sin red ni acceso general a los
+  datos, comunicación por socket local y una extracción simultánea con
+  2 CPU/4 GiB, 300 dpi, hasta 40 megapíxeles por página rasterizada, 512 MiB
+  temporales y 64 MiB de salidas. Registrados límites en la spec y preparado
+  `plan.md` como hoja de ruta técnica de alto nivel: módulos, extracción aislada,
+  persistencia, concurrencia/recuperación, revisión, frontend y verificación.
+  Se remite a la spec para reglas y criterios, sin duplicarlos. Actualizados
+  README, índice y roadmap; plan en borrador, sin tareas ni código. Revisión
+  preliminar independiente sin hallazgos, bloqueos, decisiones adicionales
+  indispensables ni redundancia sustancial con la spec. Registrados resultado,
+  límites y verificaciones futuras del ciclo del servicio en el plan. Comprobados
+  seis documentos, 200 enlaces/anclas y `git diff --check`; sin pruebas de producto
+  por tratarse de preparación documental.
+
+- Aprobada por el usuario la especificación completa de FEAT-012, incluidos
+  RapidOCR local, máximo de 30 segundos y doce criterios. Autorizada únicamente
+  la preparación de `plan.md` como hoja de ruta técnica de alto nivel, sin
+  redundancia con la spec y con consultas previas sobre decisiones relevantes.
+  Registrados aprobación y alcance en spec, roadmap, README e índice. Todavía
+  sin plan, tareas, instalación de dependencias ni implementación.
+
+- Iniciada exclusivamente la especificación de FEAT-012 — Extracción de
+  laboratorio y revisión del titular. Confirmados por el usuario inicio manual
+  desde el detalle de cualquier categoría, consulta del resultado por documento
+  y confirmados sin edición ni reprocesamiento, con reintentos de fallos y sustitución explícita
+  de borradores. Historial cronológico para otra feature. El borrador propone
+  adoptar localmente la alternativa RapidOCR evaluada, conservar procedencia y
+  separar extracción, revisión y confirmación. Actualizados roadmap, README e
+  índice. Revisión preliminar independiente sin hallazgos confirmados: expuso la
+  exclusión por categoría inmutable y el usuario resolvió habilitar el botón
+  en cualquier categoría, sin ampliar el contenido extraíble. Seguimiento
+  independiente sin hallazgos pendientes. Comprobados cinco documentos, 194
+  enlaces/anclas, doce criterios y `git diff --check`; sin pruebas de aplicación
+  por el cambio documental. Spec pendiente de aprobación; sin plan, tareas,
+  dependencias ni código.
 
 - Autorizados por el usuario los commits y su publicación en GitHub para la rama
   codex/FEAT-011-evaluacion-motores-extraccion. Separado el cierre documental

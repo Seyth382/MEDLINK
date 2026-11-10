@@ -1,0 +1,764 @@
+{
+  "originals": [
+    {
+      "id": "ebd76619-40b8-42c7-93fb-05841bb8371a",
+      "digest": "d2648f13ffdc88f286c59f91acc3232f69856dc89666a431783f4236f700c5f1",
+      "size": 11528
+    },
+    {
+      "id": "100f0787-f2a4-498e-92df-491b52bb7f0c",
+      "digest": "c8284a2b638e25d5b05ca71bcbee07e29aaa15d3fd7665d5aa02f54b06e93b65",
+      "size": 52467
+    },
+    {
+      "id": "2425c932-cfa4-43ca-9e79-d7cf115bb7b1",
+      "digest": "cc5edac9243d7f3275cec36cc17485bd620cf220c1fe85c8de097c2dfbac75a9",
+      "size": 96055
+    },
+    {
+      "id": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22",
+      "digest": "042c7f8a23889e6b7e39452a97512b336d53591d24e7c3c65eb8b8f4dcb780d5",
+      "size": 45688
+    },
+    {
+      "id": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8",
+      "digest": "ba4343bbe2eadda73352505419c27a780d7d8b55005070548ddaba86b73ee15c",
+      "size": 12307
+    },
+    {
+      "id": "a7a2ec20-8029-48d1-93b1-703a1adf46f1",
+      "digest": "abfa193fdbbd6347663c0b41a60aed368771a8341a84a11c196d30b3bddb2a12",
+      "size": 11747
+    },
+    {
+      "id": "5b11420d-df13-4325-aa6c-87f4ae0d81ea",
+      "digest": "60afb05beea58aff3b7eaab7411bd2617cdb26db904d95022405e2163938a8d9",
+      "size": 49116
+    },
+    {
+      "id": "3ee3fbda-264a-49b5-9f2d-131f86cc45eb",
+      "digest": "3d7531bdf3019979bfe9a035d17a6af42398901d7d74de976cc8c3e62471efb2",
+      "size": 11551
+    },
+    {
+      "id": "f4df3157-4fd7-449d-ac67-c5222747a5b1",
+      "digest": "8fb45fc47593d657e6392509e5d9e67a7242e02e1c46de692680a331f724d581",
+      "size": 11147
+    },
+    {
+      "id": "57829fd0-836e-48f2-b825-1bfcfeb8d550",
+      "digest": "112e0e6b42bf2aecf029bcbb02d552cf6e1a287213cf62f5f05454d4331fe01d",
+      "size": 50519
+    },
+    {
+      "id": "e8126b4e-ba22-4b8d-ab3d-2e2853746c76",
+      "digest": "93940ca4ab4bf9df2af71d49b93bee162ec3e522e0256074345c01ae57960ccd",
+      "size": 11397
+    },
+    {
+      "id": "7423bd93-1d49-4bd7-8284-08afc846ee30",
+      "digest": "52f60a1d19237003cc189c35219a59a42d326985c44625cd2b2ca90ad27ded7a",
+      "size": 11538
+    }
+  ],
+  "artifacts": [
+    {
+      "key": "ebd76619-40b8-42c7-93fb-05841bb8371a/35ad27a3-6a32-4214-b488-8bc77d4029d3/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 32247,
+      "digest": "9a1de531a0015fb5155f0ecdde9169027de967b23a58391bd56e0c0de67674c9"
+    },
+    {
+      "key": "ebd76619-40b8-42c7-93fb-05841bb8371a/35ad27a3-6a32-4214-b488-8bc77d4029d3/prediction.json",
+      "name": "prediction.json",
+      "size": 8119,
+      "digest": "62d27086ce23dbec1b779b14e45e4ebf54db5c477b6f646f344126da77fee41f"
+    },
+    {
+      "key": "100f0787-f2a4-498e-92df-491b52bb7f0c/33dda246-ff0d-46c7-aab7-4c5c7bd12051/page-1-rapidocr.json",
+      "name": "page-1-rapidocr.json",
+      "size": 1945,
+      "digest": "c82ba33d97a5446b9c9e9382db8afa364197b64e5bc47f66105cad3bc16f38b2"
+    },
+    {
+      "key": "100f0787-f2a4-498e-92df-491b52bb7f0c/33dda246-ff0d-46c7-aab7-4c5c7bd12051/prediction.json",
+      "name": "prediction.json",
+      "size": 4120,
+      "digest": "cc34c1c3b1351ca3cabbb223f068a473a53441585b9659251a19a17c7f1ab086"
+    },
+    {
+      "key": "2425c932-cfa4-43ca-9e79-d7cf115bb7b1/cda947db-7550-4c81-bbcf-b420276878dc/page-1-rapidocr.json",
+      "name": "page-1-rapidocr.json",
+      "size": 1948,
+      "digest": "7ccbb8287298851481f55fe57697f780b3ca6e65024ccfb55b3267af7384bb1e"
+    },
+    {
+      "key": "2425c932-cfa4-43ca-9e79-d7cf115bb7b1/cda947db-7550-4c81-bbcf-b420276878dc/prediction.json",
+      "name": "prediction.json",
+      "size": 4123,
+      "digest": "d9fe208dd7da971a60aad189a46e0e798ffdc5a6989cba82d09de15b04f3484e"
+    },
+    {
+      "key": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22/d0f346fd-1d89-47d2-80b3-925ad6722655/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 76,
+      "digest": "692f2057099d55f5d68b61405d9b36d13e72d171321c6032c76b3d7c0cc4b766"
+    },
+    {
+      "key": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22/d0f346fd-1d89-47d2-80b3-925ad6722655/page-1-rapidocr.json",
+      "name": "page-1-rapidocr.json",
+      "size": 3977,
+      "digest": "a2fea712d9074f61f039f6d6ac5eb65252fd0a661fc182b1dcced00f1044066f"
+    },
+    {
+      "key": "13bda5b9-6e5a-4dd9-9e70-71d1bdf18e22/d0f346fd-1d89-47d2-80b3-925ad6722655/prediction.json",
+      "name": "prediction.json",
+      "size": 5121,
+      "digest": "3d18704e2f31502d335dbbdced1c779b9e506e509ce66dbf4de6e50180e599b0"
+    },
+    {
+      "key": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8/75553723-6c19-4042-96ef-88fbad8b0d2b/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 28415,
+      "digest": "610c038ad18836b3a4a4ca97b3c181fd07bb80fef889267941240fccecc65060"
+    },
+    {
+      "key": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8/75553723-6c19-4042-96ef-88fbad8b0d2b/page-2-pdfium.json",
+      "name": "page-2-pdfium.json",
+      "size": 28641,
+      "digest": "5a581351dc77c82bcfde282eafc2c03c9e7cb8e822aa2a966dcbd55e6cb25441"
+    },
+    {
+      "key": "a9206a8d-b82e-418e-8cb8-c7b6820fe7f8/75553723-6c19-4042-96ef-88fbad8b0d2b/prediction.json",
+      "name": "prediction.json",
+      "size": 13371,
+      "digest": "ad81049cae031fd0248f4973e0d43384133db4e5c28041a174e23eea8ff5eb98"
+    },
+    {
+      "key": "a7a2ec20-8029-48d1-93b1-703a1adf46f1/c7a0a93c-c496-4cd9-90b1-439e562793dd/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 44504,
+      "digest": "7b6a878c70aec309df949eb8c59761116e3ce22dc53877cedc181faa97628b3a"
+    },
+    {
+      "key": "a7a2ec20-8029-48d1-93b1-703a1adf46f1/c7a0a93c-c496-4cd9-90b1-439e562793dd/prediction.json",
+      "name": "prediction.json",
+      "size": 11350,
+      "digest": "3052da795efbcfed44dcc39378ca86bd8bff68805a270eb8cd423d81d8f48720"
+    },
+    {
+      "key": "5b11420d-df13-4325-aa6c-87f4ae0d81ea/259447e3-a50e-4f83-bcc0-2e75d3539d61/page-1-rapidocr.json",
+      "name": "page-1-rapidocr.json",
+      "size": 1606,
+      "digest": "1c5e72e82193453f6a9944a627b0db72cf1eebf1361f60385a9080fbad24de10"
+    },
+    {
+      "key": "5b11420d-df13-4325-aa6c-87f4ae0d81ea/259447e3-a50e-4f83-bcc0-2e75d3539d61/prediction.json",
+      "name": "prediction.json",
+      "size": 3686,
+      "digest": "4f67e18690c5b3207171ff07755b73fd44296c8c271cef4aee917ff146592310"
+    },
+    {
+      "key": "3ee3fbda-264a-49b5-9f2d-131f86cc45eb/ca2486b0-2482-4829-bd70-5bd969491d1c/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 36776,
+      "digest": "d872ac0a84e7dba8b5ce4b8377c324912b1c28a38b33d37538d1adb6b676eee4"
+    },
+    {
+      "key": "3ee3fbda-264a-49b5-9f2d-131f86cc45eb/ca2486b0-2482-4829-bd70-5bd969491d1c/prediction.json",
+      "name": "prediction.json",
+      "size": 9091,
+      "digest": "9e06b083d1826ded9ddd36154ca27076bfc63e6f3253ec58fb80fe611af54cd1"
+    },
+    {
+      "key": "f4df3157-4fd7-449d-ac67-c5222747a5b1/a3939e42-c45e-424d-bddf-292551ba7243/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 5606,
+      "digest": "52e03d476222e6a4e2b4bee3033ce8321dd995e98f054c449d354392c27444e0"
+    },
+    {
+      "key": "f4df3157-4fd7-449d-ac67-c5222747a5b1/a3939e42-c45e-424d-bddf-292551ba7243/prediction.json",
+      "name": "prediction.json",
+      "size": 1377,
+      "digest": "31a7579152b9a6e450a402cc56c594dbdb96373a30f80731584e6db76a6cad66"
+    },
+    {
+      "key": "57829fd0-836e-48f2-b825-1bfcfeb8d550/973d282a-cc49-478e-bd47-48f2d00727da/page-1-rapidocr.json",
+      "name": "page-1-rapidocr.json",
+      "size": 460,
+      "digest": "9b942d05fb61b01cc6123df419f1e84f93370b2d529a47ec79dfa9cbe32bfe6d"
+    },
+    {
+      "key": "57829fd0-836e-48f2-b825-1bfcfeb8d550/973d282a-cc49-478e-bd47-48f2d00727da/prediction.json",
+      "name": "prediction.json",
+      "size": 902,
+      "digest": "a9cf071d11a3ea4d785fdbeaa157e0ef1ea69736ca7e0d6254e537dbc0bb7617"
+    },
+    {
+      "key": "e8126b4e-ba22-4b8d-ab3d-2e2853746c76/3cc2d77a-0e8e-48c7-b933-9f72db075e77/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 22039,
+      "digest": "1c90e6e16055a89fbc5914cf803dcb77c4fbfc4ee68135ed39938b5a25ef9acf"
+    },
+    {
+      "key": "e8126b4e-ba22-4b8d-ab3d-2e2853746c76/3cc2d77a-0e8e-48c7-b933-9f72db075e77/prediction.json",
+      "name": "prediction.json",
+      "size": 4059,
+      "digest": "11510e5ad0333bd8e209734026642b2f7e17bb10f700c067f4b40682e57895d5"
+    },
+    {
+      "key": "7423bd93-1d49-4bd7-8284-08afc846ee30/46189895-afaf-470c-b315-1ba582a9a3cd/page-1-pdfium.json",
+      "name": "page-1-pdfium.json",
+      "size": 36723,
+      "digest": "8b02f87340a25a8560c9e1cbcb7faf116ab5da45c0b45d3ed52b8900d864129e"
+    },
+    {
+      "key": "7423bd93-1d49-4bd7-8284-08afc846ee30/46189895-afaf-470c-b315-1ba582a9a3cd/prediction.json",
+      "name": "prediction.json",
+      "size": 9387,
+      "digest": "88e2e10d984df189221283ee1c4a549ccddfd27e8961236c997ee3517a462aa8"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "0a2ddcbc-d2be-488e-90cc-4c426fd4b5ed",
+      "state": "confirmed",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 76.0, 551.0, 926.0, 593.0",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 76.0, 634.0, 955.0, 676.0",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 74.0, 721.0, 930.0, 754.0",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 1
+    },
+    {
+      "id": "111f1802-3c7a-41ff-ba2b-2ac245325b2d",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92 (revisado ficticio)",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 40.8, 283.4, 459.5, 295.7",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 40.8, 325.4, 473.8, 337.7",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 40.6, 367.4, 463.0, 377.5",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 1
+    },
+    {
+      "id": "2e849158-f158-4129-a0a6-12ac1875bc7e",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 38.9, 275.9, 463.7, 295.9",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 39.3, 317.9, 477.3, 337.5",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 37.2, 360.0, 464.6, 376.9",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 0
+    },
+    {
+      "id": "9bfc6472-40e8-4de4-9690-0637504403e7",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 40.8, 283.4, 459.5, 295.7",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 40.8, 325.4, 473.8, 337.7",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 40.6, 367.4, 463.0, 377.5",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "unresolved",
+          "page": null,
+          "value": null,
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 0
+    },
+    {
+      "id": "affec7d5-9aba-4f5a-91df-1cfbc7fa04a0",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 40.8, 283.4, 459.5, 295.7",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 40.6, 325.4, 463.0, 335.5",
+            "reference": "135 - 145",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p2-r1",
+            "page": 2,
+            "unit": "mmol/L",
+            "result": "4,2",
+            "analyte": "Potasio",
+            "included": true,
+            "location": "Región 40.9, 283.4, 456.2, 294.9",
+            "reference": "3,5 - 5,1",
+            "source_id": "p2-r1"
+          },
+          {
+            "id": "p2-r2",
+            "page": 2,
+            "unit": "mg/dL",
+            "result": "95",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 40.8, 325.4, 459.5, 337.7",
+            "reference": "70 - 100",
+            "source_id": "p2-r2"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 0
+    },
+    {
+      "id": "c5716b5f-3713-45d8-a8f6-c9b7e575dabb",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 40.8, 283.4, 459.5, 295.7",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 40.8, 325.4, 473.8, 337.7",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 40.6, 367.4, 463.0, 377.5",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 0
+    },
+    {
+      "id": "da582be3-ff5b-4f11-9877-fbdb67b40db5",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": null,
+            "result": "Negativo",
+            "analyte": "Prueba A",
+            "included": true,
+            "location": "Región 40.9, 283.8, 462.1, 295.7",
+            "reference": "Negativo",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": null,
+            "result": "Positivo",
+            "analyte": "Prueba B",
+            "included": true,
+            "location": "Región 40.9, 325.8, 462.1, 337.7",
+            "reference": "Negativo",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "U/L",
+            "result": "0",
+            "analyte": "Recuento ficticio",
+            "included": true,
+            "location": "Región 40.9, 367.4, 438.5, 377.5",
+            "reference": "0 - 5",
+            "source_id": "p1-r3"
+          },
+          {
+            "id": "p1-r4",
+            "page": 1,
+            "unit": "mg/L",
+            "result": "<0,10",
+            "analyte": "Señal ficticia",
+            "included": true,
+            "location": "Región 40.6, 409.4, 445.9, 421.7",
+            "reference": "<0,50",
+            "source_id": "p1-r4"
+          },
+          {
+            "id": "p1-r5",
+            "page": 1,
+            "unit": null,
+            "result": "+1.25",
+            "analyte": "Índice ficticio",
+            "included": true,
+            "location": "Región 41.2, 448.9, 491.7, 461.1",
+            "reference": "-2.00 - +2.00",
+            "source_id": "p1-r5"
+          },
+          {
+            "id": "p1-r6",
+            "page": 1,
+            "unit": null,
+            "result": "No detectado",
+            "analyte": "Detección ficticia",
+            "included": true,
+            "location": "Región 40.9, 493.5, 487.2, 503.1",
+            "reference": "No detectado",
+            "source_id": "p1-r6"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 0
+    },
+    {
+      "id": "e74f4f6d-3bb7-4cd7-a938-d5e039a5127a",
+      "state": "discarded",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 69.0, 544.0, 923.0, 593.0",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 71.0, 626.0, 951.0, 679.0",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 70.0, 712.0, 929.0, 765.0",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 1
+    },
+    {
+      "id": "f58007a9-87cd-4573-8cc2-6f3fa77f3e32",
+      "state": "pending",
+      "data": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": null,
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 76.0, 554.0, 926.0, 584.0",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 77.0, 634.0, 746.0, 676.0",
+            "reference": null,
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": null,
+            "result": "Negativo",
+            "analyte": "Prueba A",
+            "included": true,
+            "location": "Región 76.0, 722.0, 579.0, 757.0",
+            "reference": null,
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "version": 0
+    }
+  ],
+  "confirmed": [
+    {
+      "document_id": "100f0787-f2a4-498e-92df-491b52bb7f0c",
+      "attempt_id": "33dda246-ff0d-46c7-aab7-4c5c7bd12051",
+      "draft_id": "0a2ddcbc-d2be-488e-90cc-4c426fd4b5ed",
+      "content": {
+        "rows": [
+          {
+            "id": "p1-r1",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "92",
+            "analyte": "Glucosa",
+            "included": true,
+            "location": "Región 76.0, 551.0, 926.0, 593.0",
+            "reference": "70 - 100",
+            "source_id": "p1-r1"
+          },
+          {
+            "id": "p1-r2",
+            "page": 1,
+            "unit": "mg/dL",
+            "result": "0,80",
+            "analyte": "Creatinina",
+            "included": true,
+            "location": "Región 76.0, 634.0, 955.0, 676.0",
+            "reference": "0,50 - 1,20",
+            "source_id": "p1-r2"
+          },
+          {
+            "id": "p1-r3",
+            "page": 1,
+            "unit": "mmol/L",
+            "result": "140",
+            "analyte": "Sodio",
+            "included": true,
+            "location": "Región 74.0, 721.0, 930.0, 754.0",
+            "reference": "135 - 145",
+            "source_id": "p1-r3"
+          }
+        ],
+        "emission_date": {
+          "mode": "extracted",
+          "page": null,
+          "value": "2026-10-14",
+          "location": ""
+        },
+        "schema_version": 1
+      },
+      "confirmed_by_id": 2,
+      "confirmed_at": "2026-11-10 00:45:02.761245+00:00"
+    }
+  ],
+  "abandoned_reconciled": true,
+  "confirmed_survives_source_unavailable": true
+}

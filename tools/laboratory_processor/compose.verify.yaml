@@ -1,0 +1,70 @@
+name: medlink-feat012
+services:
+  db:
+    image: postgres:17.11-bookworm@sha256:839fbb5a4942a7758dd93e18b42ea5649807491a0545b5eeeb8f0b8bb11857a5
+    environment:
+      POSTGRES_DB: medlink_ficticia
+      POSTGRES_USER: medlink_ficticia
+      POSTGRES_PASSWORD: ficticia-solo-feat012
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [isolated]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U medlink_ficticia -d medlink_ficticia']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  backend:
+    image: medlink-backend-dev
+    working_dir: /app
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_SECRET_KEY: ficticia-solo-feat012-entorno-aislado
+      POSTGRES_DB: medlink_ficticia
+      POSTGRES_USER: medlink_ficticia
+      POSTGRES_PASSWORD: ficticia-solo-feat012
+      POSTGRES_HOST: db
+      POSTGRES_PORT: '5432'
+      PRIVATE_STORAGE_ROOT: /var/lib/medlink/private
+      LABORATORY_SOCKET: /ipc/laboratory.sock
+    volumes:
+      - ../../src/backend:/app
+      - private:/var/lib/medlink/private
+      - ipc:/ipc
+      - ../../docs/evaluation/laboratory:/corpus:ro
+      - ./:/verify:ro
+      - ../../docs/evidence/FEAT-012:/evidence
+    networks: [isolated]
+    ports: ['127.0.0.1:8001:8000']
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build: ../../src/frontend
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    volumes:
+      - ../../src/frontend/src:/app/src
+      - ../../src/frontend/vite.config.ts:/app/vite.config.ts
+      - ../../src/frontend/index.html:/app/index.html
+    ports: ['127.0.0.1:5176:5175']
+    networks: [isolated]
+  laboratory:
+    image: medlink-laboratory-product
+    network_mode: none
+    read_only: true
+    user: '65532:65532'
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    cpus: 2
+    mem_limit: 4g
+    memswap_limit: 4g
+    restart: unless-stopped
+    tmpfs: ['/tmp:size=536870912,mode=1777']
+    volumes: [ipc:/ipc]
+volumes:
+  database:
+  private:
+  ipc:
+networks:
+  isolated: {}

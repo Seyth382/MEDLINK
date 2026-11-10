@@ -1,0 +1,30 @@
+{
+  "browser": "158.0.8127.18",
+  "states": [
+    {
+      "state": "review",
+      "width": 1280,
+      "scroll": 1280,
+      "height": 2636
+    },
+    {
+      "state": "confirmed",
+      "width": 1280,
+      "scroll": 1280,
+      "height": 1882
+    },
+    {
+      "state": "review",
+      "width": 360,
+      "scroll": 360,
+      "height": 4112
+    },
+    {
+      "state": "confirmed",
+      "width": 360,
+      "scroll": 360,
+      "height": 2865
+    }
+  ],
+  "errors": []
+}

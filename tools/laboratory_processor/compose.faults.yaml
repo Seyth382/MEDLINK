@@ -1,0 +1,5 @@
+# Overlay exclusivo de ensayo: sustituye el trabajador por un generador ficticio.
+services:
+  laboratory:
+    volumes:
+      - ./tests/fault_worker.py:/tool/worker.py:ro
