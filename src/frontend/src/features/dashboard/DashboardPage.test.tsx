@@ -134,9 +134,13 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
     screen
       .getAllByRole('link')
       .every((link) =>
-        ['/inicio', '/perfil', '/documentos', '/historial'].includes(
-          link.getAttribute('href') ?? '',
-        ),
+        [
+          '/inicio',
+          '/perfil',
+          '/perfil/configuracion',
+          '/documentos',
+          '/historial',
+        ].includes(link.getAttribute('href') ?? ''),
       ),
   ).toBe(true);
   expect(
@@ -254,15 +258,15 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
 it('un perfil completado permite edición sin recordatorio ni nuevo ofrecimiento', async () => {
   profile.journey.status = 'completed';
   mount();
-  await screen.findByRole('link', { name: 'Completar o editar perfil' });
+  await screen.findByRole('link', { name: 'Editar mi perfil' });
   expect(
     screen.queryByRole('region', { name: 'Perfil incompleto' }),
   ).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('link', { name: 'Ver perfil completo' }));
-  await screen.findByRole('heading', { name: 'Revisa tu perfil' });
+  await screen.findByRole('heading', { name: 'Mi perfil' });
   expect(
     screen.queryByRole('region', { name: 'Resumen de salud' }),
   ).not.toBeInTheDocument();
-  expect(screen.getByLabelText('Acceso a MEDLINK')).toBeInTheDocument();
+  expect(screen.getByRole('main')).toBeInTheDocument();
   expect(calls.some((call) => call.startsWith('POST'))).toBe(false);
 });

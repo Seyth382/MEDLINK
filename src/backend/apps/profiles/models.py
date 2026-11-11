@@ -2,11 +2,13 @@ from django.conf import settings
 from django.db import models
 
 STEPS = ("name", "birth", "allergies", "conditions", "treatments", "blood")
+SECTIONS = (*STEPS, "profession")
 
 
 class Profile(models.Model):
     owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     display_name = models.CharField(max_length=80, blank=True)
+    profession = models.CharField(max_length=100, blank=True)
     birth_date = models.DateField(null=True)
     offered_at = models.DateTimeField(null=True)
     offer_operation = models.UUIDField(null=True)
@@ -45,6 +47,6 @@ class StepRevision(models.Model):
                 fields=["owner", "step"], name="profile_unique_owner_step"
             ),
             models.CheckConstraint(
-                condition=models.Q(step__in=STEPS), name="profile_valid_step"
+                condition=models.Q(step__in=SECTIONS), name="profile_valid_step"
             ),
         ]

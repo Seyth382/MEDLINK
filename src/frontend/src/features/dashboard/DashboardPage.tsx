@@ -25,14 +25,16 @@ const navigation = [
 function ProfileLink({
   blocked,
   children,
+  configure = false,
 }: {
   blocked: boolean;
+  configure?: boolean;
   children: ReactNode;
 }) {
   return blocked ? (
     <span aria-disabled="true">{children}</span>
   ) : (
-    <Link to="/perfil">{children}</Link>
+    <Link to={configure ? '/perfil/configuracion' : '/perfil'}>{children}</Link>
   );
 }
 
@@ -300,8 +302,8 @@ export function DashboardPage({
                 <h2>{presentation.reminder}</h2>
                 <p>Puedes completarlo cuando quieras.</p>
               </div>
-              <ProfileLink blocked={blocked}>
-                Completar o editar perfil
+              <ProfileLink blocked={blocked} configure>
+                Configurar o retomar perfil
               </ProfileLink>
             </section>
           )}
@@ -395,7 +397,7 @@ export function DashboardPage({
                   {!presentation.reminder && (
                     <div className="dashboard-edit">
                       <ProfileLink blocked={blocked}>
-                        Completar o editar perfil
+                        Editar mi perfil
                       </ProfileLink>
                     </div>
                   )}

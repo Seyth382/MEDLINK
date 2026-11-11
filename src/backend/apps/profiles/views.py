@@ -9,6 +9,7 @@ from .serializers import (
     PAYLOAD_SERIALIZERS,
     JourneySerializer,
     OperationSerializer,
+    ProfessionSerializer,
     StepSerializer,
 )
 from .services import (
@@ -16,6 +17,7 @@ from .services import (
     change_journey,
     offer_profile,
     read_profile,
+    save_profession,
     save_step,
 )
 
@@ -53,6 +55,17 @@ class StepView(PrivateProfileView):
         payload.is_valid(raise_exception=True)
         command["data"] = payload.validated_data
         return Response(save_step(request.user, step, **command))
+
+
+class ProfessionView(PrivateProfileView):
+    def post(self, request):
+        serializer = StepSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        command = serializer.validated_data
+        payload = ProfessionSerializer(data=command["data"])
+        payload.is_valid(raise_exception=True)
+        command["data"] = payload.validated_data
+        return Response(save_profession(request.user, **command))
 
 
 class JourneyView(PrivateProfileView):

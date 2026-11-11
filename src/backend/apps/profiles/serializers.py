@@ -10,6 +10,21 @@ class NameSerializer(StrictSerializer):
     )
 
 
+class ProfessionSerializer(StrictSerializer):
+    profession = serializers.CharField(
+        max_length=100, allow_blank=True, trim_whitespace=True
+    )
+
+    def to_internal_value(self, data):
+        if (
+            isinstance(data, dict)
+            and "profession" in data
+            and not isinstance(data["profession"], str)
+        ):
+            raise serializers.ValidationError({"profession": "Introduce un texto."})
+        return super().to_internal_value(data)
+
+
 class BirthSerializer(StrictSerializer):
     birth_date = serializers.DateField(allow_null=True, input_formats=["%Y-%m-%d"])
 

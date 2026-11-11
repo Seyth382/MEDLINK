@@ -16,6 +16,7 @@ from apps.profiles.services import (
     change_journey,
     offer_profile,
     read_profile,
+    save_profession,
     save_step,
 )
 
@@ -341,7 +342,15 @@ def test_real_api_session_csrf_staff_isolation_and_manipulated_identifiers(owner
 
 @pytest.mark.django_db(transaction=True)
 @pytest.mark.parametrize(
-    "scenario", ["same_step", "different_steps", "offer", "complete_omit"]
+    "scenario",
+    [
+        "same_step",
+        "different_steps",
+        "offer",
+        "complete_omit",
+        "profession",
+        "profession_name",
+    ],
 )
 def test_concurrent_initialization_and_writes_overlap_with_independent_connections(
     owner, scenario
@@ -375,6 +384,15 @@ def test_concurrent_initialization_and_writes_overlap_with_independent_connectio
                 return change_journey(
                     user, 0, uuid.uuid4(), "omit" if second else "complete"
                 )
+            if scenario == "profession" or (
+                scenario == "profession_name" and not second
+            ):
+                try:
+                    return save_profession(
+                        user, 0, uuid.uuid4(), {"profession": "Ficticia"}
+                    )
+                except VersionConflict:
+                    return "conflict"
             step = "birth" if second and scenario == "different_steps" else "name"
             data = (
                 {"birth_date": None}
@@ -412,6 +430,16 @@ def test_concurrent_initialization_and_writes_overlap_with_independent_connectio
         assert all(isinstance(result, dict) for result in results)
         assert StepRevision.objects.count() == 2
         assert read_profile(owner)["journey"]["last_saved_step"] == "birth"
+    elif scenario in ["profession", "profession_name"]:
+        result = read_profile(owner)
+        assert result["profession"]["version"] == 1
+        if scenario == "profession":
+            assert results[1] == "conflict"
+            assert result["journey"]["version"] == 0
+        else:
+            assert all(isinstance(item, dict) for item in results)
+            assert result["steps"]["name"]["version"] == 1
+            assert result["journey"]["last_saved_step"] == "name"
     elif scenario == "offer":
         assert sum(result["granted"] for result in results) == 1
         assert not StepRevision.objects.exists()

@@ -4,6 +4,10 @@ import type { useAccess } from '@/features/auth/useAccess';
 import { AccessError } from '@/shared/http';
 import {
   readProfile,
+  savedSection,
+  editorSection,
+  profileMode,
+  type EditableSection,
   resume,
   STEPS,
   writeProfile,
@@ -12,12 +16,21 @@ import {
 } from './api';
 
 type Access = ReturnType<typeof useAccess>;
-type Destination = number | 'home' | 'omit' | 'complete' | 'logout';
+type Destination =
+  | number
+  | 'home'
+  | 'omit'
+  | 'complete'
+  | 'logout'
+  | '/perfil'
+  | '/perfil/configuracion'
+  | `/perfil/editar/${EditableSection}`;
 type View = {
   owner: number;
   location: string;
   profile: Profile;
   index: number;
+  section: EditableSection | null;
   draft: Data | null;
   baseVersion: number;
   dirty: boolean;
@@ -30,26 +43,28 @@ type Attempt = {
   route: string;
   body: Record<string, unknown>;
   index: number;
+  section?: EditableSection | null;
   destination?: Destination;
 };
-function draftAt(profile: Profile, index: number): Data | null {
-  return index < STEPS.length
-    ? structuredClone(profile.steps[STEPS[index]].data)
-    : null;
-}
 function fresh(
   owner: number,
-  location: string,
+  location: { key: string; pathname: string },
   profile: Profile,
   index = resume(profile),
 ): View {
+  const questionnaire = profileMode(location.pathname) === 'questionnaire';
+  const section =
+    editorSection(location.pathname) ??
+    (questionnaire ? (STEPS[index] ?? null) : null);
+  const saved = section ? savedSection(profile, section) : null;
   return {
     owner,
-    location,
+    location: location.key,
     profile,
-    index,
-    draft: draftAt(profile, index),
-    baseVersion: index < STEPS.length ? profile.steps[STEPS[index]].version : 0,
+    index: questionnaire ? index : STEPS.length,
+    section,
+    draft: saved ? structuredClone(saved.data) : null,
+    baseVersion: saved?.version ?? 0,
     dirty: false,
     message: '',
     conflict: false,
@@ -65,8 +80,8 @@ function confirmed(profile: Profile, attempt: Attempt) {
       profile.journey.version === Number(attempt.body.version) + 1
     );
   return (
-    profile.steps[STEPS[attempt.index]].operation_id === op &&
-    profile.steps[STEPS[attempt.index]].version ===
+    savedSection(profile, attempt.section!).operation_id === op &&
+    savedSection(profile, attempt.section!).version ===
       Number(attempt.body.version) + 1
   );
 }
@@ -146,7 +161,7 @@ export function useProfile(access: Access) {
               previous.location === location.key &&
               previous.dirty
               ? { ...previous, profile, conflict: true, decision: null }
-              : fresh(account, location.key, profile),
+              : fresh(account, location, profile),
           );
           setError(
             confirmed(profile, pending)
@@ -164,12 +179,12 @@ export function useProfile(access: Access) {
                   profile,
                   conflict:
                     previous.baseVersion !==
-                    profile.steps[STEPS[previous.index]].version,
+                    savedSection(profile, previous.section!).version,
                   decision: null,
                 }
               : fresh(
                   account,
-                  location.key,
+                  location,
                   profile,
                   previous &&
                     previous.owner === account &&
@@ -180,6 +195,8 @@ export function useProfile(access: Access) {
           );
         }
         if (
+          (location.pathname === '/inicio' ||
+            profileMode(location.pathname) === 'questionnaire') &&
           !pending &&
           !profile.offered_at &&
           !['omitted', 'completed'].includes(profile.journey.status) &&
@@ -219,10 +236,12 @@ export function useProfile(access: Access) {
           remember(null);
           if (!valid() || !result.current) return;
           profile = result.value.profile;
-          setView(fresh(account, location.key, profile));
+          setView(fresh(account, location, profile));
           if (result.value.granted && location.pathname === '/inicio')
-            void navigate('/perfil', { replace: true });
+            void navigate('/perfil/configuracion', { replace: true });
         } else if (
+          (location.pathname === '/inicio' ||
+            profileMode(location.pathname) === 'questionnaire') &&
           !pending &&
           !profile.offered_at &&
           !['omitted', 'completed'].includes(profile.journey.status) &&
@@ -254,7 +273,7 @@ export function useProfile(access: Access) {
       }
       if (
         account === null ||
-        !['/inicio', '/perfil'].includes(location.pathname)
+        !(location.pathname === '/inicio' || profileMode(location.pathname))
       )
         return;
       setLoading(true);
@@ -285,14 +304,16 @@ export function useProfile(access: Access) {
     const current = latest.current.view;
     if (!current || account === null) return;
     if (typeof destination === 'number')
-      setView(fresh(account, location.key, profile, destination));
+      setView(fresh(account, location, profile, destination));
+    else if (destination.startsWith('/perfil')) void navigate(destination);
     else if (destination === 'home') void navigate('/inicio');
     else if (destination === 'logout') {
       setView(null);
       void access
         .mutate('logout', {})
         .catch((failure: unknown) => setError(message(failure)));
-    } else void transition(destination, profile);
+    } else if (destination === 'omit' || destination === 'complete')
+      void transition(destination, profile);
   }
   async function execute(command: Attempt) {
     const query = generation.current;
@@ -330,24 +351,28 @@ export function useProfile(access: Access) {
         );
         return;
       }
-      setView(fresh(command.owner, location.key, profile, command.index));
+      setView(fresh(command.owner, location, profile, command.index));
       if (command.destination !== undefined)
         applyDestination(command.destination, profile);
       else void navigate('/inicio');
     } catch (failure) {
       if (!uncertain(failure)) remember(null);
       if (!valid()) return;
+      if (failure instanceof AccessError && failure.code === 'session_required')
+        access.retry();
       setError(message(failure));
     }
   }
   async function save(destination: Destination) {
     if (!view || !view.draft || access.busy || view.conflict || attempt.current)
       return;
-    const step = STEPS[view.index];
+    const step = view.section;
+    if (!step) return;
     await execute({
       owner: view.owner,
       index: view.index,
-      route: `steps/${step}`,
+      section: step,
+      route: step === 'profession' ? 'profession' : `steps/${step}`,
       body: {
         version: view.baseVersion,
         operation_id: crypto.randomUUID(),
@@ -376,6 +401,7 @@ export function useProfile(access: Access) {
     else applyDestination(destination, view.profile);
   }
   return {
+    mode: profileMode(location.pathname) ?? 'overview',
     view:
       account !== null &&
       confirmedSession === access.session &&
@@ -404,7 +430,7 @@ export function useProfile(access: Access) {
     go,
     recover: () => {
       if (view) {
-        setView(fresh(view.owner, location.key, view.profile, view.index));
+        setView(fresh(view.owner, location, view.profile, view.index));
         setError('');
       }
     },

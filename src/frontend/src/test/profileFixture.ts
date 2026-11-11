@@ -18,6 +18,7 @@ export function profileFixture(): Profile {
       operation_id: null,
       action: '',
     },
+    profession: { data: { profession: '' }, ...meta },
     steps: {
       name: { ...meta, data: { display_name: '' } },
       birth: { ...meta, data: { birth_date: null } },
