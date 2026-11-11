@@ -1,0 +1,24 @@
+@reference 'tailwindcss';
+
+.history-count {
+  @apply mb-7 text-sm;
+  color: var(--medlink-muted);
+}
+.history-group {
+  @apply mb-5;
+}
+.history-card h3 {
+  @apply my-4 text-xl font-semibold;
+}
+.history-card p {
+  @apply mt-3 text-sm;
+}
+.history-card nav {
+  @apply mt-6 flex flex-wrap gap-5 text-sm;
+}
+.history-correction {
+  color: #21666b;
+}
+.history-pagination {
+  @apply mt-8 flex flex-wrap justify-between gap-6;
+}

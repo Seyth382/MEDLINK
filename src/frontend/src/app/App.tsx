@@ -15,6 +15,7 @@ import { ProfilePage } from '@/features/profile/ProfilePage';
 import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { HistoryPage } from '@/features/history/HistoryPage';
 
 export function App() {
   const access = useAccess();
@@ -100,11 +101,23 @@ export function App() {
           }
         />
       ))}
+      <Route
+        path="/historial"
+        element={
+          <SessionPage
+            access={access}
+            profile={profile}
+            upload={upload}
+            page="history"
+          />
+        }
+      />
       <Route path="*" element={<NotFound busy={access.busy} />} />
     </Routes>
   );
   if (
     (location.pathname === '/inicio' ||
+      location.pathname === '/historial' ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
   )
@@ -145,6 +158,7 @@ function SessionPage({
     | 'login'
     | 'register'
     | 'home'
+    | 'history'
     | 'profile'
     | 'list'
     | 'upload'
@@ -163,6 +177,15 @@ function SessionPage({
         to={session.kind === 'account' ? '/inicio' : '/ingresar'}
       />
     );
+  if (page === 'history') {
+    if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    return (
+      <HistoryPage
+        key={`${location.key}:${session.account.id}`}
+        access={access}
+      />
+    );
+  }
   if (
     page === 'list' ||
     page === 'upload' ||

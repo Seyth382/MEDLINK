@@ -1,0 +1,27 @@
+{
+  "phase": "read",
+  "browser": "158.0.8127.18",
+  "actions": [
+    "41 confirmados previos en páginas 20/20/1; orden global independiente, empates UUID y fechas revisadas; sin duplicados",
+    "URL, recarga y Atrás/Adelante; sin fecha identificada también en continuación; paginación operada con teclado",
+    "Resultados confirmados de solo lectura, correcciones, exclusión y procedencia; descarga con los mismos bytes; Atrás recupera página 2",
+    "Página inexistente recuperada; respuesta 503 simulada solo en transporte del navegador, reintento real sin escrituras",
+    "Entrada móvil desde menú por teclado; entrada de escritorio y enlace directo sin completar perfil",
+    "Dos cuentas con sesión real y CSRF, personal/superusuario sin acceso ajeno; recursos ajenos/inexistentes iguales; cierre y cambio de cuenta retiran datos, web storage vacío"
+  ],
+  "layouts": [
+    {
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "width": 360,
+      "scroll": 360
+    }
+  ],
+  "errors": []
+}

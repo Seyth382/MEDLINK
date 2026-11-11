@@ -1,0 +1,14 @@
+{
+  "phase": "new",
+  "browser": "158.0.8127.18",
+  "actions": [
+    "Confirmación real por UI/CSRF separada de las lecturas, 41→42 propios y nueva fecha corregida en primera posición"
+  ],
+  "layouts": [
+    {
+      "width": 1280,
+      "scroll": 1280
+    }
+  ],
+  "errors": []
+}

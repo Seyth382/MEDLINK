@@ -1,0 +1,14 @@
+{
+  "phase": "unavailable",
+  "browser": "158.0.8127.18",
+  "actions": [
+    "Fuente retirada físicamente solo en ensayo; confirmado y listado consultables; API y pantalla comunican indisponibilidad, descarga 503"
+  ],
+  "layouts": [
+    {
+      "width": 360,
+      "scroll": 360
+    }
+  ],
+  "errors": []
+}

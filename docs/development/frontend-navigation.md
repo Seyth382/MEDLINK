@@ -10,7 +10,7 @@ usuario el 2026-11-03 (sección 15 de tareas).
 
 [`main.tsx`](../../src/frontend/src/main.tsx) monta `BrowserRouter` con
 `useTransitions={false}`. [`App.tsx`](../../src/frontend/src/app/App.tsx) mantiene
-un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio, perfil, documentos
+un único catálogo `Routes`/`Route` para entrada, ingreso, registro, inicio, perfil, documentos, historial
 y página desconocida. FEAT-006 separa el layout amplio del
 [dashboard](../modules/dashboard.md) y conserva los coordinadores en `App`, fuera
 de los layouts. Las pruebas montan ese mismo App dentro de `MemoryRouter`.
@@ -132,3 +132,10 @@ comprobar sesión. Usan `privateWrite` para multipart con CSRF, sin alterar el
 cliente JSON. Lecturas y descargas se abortan o descartan al abandonar la vista;
 un envío ya recibido puede terminar, y su resultado se recupera por listado.
 El [módulo](../modules/documents.md) documenta los contratos y estados.
+
+## Historial cronológico
+
+FEAT-013 activa `/historial` y el enlace del dashboard en escritorio y móvil.
+`page` vive en la URL; cada ubicación y cuenta monta una consulta nueva dentro
+del control de sesión. Los enlaces a revisión y documento conservan el regreso
+con Atrás. Contrato y privacidad en [historial](../modules/history.md).

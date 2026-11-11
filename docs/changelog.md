@@ -1,5 +1,64 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-11
+
+- Revisión final y cierre de FEAT-013 aprobados por el usuario: 35/35 tareas y
+  fase 3 — Documentos e historial — completadas en el alcance vigente.
+  Actualizados SDD, roadmap e índices. Registrada la posibilidad de ajustes
+  posteriores de presentación o funcionamiento cuando el usuario los solicite;
+  no se ha encargado ningún cambio concreto. Cierre documental, sin cambios de
+  comportamiento ni nuevas pruebas de aplicación.
+
+- Aprobadas por el usuario las tareas de FEAT-013 y autorizada su implementación.
+  Añadidos `GET /api/history/` y `/historial`, con proyección y orden en PostgreSQL,
+  páginas de veinte, fechas revisadas y enlaces a resultados y fuente. Activado
+  el acceso del dashboard en escritorio/móvil y mantenido el control de sesión.
+  Sin migraciones ni nuevas dependencias. Verificados 248 casos backend y 152
+  frontend, controles estáticos, tipos y build; recorrido real con 41→42 confirmados,
+  dos cuentas, fuente inaccesible, comparación de persistencia y teclado 360/1280 px.
+  Revisión técnica y seguimiento sin hallazgos; 34/35 tareas completadas, con
+  aprobación final y cierre pendientes. Evidencia en las tareas de FEAT-013.
+
+- Aprobado por el usuario el plan completo de FEAT-013 y autorizada únicamente
+  la preparación de `tasks.md` desde spec y plan aprobados, sin nuevas decisiones
+  ni código. Preparadas 35 tareas pendientes, con dependencias, resultados
+  observables y cobertura de CA-01–CA-12; actualizado el estado en spec, plan,
+  roadmap e índices. El desglose queda en borrador; implementación sin iniciar.
+  Revisión independiente del SDD completo sin hallazgos, bloqueos ni decisiones
+  adicionales necesarias; informe en el plan. Comprobados siete documentos,
+  222 enlaces locales, 48 anclas, 100 dependencias sin ciclos, cobertura de las
+  35 tareas y conservación de los cuerpos aprobados. `git diff --check` correcto;
+  sin pruebas de producto por este cambio documental.
+
+- Aprobada por el usuario la especificación completa de FEAT-013 y autorizada
+  únicamente la preparación del plan técnico de alto nivel. Consultada y
+  confirmada antes de redactarlo la lectura directa de los confirmados existentes
+  en PostgreSQL, sin campos precalculados ni migración de registros. Preparado
+  `plan.md` con consulta en salud, API paginada y navegación React; las reglas
+  y criterios permanecen en la spec. Plan en borrador, sin tareas ni código.
+  Actualizados aprobación, roadmap e índices conservando los cambios previos.
+  Revisión preliminar independiente del plan sin hallazgos, bloqueos ni decisiones
+  adicionales indispensables; mantiene el nivel de hoja de ruta. Comprobados seis
+  documentos, 214 enlaces locales, 47 anclas y `git diff --check`; sin pruebas de
+  producto por este cambio documental.
+
+- Iniciada exclusivamente la especificación de FEAT-013 — Consulta del historial
+  cronológico, por solicitud del usuario. El borrador propone una entrada por
+  documento con laboratorio confirmado, orden por fecha de emisión revisada,
+  distinción de ausencias/conflictos, paginación y consulta de resultados y
+  originales privados. Preparados doce criterios y actualizados roadmap e
+  índices; aprobación pendiente, sin plan, tareas ni código de producto.
+  Revisión técnica preliminar independiente sin hallazgos; registro en la spec.
+  Comprobados cinco documentos, 209 enlaces locales y 46 anclas, los doce
+  criterios y `git diff --check`. Sin pruebas de aplicación por el cambio
+  documental; revisión del SDD completo todavía futura.
+
+- Actualizado el roadmap por solicitud del usuario: verificada en Git la
+  integración de FEAT-012 en `main` mediante PR #10, commit `5f74990`, y retirada
+  esa integración de los pendientes. La especificación del historial cronológico
+  se señaló como siguiente paso de la fase 3, sin iniciar entonces su preparación.
+  Se conservan las aprobaciones, el cierre y las validaciones diferidas.
+
 ## 2026-11-10
 
 - Aprobado por el usuario el resultado visual actual de FEAT-012, incluido el

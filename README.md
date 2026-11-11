@@ -84,6 +84,16 @@ y confirmados legibles como texto, con acceso circular «+» al pie del listado.
 137 pruebas frontend y controles correctos, revisión técnica sin hallazgos
 pendientes; revisión visual aprobada por el usuario el 2026-11-10.
 
+[FEAT-013 — Consulta del historial cronológico](spec/features/FEAT-013-historial-cronologico/spec.md)
+tiene spec, plan y [tareas](spec/features/FEAT-013-historial-cronologico/tasks.md)
+aprobados y autorización de implementación del 2026-11-11. Disponible «Mi historial»
+en `/historial`, con laboratorios confirmados propios, fechas revisadas y páginas
+de veinte, enlazados a resultados y documento de origen. Funcionamiento y API en
+[historial cronológico](docs/modules/history.md). Verificación completa: 248 pruebas backend y 152 frontend, controles y build
+correctos; revisión técnica y seguimiento sin hallazgos. Revisión final y cierre
+aprobados por el usuario el 2026-11-11: 35/35 tareas y fase 3 completada.
+Los ajustes posteriores se definirán cuando el usuario los solicite.
+
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 

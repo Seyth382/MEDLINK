@@ -147,6 +147,17 @@ el 2026-11-10; FEAT-012 completada, 60/60 tareas. El pulido visual posterior
 está implementado/verificado, revisado técnicamente y aprobado visualmente por
 el usuario el 2026-11-10, con registro separado en tareas §17.
 
+## Historial cronológico
+
+[Funcionamiento y API del historial](modules/history.md): consulta propia de
+laboratorios confirmados, orden por emisión revisada, paginación por URL y
+acceso a resultados/documento. SDD e implementación autorizados el 2026-11-11;
+[evidencia y tareas](../spec/features/FEAT-013-historial-cronologico/tasks.md).
+Implementación verificada: 248 pruebas backend y 152 frontend, controles y build
+correctos; revisión técnica y seguimiento sin hallazgos. Revisión final y cierre
+aprobados por el usuario el 2026-11-11: 35/35 tareas, fase 3 completada.
+Posibles ajustes posteriores se definirán cuando se soliciten.
+
 ## Dashboard de inicio completado
 
 [FEAT-006 — Dashboard de inicio](../spec/features/FEAT-006-dashboard-inicio/spec.md)
