@@ -3,6 +3,17 @@ from rest_framework import serializers
 from .models import BLOOD_VALUES, STATES
 
 
+class HistoryEntrySerializer(serializers.Serializer):
+    document_id = serializers.UUIDField()
+    title = serializers.CharField()
+    emission_date = serializers.DateField(allow_null=True)
+    date_mode = serializers.ChoiceField(
+        choices=["extracted", "corrected", "absent", "unresolved"]
+    )
+    result_count = serializers.IntegerField()
+    confirmed_at = serializers.DateTimeField()
+
+
 class StrictSerializer(serializers.Serializer):
     def to_internal_value(self, data):
         if not isinstance(data, dict) or set(data) - set(self.fields):

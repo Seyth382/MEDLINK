@@ -134,7 +134,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
     screen
       .getAllByRole('link')
       .every((link) =>
-        ['/inicio', '/perfil', '/documentos'].includes(
+        ['/inicio', '/perfil', '/documentos', '/historial'].includes(
           link.getAttribute('href') ?? '',
         ),
       ),
