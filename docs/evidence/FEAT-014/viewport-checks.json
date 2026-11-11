@@ -1,0 +1,86 @@
+[
+  {
+    "mode": "preview",
+    "view": "perfil",
+    "focus": "H1",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "mode": "preview",
+    "view": "editor",
+    "focus": "H1",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "mode": "preview",
+    "view": "cuestionario",
+    "focus": "H1",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "mode": "preview",
+    "view": "perfil",
+    "focus": "H1",
+    "viewport": 360,
+    "width": 360
+  },
+  {
+    "mode": "preview",
+    "view": "editor",
+    "focus": "H1",
+    "viewport": 360,
+    "width": 360
+  },
+  {
+    "mode": "preview",
+    "view": "cuestionario",
+    "focus": "H1",
+    "viewport": 360,
+    "width": 360
+  },
+  {
+    "mode": "desarrollo",
+    "view": "perfil",
+    "focus": "H1",
+    "viewport": 360,
+    "width": 360
+  },
+  {
+    "mode": "desarrollo",
+    "view": "editor",
+    "focus": "H1",
+    "viewport": 360,
+    "width": 360
+  },
+  {
+    "mode": "desarrollo",
+    "view": "cuestionario",
+    "focus": "H1",
+    "viewport": 360,
+    "width": 360
+  },
+  {
+    "mode": "desarrollo",
+    "view": "perfil",
+    "focus": "H1",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "mode": "desarrollo",
+    "view": "editor",
+    "focus": "H1",
+    "viewport": 1280,
+    "width": 1280
+  },
+  {
+    "mode": "desarrollo",
+    "view": "cuestionario",
+    "focus": "H1",
+    "viewport": 1280,
+    "width": 1280
+  }
+]

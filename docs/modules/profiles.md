@@ -8,25 +8,40 @@ La evidencia y las limitaciones se mantienen en las
 
 ## Recorrido y datos
 
-Después de ingresar explícitamente, `/inicio` consulta el perfil propio y
-registra el ofrecimiento inicial por POST. La entrada directa a `/perfil`
-también lo registra mediante ese comando explícito, sin redirigir otra vez. Solo la solicitud que obtiene la
-presentación dirige a `/perfil`, sustituyendo el historial. La operación se
-registra separada de respuestas y avance; abandonar u omitir no vuelve a imponer
-el recorrido. Omitir o finalizar evita imponerlo aun si faltara esa marca. El inicio conserva
-correo, cierre de sesión y enlace voluntario, integrados en el dashboard propio.
+[FEAT-014](../../spec/features/FEAT-014-ampliacion-perfil-personal/spec.md) amplía
+el módulo con profesión declarada y separa estas vistas protegidas:
 
-`/perfil` permite guardar nombre, nacimiento, alergias, condiciones, medicamentos
-y otras terapias, y grupo sanguíneo, además de consultar y editar lo guardado.
-La secuencia está centralizada en `features/profile/api.ts`. Se retoma después
-del último paso guardado; los perfiles completados abren revisión. Saltar conserva
-respuestas, omitir conserva avances y finalizar admite datos ausentes. El
-[dashboard de FEAT-006](dashboard.md) consume estos datos y muestra el recordatorio
-voluntario; la edición permanece en este módulo. El cálculo de edad sigue fuera
-del alcance implementado.
+| Ruta | Funcionamiento |
+|---|---|
+| `/perfil` | Mi perfil: consulta todas las respuestas guardadas, estados, procedencia y fechas, con edición por sección. No consume el ofrecimiento ni cambia el recorrido. |
+| `/perfil/editar/:section` | Edita una sección y vuelve al perfil tras guardar; cancelar o navegar con cambios permite guardar, descartar o seguir editando. Una sección desconocida muestra página no encontrada. |
+| `/perfil/configuracion` | Cuestionario opcional de seis pasos y revisión; retoma después del último paso guardado. Profesión queda fuera de esta secuencia. |
+
+Al ingresar, `/inicio` consulta el perfil y coordina el ofrecimiento explícito
+por POST. Solo una concesión vigente redirige al cuestionario sustituyendo el
+historial. Abrir directamente el cuestionario también registra el ofrecimiento;
+consultar la vista general o un editor no lo registra. Omitir, abandonar o completar
+conserva la marca y no vuelve a imponer la configuración. Un recorrido completado
+permite editar desde Mi perfil. El recordatorio del dashboard depende únicamente
+del recorrido, sin exigir profesión ni todos los campos opcionales.
+
+Nombre, nacimiento, alergias, condiciones, sangre y profesión se editan por
+separado. Medicamentos y otras terapias conservan respuestas independientes y
+su guardado conjunto. El perfil completo muestra todas las entradas; solo el
+dashboard limita sus listas a tres. Los formularios se reutilizan entre editor
+y cuestionario. Saltar no guarda; finalizar admite datos ausentes. El cálculo
+de edad permanece fuera del alcance.
+
+La profesión es texto opcional, Unicode, de hasta 100 caracteres después de
+recortar espacios externos; vacío retira el valor y la ausencia se muestra como
+«Sin informar». MEDLINK no acredita credenciales ni concede permisos por ese texto.
+Su revisión, operación y fecha se conservan incluso al retirar el valor.
 
 `apps.profiles` mantiene datos personales, estado del recorrido y revisiones por
-paso. `apps.health` mantiene sangre, cuatro secciones y filas individuales por
+sección. Profesión se guarda en `Profile` y reutiliza `StepRevision`, pero no
+pertenece a `STEPS` ni a `last_saved_step`. La migración `profiles.0002` añade el
+campo sin reconstruir perfiles ni cambiar marcas, respuestas o revisiones previas.
+`apps.health` mantiene sangre, cuatro secciones y filas individuales por
 entrada, sin listas clínicas en JSON. Las entradas conservan UUID al corregirse
 y tienen orden explícito. Medicamentos y terapias son independientes y se guardan
 juntos bajo una revisión. Las relaciones de titularidad usan `PROTECT`; no se
@@ -49,11 +64,13 @@ Las respuestas, incluidos errores del módulo, usan `Cache-Control: no-store`.
 | `GET /api/profile/` | Snapshot propio, sin escrituras. |
 | `POST /api/profile/offer/` | `{operation_id: UUID}` → `{granted: boolean, profile: snapshot}`. Repetir la operación no concede una segunda presentación. |
 | `POST /api/profile/steps/{step}/` | `{version: entero, operation_id: UUID, data: datos del paso}` → snapshot confirmado. |
+| `POST /api/profile/profession/` | `{version: entero, operation_id: UUID, data: {profession: texto}}` → snapshot confirmado, sin modificar el recorrido. |
 | `POST /api/profile/journey/` | `{version: entero, operation_id: UUID, action: "omit" o "complete"}` → snapshot confirmado. |
 
 Pasos: `name`, `birth`, `allergies`, `conditions`, `treatments`, `blood`.
 El snapshot contiene `initialized`, `offered_at`, `offer_operation_id`, `journey`
-y `steps`. Cada paso devuelve `data`, `version`, `operation_id`, `updated_at`
+y `steps`, además de `profession` paralelo a `steps`. El bloque de profesión y
+cada paso devuelven `data`, `version`, `operation_id`, `updated_at`
 e indicador `source` (`self_declared` o `null`). `journey` devuelve `status`,
 `last_saved_step`, `version`, `operation_id` y `action`.
 
@@ -86,6 +103,10 @@ la inicialización concurrente. Los guardados comprueban la revisión del paso,
 nunca una revisión global para preguntas distintas. Cambios de datos, entradas,
 revisión y avance confirman o revierten juntos. Las posiciones de entradas tienen
 unicidad diferida dentro de la transacción para permitir reordenar conservando UUID.
+
+Profesión compara su revisión y confirma valor y metadatos en la misma transacción,
+sin cambiar avance ni ofrecimiento. Su comando tiene las mismas garantías de
+idempotencia y recuperación. `/steps/profession/` no es una ruta de guardado válida.
 
 El recorrido tiene su propia versión, modificada también por guardados de pasos.
 Omitir/finalizar exige la versión vigente y nunca revierte `completed`. La última
@@ -124,3 +145,17 @@ cerrar o recargar el documento; la persistencia corresponde a pasos confirmados.
 Las pantallas usan encabezados con foco, etiquetas, fieldsets, estados de envío
 y errores accesibles. El alcance verificado es macOS con navegador integrado;
 Windows y la matriz de navegadores/teléfonos permanecen diferidos.
+
+## Presentación y evidencia de la ampliación
+
+Las tres vistas usan marca, K2D y variables de `shared/visual.css`, con fondo gris,
+paneles claros y acciones azules como el dashboard. La vista general distribuye
+secciones en dos columnas y en una a 360 px; editores y cuestionario limitan el
+ancho de lectura. Etiquetas, foco inicial, mensajes y decisiones se conservan
+para teclado. Fallos de lectura se distinguen de ausencia y permiten consultar.
+Un rechazo de sesión durante el guardado solicita revalidación y retira la vista.
+
+Verificación de FEAT-014 y limitaciones en sus
+[tareas](../../spec/features/FEAT-014-ampliacion-perfil-personal/tasks.md#12-evidencia-de-implementación--2026-11-11)
+y [evidencia](../evidence/FEAT-014/README.md). Revisión final y cierre aprobados
+por el usuario el 2026-11-11; 44/44 tareas completadas.

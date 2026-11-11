@@ -172,6 +172,18 @@ por el usuario el 2026-11-03; registro en la sección 15 de tareas. El conjunto
 de evaluación de extracción está preparado en FEAT-010; el trabajo futuro
 se sigue en el roadmap.
 
+## Ampliación del perfil personal
+
+[FEAT-014](../spec/features/FEAT-014-ampliacion-perfil-personal/spec.md) tiene
+especificación, plan y tareas aprobados e implementación autorizada el 2026-11-11.
+Disponible la vista general en `/perfil`, editores por sección con profesión
+declarada y cuestionario separado. El [módulo de perfiles](modules/profiles.md)
+explica datos, API, recuperación y privacidad; [evidencia](evidence/FEAT-014/README.md)
+y [tareas](../spec/features/FEAT-014-ampliacion-perfil-personal/tasks.md) registran
+274 pruebas backend, 172 frontend, migración, controles, capturas y límites.
+Revisión independiente sin hallazgos pendientes; revisión final y cierre
+aprobados por el usuario el 2026-11-11. FEAT-014 completada, 44/44 tareas.
+
 ## Organización de la documentación
 
 Guías disponibles:

@@ -2,6 +2,59 @@
 
 ## 2026-11-11
 
+- Revisión final y cierre de FEAT-014 aprobados por el usuario: 44/44 tareas
+  completadas. Actualizados SDD, roadmap e índices; autorizados los commits
+  locales de implementación y documentación. Se conservan controles, evidencia
+  y límites registrados. Cierre documental sin cambios de comportamiento;
+  publicación, integración y despliegue permanecen fuera de esta autorización.
+
+- Aprobadas por el usuario las tareas de FEAT-014 y autorizada su implementación.
+  Incorporadas profesión declarada opcional, migración aditiva y revisión por
+  sección; API privada con transacción y conflictos sin cambiar avance.
+  `/perfil` abre la vista general, los editores guardan por sección y el
+  cuestionario conserva sus seis pasos en `/perfil/configuracion`. Dashboard
+  distingue consulta y configuración; presentación coherente con sus recursos
+  y variables existentes. Pasan 274 pruebas backend y 172 frontend, controles
+  y build, migraciones y lockfiles verificados; recorridos reales en desarrollo
+  y preview, dos pestañas, sesión/CSRF, persistencia, teclado y 360/1280 px.
+  Evidencia ficticia y límites en tareas y `docs/evidence/FEAT-014/`.
+  Revisión independiente de código sin hallazgos pendientes; revisión final y cierre pendientes.
+
+- Aprobado por el usuario el plan completo de FEAT-014 y autorizada únicamente
+  la preparación de `tasks.md` desde spec y plan aprobados, sin decisiones nuevas
+  ni implementación. Preparadas 44 tareas pendientes con dependencias, resultados
+  observables y cobertura de CA-01–CA-12. Registradas la aprobación y la
+  autorización, conservando los cambios documentales previos; actualizados
+  roadmap e índices. El desglose permanece en borrador para revisión humana.
+  Revisión independiente del SDD completo por `technical-reviewer` sin hallazgos,
+  bloqueos ni decisiones necesarias ausentes; informe registrado en el plan.
+  Comprobados formato, enlaces, dependencias, cobertura y conservación de los
+  cuerpos aprobados; no se ejecutaron controles de aplicación por esta etapa
+  exclusivamente documental.
+
+- Aprobada por el usuario la especificación completa de FEAT-014 y autorizada
+  únicamente la preparación del plan técnico. Consultada y confirmada antes de
+  redactarlo la ampliación del perfil actual con versiones por sección,
+  separadas de la secuencia del cuestionario. Preparado `plan.md` como hoja de
+  ruta de persistencia/API, rutas y coordinación React, presentación y
+  verificación; reglas y criterios permanecen en la spec. Plan en borrador,
+  sin aprobación, tareas ni código. Conservados los cambios documentales previos.
+  Revisión preliminar de `technical-reviewer` sin hallazgos, decisiones humanas
+  indispensables pendientes ni redundancia sustancial. Verificados documentos,
+  enlaces, conservación de los doce criterios y `git diff --check`, sin pruebas
+  de aplicación por este cambio documental. Revisión SDD completa futura.
+
+- Iniciada exclusivamente la preparación de `spec.md` de FEAT-014 — Ampliación
+  del perfil personal, por solicitud del usuario. Revisadas constitución,
+  features relacionadas, documentación, código y pruebas del perfil actual.
+  Consultados datos nuevos, formato de profesión, entrada habitual y relación
+  con la configuración inicial. El usuario confirmó solo profesión como dato
+  nuevo, texto libre opcional, vista general con edición por sección y profesión
+  fuera del cuestionario. Incorporadas las aclaraciones al borrador, con doce
+  criterios de aceptación; aprobación completa pendiente. Actualizados roadmap
+  e índices, sin plan, tareas ni código de aplicación y sin ejecutar pruebas
+  de producto.
+
 - Revisión final y cierre de FEAT-013 aprobados por el usuario: 35/35 tareas y
   fase 3 — Documentos e historial — completadas en el alcance vigente.
   Actualizados SDD, roadmap e índices. Registrada la posibilidad de ajustes
