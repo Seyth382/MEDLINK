@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-12",
+  "method": "Consultas SELECT de solo lectura ejecutadas por el principal después de la solicitud del revisor",
+  "environments": [
+    "desarrollo",
+    "base medlink_tests de suite",
+    "ensayo medlink-feat016"
+  ],
+  "datcollate": "en_US.utf8",
+  "datctype": "en_US.utf8",
+  "values": [
+    "ana_1",
+    "ana01",
+    "ana1",
+    "an_a",
+    "_ana",
+    "0ana"
+  ],
+  "postgres_order": [
+    "0ana",
+    "_ana",
+    "an_a",
+    "ana01",
+    "ana_1",
+    "ana1"
+  ],
+  "old_js_comparison_rejected": [
+    "ana_1",
+    "ana1"
+  ]
+}

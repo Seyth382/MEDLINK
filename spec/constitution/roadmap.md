@@ -2,14 +2,14 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-12 (commits y publicación de la rama de FEAT-015 autorizados; revisión final pendiente).
+Última actualización: 2026-11-12 (FEAT-016 cerrada con aprobación final; commits y publicación de la rama autorizados).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** catorce features completadas, con revisión final del usuario
+**Punto actual:** dieciséis features completadas, con revisión final del usuario
 registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
@@ -115,10 +115,67 @@ aditivo de salud, versión conjunta y proyección filtrada en backend. Pasan
 cuatro estados del cuestionario, dos pestañas, persistencia y 360/1280 px.
 Evidencia en [tareas](../features/FEAT-015-visibilidad-resumen-salud/tasks.md) y
 [recorridos](../../docs/evidence/FEAT-015/README.md). Revisión técnica independiente
-sin hallazgos; revisión final del usuario y cierre pendientes. La consulta ajena sigue pendiente.
+sin hallazgos; en esa entrega, revisión final del usuario y cierre pendientes.
+La consulta ajena sigue pendiente.
 El 2026-11-12 el usuario autoriza los commits y la publicación de la rama de
 FEAT-015 en GitHub; no incluye integración ni despliegue. La autorización de
-publicación conserva pendiente la revisión final y el cierre de la feature.
+publicación conservó pendiente la revisión final y el cierre de la feature.
+Después, el usuario solicita «cierra feat015» el 2026-11-12: revisión final y
+cierre aprobados, **42/42 tareas completadas**, con registro en
+[tareas, sección 15](../features/FEAT-015-visibilidad-resumen-salud/tasks.md#15-revisión-final-y-cierre--2026-11-12).
+Integración existente en `main` comprobada mediante el
+[PR #13](https://github.com/Seyth382/MEDLINK/pull/13), commit `cf2733c`.
+La fase 4 conserva pendiente la búsqueda, identificación y consulta entre cuentas.
+
+El usuario solicita después comenzar únicamente la especificación de la siguiente
+capacidad, sin plan ni código. Se prepara
+[FEAT-016 — Búsqueda y consulta de perfiles](../features/FEAT-016-busqueda-perfiles/spec.md)
+como borrador parcial: base aprobada de sesión y salud visible, inspección del
+código actual y consultas de identificación, datos personales y búsqueda.
+El usuario confirma nombre y profesión declarada visibles, nacimiento privado y
+coincidencia parcial de nombres sin distinguir mayúsculas ni tildes. Después
+confirma un nombre de usuario único elegido por el titular, necesario para
+aparecer en búsqueda; el ingreso conserva correo y contraseña. Se consultan
+formato, cambios/retiro y disponibilidad del perfil mediante enlace directo.
+El usuario confirma 3–30 caracteres a–z, números y guion bajo, sin distinguir
+mayúsculas; usuario modificable y retirable, con anteriores reservados al titular;
+sin usuario vigente no hay búsqueda ni consulta ajena por enlace. Confirma además
+búsqueda exacta por usuario, con o sin @; el nombre para mostrar conserva búsqueda
+parcial. Entregado el borrador completo con trece criterios y sin consultas
+pendientes identificadas. Falta aprobación completa de la spec; no se autorizan
+plan, tareas o implementación.
+
+Posteriormente el usuario aprueba la especificación completa el 2026-11-12 y
+autoriza preparar exclusivamente `plan.md` como hoja de ruta técnica de alto
+nivel, sin redundancia con la spec. Se consultan persistencia del usuario y sus
+reservas, búsqueda sin tildes y referencia técnica de los enlaces antes de
+redactarlo. El usuario confirma registro propio en perfiles, copia del nombre
+normalizada con Python sin nueva extensión y enlaces por usuario vigente;
+[decisiones registradas en la spec](../features/FEAT-016-busqueda-perfiles/spec.md#11-decisiones-técnicas-confirmadas-antes-del-plan--2026-11-12).
+Preparado el [plan técnico](../features/FEAT-016-busqueda-perfiles/plan.md) como
+hoja de ruta de persistencia, comandos y consultas, API, React y verificación,
+sin duplicar las reglas de producto. Plan en borrador para revisión; no se
+generan tareas ni código y no se presume su aprobación.
+
+Después el usuario aprueba el plan completo el 2026-11-12 y solicita preparar
+únicamente [tasks.md](../features/FEAT-016-busqueda-perfiles/tasks.md) desde spec
+y plan, sin decisiones nuevas ni implementación. Preparadas cincuenta tareas
+pendientes con dependencias, resultados observables y cobertura de CA-01–CA-13.
+El desglose está en borrador para revisión y aprobación humana. La revisión
+independiente del SDD completo terminó sin hallazgos demostrables, bloqueos ni
+decisiones adicionales indispensables; informe en el
+[plan, sección 5](../features/FEAT-016-busqueda-perfiles/plan.md#5-revisión-del-diseño-sdd-completo--2026-11-12).
+Ese informe no aprobaba tareas ni autorizaba implementar.
+
+El usuario aprueba después FEAT-016 y autoriza marcarla e implementarla el
+2026-11-12. Disponibles gestión de usuario/reservas, búsqueda y consulta limitada,
+con 445 pruebas backend y 217 frontend correctas, controles, build y recorridos
+reales aislados. Revisión técnica y seguimiento sin hallazgos pendientes; revisión final y
+cierre pendientes en esa entrega. [Evidencia](../../docs/evidence/FEAT-016/README.md).
+Después, el usuario confirma la revisión final y solicita cerrar FEAT-016 y crear
+los commits en GitHub el 2026-11-12: **50/50 tareas completadas**, con registro en
+[tareas, sección 15](../features/FEAT-016-busqueda-perfiles/tasks.md#15-revisión-final-y-cierre--2026-11-12).
+Quedan autorizados commits y publicación de la rama, sin integración ni despliegue.
 
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
@@ -126,7 +183,7 @@ publicación conserva pendiente la revisión final y el cierre de la feature.
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
 | [3. Documentos e historial](#fase-3--documentos-e-historial) | Completada: FEAT-009–FEAT-013, con aprobación final del usuario. | Originales privados, datos revisados e historial trazable. |
-| [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | FEAT-005, FEAT-006 y FEAT-014 completadas. FEAT-015 implementada; revisión final pendiente. | Resumen propio, visibilidad y búsqueda de perfiles. |
+| [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | FEAT-005, FEAT-006 y FEAT-014–FEAT-016 completadas con aprobación final del usuario. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
 | [7. Integración y entrega](#fase-7--integración-y-entrega) | Pendiente. | MVP demostrable, verificado y documentado. |
@@ -155,9 +212,10 @@ fuentes, sin decisiones nuevas ni código.
 El usuario aprueba después FEAT-014 y solicita marcarla e implementarla.
 El usuario solicita después marcar la feature y crear los commits: revisión
 final y cierre aprobados, con commits locales autorizados.
-**Siguiente paso actual:** revisión final del usuario de FEAT-015. Tareas aprobadas e implementación autorizada
-el 2026-11-11; disponibles configuración y vista previa. El cierre sigue pendiente.
-La fase 3 conserva su cierre.
+**Siguiente paso actual:** acordar con el usuario el siguiente alcance SDD según
+el roadmap. FEAT-016 quedó cerrada el 2026-11-12, con commits y publicación de la
+rama autorizados; este cierre no inicia otra feature ni decide la evolución del
+resumen desde fuentes documentales. La fase 3 conserva su cierre.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -402,7 +460,8 @@ extracciones depende también del recorrido documental.
 | [FEAT-005 — Configuración inicial del perfil](../features/FEAT-005-perfil-resumen-inicial/spec.md) | Completada el 2026-11-03. | [Plan](../features/FEAT-005-perfil-resumen-inicial/plan.md) · [Tareas y cierre](../features/FEAT-005-perfil-resumen-inicial/tasks.md) |
 | [FEAT-006 — Dashboard de inicio](../features/FEAT-006-dashboard-inicio/spec.md) | Completada el 2026-11-03 con aprobación final del usuario. | [Plan](../features/FEAT-006-dashboard-inicio/plan.md) · [Tareas y cierre](../features/FEAT-006-dashboard-inicio/tasks.md#15-revisión-final-y-cierre--2026-11-03), con evidencia de 83 pruebas frontend, 114 backend, copia limpia y capturas. |
 | [FEAT-014 — Ampliación del perfil personal](../features/FEAT-014-ampliacion-perfil-personal/spec.md) | Completada; revisión final y cierre aprobados el 2026-11-11. | [Plan](../features/FEAT-014-ampliacion-perfil-personal/plan.md) aprobado · [Tareas y evidencia](../features/FEAT-014-ampliacion-perfil-personal/tasks.md), 274 pruebas backend y 172 frontend. |
-| [FEAT-015 — Visibilidad del resumen de salud](../features/FEAT-015-visibilidad-resumen-salud/spec.md) | Implementada; revisión técnica sin hallazgos y revisión final pendiente. | [Plan técnico](../features/FEAT-015-visibilidad-resumen-salud/plan.md) y [42 tareas](../features/FEAT-015-visibilidad-resumen-salud/tasks.md) aprobados el 2026-11-11; 362 pruebas backend y 195 frontend. |
+| [FEAT-015 — Visibilidad del resumen de salud](../features/FEAT-015-visibilidad-resumen-salud/spec.md) | Completada el 2026-11-12 con aprobación final del usuario. | [Plan técnico](../features/FEAT-015-visibilidad-resumen-salud/plan.md) y [42/42 tareas](../features/FEAT-015-visibilidad-resumen-salud/tasks.md); 362 pruebas backend y 195 frontend, revisión técnica sin hallazgos. |
+| [FEAT-016 — Búsqueda y consulta de perfiles](../features/FEAT-016-busqueda-perfiles/spec.md) | Completada el 2026-11-12 con revisión final y cierre aprobados por el usuario. | [Plan técnico](../features/FEAT-016-busqueda-perfiles/plan.md) y [50/50 tareas](../features/FEAT-016-busqueda-perfiles/tasks.md); 445 pruebas backend y 217 frontend correctas; revisión técnica y seguimiento sin hallazgos pendientes. |
 
 FEAT-005 tiene spec, plan, tareas e implementación aprobados el 2026-11-02. Cuestionario
 opcional y amigable, guardado por paso, reanudación y revisión/edición privada
@@ -437,15 +496,13 @@ por el usuario el 2026-11-03; registro en la sección 15 de tareas.
 
 Trabajo restante de la fase:
 
-- Revisar la implementación de FEAT-015 y obtener revisión final del usuario:
-  controles de visibilidad y vista previa de las cinco secciones declaradas.
 - Evolución del resumen desde fuentes documentales y visibilidad, según su SDD futuro.
-- Identificación y búsqueda entre cuentas con
-  sesión; visibilidad de salud elegida por el titular.
+Identificación, búsqueda y consulta visible entre cuentas completadas en
+FEAT-016, con aprobación final del usuario el 2026-11-12.
 
-**Pendiente:** revisión final de controles y vista previa de FEAT-015; consulta
-real entre cuentas con sesión, identificación y búsqueda para otra feature.
-Dashboard propio completado.
+Dashboard propio, controles de visibilidad y vista previa completados. FEAT-016
+mantiene independientes la consulta visible y la futura colaboración sobre
+recursos privados.
 La consulta en emergencias usa el panel propio o los campos visibles del perfil
 entre cuentas autenticadas, respetando los permisos.
 

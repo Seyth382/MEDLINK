@@ -1,4 +1,4 @@
-# Perfil personal y cuestionario
+# Perfiles, cuestionario y consulta visible
 
 Implementación de [FEAT-005](../../spec/features/FEAT-005-perfil-resumen-inicial/spec.md),
 autorizada el 2026-11-02; revisión final y cierre aprobados por el usuario
@@ -56,7 +56,8 @@ clínica ni fecha de diagnóstico. Una respuesta ausente nunca implica negativa.
 
 Todas las rutas requieren sesión. Las escrituras requieren CSRF y JSON; titularidad
 proviene exclusivamente de `request.user`. No se aceptan campos adicionales ni
-identificadores de titular en el cuerpo. No hay detalle de perfiles ajenos.
+identificadores de titular en el cuerpo. La consulta ajena usa los recursos
+limitados de FEAT-016, descritos más abajo.
 Las respuestas, incluidos errores del módulo, usan `Cache-Control: no-store`.
 
 | Método y ruta | Cuerpo / respuesta |
@@ -164,7 +165,8 @@ por el usuario el 2026-11-11; 44/44 tareas completadas.
 
 Mi perfil enlaza a `/perfil/visibilidad` y a
 `/perfil/visibilidad/vista-previa`. Son vistas del titular con sesión, separadas
-del cuestionario y de los editores. La consulta ajena todavía no está habilitada.
+del cuestionario y de los editores. FEAT-016 habilita la consulta ajena cuando
+la cuenta tiene un usuario vigente.
 Se configuran alergias, condiciones, medicamentos, otras terapias y sangre por
 separado. Las cinco comienzan visibles en cuentas nuevas y existentes por la
 decisión de producto aprobada; la pantalla lo explica sin atribuir consentimiento.
@@ -204,4 +206,83 @@ descartan respuestas tardías y `pagehide` destruye borradores.
 
 Pruebas, recorridos reales, simulaciones y límites se registran en las
 [tareas](../../spec/features/FEAT-015-visibilidad-resumen-salud/tasks.md#12-implementación-y-evidencia--2026-11-11)
-y la [evidencia](../evidence/FEAT-015/README.md). Revisión final pendiente.
+y la [evidencia](../evidence/FEAT-015/README.md). FEAT-015 cerrada con
+aprobación final del usuario el 2026-11-12.
+
+## Usuarios y consulta entre cuentas — FEAT-016
+
+Mi perfil enlaza a `/perfil/usuario`. Una cuenta nueva o existente comienza sin
+usuario; puede buscar otras cuentas, usar sus recursos privados y responder o
+no al cuestionario. La elección es explícita e independiente del registro y del
+ingreso por correo. La pantalla explica antes de guardar que un usuario vigente
+hace consultables el nombre para mostrar, profesión declarada y salud visible;
+ofrece acceso a los cinco controles, sin restablecerlos.
+
+`ProfileUsername` conserva cada nombre canónico de 3–30 caracteres a–z, dígitos o
+guion bajo, su titular protegido y si está vigente. PostgreSQL exige formato,
+unicidad global y un máximo de uno vigente por titular. Cambiar o retirar conserva
+las filas como reservas propias durante el MVP; restaurar vuelve vigente una de
+ellas. Las reservas no se listan, no se reasignan y sus enlaces no redirigen.
+`UsernameRevision` registra versión, última operación, digest y fecha de forma
+independiente de perfil, cuestionario y salud.
+
+`Profile.search_name` deriva del nombre original mediante `casefold`, NFD y
+retiro de marcas Unicode no espaciadoras, recortando espacios externos. Una
+única rutina normaliza consulta y copia; guardar nombre actualiza ambas en la
+misma transacción, incluido vacío. `profiles.0003` añade esquema; `0004` completa
+únicamente la copia en perfiles existentes sin asignar usuarios ni cambiar
+respuestas o revisiones. Las lecturas sin registro devuelven ausencia y versión
+cero sin crear filas.
+
+| Método y recurso | Contrato |
+|---|---|
+| `GET /api/profile/username/` | Propio: `{username: texto o null, version, operation_id, updated_at}`; versión cero y nulos sin registro. |
+| `POST /api/profile/username/` | `{username: texto o null, version: entero, operation_id: UUID}`; texto elige, cambia o restaura, null retira; devuelve el estado propio confirmado. `@` no se guarda. |
+| `POST /api/profiles/search/` | `{mode: "username" o "name", criterion: texto, page: entero positivo}`; página opcional inicialmente 1. Respuesta `{count, page, previous_page, next_page, results}`. |
+| `GET /api/profiles/by-username/{username}/` | Identidad permitida y `{sections}` según visibilidad actual; no usa el snapshot privado. |
+
+Todos requieren sesión; los POST también CSRF y JSON estricto. Se conserva
+`no-store` incluso en errores. El servidor obtiene al titular del comando desde
+la sesión, bloquea primero su cuenta y confirma vigente, reservas y revisión en
+una sola transacción. La repetición idéntica de la última operación devuelve lo
+guardado; versión antigua u operación incompatible devuelve `409 version_conflict`.
+Una colisión o reserva ajena devuelve `409 username_unavailable` sin identidad;
+se captura la colisión después de revertir el bloque atómico afectado.
+
+La búsqueda por usuario admite @ y mayúsculas con coincidencia exacta; la de
+nombre acepta subcadena literal de hasta 80 caracteres sin distinguir tildes o
+mayúsculas, incluidos Unicode compuesto/descompuesto. `%` y `_` no son comodines.
+No hay directorio por consulta vacía ni filtros por profesión, correo o salud.
+El ORM filtra actividad y usuario vigente antes de contar y paginar, ordena por
+usuario canónico y devuelve hasta veinte resultados, sin cargar un directorio en
+Python. Los controles usan números de página; criterio y salud no van en URL.
+Conteo y página se consultan separadamente: un cambio entre ambas lecturas puede
+acortar una página; el cliente admite ese resultado sin inventar candidatos.
+
+Cada candidato contiene exclusivamente `username`, `display_name` y `profession`.
+El detalle agrega la proyección compartida `visible_health_projection`, también
+usada por la vista previa propia. Resuelve usuario, bloquea la cuenta destino y
+revalida actividad y vigencia antes de construir identidad y salud coherentes.
+Inexistente, inactivo, retirado o sustituido devuelve el mismo `404 not_found`.
+Las secciones ocultas se omiten con todos sus metadatos; las visibles conservan
+estado, orden, todas las entradas, procedencia y fecha técnica. Todas ocultas
+no significa carecer de antecedentes. No hay acceso a correo, nacimiento,
+reservas, documentos, historial privado, edición o aportes ajenos.
+
+En React, `useUsername` coordina comandos propios con `privateWrite` y lectura
+para reconciliar versión, operación y usuario. Una respuesta incierta no se
+reenvía; si falla la lectura conserva el bloqueo hasta consultar estado guardado.
+Conflicto requiere recuperar explícitamente y cancela destinos antiguos. Salir
+con cambios ofrece guardar, descartar o continuar; cancelar no escribe.
+`useDiscovery` separa búsqueda y detalle de los coordinadores privados; valida
+contratos y descarta respuestas de otra sesión, ubicación o generación.
+`pagehide` destruye borradores y búsqueda; sesión incierta retira el contenido.
+Criterio/página solo viven en memoria de la cuenta durante búsqueda y detalle;
+volver reconsulta, recargar búsqueda empieza vacío. `VisibleHealth` comparte la
+presentación de salud permitida con la vista previa, sin reconstruir ocultos.
+
+Las pruebas, recorrido aislado y capturas están en la
+[evidencia de FEAT-016](../evidence/FEAT-016/README.md) y sus
+[tareas](../../spec/features/FEAT-016-busqueda-perfiles/tasks.md).
+Revisión final y cierre de FEAT-016 aprobados por el usuario el 2026-11-12;
+50/50 tareas completadas.

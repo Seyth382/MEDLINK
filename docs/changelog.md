@@ -2,6 +2,77 @@
 
 ## 2026-11-12
 
+- Revisión final y cierre de FEAT-016 aprobados por el usuario: 50/50 tareas
+  completadas. Actualizados SDD, roadmap, índices y estado de la evidencia;
+  conservados controles y revisión técnica con seguimiento sin hallazgos
+  pendientes. Autorizados commits y publicación de la rama de trabajo en GitHub,
+  conservando por separado el cierre documental previo de FEAT-015. Sin cambios
+  de código por el cierre, integración en `main` ni despliegue.
+
+- FEAT-016 aprobada e implementación autorizada por el usuario. Disponibles
+  gestión de usuario único y reservas propias, búsqueda exacta por usuario o
+  parcial por nombre sin tildes, resultados paginados y detalle con identidad
+  permitida y salud visible. Migraciones aditivas y copia normalizada; reservas,
+  concurrencia y reconciliación sin reenvío. Conservados cuestionario, recursos
+  privados y preferencias. Integrados accesos, rutas, sesión y presentación.
+  Pasan 445 pruebas backend y 217 frontend, controles y build; recorridos reales
+  aislados con dos cuentas/pestañas y 360/1280 px en desarrollo/preview.
+  [Evidencia](evidence/FEAT-016/README.md). Revisión independiente detectó un
+  comparador de orden incompatible con PostgreSQL: corregido, regresión y
+  ensayo mixto repetidos; seguimiento sin hallazgos pendientes. Revisión final y
+  cierre pendientes. Cambios previos de FEAT-015 conservados.
+
+- Aprobado por el usuario el plan completo de FEAT-016 y autorizada únicamente
+  la preparación de `tasks.md` desde spec y plan aprobados, sin decisiones nuevas
+  ni código. Preparadas cincuenta tareas pendientes con dependencias, resultados
+  observables y cobertura de los trece criterios. Registradas aprobación y
+  autorización en las fuentes, roadmap e índices; tareas en borrador para
+  revisión independiente del SDD completo y aprobación humana.
+  Revisión independiente por `technical-reviewer` completada sin hallazgos,
+  bloqueos técnicos ni decisiones humanas indispensables; informe en el plan.
+  Precisados ejemplos opcionales de Unicode y coincidencia literal, sin nuevas
+  decisiones. Las tareas conservan pendiente su aprobación y ejecución.
+
+- Aprobada por el usuario la especificación completa de FEAT-016 y autorizada
+  únicamente la preparación de un plan técnico de alto nivel, sin redundancia
+  con la spec y con consultas técnicas previas. Consultadas persistencia del
+  usuario/reservas, búsqueda sin tildes y referencia de los enlaces; en esa
+  consulta, respuestas pendientes. Registrada aprobación en la spec, roadmap e índices, sin tareas
+  ni código ni aprobación anticipada del plan.
+  Después el usuario confirma registro propio en perfiles, copia normalizada con
+  Python sin extensión nueva y enlaces por usuario vigente. Preparado `plan.md`
+  en borrador como hoja de ruta técnica de cinco etapas, con revisión documental
+  de coherencia y ausencia de redundancia sustancial con la spec. Sin tareas ni
+  cambios de código; aprobación del plan pendiente.
+
+- Iniciada únicamente la preparación de `spec.md` de FEAT-016 — Búsqueda y
+  consulta de perfiles, por solicitud del usuario. Revisadas constitución,
+  features relevantes y código actual; conservadas las decisiones aprobadas de
+  salud y permisos. Borrador parcial con consultas de método de identificación,
+  datos personales visibles y coincidencia de nombres; sin respuestas presumidas,
+  plan, tareas ni código. Actualizados roadmap e índices.
+  Después, el usuario confirma nombre y profesión declarada visibles, nacimiento
+  privado y coincidencia parcial de nombres sin distinguir mayúsculas ni tildes.
+  Plantea un nombre de usuario distinto del nombre opcional; se aclara que el
+  ingreso actual usa correo y contraseña y se consultan alcance y asignación
+  del nuevo dato. Estas confirmaciones no aprueban el documento completo.
+  Posteriormente confirma usuario único elegido por el titular, necesario para
+  aparecer en búsqueda, conservando ingreso por correo y contraseña. Consultados
+  formato, cambio/retiro y consulta ajena por enlace sin usuario vigente; sin
+  respuestas presumidas ni ampliación a otra etapa SDD.
+  El usuario confirma formato de 3–30 caracteres simples sin distinguir
+  mayúsculas, cambio y retiro con reserva de nombres anteriores al titular, y
+  bloqueo de consulta ajena sin usuario vigente. Confirma búsqueda exacta por
+  usuario con o sin @, conservando coincidencia parcial del nombre para mostrar.
+  Spec completa en borrador con trece criterios propuestos, pendiente de
+  aprobación íntegra; sin consultas pendientes identificadas ni código.
+
+- Revisión final y cierre de FEAT-015 aprobados por el usuario: 42/42 tareas
+  completadas. Actualizados SDD, roadmap, índices y estado de la evidencia;
+  integración existente en `main` comprobada mediante PR #13 (`cf2733c`).
+  Se conservan verificaciones y límites registrados, sin cambios de código ni
+  repetición de suites. Búsqueda y consulta ajena requieren otra feature.
+
 - Autorizados por el usuario los commits locales de FEAT-015 y la publicación
   de su rama de trabajo en GitHub. Se conservan implementación, pruebas,
   evidencia y revisión técnica sin hallazgos; revisión final y cierre pendientes.
