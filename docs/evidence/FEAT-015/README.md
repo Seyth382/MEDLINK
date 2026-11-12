@@ -1,8 +1,8 @@
 # FEAT-015 — Evidencia de implementación
 
 Fecha local: 2026-11-11, America/Santiago. Solo datos ficticios `example.test`.
-Implementación autorizada; revisión técnica independiente sin hallazgos y
-revisión final del usuario pendiente.
+Revisión técnica independiente sin hallazgos; revisión final y cierre aprobados
+por el usuario el 2026-11-12, con [registro en tareas, sección 15](../../../spec/features/FEAT-015-visibilidad-resumen-salud/tasks.md#15-revisión-final-y-cierre--2026-11-12).
 La fuente detallada de resultados y cobertura es
 [tasks.md, sección 12](../../../spec/features/FEAT-015-visibilidad-resumen-salud/tasks.md#12-implementación-y-evidencia--2026-11-11).
 
@@ -43,4 +43,4 @@ Capturas del navegador, sin datos reales ni credenciales:
 
 Windows y matriz real de navegadores/teléfonos siguen diferidos según el roadmap.
 Esta revisión no acredita consulta ajena, disponibilidad continua, producción ni
-validación clínica. El usuario debe revisar el resultado antes del cierre.
+validación clínica. El cierre conserva estas limitaciones y la evidencia original.

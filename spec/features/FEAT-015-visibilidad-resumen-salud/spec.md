@@ -1,11 +1,12 @@
 # FEAT-015 — Visibilidad del resumen de salud
 
 Estado del documento: Aprobado como especificación de la feature.
-Fecha de preparación y última actualización: 2026-11-11.
+Fecha de preparación: 2026-11-11. Última actualización: 2026-11-12.
 Autorización actual: Implementar spec, plan y tareas aprobados por el usuario el 2026-11-11.
 Aprobación del documento completo: Usuario, 2026-11-11; sección 12.
 Decisiones parciales confirmadas por el usuario: 2026-11-11; sección 10.
-Implementación autorizada por el usuario el 2026-11-11; revisión final pendiente.
+Implementación autorizada por el usuario el 2026-11-11; revisión final y cierre
+aprobados el 2026-11-12, con registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-12).
 
 ## 1. Problema y objetivo
 

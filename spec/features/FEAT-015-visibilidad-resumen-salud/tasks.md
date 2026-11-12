@@ -1,7 +1,8 @@
 # FEAT-015 — Tareas de visibilidad del resumen de salud
 
-Estado del documento: Aprobado; implementación disponible, revisión técnica sin hallazgos y revisión final pendiente.
+Estado del documento: Aprobado; 42/42 tareas completadas, revisión final y cierre aprobados por el usuario el 2026-11-12.
 Fecha de preparación: 2026-11-11.
+Última actualización: 2026-11-12.
 Fuentes exclusivas del desglose: [spec.md](spec.md) y [plan.md](plan.md),
 aprobados por el usuario el 2026-11-11.
 Aprobación de las tareas: Usuario, 2026-11-11.
@@ -11,7 +12,8 @@ Autorización actual: Implementar la feature, usuario, 2026-11-11.
 
 El desglose y la implementación fueron aprobados el 2026-11-11, después de la
 revisión independiente del SDD completo. El estado marcado se acredita en la
-evidencia de las secciones 12 y siguientes; el cierre requiere revisión final humana.
+evidencia de las secciones 12 y siguientes; la revisión final humana y el cierre
+quedaron aprobados el 2026-11-12, con registro en la sección 15.
 
 Cada tarea deriva de las reglas y del enfoque de las fuentes aprobadas, con
 dependencias anteriores. No introduce datos, permisos, contratos o herramientas
@@ -340,7 +342,7 @@ Fuentes: plan §2, etapa 4; spec CA-12.
   o aceptación de riesgos se consultan al usuario. Sin hallazgos se registra
   ese resultado, sin inventar correcciones.
 
-- [ ] **T42 — Entregar para revisión final del usuario.**
+- [x] **T42 — Entregar para revisión final del usuario.**
   Dependencias: T41.
   Resultado observable: se presenta funcionamiento, evidencia y límites
   para revisión final; el cierre y los estados como completados se registran
@@ -533,3 +535,28 @@ Commit de implementación y pruebas creado: `9b81f91`
 Comprobados el diff preparado, ausencia de cambios pendientes en `src/`, once
 Markdown con 310 enlaces/anclas válidos y lockfiles conservados. Esta etapa
 no repite suites: código y pruebas conservan los resultados de la sección 12.
+
+## 15. Revisión final y cierre — 2026-11-12
+
+El usuario solicita «cierra feat015» después de recibir el estado de la
+implementación, las verificaciones registradas y el pendiente de revisión final.
+Se registra su aprobación final y el cierre de FEAT-015: **42/42 tareas
+completadas**, incluida T42. Se conservan la cobertura CA-01–CA-12 de la sección
+12 y la revisión técnica independiente sin hallazgos de la sección 13.
+
+La implementación ya está integrada en `main` mediante el
+[PR #13](https://github.com/Seyth382/MEDLINK/pull/13), commit `cf2733c`,
+comprobado en el historial local de Git. Esta constatación actualiza el estado
+de integración y no modifica el alcance de las autorizaciones anteriores.
+
+El cierre actualiza documentación, tareas e índices, sin cambios de código ni
+dependencias. Se comprueban coherencia documental, enlaces y formato; no se
+repiten suites de aplicación. Permanecen los resultados y límites registrados:
+362 pruebas backend y 195 frontend correctas; causa sin determinar de los dos
+tiempos de espera previos del dashboard, con repetición completa correcta usando
+un worker; Windows y matriz real de navegadores/teléfonos diferidos.
+
+La búsqueda, identificación y consulta real de otra cuenta siguen fuera de esta
+feature y requieren su propio SDD. La fase 4 continúa abierta por ese trabajo
+restante. Este cierre no inicia otra feature ni autoriza commits, publicación
+o despliegue de estos cambios documentales.
