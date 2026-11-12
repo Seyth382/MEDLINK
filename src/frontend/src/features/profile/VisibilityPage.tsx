@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import logo from '@/shared/assets/5328d.svg';
-import { formatUpdatedAt } from '@/features/dashboard/presentation';
+import { VisibleHealth } from './VisibleHealth';
 import { VISIBILITY_KEYS, type VisibilityKey } from './visibilityApi';
 import type { useVisibility } from './useVisibility';
 import './profile.css';
@@ -11,12 +11,6 @@ const LABELS: Record<VisibilityKey, string> = {
   medications: 'Medicamentos',
   therapies: 'Otras terapias',
   blood: 'Grupo sanguíneo',
-};
-const STATES = {
-  unanswered: 'Sin responder',
-  unknown: 'Desconocido',
-  none: 'Declaro no tener',
-  provided: 'Información ingresada',
 };
 
 export function VisibilityPage({
@@ -71,9 +65,8 @@ export function VisibilityPage({
           {title}
         </h1>
         <p className="profile-intro">
-          La visibilidad está destinada a otras cuentas con sesión iniciada. La
-          búsqueda y la consulta real de perfiles ajenos todavía no están
-          disponibles.
+          Otras cuentas con sesión pueden consultar tu perfil si tienes un
+          usuario vigente. Estos controles determinan qué salud pueden ver.
         </p>
         {error && (
           <p ref={alert} tabIndex={-1} role="alert" className="notice error">
@@ -240,54 +233,7 @@ export function VisibilityPage({
               muestran únicamente la configuración y los datos guardados.
               Ocultar no significa carecer de antecedentes.
             </p>
-            {Object.keys(view.preview.sections).length === 0 ? (
-              <p role="status" className="profile-panel">
-                No hay información de salud visible.
-              </p>
-            ) : (
-              <div className="profile-sections">
-                <p className="profile-disclaimer">
-                  Información declarada por el titular, sin validación clínica.
-                  La última actualización es una fecha técnica, no una fecha de
-                  diagnóstico.
-                </p>
-                {VISIBILITY_KEYS.map((key) => {
-                  const section = view.preview!.sections[key];
-                  if (!section) return null;
-                  return (
-                    <section
-                      className="profile-section"
-                      key={key}
-                      aria-label={LABELS[key]}
-                    >
-                      <h2>{LABELS[key]}</h2>
-                      <p className="mt-3">{STATES[section.state]}</p>
-                      {'entries' in section && section.entries.length > 0 && (
-                        <ul className="mt-3 list-inside list-disc space-y-2">
-                          {section.entries.map((entry, index) => (
-                            <li key={index}>{entry}</li>
-                          ))}
-                        </ul>
-                      )}
-                      {'value' in section && section.value && (
-                        <p className="mt-3 text-2xl">{section.value}</p>
-                      )}
-                      {section.source && (
-                        <p className="mt-4 text-sm text-slate-600">
-                          Declarado por el titular
-                        </p>
-                      )}
-                      {section.updated_at && (
-                        <p className="mt-2 text-sm text-slate-600">
-                          Última actualización:{' '}
-                          {formatUpdatedAt(section.updated_at)}
-                        </p>
-                      )}
-                    </section>
-                  );
-                })}
-              </div>
-            )}
+            <VisibleHealth preview={view.preview} />
           </>
         ) : null}
         <nav

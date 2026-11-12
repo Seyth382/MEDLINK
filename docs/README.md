@@ -22,12 +22,21 @@ del funcionamiento desarrollado. Las reglas de documentación están en las
 Cada fuente conserva su estado de aprobación. Consultar el roadmap para el
 avance global y los documentos de cada feature para especificaciones y evidencia.
 
+Completada: [FEAT-016 — Búsqueda y consulta de perfiles](../spec/features/FEAT-016-busqueda-perfiles/spec.md).
+SDD e implementación aprobados por el usuario el 2026-11-12. Mi perfil permite
+el manejo del usuario y sus reservas; Inicio enlaza a búsqueda por usuario o
+nombre y consulta de identidad permitida y salud visible. Pasan 445 pruebas
+backend y 217 frontend, controles y build; [evidencia](evidence/FEAT-016/README.md).
+Revisión técnica y seguimiento sin hallazgos pendientes; revisión final y cierre
+aprobados por el usuario el 2026-11-12. FEAT-016 completada, 50/50 tareas.
+
 Disponible: [FEAT-015 — Visibilidad del resumen de salud](../spec/features/FEAT-015-visibilidad-resumen-salud/spec.md).
 SDD aprobado e implementación autorizada por el usuario el 2026-11-11.
 Mi perfil permite configurar cinco secciones y consultar su vista previa filtrada
 en backend, con persistencia y recuperación. Pasan 362 pruebas backend y 195
 frontend, controles y build; [evidencia](evidence/FEAT-015/README.md).
-Revisión técnica independiente sin hallazgos; revisión final y cierre pendientes.
+Revisión técnica independiente sin hallazgos; revisión final y cierre aprobados
+por el usuario el 2026-11-12. FEAT-015 completada, 42/42 tareas.
 Estado global en el [roadmap](../spec/constitution/roadmap.md).
 
 ## Funcionamiento desarrollado

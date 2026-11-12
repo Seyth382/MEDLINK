@@ -24,6 +24,7 @@ type Destination =
   | 'logout'
   | '/perfil'
   | '/perfil/configuracion'
+  | '/perfil/usuario'
   | '/perfil/visibilidad'
   | '/perfil/visibilidad/vista-previa'
   | `/perfil/editar/${EditableSection}`;

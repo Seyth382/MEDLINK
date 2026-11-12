@@ -2,9 +2,12 @@
 
 Estado del documento: Aprobado como plan técnico de la feature.
 Fecha de preparación: 2026-11-11.
+Última actualización: 2026-11-12.
 Base: [spec.md](spec.md), aprobada por el usuario el 2026-11-11.
 Aprobación del plan completo: Usuario, 2026-11-11; sección 5.
 Autorización actual: Implementar la feature, usuario, 2026-11-11.
+Revisión final y cierre aprobados por el usuario el 2026-11-12;
+registro en [tareas, sección 15](tasks.md#15-revisión-final-y-cierre--2026-11-12).
 
 ## 1. Enfoque técnico
 

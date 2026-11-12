@@ -181,3 +181,29 @@ privado del perfil ni reconstruir datos ocultos en React. No hay identidad ajena
 en URL ni datos de salud en almacenamiento persistente. Ver
 [funcionamiento del perfil](../modules/profiles.md#visibilidad-del-resumen-de-salud--feat-015)
 y [evidencia](../evidence/FEAT-015/README.md).
+
+## Usuario propio, búsqueda y perfil visible
+
+FEAT-016 añade `/perfil/usuario`, `/perfiles` y `/perfiles/:username`, protegidas
+por `useAccess` e integradas en la composición amplia. Inicio enlaza a búsqueda;
+Mi perfil a la gestión del usuario. El detalle muestra explícitamente «Perfil
+visible», identidad declarada y salud permitida, separado de «Mi perfil».
+Los enlaces directos y las vueltas revalidan sesión y recurso actual. Sin sesión
+se dirige al ingreso; una sesión incierta retira todos los datos anteriores.
+
+`useUsername` permanece montado para conservar un intento incierto en memoria,
+con versión/operación/valor y recuperación por lectura sin reenvío. La decisión de
+salida y el destino dependen de cuenta, sesión y ubicación vigentes; Atrás/Adelante
+puede abandonar un envío y nunca ejecuta después su destino antiguo.
+`useDiscovery` conserva criterio/página únicamente en memoria asociada a cuenta
+y recorrido búsqueda/detalle. Volver desde detalle reconsulta la página vigente;
+recargar búsqueda o abandonar ese recorrido descarta el criterio. Los POST de
+búsqueda usan CSRF y coordinación global, pero no operaciones de persistencia ni
+reconciliación; ante fallo el reintento es explícito. Cada detalle GET usa solo
+el recurso limitado por usuario y retira el anterior antes de leer otro.
+
+Ningún coordinador persiste consultas o salud en almacenamiento del navegador.
+`pagehide` limpia la vista y sus borradores; generación, ubicación y sesión
+impiden que resultados tardíos repongan otro candidato o cuenta. Ver
+[contratos](../modules/profiles.md#usuarios-y-consulta-entre-cuentas--feat-016)
+y [evidencia](../evidence/FEAT-016/README.md).

@@ -42,7 +42,7 @@ Inicio, perfil, Documentos e Historial médico son destinos del dashboard. FEAT-
 menú Documentos y «Ver documentos» en su tarjeta, sin contador nuevo. Exámenes,
 medicamentos, consultas, calendario, alergias/condiciones y configuración
 del menú permanecen identificados como «Próximamente», sin enlaces disponibles.
-La búsqueda, ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
+Ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
 aceptan texto o presentan cantidades, resultados o eventos inventados.
 
 Por debajo de 1100 px, «Menú» abre un `dialog.showModal()` con nombre accesible,
@@ -90,5 +90,12 @@ producción.
 FEAT-015 añade controles y vista previa desde Mi perfil. El dashboard conserva
 la lectura privada completa del titular, aunque este oculte una sección en la
 proyección. La visibilidad no cambia el indicador de medicamentos ni el
-cuestionario. La futura consulta ajena seguirá otro recorrido; no está habilitada.
+cuestionario. FEAT-016 habilita el enlace «Buscar perfiles» en cabecera hacia
+`/perfiles`, con el bloqueo de navegación durante operaciones pendientes. La
+consulta ajena usa su propio recurso limitado y composición; no reutiliza el
+snapshot privado del dashboard.
 Ver [perfil y contrato de visibilidad](profiles.md#visibilidad-del-resumen-de-salud--feat-015).
+
+La búsqueda por usuario o nombre, su paginación y el detalle visible se describen
+en [perfiles](profiles.md#usuarios-y-consulta-entre-cuentas--feat-016).
+Recorridos y capturas en [evidencia FEAT-016](../evidence/FEAT-016/README.md).

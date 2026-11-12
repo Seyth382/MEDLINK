@@ -140,12 +140,14 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
           '/perfil/configuracion',
           '/documentos',
           '/historial',
+          '/perfiles',
         ].includes(link.getAttribute('href') ?? ''),
       ),
   ).toBe(true);
-  expect(
-    screen.getByText('Búsqueda · Próximamente').parentElement,
-  ).toHaveAttribute('aria-disabled', 'true');
+  expect(screen.getByRole('link', { name: 'Buscar perfiles' })).toHaveAttribute(
+    'href',
+    '/perfiles',
+  );
   expect(
     screen.getByRole('region', { name: 'Actividad reciente' }),
   ).toHaveTextContent('Próximamente');

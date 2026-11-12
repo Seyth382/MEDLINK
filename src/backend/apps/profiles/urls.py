@@ -6,12 +6,14 @@ from .views import (
     ProfessionView,
     ProfileView,
     StepView,
+    UsernameView,
     VisibilityPreviewView,
     VisibilityView,
 )
 
 urlpatterns = [
     path("", ProfileView.as_view()),
+    path("username/", UsernameView.as_view()),
     path("visibility/", VisibilityView.as_view()),
     path("visibility/preview/", VisibilityPreviewView.as_view()),
     path("profession/", ProfessionView.as_view()),

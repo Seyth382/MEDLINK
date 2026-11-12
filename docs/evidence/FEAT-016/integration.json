@@ -1,0 +1,108 @@
+{
+  "browser": "158.0.8127.18",
+  "api": [
+    "Usuario independiente del cuestionario completed; lectura, elección y retiro conservan perfil.",
+    "Usuario independiente del cuestionario pending; lectura, elección y retiro conservan perfil.",
+    "Usuario independiente del cuestionario omitted; lectura, elección y retiro conservan perfil.",
+    "Usuario independiente del cuestionario in_progress; lectura, elección y retiro conservan perfil.",
+    "CSRF real; búsqueda exacta con @ y mayúsculas, parcial sin tildes, paginación 20/3; campos permitidos y 20 entradas completas; cambios, retiro, reservas y todas ocultas sin perder identidad."
+  ],
+  "browserActions": [
+    "Gestión desde Mi perfil; cancelar, teclado Tab/Enter, cambio, recarga; dos pestañas reales: conflicto, recuperación y restauración.",
+    "Regresión de collation PostgreSQL: usuarios con dígitos/guiones bajos y paginación mixta conservan el orden del servidor sin rechazar páginas válidas.",
+    "Visitante sin usuario: búsqueda, páginas por teclado, candidato correcto, Atrás reconsulta página 2; recarga limpia criterio. Detalle completo, ocultos omitidos y enlace no disponible tras retiro, sin redirección.",
+    "Cierre real impide ruta protegida; nuevo ingreso por correo conserva usuario.",
+    "Build en preview: gestión, búsqueda y detalle a 1280/360; todas ocultas distingue ausencia de contenido visible. Perfil y cuestionario conservados."
+  ],
+  "layouts": [
+    {
+      "name": "username-dev",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "name": "username-dev",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "username-conflict",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "search-dev",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "name": "search-dev",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "detail-dev",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "name": "detail-dev",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "unavailable",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "username-preview",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "name": "username-preview",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "search-preview",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "name": "search-preview",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "detail-preview",
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "name": "detail-preview",
+      "width": 360,
+      "scroll": 360
+    },
+    {
+      "name": "all-hidden",
+      "width": 360,
+      "scroll": 360
+    }
+  ],
+  "errors": [],
+  "mixedOrdering": [
+    "0ana",
+    "_ana",
+    "an_a",
+    "ana01",
+    "ana_1",
+    "ana1"
+  ],
+  "mixedPagination": {
+    "count": 29,
+    "page1": 20,
+    "page2": 9
+  }
+}

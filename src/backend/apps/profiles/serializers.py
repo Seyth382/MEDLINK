@@ -81,3 +81,58 @@ class VisibilityDataSerializer(StrictSerializer):
 class VisibilitySerializer(OperationSerializer):
     version = serializers.IntegerField(min_value=0)
     data = VisibilityDataSerializer()
+
+
+class StrictTextField(serializers.CharField):
+    def to_internal_value(self, data):
+        if not isinstance(data, str):
+            raise serializers.ValidationError("Introduce un texto.")
+        return super().to_internal_value(data)
+
+
+class StrictIntegerField(serializers.IntegerField):
+    def to_internal_value(self, data):
+        if type(data) is not int:
+            raise serializers.ValidationError("Introduce un número entero.")
+        return super().to_internal_value(data)
+
+
+class UsernameSerializer(OperationSerializer):
+    version = StrictIntegerField(min_value=0)
+    username = StrictTextField(max_length=30, allow_null=True, trim_whitespace=False)
+
+    def validate_username(self, value):
+        from .normalization import canonical_username
+
+        return canonical_username(value) if value is not None else None
+
+
+class SearchSerializer(StrictSerializer):
+    mode = serializers.ChoiceField(choices=["username", "name"])
+    criterion = StrictTextField(max_length=80, trim_whitespace=False)
+    page = StrictIntegerField(min_value=1, max_value=2147483647, default=1)
+
+
+class UsernameStateSerializer(serializers.Serializer):
+    username = serializers.CharField(allow_null=True)
+    version = serializers.IntegerField()
+    operation_id = serializers.UUIDField(allow_null=True)
+    updated_at = serializers.DateTimeField(allow_null=True)
+
+
+class CandidateSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    display_name = serializers.CharField()
+    profession = serializers.CharField()
+
+
+class SearchResultSerializer(serializers.Serializer):
+    count = serializers.IntegerField()
+    page = serializers.IntegerField()
+    previous_page = serializers.IntegerField(allow_null=True)
+    next_page = serializers.IntegerField(allow_null=True)
+    results = CandidateSerializer(many=True)
+
+
+class VisibleProfileSerializer(CandidateSerializer):
+    sections = serializers.DictField()

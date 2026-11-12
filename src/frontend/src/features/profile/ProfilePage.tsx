@@ -198,6 +198,22 @@ export function ProfilePage({
               <>
                 <aside className="profile-reminder">
                   <div>
+                    <h2>Tu nombre de usuario</h2>
+                    <p>
+                      Elige cómo encontrarte en MEDLINK. Sin usuario, tu perfil
+                      no es consultable por otras cuentas.
+                    </p>
+                  </div>
+                  <button
+                    className="primary"
+                    disabled={blocked}
+                    onClick={() => go('/perfil/usuario')}
+                  >
+                    Gestionar usuario
+                  </button>
+                </aside>
+                <aside className="profile-reminder">
+                  <div>
                     <h2>Elige qué mostrar de tu resumen</h2>
                     <p>
                       Configura las cinco secciones de salud y revisa su vista
