@@ -84,3 +84,11 @@ navegador integrado de macOS. Windows, navegadores y teléfonos reales conservan
 su validación diferida. El usuario aprobó la revisión final y el cierre el
 2026-11-03; registro en la sección 15 de tareas. No constituye despliegue de
 producción.
+
+## Relación con la visibilidad del resumen
+
+FEAT-015 añade controles y vista previa desde Mi perfil. El dashboard conserva
+la lectura privada completa del titular, aunque este oculte una sección en la
+proyección. La visibilidad no cambia el indicador de medicamentos ni el
+cuestionario. La futura consulta ajena seguirá otro recorrido; no está habilitada.
+Ver [perfil y contrato de visibilidad](profiles.md#visibilidad-del-resumen-de-salud--feat-015).

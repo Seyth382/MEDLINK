@@ -22,6 +22,14 @@ del funcionamiento desarrollado. Las reglas de documentación están en las
 Cada fuente conserva su estado de aprobación. Consultar el roadmap para el
 avance global y los documentos de cada feature para especificaciones y evidencia.
 
+Disponible: [FEAT-015 — Visibilidad del resumen de salud](../spec/features/FEAT-015-visibilidad-resumen-salud/spec.md).
+SDD aprobado e implementación autorizada por el usuario el 2026-11-11.
+Mi perfil permite configurar cinco secciones y consultar su vista previa filtrada
+en backend, con persistencia y recuperación. Pasan 362 pruebas backend y 195
+frontend, controles y build; [evidencia](evidence/FEAT-015/README.md).
+Revisión técnica independiente sin hallazgos; revisión final y cierre pendientes.
+Estado global en el [roadmap](../spec/constitution/roadmap.md).
+
 ## Funcionamiento desarrollado
 
 La base de backend de FEAT-002 incluye Django/DRF, usuario por correo,

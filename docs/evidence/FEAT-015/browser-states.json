@@ -1,0 +1,22 @@
+[
+  {
+    "tag": "completa",
+    "settings": true,
+    "preview": true
+  },
+  {
+    "tag": "omitida",
+    "settings": true,
+    "preview": true
+  },
+  {
+    "tag": "curso",
+    "settings": true,
+    "preview": true
+  },
+  {
+    "tag": "nueva",
+    "settings": true,
+    "preview": true
+  }
+]

@@ -1,5 +1,13 @@
 # MEDLINK
 
+Disponible: [FEAT-015 — Visibilidad del resumen de salud](spec/features/FEAT-015-visibilidad-resumen-salud/spec.md).
+SDD aprobado e implementación autorizada por el usuario el 2026-11-11.
+Mi perfil permite configurar cinco secciones y consultar su vista previa filtrada
+en backend, con persistencia y recuperación. Pasan 362 pruebas backend y 195
+frontend, controles y build; [evidencia](docs/evidence/FEAT-015/README.md).
+Revisión técnica independiente sin hallazgos; revisión final y cierre pendientes.
+Estado global en el [roadmap](spec/constitution/roadmap.md).
+
 Aplicación de historial médico personal. La implementación incluye la base de
 [frontend](spec/features/FEAT-001-inicializacion-frontend/spec.md) y la
 [inicialización del backend](spec/features/FEAT-002-inicializacion-backend/spec.md)

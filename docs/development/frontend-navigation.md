@@ -159,3 +159,25 @@ de invalidación y sesión, sin prometer recuperar borradores después de recarg
 El [módulo de perfiles](../modules/profiles.md) describe datos, comandos y errores;
 las [tareas de FEAT-014](../../spec/features/FEAT-014-ampliacion-perfil-personal/tasks.md)
 registran comprobaciones de rutas, teclado, dos pestañas y desarrollo/preview.
+
+## Configuración de visibilidad y vista previa
+
+FEAT-015 registra `/perfil/visibilidad` y `/perfil/visibilidad/vista-previa` con
+la misma comprobación de sesión y retirada de contenido. Son rutas propias,
+separadas de `profileMode`, el editor clínico y los seis pasos del cuestionario.
+Mi perfil ofrece accesos directos y retornos. `useVisibility`, montado junto a
+`useAccess`, limita lecturas a estas rutas y distingue configuración de proyección.
+
+El borrador solo vive en memoria; salir mediante los controles de la aplicación
+ofrece guardar, descartar o seguir editando. `beforeunload` advierte sobre borrador
+u operación pendiente; no promete recuperación después de recargar/cerrar.
+Durante escritura o reconciliación se bloquean navegación ofrecida y cierre de
+sesión de ambas vistas. Atrás/Adelante puede abandonar una solicitud ya enviada;
+la generación y ámbito de cuenta/ubicación impiden restaurar su vista o ejecutar
+su destino antiguo. Consultar estado guardado reconcilia sin reenviar.
+
+La vista previa consulta `/api/profile/visibility/preview/`, sin leer el snapshot
+privado del perfil ni reconstruir datos ocultos en React. No hay identidad ajena
+en URL ni datos de salud en almacenamiento persistente. Ver
+[funcionamiento del perfil](../modules/profiles.md#visibilidad-del-resumen-de-salud--feat-015)
+y [evidencia](../evidence/FEAT-015/README.md).

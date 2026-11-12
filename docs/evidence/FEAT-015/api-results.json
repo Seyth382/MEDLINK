@@ -1,0 +1,44 @@
+{
+  "states": {
+    "completa": {
+      "journey": "completed",
+      "both_resources": true,
+      "all_hidden_visible": true,
+      "relogin_persistence": true,
+      "profile_unchanged": true
+    },
+    "omitida": {
+      "journey": "omitted",
+      "both_resources": true,
+      "all_hidden_visible": true,
+      "relogin_persistence": true,
+      "profile_unchanged": true
+    },
+    "curso": {
+      "journey": "in_progress",
+      "both_resources": true,
+      "all_hidden_visible": true,
+      "relogin_persistence": true,
+      "profile_unchanged": true
+    },
+    "nueva": {
+      "journey": "pending",
+      "both_resources": true,
+      "all_hidden_visible": true,
+      "relogin_persistence": true,
+      "profile_unchanged": true
+    }
+  },
+  "real_http": true,
+  "two_sessions_conflict": true,
+  "manipulation_and_csrf": true,
+  "real_health_edits": {
+    "first_answer": true,
+    "correction_and_addition": true,
+    "removal_and_state_change": true,
+    "hidden_section_edit": true,
+    "independent_medications_therapies": true,
+    "preferences_unchanged": true,
+    "private_profile_preserved": true
+  }
+}
