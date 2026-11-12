@@ -2,6 +2,71 @@
 
 ## 2026-11-12
 
+- Revisión final y cierre de FEAT-017 aprobados por el usuario: **60/60 tareas**,
+  implementación y documentación completas, revisión independiente y seguimiento
+  sin hallazgos pendientes. Conservada evidencia de 496 pruebas backend y 241
+  frontend correctas, controles y build; no se repiten suites por el cambio
+  documental de cierre. Autorizados commits y publicación de la rama en GitHub;
+  integración y despliegue conservan su autorización separada. Actualizados SDD,
+  roadmap, índices, módulo y evidencia sin iniciar otra feature.
+
+- FEAT-017: el usuario aprobó las sesenta tareas y autorizó implementar y verificar.
+  Disponible compartición selectiva con permisos estables, versiones, operaciones
+  recuperables e identidad histórica; gestión/revocación por documento y API de
+  recibidos separada. Migración aditiva aplicada conservando documentos, perfiles
+  y salud preexistentes. Descarga privada reutilizada con revalidación final;
+  interfaz con confirmación explícita, recuperación y explicación del retiro de
+  usuario. Sin dependencias ni lockfiles nuevos. [Funcionamiento](modules/sharing.md)
+  y [evidencia](evidence/FEAT-017/README.md): pruebas, ensayo real, trece mediciones
+  360/1280 sin desbordamiento, dos pestañas, revocación, disponibilidad y persistencia
+  tras recreación aislada. Verificación final: 496 pruebas backend y 241 frontend
+  correctas; quince mediciones en total. Revisión independiente detectó un caso
+  medio de recuperación de última página retirada: corregido, con regresión
+  antes/después y seguimiento sin hallazgos pendientes. 59/60 tareas verificadas;
+  revisión final y cierre pendientes.
+
+- Aprobado por el usuario el plan completo de FEAT-017 y autorizada únicamente
+  la preparación de `tasks.md` desde spec y plan aprobados, sin decisiones nuevas
+  ni código. Preparadas sesenta tareas pendientes, con dependencias anteriores,
+  resultados observables y cobertura de los catorce criterios. Registrada la
+  aprobación en las fuentes y actualizados roadmap e índices; desglose en borrador
+  para revisión independiente del SDD completo y aprobación humana, sin
+  implementación autorizada.
+  Revisión independiente por `technical-reviewer` completada sin hallazgos,
+  bloqueos identificados ni decisiones adicionales indispensables; informe en
+  el plan. Precisados dos ejemplos opcionales de autorización/repetición en
+  T22/T24, sin ampliar reglas o alcance. Tareas pendientes de aprobación humana.
+
+- Confirmados por el usuario permiso estable por documento/destinatario con
+  registro de eventos y API de recibidos separada. Preparado el
+  [plan de FEAT-017](../spec/features/FEAT-017-comparticion-documentos/plan.md)
+  como hoja de ruta de cinco pasos, con permisos/versiones, recuperación de
+  operaciones, entrega privada reutilizada e integración y verificación con las
+  herramientas existentes. Borrador pendiente de aprobación; sin tareas, código,
+  nuevas dependencias ni pruebas de aplicación.
+
+- Aprobada expresamente por el usuario la especificación completa de FEAT-017,
+  incluidas reglas complementarias y catorce criterios. Autorizada únicamente la
+  preparación de `plan.md` como hoja de ruta técnica de alto nivel, sin redundancia
+  con la spec. Consultadas persistencia del permiso/eventos y separación de la API
+  de recibidos; respuestas pendientes. Registrada aprobación y estado en las fuentes,
+  sin tareas ni código autorizados.
+
+- Iniciada, por solicitud del usuario, únicamente la especificación de
+  [FEAT-017 — Compartición selectiva de documentos](../spec/features/FEAT-017-comparticion-documentos/spec.md),
+  primer paso de la fase 5. Revisadas constitución, features anteriores y base
+  implementada. Confirmados siete puntos: original y metadatos con descarga,
+  concesión directa hasta revocación, usuarios vigentes de ambas partes al
+  conceder, vínculo a cuentas independiente de cambios/retiro de usuario y un
+  documento/destinatario por operación; consulta suspendida mientras el titular
+  esté inactivo y recuperable al reactivarlo salvo revocación. Borrador con
+  catorce criterios para revisión, sin consultas de producto pendientes
+  identificadas. Actualizados roadmap e
+  índices; spec completa pendiente de aprobación, sin plan, tareas ni código.
+  La revisión preliminar independiente no pudo ejecutarse por límite de uso del
+  agente; sin informe ni aprobación técnica atribuida. Se conserva la revisión
+  obligatoria del SDD completo antes de autorizar implementación.
+
 - Revisión final y cierre de FEAT-016 aprobados por el usuario: 50/50 tareas
   completadas. Actualizados SDD, roadmap, índices y estado de la evidencia;
   conservados controles y revisión técnica con seguimiento sin hallazgos

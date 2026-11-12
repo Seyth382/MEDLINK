@@ -1,0 +1,32 @@
+{
+  "documents": [
+    "b377924b-ef52-4877-9489-56f88403811f",
+    "16cb2b48-1514-4e87-85a8-9f7f9a9805e8",
+    "5de949e0-1de2-4e9c-98cf-9b9ebf1817a9",
+    "eede676a-8819-4ed6-ad04-da5a3ba53767",
+    "aff7d7eb-a023-4c41-a3d4-5ef7a3f1bdfb",
+    "25386dde-5f98-4181-a7b3-bac377568a09",
+    "d89e33c3-964e-40c9-9c26-338e8f9c5151",
+    "97527e46-11ba-4faa-b97e-9a71156b1812",
+    "72ebaf18-fda0-48d6-a1e3-d10f86c58e68",
+    "eb88455f-3f90-4ab6-bc4b-9edd328c6e21",
+    "943ffa15-0826-49a9-a209-5b986d074a9b",
+    "2808d2ae-2b06-41b3-8a21-6402d06fbd06",
+    "a8246163-122f-42c7-ba0d-e4a81072a1d1",
+    "6cbc3e03-9f2d-493c-89a0-d61680a3771b",
+    "831092bd-9d92-4003-b3be-4f233c1c3763",
+    "68bb9df0-71b5-4275-a8da-52047d01d458",
+    "ae8f2d5b-43ed-4a89-9570-cdf5dbe94e22",
+    "cf4ca9e9-d666-4933-aeac-333e221df601",
+    "7dfbc7d6-fa58-47b0-a36e-2429663a4943",
+    "6b954a8f-c99d-4d30-b6fc-83a9d9e071b6",
+    "8a605a90-6484-4b20-87fd-c6ef1b89ad90",
+    "108fbff7-f7a0-436a-a9da-4152d9f4155b",
+    "16951e32-bf62-4092-adff-ddfb1aa774d8"
+  ],
+  "accounts": {
+    "titular": 1,
+    "destino": 2,
+    "tercera": 3
+  }
+}

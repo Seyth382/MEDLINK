@@ -286,3 +286,14 @@ Las pruebas, recorrido aislado y capturas están en la
 [tareas](../../spec/features/FEAT-016-busqueda-perfiles/tasks.md).
 Revisión final y cierre de FEAT-016 aprobados por el usuario el 2026-11-12;
 50/50 tareas completadas.
+
+## Relación con compartición documental — FEAT-017
+
+Cambiar o retirar usuario conserva los permisos ya concedidos sobre documentos.
+Retirar sigue impidiendo búsqueda y consulta del perfil ajeno; la revocación
+documental se realiza por separado desde cada documento. `sharing_identity` y
+`sharing_reference` resuelven únicamente la identidad permitida y su cuenta para
+los casos de uso de Compartición, sin ampliar los contratos de búsqueda o perfil.
+La concesión bloquea las cuentas en el mismo orden y revalida usuarios antes de
+guardar. Las referencias históricas no enlazan perfiles retirados. Véase
+[Compartición](sharing.md).
