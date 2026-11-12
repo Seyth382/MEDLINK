@@ -1,12 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import logo from '@/shared/assets/5328d.svg';
 import type { useProfile } from './useProfile';
 import {
   STEPS,
+  SECTIONS,
+  savedSection,
+  type EditableSection,
   type Data,
   type Profile,
   type ResponseState,
   type Section,
 } from './api';
+import './profile.css';
 
 type Controller = ReturnType<typeof useProfile>;
 const TITLES = [
@@ -18,14 +23,15 @@ const TITLES = [
   '¿Conoces tu grupo sanguíneo?',
   'Revisa tu perfil',
 ];
-const LABELS = [
-  'Nombre para mostrar',
-  'Fecha de nacimiento',
-  'Alergias',
-  'Condiciones de salud',
-  'Medicamentos y otros tratamientos',
-  'Grupo sanguíneo',
-];
+const LABELS: Record<EditableSection, string> = {
+  name: 'Nombre para mostrar',
+  birth: 'Fecha de nacimiento',
+  profession: 'Profesión declarada',
+  allergies: 'Alergias',
+  conditions: 'Condiciones de salud',
+  treatments: 'Medicamentos y otros tratamientos',
+  blood: 'Grupo sanguíneo',
+};
 const STATES: Record<ResponseState, string> = {
   unanswered: 'Sin responder',
   unknown: 'No lo sé',
@@ -41,212 +47,320 @@ export function ProfilePage({
   controller: Controller;
   logout?: boolean;
 }) {
-  const { view, loading, error, blocked, edit, save, go } = controller;
+  const { view, loading, error, blocked, edit, save, go, mode } = controller;
   const heading = useRef<HTMLHeadingElement>(null);
   const alert = useRef<HTMLParagraphElement>(null);
   const index = view?.index;
+  const section = view?.section;
   const decision = view?.decision ?? null;
+  const title =
+    mode === 'overview'
+      ? 'Mi perfil'
+      : mode === 'editor' && section
+        ? `Editar ${LABELS[section].toLowerCase()}`
+        : index === undefined
+          ? 'Configuración del perfil'
+          : TITLES[index];
   useLayoutEffect(() => {
-    document.title = `${index === undefined ? 'Perfil' : TITLES[index]} | MEDLINK`;
+    document.title = `${title} | MEDLINK`;
     heading.current?.focus();
-  }, [index, loading, decision]);
+  }, [title, loading, decision]);
   useLayoutEffect(() => {
     if (error) alert.current?.focus();
   }, [error]);
-  if (loading || !view)
-    return (
-      <>
-        <p role="status" className="mt-8">
-          {error ? 'El perfil no está disponible.' : 'Consultando tu perfil…'}
-        </p>
-        {error && (
-          <p role="alert" className="notice error">
-            {error}
-          </p>
-        )}
-        {!loading && (
-          <button className="primary mt-6" onClick={controller.retry}>
-            Consultar de nuevo
-          </button>
-        )}
-      </>
-    );
-  const draft = view.draft;
+  const draft = view?.draft;
+  const tooLong =
+    draft && 'profession' in draft && [...draft.profession.trim()].length > 100;
   return (
-    <div className="profile">
-      <p className="mt-8 text-sm text-teal-800">
-        Tu perfil ·{' '}
-        {view.index < STEPS.length
-          ? `Paso ${view.index + 1} de ${STEPS.length}`
-          : 'Revisión'}
-      </p>
-      <h2
-        ref={heading}
-        tabIndex={-1}
-        className="mt-2 text-2xl font-semibold leading-snug"
-      >
-        {decision !== null ? 'Tienes cambios sin guardar' : TITLES[view.index]}
-      </h2>
-      {view.index === 0 && (
-        <p className="mt-4 text-slate-600">
-          Preparemos tu espacio en MEDLINK. Cuéntanos un poco sobre ti para
-          empezar tu resumen de salud. Puedes responder lo que sepas y completar
-          el resto después.
-        </p>
-      )}
-      {error && (
-        <p ref={alert} tabIndex={-1} role="alert" className="notice error">
-          {error}
-        </p>
-      )}
-      {view.conflict && (
+    <div className="medlink-visual profile-shell">
+      <header className="profile-header">
         <button
-          className="secondary mt-4"
+          onClick={() => go('home')}
           disabled={blocked}
-          onClick={controller.recover}
+          aria-label="MEDLINK · Volver al inicio"
         >
-          Recuperar la versión vigente
+          <img src={logo} alt="MEDLINK" />
         </button>
-      )}
-      {blocked && (
-        <p role="status" className="notice">
-          Operación pendiente. Espera la confirmación; si no llega, consulta el
-          estado guardado.
-        </p>
-      )}
-      {blocked && !loading && (
-        <button
-          className="secondary mt-4"
-          disabled={logout}
-          onClick={controller.retry}
-        >
-          Consultar estado guardado
-        </button>
-      )}
-      {decision !== null ? (
-        <div
-          className="mt-6 space-y-3"
-          role="group"
-          aria-label="Decidir sobre cambios pendientes"
-        >
-          <p>
-            Escribir no guarda. Puedes guardar este paso, descartar los cambios
-            locales o seguir editando.
-          </p>
-          <button
-            className="primary w-full"
-            disabled={blocked || view.conflict}
-            onClick={() => void save(decision)}
-          >
-            Guardar cambios y continuar
+        <nav aria-label="Navegación principal">
+          <button onClick={() => go('home')} disabled={blocked}>
+            Inicio
           </button>
           <button
-            className="secondary w-full"
+            onClick={() => go('/perfil')}
             disabled={blocked}
-            onClick={controller.discard}
+            aria-current={mode === 'overview' ? 'page' : undefined}
           >
-            Descartar cambios y continuar
+            Mi perfil
           </button>
-          <button
-            className="secondary w-full"
-            disabled={blocked}
-            onClick={controller.cancel}
-          >
-            Seguir editando
+          <button onClick={() => go('logout')} disabled={blocked}>
+            Cerrar sesión
           </button>
-        </div>
-      ) : (
-        <>
-          {draft ? (
-            <form
-              className="mt-6 space-y-6"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void save(view.index + 1);
-              }}
-            >
-              <fieldset
-                disabled={blocked || view.conflict}
-                className="min-w-0 space-y-6"
+        </nav>
+      </header>
+      <main className="profile-content">
+        <p className="profile-eyebrow">TU ESPACIO PERSONAL · PRIVADO</p>
+        <h1 ref={heading} tabIndex={-1}>
+          {decision !== null ? 'Tienes cambios sin guardar' : title}
+        </h1>
+        {loading || !view ? (
+          <div className="profile-panel">
+            <p role="status">
+              {error
+                ? 'El perfil no está disponible.'
+                : 'Consultando tu perfil…'}
+            </p>
+            {error && (
+              <p role="alert" className="notice error">
+                {error}
+              </p>
+            )}
+            {!loading && (
+              <button className="primary mt-6" onClick={controller.retry}>
+                Consultar de nuevo
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            {mode === 'overview' && (
+              <p className="profile-intro">
+                Tu información y tus antecedentes, en un solo lugar. Puedes
+                completar o editar cada sección cuando quieras.
+              </p>
+            )}
+            {error && (
+              <p
+                ref={alert}
+                tabIndex={-1}
+                role="alert"
+                className="notice error"
               >
-                <Questions
-                  key={STEPS[view.index]}
-                  data={draft}
-                  edit={edit}
-                  step={STEPS[view.index]}
-                />
-                <p className="text-sm text-slate-600" role="status">
-                  {view.dirty
-                    ? 'Cambios sin guardar.'
-                    : 'Solo se guardará al pulsar Guardar y continuar.'}
+                {error}
+              </p>
+            )}
+            {view.conflict && (
+              <button
+                className="secondary mt-4"
+                disabled={blocked}
+                onClick={controller.recover}
+              >
+                Recuperar la versión vigente
+              </button>
+            )}
+            {blocked && (
+              <div className="notice">
+                <p role="status">
+                  Operación pendiente. Espera la confirmación; si no llega,
+                  consulta el estado guardado.
                 </p>
-                <button className="primary w-full" type="submit">
-                  Guardar y continuar
+                <button
+                  className="secondary mt-4"
+                  disabled={logout}
+                  onClick={controller.retry}
+                >
+                  Consultar estado guardado
                 </button>
-              </fieldset>
-            </form>
-          ) : (
-            <Review
-              profile={view.profile}
-              edit={(target) => go(target)}
-              blocked={blocked}
-            />
-          )}
-          <nav
-            className="mt-6 flex flex-wrap gap-3"
-            aria-label="Navegación del perfil"
-          >
-            {view.index > 0 && (
-              <button
-                className="secondary"
-                disabled={blocked}
-                onClick={() => go(view.index - 1)}
-              >
-                Volver
-              </button>
+              </div>
             )}
-            {draft && (
-              <button
-                className="secondary"
-                disabled={blocked}
-                onClick={() => go(view.index + 1)}
+            {decision !== null ? (
+              <div
+                className="profile-panel space-y-3"
+                role="group"
+                aria-label="Decidir sobre cambios pendientes"
               >
-                Responder después
-              </button>
+                <p>
+                  Escribir no guarda. Puedes guardar esta sección, descartar los
+                  cambios locales o seguir editando.
+                </p>
+                <button
+                  className="primary w-full"
+                  disabled={blocked || view.conflict || !!tooLong}
+                  onClick={() => void save(decision)}
+                >
+                  Guardar cambios y continuar
+                </button>
+                <button
+                  className="secondary w-full"
+                  disabled={blocked}
+                  onClick={controller.discard}
+                >
+                  Descartar cambios y continuar
+                </button>
+                <button
+                  className="secondary w-full"
+                  disabled={blocked}
+                  onClick={controller.cancel}
+                >
+                  Seguir editando
+                </button>
+              </div>
+            ) : mode === 'overview' ? (
+              <>
+                {view.profile.journey.status !== 'completed' && (
+                  <aside className="profile-reminder">
+                    <div>
+                      <h2>Configura tu perfil a tu ritmo</h2>
+                      <p>Responde lo que sepas y deja el resto para después.</p>
+                    </div>
+                    <button
+                      className="primary"
+                      disabled={blocked}
+                      onClick={() => go('/perfil/configuracion')}
+                    >
+                      {view.profile.journey.status === 'pending'
+                        ? 'Configurar perfil'
+                        : 'Retomar configuración'}
+                    </button>
+                  </aside>
+                )}
+                <Review
+                  profile={view.profile}
+                  edit={(target) => go(`/perfil/editar/${target}`)}
+                  blocked={blocked}
+                  overview
+                />
+              </>
+            ) : (
+              <div className="profile-panel profile-editor">
+                {mode === 'questionnaire' && (
+                  <p className="profile-progress">
+                    {view.index < STEPS.length
+                      ? `Paso ${view.index + 1} de ${STEPS.length}`
+                      : 'Revisión'}{' '}
+                    · Configuración opcional
+                  </p>
+                )}
+                {mode === 'questionnaire' && view.index === 0 && (
+                  <p className="mt-4 text-slate-600">
+                    Preparemos tu espacio en MEDLINK. Cuéntanos un poco sobre ti
+                    para empezar tu resumen de salud. Puedes responder lo que
+                    sepas y completar el resto después.
+                  </p>
+                )}
+                {draft && section ? (
+                  <form
+                    className="mt-6 space-y-6"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      if (!tooLong)
+                        void save(
+                          mode === 'editor' ? '/perfil' : view.index + 1,
+                        );
+                    }}
+                  >
+                    <fieldset
+                      disabled={blocked || view.conflict}
+                      className="min-w-0 space-y-6"
+                    >
+                      <Questions
+                        key={section}
+                        data={draft}
+                        edit={edit}
+                        step={section}
+                      />
+                      {tooLong && (
+                        <p role="alert" className="notice error">
+                          La profesión admite hasta 100 caracteres después de
+                          recortar espacios externos.
+                        </p>
+                      )}
+                      <p className="text-sm text-slate-600" role="status">
+                        {view.dirty
+                          ? 'Cambios sin guardar.'
+                          : mode === 'editor'
+                            ? 'Solo se guardará al pulsar Guardar cambios.'
+                            : 'Solo se guardará al pulsar Guardar y continuar.'}
+                      </p>
+                      <button
+                        className="primary w-full"
+                        type="submit"
+                        disabled={!!tooLong}
+                      >
+                        {mode === 'editor'
+                          ? 'Guardar cambios'
+                          : 'Guardar y continuar'}
+                      </button>
+                    </fieldset>
+                  </form>
+                ) : (
+                  <Review
+                    profile={view.profile}
+                    edit={(target) =>
+                      go(STEPS.indexOf(target as (typeof STEPS)[number]))
+                    }
+                    blocked={blocked}
+                  />
+                )}
+                <nav
+                  className="mt-6 flex flex-wrap gap-3"
+                  aria-label="Navegación del perfil"
+                >
+                  {mode === 'editor' ? (
+                    <button
+                      className="secondary"
+                      disabled={blocked}
+                      onClick={() => go('/perfil')}
+                    >
+                      Cancelar
+                    </button>
+                  ) : (
+                    <>
+                      {view.index > 0 && (
+                        <button
+                          className="secondary"
+                          disabled={blocked}
+                          onClick={() => go(view.index - 1)}
+                        >
+                          Volver
+                        </button>
+                      )}
+                      {draft && (
+                        <button
+                          className="secondary"
+                          disabled={blocked}
+                          onClick={() => go(view.index + 1)}
+                        >
+                          Responder después
+                        </button>
+                      )}
+                      {!draft && (
+                        <button
+                          className="primary"
+                          disabled={blocked}
+                          onClick={() => go('complete')}
+                        >
+                          Finalizar
+                        </button>
+                      )}
+                      <button
+                        className="secondary"
+                        disabled={blocked}
+                        onClick={() => go('omit')}
+                      >
+                        Omitir por ahora
+                      </button>
+                      <button
+                        className="secondary"
+                        disabled={blocked}
+                        onClick={() => go('/perfil')}
+                      >
+                        Ver mi perfil
+                      </button>
+                    </>
+                  )}
+                  <button
+                    className="secondary"
+                    disabled={blocked}
+                    onClick={() => go('home')}
+                  >
+                    Volver al inicio
+                  </button>
+                </nav>
+              </div>
             )}
-            {!draft && (
-              <button
-                className="primary"
-                disabled={blocked}
-                onClick={() => go('complete')}
-              >
-                Finalizar
-              </button>
-            )}
-            <button
-              className="secondary"
-              disabled={blocked}
-              onClick={() => go('omit')}
-            >
-              Omitir por ahora
-            </button>
-            <button
-              className="secondary"
-              disabled={blocked}
-              onClick={() => go('home')}
-            >
-              Volver al inicio
-            </button>
-            <button
-              className="secondary"
-              disabled={blocked}
-              onClick={() => go('logout')}
-            >
-              Cerrar sesión
-            </button>
-          </nav>
-        </>
-      )}
+          </>
+        )}
+      </main>
     </div>
   );
 }
@@ -259,6 +373,29 @@ function Questions({
   edit: (data: Data) => void;
   step: string;
 }) {
+  if ('profession' in data)
+    return (
+      <div>
+        <label htmlFor="profession" className="block font-medium">
+          Profesión declarada
+        </label>
+        <p id="profession-help" className="help">
+          Es opcional. Puedes retirarla dejando el campo vacío. MEDLINK no
+          verifica credenciales profesionales.
+        </p>
+        <input
+          id="profession"
+          className="profile-input"
+          aria-describedby="profession-help"
+          autoComplete="off"
+          value={data.profession}
+          onChange={(event) => edit({ profession: event.target.value })}
+        />
+        <p className="help">
+          {[...data.profession.trim()].length}/100 caracteres
+        </p>
+      </div>
+    );
   if ('display_name' in data)
     return (
       <div>
@@ -552,28 +689,32 @@ function Review({
   profile,
   edit,
   blocked,
+  overview = false,
 }: {
   profile: Profile;
-  edit: (index: number) => void;
+  edit: (section: EditableSection) => void;
   blocked: boolean;
+  overview?: boolean;
 }) {
+  const Heading = overview ? 'h2' : 'h3';
+  const Subheading = overview ? 'h3' : 'h4';
   return (
-    <div className="mt-6 space-y-6">
-      <p>
+    <div className="profile-sections">
+      <p className="profile-disclaimer">
         Estos datos son declarados por ti. MEDLINK no los presenta como
-        verificados. Puedes finalizar aunque queden preguntas pendientes.
+        verificados.
+        {!overview && ' Puedes finalizar aunque queden preguntas pendientes.'}
       </p>
-      {STEPS.map((step, index) => {
-        const saved = profile.steps[step];
+      {(overview ? SECTIONS : STEPS).map((step) => {
+        const saved = savedSection(profile, step);
         const data = saved.data;
         return (
-          <section
-            key={step}
-            className="min-w-0 rounded-xl border border-slate-200 p-4"
-          >
-            <h3 className="font-semibold">{LABELS[index]}</h3>
+          <section key={step} className="profile-section">
+            <Heading className="font-semibold">{LABELS[step]}</Heading>
             <div className="mt-2 break-words">
-              {'display_name' in data ? (
+              {'profession' in data ? (
+                <p>{data.profession || 'Sin informar'}</p>
+              ) : 'display_name' in data ? (
                 <p>{data.display_name || 'Sin responder'}</p>
               ) : 'birth_date' in data ? (
                 <p>
@@ -583,9 +724,9 @@ function Review({
                 </p>
               ) : 'medications' in data ? (
                 <>
-                  <h4>Medicamentos</h4>
+                  <Subheading>Medicamentos</Subheading>
                   <SectionReview value={data.medications} />
-                  <h4 className="mt-3">Otros tratamientos</h4>
+                  <Subheading className="mt-3">Otros tratamientos</Subheading>
                   <SectionReview value={data.therapies} />
                 </>
               ) : 'value' in data ? (
@@ -607,9 +748,9 @@ function Review({
             <button
               className="secondary mt-3"
               disabled={blocked}
-              onClick={() => edit(index)}
+              onClick={() => edit(step)}
             >
-              Editar {LABELS[index].toLowerCase()}
+              Editar {LABELS[step].toLowerCase()}
             </button>
           </section>
         );

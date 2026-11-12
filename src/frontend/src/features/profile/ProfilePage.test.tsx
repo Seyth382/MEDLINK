@@ -35,7 +35,7 @@ function Probe() {
     </>
   );
 }
-function mount(path = '/perfil') {
+function mount(path = '/perfil/configuracion') {
   return render(
     <MemoryRouter initialEntries={['/inicio', path]} useTransitions={false}>
       <App />
@@ -99,6 +99,13 @@ beforeEach(() => {
           403,
         );
       if (mode === 'conflict') {
+        if (input.endsWith('/profession/'))
+          profile.profession = {
+            ...profile.profession,
+            version: 2,
+            data: { profession: 'Otra profesión ficticia' },
+            operation_id: 'posterior',
+          };
         profile.steps.name = {
           ...profile.steps.name,
           version: 2,
@@ -126,6 +133,16 @@ beforeEach(() => {
             body.action === 'complete' || profile.journey.status === 'completed'
               ? 'completed'
               : 'omitted',
+        };
+      } else if (input.endsWith('/profession/')) {
+        profile.profession = {
+          data: {
+            profession: (body.data as { profession: string }).profession.trim(),
+          },
+          version: Number(body.version) + 1,
+          operation_id: String(body.operation_id),
+          source: 'self_declared',
+          updated_at: '2026-11-11T12:00:00Z',
         };
       } else {
         const step = input.split('/').at(-2) as Step;
@@ -186,7 +203,7 @@ it('ofrece una sola vez, omite y vuelve voluntariamente sin repetir el comando',
   await screen.findByText('persona1@example.test');
   expect(profile.journey.status).toBe('omitted');
   fireEvent.click(
-    await screen.findByRole('link', { name: 'Completar o editar perfil' }),
+    await screen.findByRole('link', { name: 'Configurar o retomar perfil' }),
   );
   await nameField();
   expect(
@@ -410,13 +427,13 @@ it('permite completar sin respuestas y muestra procedencia al revisar un perfil 
   await screen.findByText('persona1@example.test');
   expect(profile.journey.status).toBe('completed');
   fireEvent.click(
-    await screen.findByRole('link', { name: 'Completar o editar perfil' }),
+    await screen.findByRole('link', { name: 'Editar mi perfil' }),
   );
-  await screen.findByRole('heading', { name: 'Revisa tu perfil' });
+  await screen.findByRole('heading', { name: 'Mi perfil' });
   await click('Editar nombre para mostrar');
   fireEvent.change(await nameField(), { target: { value: 'Nombre revisado' } });
-  await click('Guardar y continuar');
-  await screen.findByLabelText('Fecha de nacimiento');
+  await click('Guardar cambios');
+  await screen.findByRole('heading', { name: 'Mi perfil' });
   expect(profile.journey.status).toBe('completed');
 });
 
@@ -579,7 +596,7 @@ it('un ofrecimiento tardío no redirige después de cambiar la ubicación con hi
 it('omitir desde enlace directo sin ofrecimiento previo conserva el inicio', async () => {
   profile.offered_at = null;
   profile.offer_operation_id = null;
-  mount('/perfil');
+  mount('/perfil/configuracion');
   await nameField();
   await click('Omitir por ahora');
   await act(async () => {
@@ -641,7 +658,7 @@ it.each(['omitted', 'completed'] as const)(
 it('finalizar desde enlace directo inicial vuelve al inicio sin reabrirse', async () => {
   profile.offered_at = null;
   profile.offer_operation_id = null;
-  mount('/perfil');
+  mount('/perfil/configuracion');
   await nameField();
   for (let i = 0; i < STEPS.length; i++) await skip();
   await click('Finalizar');
@@ -687,4 +704,274 @@ it('un reintento de otra cuenta no autoriza repetir un ofrecimiento antiguo al v
     await Promise.resolve();
   });
   expect(offers.get(1)).toBe(1);
+});
+
+it.each(['pending', 'in_progress', 'omitted', 'completed'] as const)(
+  'Mi perfil consulta todo con recorrido %s sin consumir ofrecimiento ni cambiar avance',
+  async (status) => {
+    profile.journey.status = status;
+    profile.journey.last_saved_step = 'conditions';
+    profile.offered_at = null;
+    profile.offer_operation_id = null;
+    profile.steps.allergies.data = {
+      state: 'provided',
+      entries: Array.from({ length: 20 }, (_, i) => ({
+        id: `ficticia-${i}`,
+        text: `Alergia ficticia ${i + 1}`,
+      })),
+    };
+    profile.steps.conditions.data.state = 'none';
+    profile.steps.blood.data.state = 'unknown';
+    const before = structuredClone(profile);
+    mount('/perfil');
+    expect(
+      await screen.findByRole('heading', { name: 'Mi perfil' }),
+    ).toHaveFocus();
+    await screen.findByText('Alergia ficticia 20');
+    expect(screen.getAllByRole('listitem')).toHaveLength(20);
+    expect(screen.getByText('Sin informar')).toBeInTheDocument();
+    expect(screen.getByText('Declaro no tener')).toBeInTheDocument();
+    expect(screen.getByText('No lo sé')).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText('Nombre para mostrar'),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Responder después' }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', {
+        name:
+          status === 'pending' ? 'Configurar perfil' : 'Retomar configuración',
+      }) !== null,
+    ).toBe(status !== 'completed');
+    fireEvent(window, new Event('focus'));
+    await screen.findByText('Alergia ficticia 20');
+    expect(profile).toEqual(before);
+    expect(commands).toHaveLength(0);
+  },
+);
+
+it('edita profesión, corrige y retira sin alterar cuestionario ni consumir ofrecimiento', async () => {
+  profile.offered_at = null;
+  profile.offer_operation_id = null;
+  profile.journey.last_saved_step = 'conditions';
+  const before = structuredClone(profile);
+  mount('/perfil');
+  await click('Editar profesión declarada');
+  const input = await screen.findByLabelText('Profesión declarada');
+  expect(input).toHaveValue('');
+  fireEvent.change(input, { target: { value: 'Médica ficticia 🌿' } });
+  await click('Guardar cambios');
+  await screen.findByText('Médica ficticia 🌿');
+  expect(profile.journey).toEqual(before.journey);
+  expect(profile.steps).toEqual(before.steps);
+  expect(profile.offered_at).toBeNull();
+  expect(
+    screen.getByText(/Declarado por ti · Última actualización/),
+  ).toBeInTheDocument();
+  await click('Editar profesión declarada');
+  fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+    target: { value: 'Docente ficticia' },
+  });
+  await click('Guardar cambios');
+  await screen.findByText('Docente ficticia');
+  await click('Editar profesión declarada');
+  fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+    target: { value: '' },
+  });
+  await click('Guardar cambios');
+  await screen.findByText('Sin informar');
+  expect(commands.map((command) => command.path)).toEqual(
+    Array(3).fill('/api/profile/profession/'),
+  );
+  expect(profile.profession.version).toBe(3);
+});
+
+it('valida profesión por caracteres Unicode recortados y permite corregir el exceso', async () => {
+  mount('/perfil/editar/profession');
+  const input = await screen.findByLabelText('Profesión declarada');
+  fireEvent.change(input, { target: { value: '🌿'.repeat(101) } });
+  await screen.findByRole('alert');
+  expect(
+    screen.getByRole('button', { name: 'Guardar cambios' }),
+  ).toBeDisabled();
+  expect(commands).toHaveLength(0);
+  fireEvent.change(input, { target: { value: ` ${'🌿'.repeat(100)} ` } });
+  expect(screen.getByRole('button', { name: 'Guardar cambios' })).toBeEnabled();
+  await click('Guardar cambios');
+  await screen.findByRole('heading', { name: 'Mi perfil' });
+  expect(commands).toHaveLength(1);
+});
+
+it('cancelar edición exige guardar, descartar o seguir editando y vuelve al perfil', async () => {
+  mount('/perfil/editar/profession');
+  fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+    target: { value: 'Borrador ficticio' },
+  });
+  await click('Cancelar');
+  await click('Seguir editando');
+  expect(await screen.findByLabelText('Profesión declarada')).toHaveValue(
+    'Borrador ficticio',
+  );
+  await click('Mi perfil');
+  await click('Descartar cambios y continuar');
+  await screen.findByText('Sin informar');
+  expect(commands).toHaveLength(0);
+  await click('Editar profesión declarada');
+  fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+    target: { value: 'Guardado al salir ficticio' },
+  });
+  await click('Cancelar');
+  await click('Guardar cambios y continuar');
+  await screen.findByText('Guardado al salir ficticio');
+  expect(commands).toHaveLength(1);
+});
+
+it('guardar una sección existente vuelve a vista general y conserva avance previo', async () => {
+  mount('/perfil/editar/name');
+  fireEvent.change(await nameField(), {
+    target: { value: 'Nombre editado ficticio' },
+  });
+  await click('Guardar cambios');
+  await screen.findByText('Nombre editado ficticio');
+  expect(
+    screen.queryByLabelText('Fecha de nacimiento'),
+  ).not.toBeInTheDocument();
+  expect(profile.journey.last_saved_step).toBe('name');
+  expect(profile.journey.status).toBe('in_progress');
+  await click('Retomar configuración');
+  await screen.findByLabelText('Fecha de nacimiento');
+  expect(
+    screen.queryByLabelText('Profesión declarada'),
+  ).not.toBeInTheDocument();
+});
+
+it.each(['lost', 'lost-unreadable', 'conflict', 'validation', 'csrf'] as const)(
+  'la edición de profesión trata %s sin duplicar comandos ni perder borradores',
+  async (failure) => {
+    mount('/perfil/editar/profession');
+    fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+      target: { value: 'Profesión local ficticia' },
+    });
+    mode = failure;
+    await click('Guardar cambios');
+    if (failure === 'lost') {
+      await screen.findByText('Profesión local ficticia');
+    } else {
+      await screen.findByRole('alert');
+      expect(await screen.findByLabelText('Profesión declarada')).toHaveValue(
+        'Profesión local ficticia',
+      );
+      if (failure === 'lost-unreadable') {
+        readsFail = false;
+        await click('Consultar estado guardado');
+        // Consultar recupera, sin ejecutar el destino del intento anterior.
+        await screen.findByRole('heading', {
+          name: 'Editar profesión declarada',
+        });
+      } else if (failure === 'conflict') {
+        expect(
+          screen.getByRole('button', { name: 'Guardar cambios' }),
+        ).toBeDisabled();
+        await click('Recuperar la versión vigente');
+        expect(await screen.findByLabelText('Profesión declarada')).toHaveValue(
+          'Otra profesión ficticia',
+        );
+      }
+    }
+    expect(commands).toHaveLength(1);
+  },
+);
+
+it('retira profesión privada al cambiar cuenta y descarta confirmaciones tardías', async () => {
+  mount('/perfil/editar/profession');
+  fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+    target: { value: 'Profesión privada ficticia' },
+  });
+  fireEvent(window, new Event('focus'));
+  expect(
+    screen.queryByDisplayValue('Profesión privada ficticia'),
+  ).not.toBeInTheDocument();
+  expect(await screen.findByLabelText('Profesión declarada')).toHaveValue(
+    'Profesión privada ficticia',
+  );
+  hold = true;
+  await click('Guardar cambios');
+  await click('Historial atrás');
+  await act(async () => release?.());
+  await screen.findByRole('heading', { name: /^¡Hola/ });
+  expect(
+    screen.queryByRole('heading', { name: 'Mi perfil' }),
+  ).not.toBeInTheDocument();
+  account = 2;
+  profile = profileFixture();
+  fireEvent(window, new Event('focus'));
+  await screen.findByText('persona2@example.test');
+  fireEvent.click(screen.getByRole('link', { name: 'Ver perfil completo' }));
+  await screen.findByText('Sin informar');
+  expect(
+    screen.queryByText('Profesión privada ficticia'),
+  ).not.toBeInTheDocument();
+});
+
+it('una sección desconocida muestra página no encontrada sin editar ni ofrecer', async () => {
+  profile.offered_at = null;
+  mount('/perfil/editar/desconocida');
+  await screen.findByRole('heading', { name: 'Página no encontrada' });
+  expect(
+    screen.queryByRole('button', { name: 'Guardar cambios' }),
+  ).not.toBeInTheDocument();
+  expect(commands).toHaveLength(0);
+});
+
+it('rechaza un bloque de profesión inválido como fallo de lectura recuperable', async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input) === '/api/profile/')
+      return json({ ...profile, profession: { data: { profession: 123 } } });
+    return original(input, init);
+  });
+  mount('/perfil');
+  await screen.findByRole('alert');
+  expect(screen.queryByText('Sin informar')).not.toBeInTheDocument();
+  vi.mocked(fetch).mockImplementation(original);
+  await click('Consultar de nuevo');
+  await screen.findByText('Sin informar');
+});
+
+it.each(['/perfil/', '/perfil/editar/profession/', '/perfil/configuracion/'])(
+  'admite entrada directa y recarga por revalidación en %s',
+  async (path) => {
+    mount(path);
+    if (path === '/perfil/') await screen.findByText('Sin informar');
+    else if (path.includes('editar'))
+      await screen.findByLabelText('Profesión declarada');
+    else await nameField();
+    fireEvent(window, new Event('focus'));
+    if (path === '/perfil/') await screen.findByText('Sin informar');
+    else if (path.includes('editar'))
+      await screen.findByLabelText('Profesión declarada');
+    else await nameField();
+    expect(commands).toHaveLength(0);
+  },
+);
+
+it('un rechazo de sesión al guardar profesión retira los datos y vuelve al ingreso', async () => {
+  mount('/perfil/editar/profession');
+  fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
+    target: { value: 'Borrador privado ficticio' },
+  });
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/profession/')) {
+      account = null;
+      return json({ code: 'session_required', message: 'Inicia sesión.' }, 403);
+    }
+    return original(input, init);
+  });
+  await click('Guardar cambios');
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(
+    screen.queryByDisplayValue('Borrador privado ficticio'),
+  ).not.toBeInTheDocument();
 });

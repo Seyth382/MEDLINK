@@ -2,14 +2,14 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-11 (FEAT-013 y fase 3 completadas con aprobación final).
+Última actualización: 2026-11-11 (FEAT-014 completada con revisión final del usuario).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** trece features completadas, con revisión final del usuario
+**Punto actual:** catorce features completadas, con revisión final del usuario
 registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
@@ -70,7 +70,17 @@ backend y 152 frontend, controles y build correctos; revisión técnica y seguim
 sin hallazgos. Revisión final y cierre aprobados por el usuario el 2026-11-11;
 35/35 tareas completadas. La fase 3 queda completada en su alcance vigente.
 El usuario podrá solicitar ajustes de presentación o funcionamiento después;
-no se ha encargado un cambio adicional.
+no se ha encargado un ajuste adicional de FEAT-013.
+
+[FEAT-014 — Ampliación del perfil personal](../features/FEAT-014-ampliacion-perfil-personal/spec.md)
+tiene spec, plan y [44 tareas](../features/FEAT-014-ampliacion-perfil-personal/tasks.md)
+aprobados por el usuario el 2026-11-11, con implementación autorizada. La revisión
+independiente del diseño completo terminó sin hallazgos. Disponibles profesión
+declarada, vista general y edición por sección; cuestionario separado, conservando
+sus seis pasos. Pasan 274 pruebas backend, 172 frontend, controles y build, con
+recorridos locales y 360/1280 px en desarrollo/preview. Revisión independiente de
+código y seguimiento sin hallazgos pendientes; revisión final y cierre aprobados
+por el usuario el 2026-11-11, con 44/44 tareas completadas.
 
 | Fase | Estado actual | Resultado esperado |
 |---|---|---|
@@ -78,7 +88,7 @@ no se ha encargado un cambio adicional.
 | [1. Fundación técnica](#fase-1--fundación-técnica) | Completada: FEAT-001 y FEAT-002. | Base reproducible de frontend, backend y base de datos. |
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
 | [3. Documentos e historial](#fase-3--documentos-e-historial) | Completada: FEAT-009–FEAT-013, con aprobación final del usuario. | Originales privados, datos revisados e historial trazable. |
-| [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. | Resumen propio, visibilidad y búsqueda de perfiles. |
+| [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | Perfil inicial y dashboard completados: FEAT-005 y FEAT-006. FEAT-014 completada. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
 | [7. Integración y entrega](#fase-7--integración-y-entrega) | Pendiente. | MVP demostrable, verificado y documentado. |
@@ -98,9 +108,17 @@ el 2026-11-10. Integración en `main` verificada el 2026-11-11 mediante el
 [PR #10](https://github.com/Seyth382/MEDLINK/pull/10), commit `5f74990`.
 El usuario solicita posteriormente empezar la especificación del historial
 cronológico el 2026-11-11 y después aprueba spec, plan y tareas y autoriza implementar.
-**Siguiente paso previsto:** definir con el usuario el próximo trabajo de la
-fase 4 — Resumen y perfiles — o un ajuste posterior que solicite. La fase 3
-está completada; este registro no autoriza iniciar otra feature.
+El usuario solicita después preparar exclusivamente la especificación de la
+primera capacidad propuesta para continuar la fase 4: ampliación del perfil
+personal, registrada como FEAT-014.
+Después aprobó la especificación completa y autorizó únicamente el plan técnico.
+Posteriormente aprueba el plan y solicita preparar solo las tareas desde ambas
+fuentes, sin decisiones nuevas ni código.
+El usuario aprueba después FEAT-014 y solicita marcarla e implementarla.
+El usuario solicita después marcar la feature y crear los commits: revisión
+final y cierre aprobados, con commits locales autorizados.
+**Siguiente paso previsto:** definir la siguiente feature de la fase 4 cuando
+el usuario lo solicite. La fase 3 conserva su cierre.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -344,6 +362,7 @@ extracciones depende también del recorrido documental.
 |---|---|---|
 | [FEAT-005 — Configuración inicial del perfil](../features/FEAT-005-perfil-resumen-inicial/spec.md) | Completada el 2026-11-03. | [Plan](../features/FEAT-005-perfil-resumen-inicial/plan.md) · [Tareas y cierre](../features/FEAT-005-perfil-resumen-inicial/tasks.md) |
 | [FEAT-006 — Dashboard de inicio](../features/FEAT-006-dashboard-inicio/spec.md) | Completada el 2026-11-03 con aprobación final del usuario. | [Plan](../features/FEAT-006-dashboard-inicio/plan.md) · [Tareas y cierre](../features/FEAT-006-dashboard-inicio/tasks.md#15-revisión-final-y-cierre--2026-11-03), con evidencia de 83 pruebas frontend, 114 backend, copia limpia y capturas. |
+| [FEAT-014 — Ampliación del perfil personal](../features/FEAT-014-ampliacion-perfil-personal/spec.md) | Completada; revisión final y cierre aprobados el 2026-11-11. | [Plan](../features/FEAT-014-ampliacion-perfil-personal/plan.md) aprobado · [Tareas y evidencia](../features/FEAT-014-ampliacion-perfil-personal/tasks.md), 274 pruebas backend y 172 frontend. |
 
 FEAT-005 tiene spec, plan, tareas e implementación aprobados el 2026-11-02. Cuestionario
 opcional y amigable, guardado por paso, reanudación y revisión/edición privada
@@ -379,7 +398,7 @@ por el usuario el 2026-11-03; registro en la sección 15 de tareas.
 Trabajo restante de la fase:
 
 - Evolución del resumen desde fuentes documentales y visibilidad, según su SDD futuro.
-- Perfil con profesión declarada, identificación y búsqueda entre cuentas con
+- Identificación y búsqueda entre cuentas con
   sesión; visibilidad de salud elegida por el titular.
 
 **Pendiente:** resumen visible entre cuentas con sesión, visibilidad y búsqueda,

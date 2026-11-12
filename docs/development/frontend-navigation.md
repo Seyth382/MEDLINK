@@ -139,3 +139,23 @@ FEAT-013 activa `/historial` y el enlace del dashboard en escritorio y móvil.
 `page` vive en la URL; cada ubicación y cuenta monta una consulta nueva dentro
 del control de sesión. Los enlaces a revisión y documento conservan el regreso
 con Atrás. Contrato y privacidad en [historial](../modules/history.md).
+
+## Vistas del perfil
+
+FEAT-014 mantiene `useProfile` junto a `useAccess`, fuera del layout, con un solo
+snapshot remoto. `/perfil` consulta lo guardado; `/perfil/editar/:section` identifica
+la sección del borrador y `/perfil/configuracion` deriva el índice de reanudación.
+Las rutas admiten entrada directa y recarga, también con barra final. Una sección
+inválida presenta página no encontrada. Los destinos no llevan información privada.
+
+Solo inicio y cuestionario coordinan el ofrecimiento; una concesión vigente desde
+inicio navega a `/perfil/configuracion` con `replace`. Guardar desde un editor
+confirma la sección y vuelve a la vista general. Cada intento conserva sección,
+operación, versión y destino; la recuperación manual consulta sin repetir POST
+ni ejecutar un destino antiguo. Las salidas ofrecidas por la aplicación resuelven
+cambios pendientes antes de navegar. Atrás/Adelante conserva las garantías vigentes
+de invalidación y sesión, sin prometer recuperar borradores después de recargar.
+
+El [módulo de perfiles](../modules/profiles.md) describe datos, comandos y errores;
+las [tareas de FEAT-014](../../spec/features/FEAT-014-ampliacion-perfil-personal/tasks.md)
+registran comprobaciones de rutas, teclado, dos pestañas y desarrollo/preview.

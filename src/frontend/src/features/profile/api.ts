@@ -9,6 +9,8 @@ export const STEPS = [
   'blood',
 ] as const;
 export type Step = (typeof STEPS)[number];
+export const SECTIONS = [...STEPS, 'profession'] as const;
+export type EditableSection = (typeof SECTIONS)[number];
 export type ResponseState = 'unanswered' | 'unknown' | 'none' | 'provided';
 export type Entry = { id?: string | null; text: string };
 export type Section = {
@@ -24,7 +26,14 @@ export type StepData = {
   treatments: { medications: Section; therapies: Section };
   blood: { state: Exclude<ResponseState, 'none'>; value: string };
 };
-export type Data = StepData[Step];
+export type Data = StepData[Step] | { profession: string };
+export type SavedSection<T = Data> = {
+  data: T;
+  version: number;
+  operation_id: string | null;
+  updated_at: string | null;
+  source: 'self_declared' | null;
+};
 export type Profile = {
   initialized: boolean;
   offered_at: string | null;
@@ -36,6 +45,7 @@ export type Profile = {
     operation_id: string | null;
     action: string;
   };
+  profession: SavedSection<{ profession: string }>;
   steps: {
     [K in Step]: {
       data: StepData[K];
@@ -69,8 +79,12 @@ function section(value: unknown): boolean {
     )
   );
 }
-function validData(step: Step, data: unknown) {
+function validData(step: EditableSection, data: unknown) {
   if (!object(data)) return false;
+  if (step === 'profession')
+    return (
+      typeof data.profession === 'string' && [...data.profession].length <= 100
+    );
   if (step === 'name') return typeof data.display_name === 'string';
   if (step === 'birth') return nullableString(data.birth_date);
   if (step === 'blood')
@@ -102,8 +116,8 @@ function parseProfile(data: unknown): Profile {
       'No se pudo interpretar el perfil.',
       'invalid_response',
     );
-  for (const step of STEPS) {
-    const value = data.steps[step];
+  for (const step of SECTIONS) {
+    const value = step === 'profession' ? data.profession : data.steps[step];
     if (
       !object(value) ||
       !version(value.version) ||
@@ -145,4 +159,25 @@ export function resume(profile: Profile) {
     : profile.journey.last_saved_step === ''
       ? 0
       : STEPS.indexOf(profile.journey.last_saved_step) + 1;
+}
+
+export function savedSection(
+  profile: Profile,
+  section: EditableSection,
+): SavedSection {
+  return section === 'profession' ? profile.profession : profile.steps[section];
+}
+export function editorSection(pathname: string): EditableSection | null {
+  pathname = pathname.replace(/\/+$/, '');
+  const section = pathname.startsWith('/perfil/editar/')
+    ? pathname.slice('/perfil/editar/'.length)
+    : '';
+  return SECTIONS.find((item) => item === section) ?? null;
+}
+
+export function profileMode(pathname: string) {
+  const path = pathname.replace(/\/+$/, '');
+  if (path === '/perfil') return 'overview';
+  if (path === '/perfil/configuracion') return 'questionnaire';
+  return editorSection(path) ? 'editor' : null;
 }

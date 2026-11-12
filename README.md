@@ -94,6 +94,17 @@ correctos; revisión técnica y seguimiento sin hallazgos. Revisión final y cie
 aprobados por el usuario el 2026-11-11: 35/35 tareas y fase 3 completada.
 Los ajustes posteriores se definirán cuando el usuario los solicite.
 
+[FEAT-014 — Ampliación del perfil personal](spec/features/FEAT-014-ampliacion-perfil-personal/spec.md)
+tiene SDD aprobado e implementación autorizada por el usuario el 2026-11-11. Disponible
+Mi perfil con vista general, edición por sección y profesión declarada opcional;
+el cuestionario conserva sus seis pasos en `/perfil/configuracion`. Aplicada la
+migración aditiva; 274 pruebas backend y 172 frontend, controles y build correctos.
+Comprobados desarrollo/preview y 360/1280 px con datos ficticios. Funcionamiento en
+[perfiles](docs/modules/profiles.md), [evidencia](docs/evidence/FEAT-014/README.md)
+y [tareas](spec/features/FEAT-014-ampliacion-perfil-personal/tasks.md).
+Revisión independiente sin hallazgos pendientes; revisión final y cierre
+aprobados por el usuario el 2026-11-11. FEAT-014 completada, 44/44 tareas.
+
 La página inicial está en español. Su alcance y las
 capacidades futuras están en la [misión](spec/constitution/mission.md).
 

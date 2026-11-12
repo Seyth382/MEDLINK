@@ -11,6 +11,7 @@ import { AccessForm } from '@/features/auth/AccessForm';
 import { AccessLayout } from '@/features/auth/AccessLayout';
 import { useAccess } from '@/features/auth/useAccess';
 import { useProfile } from '@/features/profile/useProfile';
+import { profileMode } from '@/features/profile/api';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
@@ -68,17 +69,22 @@ export function App() {
           />
         }
       />
-      <Route
-        path="/perfil"
-        element={
-          <SessionPage
-            access={access}
-            profile={profile}
-            upload={upload}
-            page="profile"
+      {['/perfil', '/perfil/configuracion', '/perfil/editar/:section'].map(
+        (path) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <SessionPage
+                access={access}
+                profile={profile}
+                upload={upload}
+                page="profile"
+              />
+            }
           />
-        }
-      />
+        ),
+      )}
       {(['list', 'upload', 'detail', 'review'] as const).map((mode) => (
         <Route
           key={mode}
@@ -116,7 +122,8 @@ export function App() {
     </Routes>
   );
   if (
-    (location.pathname === '/inicio' ||
+    (matchPath('/perfil/*', location.pathname) ||
+      location.pathname === '/inicio' ||
       location.pathname === '/historial' ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
@@ -204,6 +211,7 @@ function SessionPage({
   }
   if (page === 'profile') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    if (!profileMode(location.pathname)) return <NotFound busy={busy} />;
     return <ProfilePage controller={profile} logout={busy} />;
   }
   if (page === 'home') {

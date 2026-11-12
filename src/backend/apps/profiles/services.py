@@ -8,7 +8,7 @@ from rest_framework.exceptions import APIException
 
 from apps.health.services import read_health, save_blood, save_section
 
-from .models import STEPS, Profile, StepRevision
+from .models import SECTIONS, STEPS, Profile, StepRevision
 
 
 class VersionConflict(APIException):
@@ -32,6 +32,7 @@ def snapshot(owner):
     }
     health = read_health(owner)
     data = {
+        "profession": {"profession": profile.profession if profile else ""},
         "name": {"display_name": profile.display_name if profile else ""},
         "birth": {
             "birth_date": profile.birth_date.isoformat()
@@ -47,7 +48,7 @@ def snapshot(owner):
         "blood": health["blood"],
     }
     steps = {}
-    for step in STEPS:
+    for step in SECTIONS:
         revision = revisions.get(step)
         steps[step] = {
             "data": data[step],
@@ -73,7 +74,8 @@ def snapshot(owner):
             else None,
             "action": profile.journey_action if profile else "",
         },
-        "steps": steps,
+        "steps": {step: steps[step] for step in STEPS},
+        "profession": steps["profession"],
     }
 
 
@@ -97,7 +99,7 @@ def offer_profile(owner, operation_id):
 
 
 @transaction.atomic
-def save_step(owner, step, version, operation_id, data):
+def _save_section(owner, step, version, operation_id, data):
     lock_owner(owner)
     profile, _ = Profile.objects.get_or_create(owner=owner)
     revision, _ = StepRevision.objects.select_for_update().get_or_create(
@@ -112,7 +114,9 @@ def save_step(owner, step, version, operation_id, data):
         return snapshot(owner)
     if revision.version != version:
         raise VersionConflict()
-    if step == "name":
+    if step == "profession":
+        profile.profession = data["profession"]
+    elif step == "name":
         profile.display_name = data["display_name"]
     elif step == "birth":
         profile.birth_date = data["birth_date"]
@@ -128,14 +132,25 @@ def save_step(owner, step, version, operation_id, data):
     revision.request_digest = digest
     revision.updated_at = timezone.now()
     revision.save()
-    if profile.status != "completed":
-        profile.status = "in_progress"
-    profile.last_saved_step = step
-    profile.journey_version += 1
-    profile.journey_operation = None
-    profile.journey_action = ""
+    if step in STEPS:
+        if profile.status != "completed":
+            profile.status = "in_progress"
+        profile.last_saved_step = step
+        profile.journey_version += 1
+        profile.journey_operation = None
+        profile.journey_action = ""
     profile.save()
     return snapshot(owner)
+
+
+def save_step(owner, step, version, operation_id, data):
+    if step not in STEPS:
+        raise ValueError("Paso desconocido.")
+    return _save_section(owner, step, version, operation_id, data)
+
+
+def save_profession(owner, version, operation_id, data):
+    return _save_section(owner, "profession", version, operation_id, data)
 
 
 @transaction.atomic
