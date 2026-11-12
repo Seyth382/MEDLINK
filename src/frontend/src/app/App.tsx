@@ -17,14 +17,39 @@ import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
+import { useVisibility } from '@/features/profile/useVisibility';
+import { VisibilityPage } from '@/features/profile/VisibilityPage';
 
 export function App() {
   const access = useAccess();
   const profile = useProfile(access);
   const upload = useDocumentUpload(access);
+  const visibility = useVisibility(access);
   const location = useLocation();
   const routes = (
     <Routes>
+      {['/perfil/visibilidad', '/perfil/visibilidad/vista-previa'].map(
+        (path) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              access.session.kind === 'account' ? (
+                <VisibilityPage controller={visibility} busy={access.busy} />
+              ) : access.session.kind === 'checking' ? (
+                <Checking />
+              ) : access.session.kind === 'error' ? (
+                <SessionError
+                  message={access.session.message}
+                  retry={access.retry}
+                />
+              ) : (
+                <Navigate replace to="/ingresar" />
+              )
+            }
+          />
+        ),
+      )}
       <Route
         path="/"
         element={

@@ -7,6 +7,7 @@ from django.utils import timezone
 from rest_framework.exceptions import APIException
 
 from apps.health.services import read_health, save_blood, save_section
+from apps.health.visibility import read_visibility
 
 from .models import SECTIONS, STEPS, Profile, StepRevision
 
@@ -83,6 +84,35 @@ def snapshot(owner):
 def read_profile(owner):
     lock_owner(owner)
     return snapshot(owner)
+
+
+@transaction.atomic
+def read_visibility_preview(owner):
+    lock_owner(owner)
+    selection = read_visibility(owner)["data"]
+    health = read_health(owner)
+    revisions = {row.step: row for row in StepRevision.objects.filter(owner=owner)}
+    sections = {}
+    for key, visible in selection.items():
+        if not visible:
+            continue
+        revision = revisions.get(
+            "treatments" if key in ("medications", "therapies") else key
+        )
+        content = health[key]
+        sections[key] = {
+            "state": content["state"],
+            **(
+                {"value": content["value"]}
+                if key == "blood"
+                else {"entries": [entry["text"] for entry in content["entries"]]}
+            ),
+            "source": "self_declared" if revision else None,
+            "updated_at": revision.updated_at.isoformat()
+            if revision and revision.updated_at
+            else None,
+        }
+    return {"sections": sections}
 
 
 @transaction.atomic

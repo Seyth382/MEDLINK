@@ -159,3 +159,49 @@ Verificación de FEAT-014 y limitaciones en sus
 [tareas](../../spec/features/FEAT-014-ampliacion-perfil-personal/tasks.md#12-evidencia-de-implementación--2026-11-11)
 y [evidencia](../evidence/FEAT-014/README.md). Revisión final y cierre aprobados
 por el usuario el 2026-11-11; 44/44 tareas completadas.
+
+## Visibilidad del resumen de salud — FEAT-015
+
+Mi perfil enlaza a `/perfil/visibilidad` y a
+`/perfil/visibilidad/vista-previa`. Son vistas del titular con sesión, separadas
+del cuestionario y de los editores. La consulta ajena todavía no está habilitada.
+Se configuran alergias, condiciones, medicamentos, otras terapias y sangre por
+separado. Las cinco comienzan visibles en cuentas nuevas y existentes por la
+decisión de producto aprobada; la pantalla lo explica sin atribuir consentimiento.
+Una sección visible incluye su estado y todas sus entradas actuales guardadas.
+Ocultar conserva el contenido privado en Mi perfil y dashboard. Editar salud
+mantiene la elección y actualiza la proyección sin otra publicación.
+
+| Recurso | Contrato |
+|---|---|
+| GET `/api/profile/visibility/` | `initialized`, `data` con los cinco booleanos, `version`, `operation_id`, `updated_at`. Sin fila: todas visibles, versión 0, operación y fecha nulas; consultar no inicializa. |
+| POST `/api/profile/visibility/` | `version`, UUID `operation_id`, `data` con exactamente cinco booleanos obligatorios. Devuelve la configuración confirmada. Rechaza campos adicionales y valores coercibles como `0` o `"true"`. |
+| GET `/api/profile/visibility/preview/` | `{sections: {...}}` con solo secciones visibles. Cada una tiene `state`, `entries` de textos o `value` de sangre, `source` y `updated_at`. No hay IDs de entradas, versiones, operaciones, datos personales ni información documental. Todas ocultas: `sections: {}`. |
+
+Los tres recursos toman la identidad de la sesión, mantienen `no-store` y no
+admiten seleccionar otro titular. POST exige CSRF y utiliza el contrato de errores
+existente, incluido `version_conflict` (409). Un parámetro de consulta no cambia
+la identidad; los identificadores extra en el cuerpo se rechazan.
+
+`HealthSummaryVisibility` en `apps.health` tiene una relación única protegida
+con la cuenta. La migración aditiva no reescribe antecedentes. Guardar bloquea
+primero la cuenta dentro de una transacción y confirma conjunto/revisión de forma
+atómica. Repetir la última operación con igual contenido y versión original
+devuelve lo guardado; otra reutilización o versión obsoleta produce conflicto.
+La vista previa bloquea esa misma cuenta antes de leer preferencias, salud y
+`StepRevision`. Para medicamentos/terapias conserva la fecha conjunta de
+`treatments`, sin inventar fechas clínicas o revisiones independientes.
+
+`useVisibility` permanece junto al acceso. Solo lee configuración o proyección
+en las rutas correspondientes; mantiene borradores e intentos en memoria y usa
+`privateWrite`. Un guardado incierto consulta versión, operación y selección;
+si esa consulta falla, conserva el bloqueo hasta recuperación explícita. No
+reenvía POST ni ejecuta destinos antiguos. Los conflictos exigen recuperar el
+estado vigente. La proyección no se reconstruye desde el snapshot privado ni
+el borrador de controles. Cancelar restablece la selección guardada; salir con
+cambios ofrece guardar, descartar o continuar. Sesión/ubicación/generación
+descartan respuestas tardías y `pagehide` destruye borradores.
+
+Pruebas, recorridos reales, simulaciones y límites se registran en las
+[tareas](../../spec/features/FEAT-015-visibilidad-resumen-salud/tasks.md#12-implementación-y-evidencia--2026-11-11)
+y la [evidencia](../evidence/FEAT-015/README.md). Revisión final pendiente.

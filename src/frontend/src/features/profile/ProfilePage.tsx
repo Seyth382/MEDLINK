@@ -196,6 +196,31 @@ export function ProfilePage({
               </div>
             ) : mode === 'overview' ? (
               <>
+                <aside className="profile-reminder">
+                  <div>
+                    <h2>Elige qué mostrar de tu resumen</h2>
+                    <p>
+                      Configura las cinco secciones de salud y revisa su vista
+                      previa.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      className="primary"
+                      disabled={blocked}
+                      onClick={() => go('/perfil/visibilidad')}
+                    >
+                      Configurar visibilidad
+                    </button>
+                    <button
+                      className="secondary"
+                      disabled={blocked}
+                      onClick={() => go('/perfil/visibilidad/vista-previa')}
+                    >
+                      Ver vista previa
+                    </button>
+                  </div>
+                </aside>
                 {view.profile.journey.status !== 'completed' && (
                   <aside className="profile-reminder">
                     <div>

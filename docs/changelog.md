@@ -1,6 +1,62 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-12
+
+- Autorizados por el usuario los commits locales de FEAT-015 y la publicación
+  de su rama de trabajo en GitHub. Se conservan implementación, pruebas,
+  evidencia y revisión técnica sin hallazgos; revisión final y cierre pendientes.
+  La autorización no incluye integración en `main` ni despliegue.
+
 ## 2026-11-11
+
+- Aprobadas las tareas de FEAT-015 y autorizada su implementación por el usuario.
+  Disponibles cinco controles independientes en `/perfil/visibilidad` y vista
+  previa propia en `/perfil/visibilidad/vista-previa`, con filtrado en backend.
+  Modelo aditivo en salud, valores iniciales sin escrituras de lectura, guardado
+  conjunto con versión/operación, conflictos y recuperación sin reenvío automático.
+  Mi perfil y dashboard conservan datos propios ocultos en la proyección.
+  Pasan 362 pruebas backend y 195 frontend, análisis, formato, tipos, build y
+  comprobaciones de migraciones. Recorridos reales con cuatro cuentas ficticias,
+  dos pestañas, persistencia, edición posterior y diseño a 360/1280 px en
+  desarrollo/preview; evidencia en `docs/evidence/FEAT-015/` y tareas.
+  Revisión técnica independiente de código sin hallazgos ni bloqueos; revisión
+  final y cierre pendientes. La causa de los dos tiempos de espera previos del
+  dashboard no quedó determinada; la repetición completa con un worker pasó.
+
+- Aprobado por el usuario el plan completo de FEAT-015 y autorizada únicamente
+  la preparación de `tasks.md` desde spec y plan aprobados, sin decisiones nuevas
+  ni código. Preparadas 42 tareas pendientes con dependencias, resultados
+  observables y cobertura de CA-01–CA-12. Registradas aprobación y autorización
+  en las fuentes y actualizados roadmap e índices, conservando cambios previos.
+  El desglose permanece en borrador para revisión y aprobación humana;
+  implementación no autorizada.
+  Revisión independiente del SDD completo por `technical-reviewer` sin hallazgos,
+  bloqueos ni decisiones humanas indispensables; informe registrado en el plan.
+  Verificados formato, enlaces, dependencias, cobertura y conservación de las
+  fuentes aprobadas, sin ejecutar controles de aplicación en esta etapa documental.
+
+- Aprobada por el usuario la especificación completa de FEAT-015 y autorizada
+  únicamente la preparación del plan técnico. Antes de redactarlo se consultó
+  y confirmó un registro propio de visibilidad en salud, con versión conjunta,
+  separado del perfil y del cuestionario. Preparado `plan.md` como hoja de ruta
+  de persistencia, API y proyección, coordinación React y verificación, con las
+  reglas y criterios en la spec. Plan en borrador, sin tareas ni código.
+  Actualizados aprobación, roadmap e índices, conservando los cambios previos.
+  Revisión preliminar de `technical-reviewer` sin hallazgos, bloqueos, decisiones
+  humanas indispensables pendientes ni redundancia sustancial. Comprobados seis
+  documentos, 250 enlaces locales, 50 anclas y conservación de reglas y criterios
+  aprobados; `git diff --check` correcto, sin controles de aplicación. La revisión
+  del SDD completo corresponde cuando estén autorizadas y preparadas las tareas.
+
+- Iniciada exclusivamente la especificación de FEAT-015 — Visibilidad del
+  resumen de salud. Revisadas constitución, SDD relevantes, documentación,
+  código y pruebas existentes. El usuario confirmó controles por cinco
+  secciones, vista previa propia, visibilidad inicial de todas las secciones
+  en cuentas nuevas y existentes, y conservación de la preferencia al editar
+  datos. Búsqueda y consulta ajena quedan para después. `spec.md` en borrador,
+  pendiente de aprobación completa; sin plan, tareas ni implementación.
+  Actualizados roadmap e índices, sin pruebas de aplicación por esta etapa
+  documental.
 
 - Revisión final y cierre de FEAT-014 aprobados por el usuario: 44/44 tareas
   completadas. Actualizados SDD, roadmap e índices; autorizados los commits

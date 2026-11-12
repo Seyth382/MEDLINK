@@ -6,6 +6,20 @@ from django.db import models
 KINDS = ("allergies", "conditions", "medications", "therapies")
 STATES = ("unanswered", "unknown", "none", "provided")
 BLOOD_VALUES = ("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
+VISIBILITY_SECTIONS = (*KINDS, "blood")
+
+
+class HealthSummaryVisibility(models.Model):
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    allergies = models.BooleanField(default=True)
+    conditions = models.BooleanField(default=True)
+    medications = models.BooleanField(default=True)
+    therapies = models.BooleanField(default=True)
+    blood = models.BooleanField(default=True)
+    version = models.PositiveIntegerField(default=0)
+    operation = models.UUIDField(null=True)
+    request_digest = models.CharField(max_length=64, blank=True)
+    updated_at = models.DateTimeField(null=True)
 
 
 class HealthSection(models.Model):

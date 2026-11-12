@@ -4,6 +4,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from apps.accounts.views import AccessView
+from apps.health.visibility import VisibilityConflict, read_visibility, save_visibility
 
 from .serializers import (
     PAYLOAD_SERIALIZERS,
@@ -11,12 +12,14 @@ from .serializers import (
     OperationSerializer,
     ProfessionSerializer,
     StepSerializer,
+    VisibilitySerializer,
 )
 from .services import (
     VersionConflict,
     change_journey,
     offer_profile,
     read_profile,
+    read_visibility_preview,
     save_profession,
     save_step,
 )
@@ -25,7 +28,7 @@ from .services import (
 @method_decorator(csrf_protect, name="dispatch")
 class PrivateProfileView(AccessView):
     def handle_exception(self, exc):
-        if isinstance(exc, VersionConflict):
+        if isinstance(exc, (VersionConflict, VisibilityConflict)):
             return Response(
                 {"code": exc.default_code, "message": str(exc.detail)}, status=409
             )
@@ -35,6 +38,21 @@ class PrivateProfileView(AccessView):
 class ProfileView(PrivateProfileView):
     def get(self, request):
         return Response(read_profile(request.user))
+
+
+class VisibilityView(PrivateProfileView):
+    def get(self, request):
+        return Response(read_visibility(request.user))
+
+    def post(self, request):
+        serializer = VisibilitySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(save_visibility(request.user, **serializer.validated_data))
+
+
+class VisibilityPreviewView(PrivateProfileView):
+    def get(self, request):
+        return Response(read_visibility_preview(request.user))
 
 
 class OfferView(PrivateProfileView):

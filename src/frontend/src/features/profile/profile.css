@@ -143,6 +143,32 @@
   background: white;
   border-radius: 12px;
 }
+.visibility-controls {
+  min-width: 0;
+}
+.visibility-control {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--medlink-border);
+  cursor: pointer;
+}
+.visibility-control input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--medlink-blue);
+}
+.visibility-control > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.visibility-state {
+  color: var(--medlink-muted);
+  font-size: 14px;
+}
 @media (max-width: 640px) {
   .profile-header {
     flex-direction: column;
