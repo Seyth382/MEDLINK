@@ -3,8 +3,10 @@
 FEAT-009 permite cargar un original, consultar el listado propio y su detalle y
 descargar los mismos bytes. La interfaz está en `/documentos`,
 `/documentos/nuevo` y `/documentos/:documentId`. No exige completar el perfil.
-Se conserva el original: no hay extracción, visor, edición, eliminación,
-compartición ni incorporación de antecedentes al historial.
+La carga conserva el original; FEAT-012 añade extracción/revisión y FEAT-013
+consulta del historial confirmado mediante contratos propios. FEAT-017 añade
+[compartición selectiva](sharing.md) desde el detalle y una sección de recibidos,
+con API separada. No hay visor, edición o eliminación de originales.
 
 ## Recorrido y contrato
 
@@ -120,3 +122,11 @@ recuperación, recreación de servicios y recorrido real a 360/1280 px. Las
 Windows y la matriz real de navegadores/teléfonos siguen diferidos. El usuario
 aprobó la revisión final y cerró la feature el 2026-11-07; registro en
 [tareas, sección 16](../../spec/features/FEAT-009-documentos-personales/tasks.md#16-revisión-final-y-cierre--2026-11-07).
+
+## Relación con Compartición
+
+Los endpoints anteriores siguen limitados al titular. `delivery.py` concentra
+apertura, comprobación de integridad y respuesta adjunta para contextos previamente
+autorizados. Compartición revalida además el permiso tras la E/S y cierra el
+archivo ante rechazo. Sus recibidos no se mezclan con documentos propios ni
+habilitan procesamiento; [contratos y recuperación](sharing.md).

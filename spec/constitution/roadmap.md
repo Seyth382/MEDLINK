@@ -2,15 +2,19 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-12 (FEAT-016 cerrada con aprobación final; commits y publicación de la rama autorizados).
+Última actualización: 2026-11-12 (FEAT-017 completada con aprobación final del usuario).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** dieciséis features completadas, con revisión final del usuario
-registrada. FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
+**Punto actual:** diecisiete features completadas, con revisión final del usuario
+registrada. [FEAT-017 — Compartición selectiva de documentos](../features/FEAT-017-comparticion-documentos/spec.md)
+está **completada**, con revisión final y cierre aprobados el 2026-11-12.
+Compartición y recibidos verificados, 60/60 tareas y revisión técnica sin hallazgos
+pendientes; [evidencia](../../docs/evidence/FEAT-017/README.md).
+FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
 pendientes. [FEAT-009 — Documentos personales](../features/FEAT-009-documentos-personales/spec.md)
@@ -184,7 +188,7 @@ Quedan autorizados commits y publicación de la rama, sin integración ni despli
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
 | [3. Documentos e historial](#fase-3--documentos-e-historial) | Completada: FEAT-009–FEAT-013, con aprobación final del usuario. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | FEAT-005, FEAT-006 y FEAT-014–FEAT-016 completadas con aprobación final del usuario. | Resumen propio, visibilidad y búsqueda de perfiles. |
-| [5. Colaboración](#fase-5--colaboración) | Pendiente de preparación SDD. | Compartición selectiva y aportes aceptados por el titular. |
+| [5. Colaboración](#fase-5--colaboración) | FEAT-017 completada con aprobación final del usuario el 2026-11-12; aportes y aceptación conservan su SDD futuro. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
 | [7. Integración y entrega](#fase-7--integración-y-entrega) | Pendiente. | MVP demostrable, verificado y documentado. |
 
@@ -212,10 +216,12 @@ fuentes, sin decisiones nuevas ni código.
 El usuario aprueba después FEAT-014 y solicita marcarla e implementarla.
 El usuario solicita después marcar la feature y crear los commits: revisión
 final y cierre aprobados, con commits locales autorizados.
-**Siguiente paso actual:** acordar con el usuario el siguiente alcance SDD según
-el roadmap. FEAT-016 quedó cerrada el 2026-11-12, con commits y publicación de la
-rama autorizados; este cierre no inicia otra feature ni decide la evolución del
-resumen desde fuentes documentales. La fase 3 conserva su cierre.
+**Continuidad actual:** [FEAT-017](../features/FEAT-017-comparticion-documentos/tasks.md)
+cerrada el 2026-11-12, con commits y publicación de la rama autorizados por el
+usuario. Revisión técnica sin hallazgos pendientes; 496 pruebas backend y 241
+frontend correctas, 60/60 tareas completadas. La integración requiere su
+autorización correspondiente; el siguiente alcance SDD se acordará con el usuario,
+sin iniciar otra feature por este cierre.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -511,7 +517,32 @@ entre cuentas autenticadas, respetando los permisos.
 **Objetivo:** permitir consulta selectiva y aportes con aceptación del titular.
 
 **Dependencias:** documentos, identidad, localización del destinatario e historial.
-Pendiente de preparación SDD.
+
+[FEAT-017 — Compartición selectiva de documentos](../features/FEAT-017-comparticion-documentos/spec.md):
+Inició la preparación exclusiva de `spec.md` por solicitud del usuario del
+2026-11-12. Confirmados original y metadatos con descarga, concesión directa hasta
+revocación y una operación por documento/destinatario. Ambas partes requieren
+usuario vigente al conceder; los permisos quedan ligados a las cuentas y cambiar
+o retirar el usuario no los revoca. La consulta se suspende mientras el titular
+esté inactivo y se recupera al reactivarlo si no fue revocada. El usuario aprobó
+después la especificación completa el 2026-11-12 y autorizó únicamente preparar
+el plan técnico, previa consulta sobre persistencia y separación de API. Confirmó
+permiso estable por documento/destinatario con eventos y endpoints separados
+para recibidos. Preparado el [plan](../features/FEAT-017-comparticion-documentos/plan.md)
+como hoja de ruta de persistencia, comandos/autorización, API/descarga, React y
+verificación. Después el usuario aprobó el plan completo el 2026-11-12 y autorizó
+preparar exclusivamente [tasks.md](../features/FEAT-017-comparticion-documentos/tasks.md)
+desde ambas fuentes, sin decisiones nuevas ni código. Preparadas sesenta tareas
+pendientes, con dependencias, resultados observables y cobertura de CA-01–CA-14;
+desglose en borrador para aprobación humana. La revisión independiente del SDD
+completo terminó sin hallazgos ni decisiones adicionales indispensables;
+[informe en el plan](../features/FEAT-017-comparticion-documentos/plan.md#5-revisión-del-diseño-sdd-completo--2026-11-12).
+El usuario aprobó las tareas el 2026-11-12 y autorizó implementar y verificar
+FEAT-017. Posteriormente el usuario confirmó la revisión final, solicitó cerrar
+la feature y autorizó commits y publicación de la rama en GitHub el 2026-11-12.
+Estado actual: **completada**, 60/60 tareas y sin hallazgos pendientes, con
+[evidencia](../../docs/evidence/FEAT-017/README.md).
+Aportes y aceptación se especificarán después.
 
 1. Compartir recursos concretos con permisos de consulta y revocación.
 2. Autorizar por separado la propuesta de informes.

@@ -115,9 +115,18 @@ export async function downloadDocument(
   document: MedicalDocument,
   signal?: AbortSignal,
 ) {
-  const response = await transfer(`/api/documents/${document.id}/download/`, {
+  return downloadOriginal(
+    document,
+    `/api/documents/${document.id}/download/`,
     signal,
-  });
+  );
+}
+export async function downloadOriginal(
+  document: MedicalDocument,
+  endpoint: string,
+  signal?: AbortSignal,
+) {
+  const response = await transfer(endpoint, { signal });
   if (!response.ok) {
     await responseJson(response);
     throw invalid();

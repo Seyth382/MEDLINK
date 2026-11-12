@@ -1,0 +1,104 @@
+{
+  "browser": "158.0.8127.18",
+  "actions": [
+    "Teclado y foco en selección; concesión explícita en desarrollo. Gestión paginada 20/2 antes de conceder.",
+    "Descarga recibida idéntica al original: 77 bytes; SHA-256 a79a29bc33a86dcf98405989c2c2e9b8b61e48d7d1faf80be5e73dabf7096aa4.",
+    "Dos pestañas: selección anterior produce 409, recuperación explícita y nueva concesión con UUID estable; tercero conserva su permiso.",
+    "Cambio y retiro de ambos usuarios conserva permiso e identidad histórica. Revocación sin usuarios; restauración y nueva confirmación.",
+    "Desarrollo y preview: rutas directas, recarga, dos anchos sin desbordamiento, teclado/foco y descarga real."
+  ],
+  "layouts": [
+    {
+      "name": "selection-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "selection-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "received-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "received-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "detail-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "detail-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "conflict-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "selection-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "BODY"
+    },
+    {
+      "name": "selection-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "BODY"
+    },
+    {
+      "name": "received-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "received-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "detail-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "detail-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    }
+  ],
+  "errors": []
+}

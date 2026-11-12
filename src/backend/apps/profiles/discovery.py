@@ -154,3 +154,30 @@ def read_visible_profile(actor, username):
         raise NotFound()
     row.owner = owner
     return {**candidate(row), **visible_health_projection(owner)}
+
+
+def sharing_identity(username):
+    """Resolución limitada; el llamador coordina bloqueos y autorización."""
+    try:
+        username = canonical_username(username.removeprefix("@"))
+    except (ValidationError, AttributeError):
+        raise NotFound() from None
+    row = (
+        ProfileUsername.objects.select_related("owner__profile")
+        .filter(username=username, current=True, owner__is_active=True)
+        .first()
+    )
+    if row is None:
+        raise NotFound()
+    return row.owner, candidate(row)
+
+
+def sharing_reference(owner):
+    row = (
+        ProfileUsername.objects.select_related("owner__profile")
+        .filter(owner=owner, current=True)
+        .first()
+    )
+    if row is None:
+        raise NotFound()
+    return candidate(row)

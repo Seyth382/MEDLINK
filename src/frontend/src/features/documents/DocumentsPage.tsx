@@ -82,6 +82,7 @@ export function DocumentsPage({
       <main className="documents-main">
         <nav aria-label="Documentos">
           {navigation('/documentos', 'Mis documentos')}
+          {navigation('/documentos/recibidos', 'Documentos recibidos')}
           {mode !== 'list' &&
             navigation('/documentos/nuevo', 'Cargar documento')}
         </nav>
@@ -679,6 +680,14 @@ function DocumentDetail({
       {busy && <p role="status">Descargando original…</p>}
       {message && <p role="status">{message}</p>}
       {error && <ErrorNotice message={error} />}
+      {!review && !access.busy && (
+        <Link
+          className="documents-action"
+          to={`/documentos/${document.id}/compartir`}
+        >
+          Compartir documento
+        </Link>
+      )}
       <ProcessingPanel
         key={document.id}
         documentId={document.id}

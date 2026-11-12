@@ -22,6 +22,16 @@ del funcionamiento desarrollado. Las reglas de documentación están en las
 Cada fuente conserva su estado de aprobación. Consultar el roadmap para el
 avance global y los documentos de cada feature para especificaciones y evidencia.
 
+Completada: [FEAT-017 — Compartición selectiva de documentos](../spec/features/FEAT-017-comparticion-documentos/spec.md).
+SDD completo aprobado e implementación autorizada el 2026-11-12. Compartir un
+original con una cuenta, gestionar/revocar accesos y consultar recibidos ya está
+implementado con API separada, recuperación y permisos en backend. Ver
+[funcionamiento](modules/sharing.md) y
+[evidencia](evidence/FEAT-017/README.md).
+Revisión técnica independiente sin hallazgos pendientes. Pasan 496 pruebas
+backend y 241 frontend, controles y build. Revisión final y cierre aprobados
+por el usuario el 2026-11-12: 60/60 tareas completadas.
+
 Completada: [FEAT-016 — Búsqueda y consulta de perfiles](../spec/features/FEAT-016-busqueda-perfiles/spec.md).
 SDD e implementación aprobados por el usuario el 2026-11-12. Mi perfil permite
 el manejo del usuario y sus reservas; Inicio enlaza a búsqueda por usuario o

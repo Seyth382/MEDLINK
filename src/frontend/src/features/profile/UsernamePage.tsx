@@ -143,7 +143,9 @@ export function UsernamePage({
             <p className="mt-3">
               Sin usuario vigente no apareces en búsquedas ni se puede abrir tu
               perfil desde otra cuenta. Retirarlo conserva tus datos y tu acceso
-              privado; no retira lo que otras personas ya vieron o copiaron.
+              privado; no retira lo que otras personas ya vieron o copiaron. Los
+              accesos a documentos compartidos se conservan al cambiar o retirar
+              el usuario. Revócalos por separado desde cada documento.
             </p>
             <form
               onSubmit={(event) => {

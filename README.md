@@ -1,5 +1,15 @@
 # MEDLINK
 
+Completada: [FEAT-017 — Compartición selectiva de documentos](spec/features/FEAT-017-comparticion-documentos/spec.md).
+SDD completo aprobado e implementación autorizada el 2026-11-12. Compartir un
+original con una cuenta, gestionar/revocar accesos y consultar recibidos ya está
+implementado con API separada, recuperación y permisos en backend. Ver
+[funcionamiento](docs/modules/sharing.md) y
+[evidencia](docs/evidence/FEAT-017/README.md).
+Revisión técnica independiente sin hallazgos pendientes. Pasan 496 pruebas
+backend y 241 frontend, controles y build. Revisión final y cierre aprobados
+por el usuario el 2026-11-12: 60/60 tareas completadas.
+
 Completada: [FEAT-016 — Búsqueda y consulta de perfiles](spec/features/FEAT-016-busqueda-perfiles/spec.md).
 SDD e implementación aprobados por el usuario el 2026-11-12. Mi perfil permite
 el manejo del usuario y sus reservas; Inicio enlaza a búsqueda por usuario o
@@ -212,7 +222,10 @@ el servicio. No copiar dependencias del host al contenedor.
 Con sesión válida, abrir [Documentos](http://127.0.0.1:5175/documentos) o usar el
 menú y «Ver documentos» del dashboard. Se admite un PDF, JPEG o PNG de hasta
 10 MiB, con título y categoría obligatorios y fecha opcional. El original queda
-privado y se descarga desde su detalle. Repetir los mismos bytes muestra el
+privado y se descarga desde su detalle. Desde allí, «Compartir documento» permite
+conceder consulta y descarga a una cuenta; «Documentos recibidos» los presenta
+por separado. [Permisos y recuperación](docs/modules/sharing.md).
+Repetir los mismos bytes muestra el
 registro existente y conserva sus metadatos. No se requiere completar el perfil.
 
 Para diagnosticar y, de forma explícita, reconciliar cargas vencidas:

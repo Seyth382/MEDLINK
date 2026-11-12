@@ -207,3 +207,14 @@ Ningún coordinador persiste consultas o salud en almacenamiento del navegador.
 impiden que resultados tardíos repongan otro candidato o cuenta. Ver
 [contratos](../modules/profiles.md#usuarios-y-consulta-entre-cuentas--feat-016)
 y [evidencia](../evidence/FEAT-016/README.md).
+
+## Compartición selectiva — FEAT-017
+
+Las rutas protegidas `/documentos/:documentId/compartir`, `/documentos/recibidos`
+y `/documentos/recibidos/:accessId` montan `SharingPage` por cuenta y ubicación.
+El router resuelve «recibidos» como ruta estática, antes del detalle propio.
+Cada pantalla distingue su API y no monta controles del titular en recibidos.
+Confirmaciones y errores enfocan su contenido; enlaces ordinarios conservan
+Atrás/Adelante. Escrituras usan `privateWrite`; incertidumbre/conflicto exigen
+recuperación explícita, sin reenvíos. Las lecturas y descargas tardías se invalidan
+al desmontar o con `pagehide`. [Funcionamiento y contratos](../modules/sharing.md).

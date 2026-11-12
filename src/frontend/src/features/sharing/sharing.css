@@ -1,0 +1,74 @@
+.sharing .documents-panel + .documents-panel {
+  margin-top: 1.5rem;
+}
+.sharing .documents-panel > p {
+  margin-block: 0.8rem;
+}
+.sharing fieldset {
+  display: grid;
+  gap: 0.8rem;
+  border: 0;
+  padding: 0;
+  margin-top: 1rem;
+}
+.sharing input,
+.sharing select {
+  width: 100%;
+  max-width: 34rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #86a2ab;
+  border-radius: 0.6rem;
+  background: white;
+}
+.sharing-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+.sharing-list li {
+  border-bottom: 1px solid #dce8ed;
+  padding-block: 1.2rem;
+  overflow-wrap: anywhere;
+}
+.sharing-list li p {
+  margin-block: 0.5rem;
+}
+.sharing-list button {
+  margin-top: 0.6rem;
+}
+.sharing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+.sharing-confirm {
+  background: #eef7f9;
+  border: 1px solid #80afb9;
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+  margin-top: 1.5rem;
+}
+.sharing-confirm p {
+  margin-top: 0.8rem;
+}
+.sharing-metadata {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.8rem;
+  margin-block: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.sharing a {
+  overflow-wrap: anywhere;
+}
+.sharing button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sharing :focus-visible {
+  outline: 3px solid #197f98;
+  outline-offset: 3px;
+}
