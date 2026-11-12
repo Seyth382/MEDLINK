@@ -58,6 +58,7 @@ def test_profession_migration_preserves_existing_profiles_revisions_and_health()
         apps = executor.loader.project_state(leaves).apps
         after = apps.get_model("profiles", "Profile").objects.values().get(pk=row.pk)
         assert after.pop("profession") == ""
+        assert after.pop("search_name") == "perfil anterior ficticio"
         assert after == before
         assert (
             apps.get_model("profiles", "StepRevision").objects.values().get()

@@ -19,15 +19,45 @@ import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { useVisibility } from '@/features/profile/useVisibility';
 import { VisibilityPage } from '@/features/profile/VisibilityPage';
+import { useUsername } from '@/features/profile/useUsername';
+import { UsernamePage } from '@/features/profile/UsernamePage';
+import { useDiscovery } from '@/features/profile/useDiscovery';
+import { DiscoveryPage } from '@/features/profile/DiscoveryPage';
 
 export function App() {
   const access = useAccess();
   const profile = useProfile(access);
   const upload = useDocumentUpload(access);
   const visibility = useVisibility(access);
+  const username = useUsername(access);
+  const discovery = useDiscovery(access);
   const location = useLocation();
   const routes = (
     <Routes>
+      {['/perfil/usuario', '/perfiles', '/perfiles/:username'].map((path) => (
+        <Route
+          key={path}
+          path={path}
+          element={
+            access.session.kind === 'account' ? (
+              path === '/perfil/usuario' ? (
+                <UsernamePage controller={username} />
+              ) : (
+                <DiscoveryPage controller={discovery} />
+              )
+            ) : access.session.kind === 'checking' ? (
+              <Checking />
+            ) : access.session.kind === 'error' ? (
+              <SessionError
+                message={access.session.message}
+                retry={access.retry}
+              />
+            ) : (
+              <Navigate replace to="/ingresar" />
+            )
+          }
+        />
+      ))}
       {['/perfil/visibilidad', '/perfil/visibilidad/vista-previa'].map(
         (path) => (
           <Route
@@ -148,6 +178,7 @@ export function App() {
   );
   if (
     (matchPath('/perfil/*', location.pathname) ||
+      matchPath('/perfiles/*', location.pathname) ||
       location.pathname === '/inicio' ||
       location.pathname === '/historial' ||
       matchPath('/documentos/*', location.pathname)) &&

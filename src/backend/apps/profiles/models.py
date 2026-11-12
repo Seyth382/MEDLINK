@@ -8,6 +8,7 @@ SECTIONS = (*STEPS, "profession")
 class Profile(models.Model):
     owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     display_name = models.CharField(max_length=80, blank=True)
+    search_name = models.CharField(max_length=240, blank=True)
     profession = models.CharField(max_length=100, blank=True)
     birth_date = models.DateField(null=True)
     offered_at = models.DateTimeField(null=True)
@@ -50,3 +51,30 @@ class StepRevision(models.Model):
                 condition=models.Q(step__in=SECTIONS), name="profile_valid_step"
             ),
         ]
+
+
+class ProfileUsername(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    username = models.CharField(max_length=30, unique=True)
+    current = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(username__regex=r"^[a-z0-9_]{3,30}$"),
+                name="profile_username_canonical",
+            ),
+            models.UniqueConstraint(
+                fields=["owner"],
+                condition=models.Q(current=True),
+                name="profile_one_current_username",
+            ),
+        ]
+
+
+class UsernameRevision(models.Model):
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    version = models.PositiveIntegerField(default=0)
+    operation = models.UUIDField(null=True)
+    request_digest = models.CharField(max_length=64, blank=True)
+    updated_at = models.DateTimeField(null=True)

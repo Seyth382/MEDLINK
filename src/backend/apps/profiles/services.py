@@ -10,6 +10,7 @@ from apps.health.services import read_health, save_blood, save_section
 from apps.health.visibility import read_visibility
 
 from .models import SECTIONS, STEPS, Profile, StepRevision
+from .normalization import normalize_name
 
 
 class VersionConflict(APIException):
@@ -23,7 +24,7 @@ class VersionConflict(APIException):
 
 def lock_owner(owner):
     # La cuenta existe antes de toda fila opcional: serializa también la inicialización.
-    get_user_model().objects.select_for_update().get(pk=owner.pk)
+    return get_user_model().objects.select_for_update().get(pk=owner.pk)
 
 
 def snapshot(owner):
@@ -89,6 +90,11 @@ def read_profile(owner):
 @transaction.atomic
 def read_visibility_preview(owner):
     lock_owner(owner)
+    return visible_health_projection(owner)
+
+
+def visible_health_projection(owner):
+    # El llamador mantiene el bloqueo de la cuenta durante toda la proyección.
     selection = read_visibility(owner)["data"]
     health = read_health(owner)
     revisions = {row.step: row for row in StepRevision.objects.filter(owner=owner)}
@@ -148,6 +154,7 @@ def _save_section(owner, step, version, operation_id, data):
         profile.profession = data["profession"]
     elif step == "name":
         profile.display_name = data["display_name"]
+        profile.search_name = normalize_name(profile.display_name)
     elif step == "birth":
         profile.birth_date = data["birth_date"]
     elif step in ("allergies", "conditions"):

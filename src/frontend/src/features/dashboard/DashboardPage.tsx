@@ -200,10 +200,16 @@ export function DashboardPage({
     <div className="dashboard medlink-visual">
       <header className="dashboard-header">
         <img className="dashboard-logo" src={assets.logo} alt="MEDLINK" />
-        <div className="dashboard-search" aria-disabled="true">
-          <span>Búsqueda · Próximamente</span>
-          <img src={assets.search} alt="" />
-        </div>
+        {blocked ? (
+          <span className="dashboard-search" aria-disabled="true">
+            Buscar perfiles
+          </span>
+        ) : (
+          <Link className="dashboard-search" to="/perfiles">
+            <span>Buscar perfiles</span>
+            <img src={assets.search} alt="" />
+          </Link>
+        )}
         <div className="dashboard-header-future" aria-disabled="true">
           Ayuda<small>Próximamente</small>
         </div>

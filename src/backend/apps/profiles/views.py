@@ -6,13 +6,25 @@ from rest_framework.response import Response
 from apps.accounts.views import AccessView
 from apps.health.visibility import VisibilityConflict, read_visibility, save_visibility
 
+from .discovery import (
+    UsernameUnavailable,
+    read_username,
+    read_visible_profile,
+    save_username,
+    search_profiles,
+)
 from .serializers import (
     PAYLOAD_SERIALIZERS,
     JourneySerializer,
     OperationSerializer,
     ProfessionSerializer,
+    SearchResultSerializer,
+    SearchSerializer,
     StepSerializer,
+    UsernameSerializer,
+    UsernameStateSerializer,
     VisibilitySerializer,
+    VisibleProfileSerializer,
 )
 from .services import (
     VersionConflict,
@@ -28,7 +40,7 @@ from .services import (
 @method_decorator(csrf_protect, name="dispatch")
 class PrivateProfileView(AccessView):
     def handle_exception(self, exc):
-        if isinstance(exc, (VersionConflict, VisibilityConflict)):
+        if isinstance(exc, (VersionConflict, VisibilityConflict, UsernameUnavailable)):
             return Response(
                 {"code": exc.default_code, "message": str(exc.detail)}, status=409
             )
@@ -91,3 +103,37 @@ class JourneyView(PrivateProfileView):
         serializer = JourneySerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         return Response(change_journey(request.user, **serializer.validated_data))
+
+
+class UsernameView(PrivateProfileView):
+    def get(self, request):
+        return Response(UsernameStateSerializer(read_username(request.user)).data)
+
+    def post(self, request):
+        serializer = UsernameSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(
+            UsernameStateSerializer(
+                save_username(request.user, **serializer.validated_data)
+            ).data
+        )
+
+
+class ProfileSearchView(PrivateProfileView):
+    http_method_names = ["post", "options"]
+
+    def post(self, request):
+        serializer = SearchSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(
+            SearchResultSerializer(
+                search_profiles(request.user, **serializer.validated_data)
+            ).data
+        )
+
+
+class VisibleProfileView(PrivateProfileView):
+    def get(self, request, username):
+        return Response(
+            VisibleProfileSerializer(read_visible_profile(request.user, username)).data
+        )

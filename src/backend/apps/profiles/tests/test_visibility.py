@@ -439,12 +439,14 @@ def test_additive_migration_preserves_previous_data():
         executor.migrate(leaves)
         apps = executor.loader.project_state(leaves).apps
         assert [
-            list(apps.get_model(app, model).objects.values())
-            for app, model in [
-                ("profiles", "Profile"),
-                ("profiles", "StepRevision"),
-                ("health", "HealthSection"),
-            ]
+            list(apps.get_model(app, model).objects.values(*before[index][0].keys()))
+            for index, (app, model) in enumerate(
+                [
+                    ("profiles", "Profile"),
+                    ("profiles", "StepRevision"),
+                    ("health", "HealthSection"),
+                ]
+            )
         ] == before
         assert not HealthSummaryVisibility.objects.exists()
         assert (
