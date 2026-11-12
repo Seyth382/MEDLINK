@@ -61,3 +61,23 @@ class StepSerializer(OperationSerializer):
 class JourneySerializer(OperationSerializer):
     version = serializers.IntegerField(min_value=0)
     action = serializers.ChoiceField(choices=["omit", "complete"])
+
+
+class StrictBooleanField(serializers.BooleanField):
+    def to_internal_value(self, data):
+        if type(data) is not bool:
+            raise serializers.ValidationError("Elige visible u oculto.")
+        return data
+
+
+class VisibilityDataSerializer(StrictSerializer):
+    allergies = StrictBooleanField()
+    conditions = StrictBooleanField()
+    medications = StrictBooleanField()
+    therapies = StrictBooleanField()
+    blood = StrictBooleanField()
+
+
+class VisibilitySerializer(OperationSerializer):
+    version = serializers.IntegerField(min_value=0)
+    data = VisibilityDataSerializer()
