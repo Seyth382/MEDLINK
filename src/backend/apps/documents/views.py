@@ -1,8 +1,7 @@
-import re
 import uuid
 
 from django.core.exceptions import RequestDataTooBig, TooManyFilesSent
-from django.http import FileResponse, Http404
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect
@@ -13,11 +12,11 @@ from rest_framework.response import Response
 
 from apps.accounts.views import AccessView
 
+from .delivery import open_original, original_response
 from .errors import DocumentError, unavailable
 from .models import Document
 from .serializers import DocumentSerializer, UploadSerializer
 from .services import save_document
-from .storage import identity, private_storage
 
 
 @method_decorator(csrf_protect, name="dispatch")
@@ -96,32 +95,4 @@ class DocumentDetailView(DocumentView):
 class DocumentDownloadView(DocumentView):
     def get(self, request, document_id):
         document = self.own_document(document_id)
-        file = None
-        try:
-            file = private_storage().open(document.storage_key, "rb")
-            # Detectar archivos vacíos/truncados antes de emitir cabeceras de éxito.
-            if identity(file) != (document.size, document.digest):
-                raise OSError("integrity")
-            name = re.sub(r"[\x00-\x1f\x7f/\\]", "_", document.original_name).strip(
-                ". "
-            )
-            response = FileResponse(
-                file,
-                as_attachment=True,
-                filename=name or f"documento.{document.format.lower()}",
-                content_type={
-                    "PDF": "application/pdf",
-                    "JPEG": "image/jpeg",
-                    "PNG": "image/png",
-                }[document.format],
-            )
-            response["Content-Length"] = str(document.size)
-            response["X-Content-Type-Options"] = "nosniff"
-            return response
-        except (OSError, ValueError) as exc:
-            if file is not None:
-                file.close()
-            raise DocumentError(
-                "original_unavailable",
-                "El original no está disponible temporalmente. Vuelve a intentar.",
-            ) from exc
+        return original_response(document, open_original(document))
