@@ -23,6 +23,7 @@ import { useUsername } from '@/features/profile/useUsername';
 import { UsernamePage } from '@/features/profile/UsernamePage';
 import { useDiscovery } from '@/features/profile/useDiscovery';
 import { DiscoveryPage } from '@/features/profile/DiscoveryPage';
+import { SharingPage } from '@/features/sharing/SharingPage';
 
 export function App() {
   const access = useAccess();
@@ -140,6 +141,42 @@ export function App() {
           />
         ),
       )}
+      {(
+        [
+          '/documentos/:documentId/compartir',
+          '/documentos/recibidos',
+          '/documentos/recibidos/:accessId',
+        ] as const
+      ).map((path, index) => (
+        <Route
+          key={path}
+          path={path}
+          element={
+            access.session.kind === 'account' ? (
+              <SharingPage
+                key={`${location.key}:${access.session.account.id}`}
+                access={access}
+                mode={
+                  index === 0
+                    ? 'manage'
+                    : index === 1
+                      ? 'received'
+                      : 'received-detail'
+                }
+              />
+            ) : access.session.kind === 'checking' ? (
+              <Checking />
+            ) : access.session.kind === 'error' ? (
+              <SessionError
+                message={access.session.message}
+                retry={access.retry}
+              />
+            ) : (
+              <Navigate replace to="/ingresar" />
+            )
+          }
+        />
+      ))}
       {(['list', 'upload', 'detail', 'review'] as const).map((mode) => (
         <Route
           key={mode}
