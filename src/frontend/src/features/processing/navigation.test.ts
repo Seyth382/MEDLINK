@@ -1,5 +1,8 @@
 import { expect, it, vi } from 'vitest';
-import { guardUnsavedReview, installReviewNavigationGuard } from './navigation';
+import {
+  guardUnsavedReview,
+  installReviewNavigationGuard,
+} from '@/shared/unsavedNavigation';
 
 it('cancelar Atrás impide que un consumidor posterior retire el formulario y restaura la entrada', () => {
   installReviewNavigationGuard();

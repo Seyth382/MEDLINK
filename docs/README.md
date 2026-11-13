@@ -22,6 +22,16 @@ del funcionamiento desarrollado. Las reglas de documentación están en las
 Cada fuente conserva su estado de aprobación. Consultar el roadmap para el
 avance global y los documentos de cada feature para especificaciones y evidencia.
 
+Completada: [FEAT-018 — Aportes de informes y aceptación del titular](../spec/features/FEAT-018-aportes-informes/spec.md).
+SDD completo y tareas aprobados por el usuario el 2026-11-12. Aporte adicional
+por documento, borradores privados, envío inmutable, decisiones del titular,
+retirada y correcciones vinculadas; aceptados en el historial mixto.
+[Funcionamiento](modules/reports.md) y [evidencia](evidence/FEAT-018/README.md).
+Pasaron 551 pruebas backend y 270 frontend, controles y build; migraciones
+aditivas aplicadas localmente. Revisión técnica y seguimiento sin hallazgos
+pendientes tras corregir dos observaciones medias. Revisión final y cierre
+aprobados por el usuario el 2026-11-12: 72/72 tareas completadas.
+
 Completada: [FEAT-017 — Compartición selectiva de documentos](../spec/features/FEAT-017-comparticion-documentos/spec.md).
 SDD completo aprobado e implementación autorizada el 2026-11-12. Compartir un
 original con una cuenta, gestionar/revocar accesos y consultar recibidos ya está
@@ -50,6 +60,11 @@ por el usuario el 2026-11-12. FEAT-015 completada, 42/42 tareas.
 Estado global en el [roadmap](../spec/constitution/roadmap.md).
 
 ## Funcionamiento desarrollado
+
+[Aportes de informes](modules/reports.md): permisos, ciclo privado/propuesto/aceptado,
+contratos, recuperación y coordinación con [Compartición](modules/sharing.md)
+y [Historial](modules/history.md).
+
 
 La base de backend de FEAT-002 incluye Django/DRF, usuario por correo,
 PostgreSQL e integración Compose. La [guía del backend](development/backend.md)

@@ -141,6 +141,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
           '/documentos',
           '/historial',
           '/perfiles',
+          '/informes/propios',
         ].includes(link.getAttribute('href') ?? ''),
       ),
   ).toBe(true);

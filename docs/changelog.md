@@ -2,6 +2,68 @@
 
 ## 2026-11-12
 
+- Revisión final y cierre de FEAT-018 aprobados por el usuario. Completadas sus
+  72/72 tareas y la fase 5 de colaboración, conservando 551 pruebas backend,
+  270 frontend, controles/build y revisión técnica sin hallazgos pendientes.
+  Actualizados SDD, roadmap, README, índice y evidencia. Autorizados commit y
+  publicación de la rama en GitHub. Sin cambios nuevos de código ni repetición
+  de suites por este cierre documental; compatibilidad diferida conservada.
+
+- Aprobadas por el usuario las tareas y autorizada la implementación de FEAT-018.
+  Incorporados permiso de aporte separado sobre el acceso estable, operaciones
+  recuperables, informes con borrador privado, envío inmutable, retirada,
+  aceptación/rechazo del titular y correcciones vinculadas. Migraciones aditivas
+  sin habilitaciones implícitas; historial combina informes aceptados y
+  laboratorios en PostgreSQL antes de ordenar y paginar. Añadidas rutas React,
+  editor y confirmaciones, navegación y recuperación sin reenvío automático.
+  Sin dependencias ni cambios de lockfiles. Pasan 551 pruebas backend y 270
+  frontend, controles y build; migración conservadora y ensayos reales aislados
+  de desarrollo/preview, disponibilidad y persistencia. Corregidas dos observaciones
+  medias de revisión (selección de aporte invalidada y URL de primera creación);
+  seguimiento independiente sin hallazgos nuevos. Evidencia en FEAT-018,
+  71/72 tareas; revisión final y cierre pendientes.
+
+- Aprobado por el usuario el plan completo de FEAT-018 y autorizada únicamente
+  la preparación de [tasks.md](../spec/features/FEAT-018-aportes-informes/tasks.md)
+  desde spec y plan aprobados. Preparadas 72 tareas pendientes con dependencias,
+  resultados observables y cobertura de los dieciocho criterios, sin decisiones
+  nuevas identificadas ni código. Actualizados aprobación, roadmap e índices;
+  desglose en borrador para revisión independiente del SDD completo y aprobación
+  humana, sin implementación autorizada.
+  Revisión independiente completa sin hallazgos confirmados, ampliaciones de
+  alcance o decisiones indispensables pendientes; confirmó fidelidad,
+  granularidad y estructura del desglose. Informe en el plan; tareas aún
+  pendientes de aprobación humana, sin pruebas de aplicación nuevas.
+
+- Aprobada por el usuario la especificación completa de FEAT-018, con sus
+  dieciocho criterios. Autorizada únicamente la preparación de `plan.md` como
+  hoja de ruta técnica de alto nivel, previa consulta de decisiones relevantes
+  y sin repetir reglas de la spec. Registrada la aprobación y actualizado el
+  estado. Confirmados permiso/operaciones ampliados, registro único de informe y
+  unión de consultas PostgreSQL. Preparado el
+  [plan técnico](../spec/features/FEAT-018-aportes-informes/plan.md) en seis etapas
+  con persistencia, coordinación, API, historial, React y verificación;
+  sin aprobación del plan ni autorización de tareas o código.
+  Revisión preliminar independiente sin hallazgos confirmados, decisiones
+  indispensables pendientes ni redundancia sustancial; informe en el plan,
+  sin sustituir la revisión futura del SDD completo.
+
+- Inicio de FEAT-018 por solicitud del usuario: preparación exclusiva de
+  [spec.md](../spec/features/FEAT-018-aportes-informes/spec.md) para autorización
+  de aportes, presentación y aceptación de informes. Confirmados alcance por
+  documento, texto/título obligatorios con límites y fecha opcional, aporte adicional a consulta
+  vigente y usuarios vigentes al habilitar/renovar. Borrador privado editable,
+  envíos inmutables, retirada de pendientes sin borrado y correcciones vinculadas
+  sin sustitución automática; el autor conserva sus envíos/estados y el titular
+  resuelve pendientes tras revocar o inactivar al autor. Borrador completo con
+  dieciocho criterios para revisión, sin aprobación completa ni plan, tareas o
+  código. Actualizados el roadmap e índices y
+  comprobada por historial local la integración previa de FEAT-017 mediante
+  el PR #15 (`1cb345e`). Sin nuevas ejecuciones de pruebas de aplicación.
+  Revisión preliminar independiente de la spec sin hallazgos confirmados ni
+  decisiones indispensables pendientes; informe y dos observaciones para el
+  futuro plan registrados en la spec, sin anticipar esa etapa.
+
 - Revisión final y cierre de FEAT-017 aprobados por el usuario: **60/60 tareas**,
   implementación y documentación completas, revisión independiente y seguimiento
   sin hallazgos pendientes. Conservada evidencia de 496 pruebas backend y 241

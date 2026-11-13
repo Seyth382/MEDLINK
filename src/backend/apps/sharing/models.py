@@ -16,8 +16,25 @@ class DocumentAccess(models.Model):
     owner_reference = models.JSONField()
     recipient_reference = models.JSONField()
 
+    contribution_enabled = models.BooleanField(default=False)
+    contribution_granted_at = models.DateTimeField(null=True)
+    contribution_revoked_at = models.DateTimeField(null=True)
+    contribution_owner_reference = models.JSONField(null=True)
+    contribution_recipient_reference = models.JSONField(null=True)
+
     class Meta:
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(contribution_enabled=False)
+                | models.Q(
+                    state="granted",
+                    contribution_granted_at__isnull=False,
+                    contribution_revoked_at__isnull=True,
+                    contribution_owner_reference__isnull=False,
+                    contribution_recipient_reference__isnull=False,
+                ),
+                name="sharing_contribution_effective",
+            ),
             models.UniqueConstraint(
                 fields=["document", "recipient"], name="sharing_pair"
             ),
@@ -54,7 +71,7 @@ class AccessOperation(models.Model):
     access = models.ForeignKey(
         DocumentAccess, on_delete=models.PROTECT, related_name="operations"
     )
-    action = models.CharField(max_length=6)
+    action = models.CharField(max_length=20)
     request_digest = models.CharField(max_length=64)
     expected_version = models.PositiveIntegerField()
     resulting_version = models.PositiveIntegerField()
@@ -69,7 +86,14 @@ class AccessOperation(models.Model):
                 fields=["actor", "operation_id"], name="sharing_actor_operation"
             ),
             models.CheckConstraint(
-                condition=models.Q(action__in=["grant", "revoke"]),
+                condition=models.Q(
+                    action__in=[
+                        "grant",
+                        "revoke",
+                        "contribution_grant",
+                        "contribution_revoke",
+                    ]
+                ),
                 name="sharing_operation_action",
             ),
             models.CheckConstraint(

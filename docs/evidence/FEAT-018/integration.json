@@ -1,0 +1,138 @@
+{
+  "browser": "158.0.8127.18",
+  "actions": [
+    "Consulta separada de aporte, habilitación con selección/foco, borrador privado persistido y envío explícito fuera del historial.",
+    "Conflicto HTTP 409 real: retirada en otra pestaña impide aceptación y recuperación muestra resultado actual.",
+    "Corrección vinculada sin sobrescribir el retirado; aceptación tras revocar y consulta propia/historial mixto sin acceso al original ajeno.",
+    "Preview: guardado/envío/aceptación, dos correcciones aceptadas independientes, recarga, teclado, CSRF real denegado y almacenamiento web vacío."
+  ],
+  "layouts": [
+    {
+      "name": "contribution-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "contribution-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "editor-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "INPUT"
+    },
+    {
+      "name": "editor-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "INPUT"
+    },
+    {
+      "name": "submit-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "submit-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "conflict-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "conflict-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "accepted-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "accepted-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "history-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "history-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "editor-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "editor-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "accepted-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "DIV"
+    },
+    {
+      "name": "accepted-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "DIV"
+    },
+    {
+      "name": "history-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "history-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    }
+  ],
+  "errors": []
+}

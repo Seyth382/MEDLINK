@@ -2,18 +2,29 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-12 (FEAT-017 completada con aprobación final del usuario).
+Última actualización: 2026-11-12 (FEAT-018 completada; fase 5 completada).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Punto actual:** diecisiete features completadas, con revisión final del usuario
+**Punto actual:** dieciocho features completadas, con revisión final del usuario
 registrada. [FEAT-017 — Compartición selectiva de documentos](../features/FEAT-017-comparticion-documentos/spec.md)
 está **completada**, con revisión final y cierre aprobados el 2026-11-12.
 Compartición y recibidos verificados, 60/60 tareas y revisión técnica sin hallazgos
 pendientes; [evidencia](../../docs/evidence/FEAT-017/README.md).
+Su integración en `main` está comprobada en el historial local mediante el
+PR #15, commit `1cb345e`.
+[FEAT-018 — Aportes de informes y aceptación del titular](../features/FEAT-018-aportes-informes/spec.md)
+tiene SDD completo, tareas aprobadas y autorización de implementación del
+2026-11-12. Implementados permiso adicional, borradores privados, envío y
+resolución del titular, retirada, correcciones e historial mixto. Pasan 551
+pruebas backend y 270 frontend, controles y build; revisión técnica y seguimiento
+sin hallazgos pendientes, 72/72 tareas completadas; [tareas](../features/FEAT-018-aportes-informes/tasks.md)
+y [evidencia](../../docs/evidence/FEAT-018/README.md). Revisión final y cierre
+aprobados por el usuario el 2026-11-12. FEAT-018 y la fase 5 quedan completadas;
+la fase 6 conserva su preparación pendiente.
 FEAT-004, FEAT-005 y FEAT-006 quedaron cerradas el 2026-11-03;
 FEAT-007 y FEAT-008, el 2026-11-04. Los diseños del login y del registro cuentan
 con implementación verificada, evidencia y revisión técnica sin hallazgos
@@ -188,7 +199,7 @@ Quedan autorizados commits y publicación de la rama, sin integración ni despli
 | [2. Identidad y acceso](#fase-2--identidad-y-acceso) | Acceso, navegación y diseño de login y registro completados: FEAT-003, FEAT-004, FEAT-007 y FEAT-008. | Cuenta, sesión y navegación protegida; roles según su alcance futuro. |
 | [3. Documentos e historial](#fase-3--documentos-e-historial) | Completada: FEAT-009–FEAT-013, con aprobación final del usuario. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | FEAT-005, FEAT-006 y FEAT-014–FEAT-016 completadas con aprobación final del usuario. | Resumen propio, visibilidad y búsqueda de perfiles. |
-| [5. Colaboración](#fase-5--colaboración) | FEAT-017 completada con aprobación final del usuario el 2026-11-12; aportes y aceptación conservan su SDD futuro. | Compartición selectiva y aportes aceptados por el titular. |
+| [5. Colaboración](#fase-5--colaboración) | Completada: FEAT-017 y FEAT-018, con revisión final y cierre aprobados por el usuario. | Compartición selectiva y aportes aceptados por el titular. |
 | [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
 | [7. Integración y entrega](#fase-7--integración-y-entrega) | Pendiente. | MVP demostrable, verificado y documentado. |
 
@@ -217,11 +228,15 @@ El usuario aprueba después FEAT-014 y solicita marcarla e implementarla.
 El usuario solicita después marcar la feature y crear los commits: revisión
 final y cierre aprobados, con commits locales autorizados.
 **Continuidad actual:** [FEAT-017](../features/FEAT-017-comparticion-documentos/tasks.md)
-cerrada el 2026-11-12, con commits y publicación de la rama autorizados por el
-usuario. Revisión técnica sin hallazgos pendientes; 496 pruebas backend y 241
-frontend correctas, 60/60 tareas completadas. La integración requiere su
-autorización correspondiente; el siguiente alcance SDD se acordará con el usuario,
-sin iniciar otra feature por este cierre.
+cerrada el 2026-11-12 e integrada en `main` mediante el PR #15 (`1cb345e`).
+Revisión técnica sin hallazgos pendientes; última evidencia registrada de 496
+pruebas backend y 241 frontend correctas, 60/60 tareas completadas. Por solicitud
+posterior del usuario se preparó la especificación de
+[FEAT-018](../features/FEAT-018-aportes-informes/spec.md), aprobada íntegramente
+el 2026-11-12. Se aprobó después el
+[plan](../features/FEAT-018-aportes-informes/plan.md) y se autorizó exclusivamente
+preparar [tasks.md](../features/FEAT-018-aportes-informes/tasks.md) desde las dos
+fuentes aprobadas: 72 tareas pendientes de revisión y aprobación, sin código.
 
 El 2026-11-03 el usuario confirmó trabajar las siguientes pantallas directamente
 en el proyecto, con el dashboard implementado de FEAT-006 como referencia visual
@@ -542,14 +557,54 @@ FEAT-017. Posteriormente el usuario confirmó la revisión final, solicitó cerr
 la feature y autorizó commits y publicación de la rama en GitHub el 2026-11-12.
 Estado actual: **completada**, 60/60 tareas y sin hallazgos pendientes, con
 [evidencia](../../docs/evidence/FEAT-017/README.md).
-Aportes y aceptación se especificarán después.
+Aportes y aceptación entran después en preparación exclusiva de
+[FEAT-018](../features/FEAT-018-aportes-informes/spec.md), por solicitud del
+usuario del 2026-11-12. Confirmados informes por documento escritos dentro de
+MEDLINK y el ciclo de borrador, envío, decisión, retirada y correcciones
+vinculadas, con las reglas de permiso, conservación y consulta registradas en
+la spec. Borrador completo con dieciocho criterios para revisión, sin aprobación
+completa ni autorización de plan, tareas o código. Revisión preliminar independiente
+sin hallazgos confirmados ni bloqueos; informe y límites en la spec. No sustituye
+la revisión futura del SDD completo.
+
+El usuario aprueba después la especificación completa el 2026-11-12 y solicita
+preparar únicamente un plan técnico de alto nivel, directo y sin redundancia,
+consultando previamente las decisiones relevantes todavía abiertas. No se
+autorizan tareas ni implementación.
+
+Antes de redactar el plan confirmó ampliar el permiso y sus operaciones,
+mantener un registro de informe con ciclo de estados y combinar consultas de
+historial en PostgreSQL. El [plan](../features/FEAT-018-aportes-informes/plan.md)
+queda en borrador como hoja de ruta técnica, sin repetir el catálogo de reglas
+de la spec, sin crear tareas y sin implementar código. Revisión preliminar
+independiente sin hallazgos confirmados, decisiones técnicas indispensables
+pendientes ni redundancia sustancial; informe en el plan. No sustituye la
+revisión futura del SDD completo ni la aprobación humana del plan.
+
+El usuario aprueba después el plan completo el 2026-11-12 y solicita crear
+exclusivamente [tasks.md](../features/FEAT-018-aportes-informes/tasks.md) desde
+spec y plan aprobados, sin decisiones nuevas ni código. Preparadas 72 tareas
+pendientes, con dependencias anteriores y resultados observables, cubriendo
+CA-01–CA-18. El desglose queda en borrador para revisión independiente del
+SDD completo y aprobación humana; no se inicia implementación.
+La revisión independiente del SDD completo terminó después sin hallazgos
+confirmados, ampliaciones de alcance ni decisiones indispensables pendientes;
+[informe en el plan](../features/FEAT-018-aportes-informes/plan.md#6-revisión-independiente-del-diseño-sdd-completo--2026-11-12).
+Confirmadas fidelidad, granularidad y estructura de las 72 tareas; la aprobación
+humana del desglose y la autorización para implementar se recibieron después:
+el 2026-11-12 el usuario indicó «feat018 aprobada, marcala e implementala».
+La implementación está verificada, con 551 pruebas backend y 270 frontend
+correctas. Revisión técnica y seguimiento sin hallazgos pendientes. El usuario
+aprueba después la revisión final y solicita cerrar FEAT-018 el 2026-11-12:
+72/72 tareas completadas. La fase 5 queda completada en su alcance aprobado;
+se mantienen las validaciones de compatibilidad diferidas.
 
 1. Compartir recursos concretos con permisos de consulta y revocación.
 2. Autorizar por separado la propuesta de informes.
 3. Revisar y aceptar aportes antes de incorporarlos al historial, conservando
    autoría y contenido aceptado.
 
-**Por resolver:** vigencia, revocación, solicitudes repetidas, propuestas
+**Definido para FEAT-018:** vigencia, revocación, solicitudes repetidas, propuestas
 pendientes, rechazo, corrección y efecto de cambios de permisos. Compartir no
 concede acceso general ni recíproco al historial.
 

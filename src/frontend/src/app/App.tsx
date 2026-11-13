@@ -23,6 +23,7 @@ import { useUsername } from '@/features/profile/useUsername';
 import { UsernamePage } from '@/features/profile/UsernamePage';
 import { useDiscovery } from '@/features/profile/useDiscovery';
 import { DiscoveryPage } from '@/features/profile/DiscoveryPage';
+import { ReportsPage } from '@/features/reports/ReportsPage';
 import { SharingPage } from '@/features/sharing/SharingPage';
 
 export function App() {
@@ -177,6 +178,37 @@ export function App() {
           }
         />
       ))}
+      {[
+        '/informes/propios',
+        '/informes/propios/:reportId',
+        '/informes/recibidos',
+        '/informes/recibidos/:reportId',
+        '/informes/nuevo',
+      ].map((path) => (
+        <Route
+          key={path}
+          path={path}
+          element={
+            access.session.kind === 'account' ? (
+              <ReportsPage
+                key={`${location.key}:${access.session.account.id}`}
+                access={access}
+                group={path.includes('recibidos') ? 'received' : 'own'}
+                creating={path === '/informes/nuevo'}
+              />
+            ) : access.session.kind === 'checking' ? (
+              <Checking />
+            ) : access.session.kind === 'error' ? (
+              <SessionError
+                message={access.session.message}
+                retry={access.retry}
+              />
+            ) : (
+              <Navigate replace to="/ingresar" />
+            )
+          }
+        />
+      ))}
       {(['list', 'upload', 'detail', 'review'] as const).map((mode) => (
         <Route
           key={mode}
@@ -214,7 +246,8 @@ export function App() {
     </Routes>
   );
   if (
-    (matchPath('/perfil/*', location.pathname) ||
+    (matchPath('/informes/*', location.pathname) ||
+      matchPath('/perfil/*', location.pathname) ||
       matchPath('/perfiles/*', location.pathname) ||
       location.pathname === '/inicio' ||
       location.pathname === '/historial' ||

@@ -75,37 +75,56 @@ export function HistoryPage({
     return (
       <ul className="history-entries">
         {items.map((entry) => (
-          <li key={entry.document_id}>
+          <li key={`${entry.entry_type}:${entry.entry_id}`}>
             <article className="documents-panel history-card">
-              <span className="documents-category">Laboratorio</span>
+              <span className="documents-category">
+                {entry.entry_type === 'report'
+                  ? 'Informe aportado'
+                  : 'Laboratorio'}
+              </span>
               <h3>{entry.title}</h3>
               <p>
                 {entry.emission_date ? (
                   <>
-                    Fecha de emisión:{' '}
+                    {entry.entry_type === 'report'
+                      ? 'Fecha del informe:'
+                      : 'Fecha de emisión:'}{' '}
                     <time dateTime={entry.emission_date}>
                       {calendarDate(entry.emission_date)}
                     </time>
                   </>
-                ) : entry.date_mode === 'unresolved' ? (
+                ) : entry.entry_type === 'laboratory' &&
+                  entry.date_mode === 'unresolved' ? (
                   'Fecha de emisión en conflicto'
+                ) : entry.entry_type === 'report' ? (
+                  'Fecha del informe no indicada'
                 ) : (
                   'Fecha de emisión no indicada'
                 )}
               </p>
-              {entry.date_mode === 'corrected' && (
-                <p className="history-correction">
-                  Fecha corregida por el titular
+              {entry.entry_type === 'laboratory' &&
+                entry.date_mode === 'corrected' && (
+                  <p className="history-correction">
+                    Fecha corregida por el titular
+                  </p>
+                )}
+              {entry.entry_type === 'laboratory' ? (
+                <p>
+                  {entry.result_count}{' '}
+                  {entry.result_count === 1
+                    ? 'resultado incluido'
+                    : 'resultados incluidos'}
+                </p>
+              ) : (
+                <p>
+                  Autoría: @{entry.author_reference.username} ·{' '}
+                  {entry.author_reference.display_name}
                 </p>
               )}
-              <p>
-                {entry.result_count}{' '}
-                {entry.result_count === 1
-                  ? 'resultado incluido'
-                  : 'resultados incluidos'}
-              </p>
               <p className="documents-muted">
-                Confirmado el{' '}
+                {entry.entry_type === 'report'
+                  ? 'Aceptado el'
+                  : 'Confirmado el'}{' '}
                 <time dateTime={entry.confirmed_at}>
                   {new Intl.DateTimeFormat('es-CL', {
                     dateStyle: 'medium',
@@ -115,8 +134,12 @@ export function HistoryPage({
               </p>
               <nav aria-label={`Consultar ${entry.title}`}>
                 {navigation(
-                  `/documentos/${entry.document_id}/revision`,
-                  'Ver resultados',
+                  entry.entry_type === 'report'
+                    ? `/informes/recibidos/${entry.entry_id}`
+                    : `/documentos/${entry.document_id}/revision`,
+                  entry.entry_type === 'report'
+                    ? 'Ver informe'
+                    : 'Ver resultados',
                 )}
                 {navigation(
                   `/documentos/${entry.document_id}`,
@@ -148,8 +171,8 @@ export function HistoryPage({
               Mi historial
             </h1>
             <p>
-              Resultados de laboratorio que has confirmado, con su documento de
-              origen.
+              Laboratorios confirmados e informes aceptados, con su autoría y
+              documento de origen.
             </p>
           </div>
           <span className="documents-private">Acceso privado</span>
@@ -181,11 +204,11 @@ export function HistoryPage({
           </div>
         ) : data?.count === 0 ? (
           <section className="documents-panel documents-empty">
-            <h2>Todavía no hay resultados confirmados</h2>
+            <h2>Todavía no hay antecedentes confirmados</h2>
             <p>
-              Este historial reúne laboratorios confirmados; no representa todos
-              tus antecedentes de salud. Puedes cargar o revisar un documento
-              para empezar.
+              Este historial reúne laboratorios confirmados e informes
+              aceptados; no representa todos tus antecedentes de salud. Puedes
+              cargar o revisar un documento para empezar.
             </p>
             {navigation('/documentos', 'Ir a Documentos')}
           </section>
@@ -193,10 +216,7 @@ export function HistoryPage({
           data && (
             <>
               <p className="history-count">
-                {data.count}{' '}
-                {data.count === 1
-                  ? 'laboratorio confirmado'
-                  : 'laboratorios confirmados'}{' '}
+                {data.count} {data.count === 1 ? 'antecedente' : 'antecedentes'}{' '}
                 · Página {page} de {Math.ceil(data.count / 20)}
               </p>
               {dated.length > 0 && (
@@ -208,7 +228,7 @@ export function HistoryPage({
               {undated.length > 0 && (
                 <section aria-labelledby="undated-heading">
                   <h2 id="undated-heading" className="history-group">
-                    Sin fecha de emisión definida
+                    Sin fecha definida
                   </h2>
                   {entries(undated)}
                 </section>

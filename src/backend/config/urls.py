@@ -9,5 +9,6 @@ urlpatterns = [
     path("api/profiles/", include("apps.profiles.discovery_urls")),
     path("api/documents/", include("apps.documents.urls")),
     path("api/sharing/", include("apps.sharing.urls")),
+    path("api/reports/", include("apps.reports.urls")),
     path("api/history/", include("apps.health.urls")),
 ]

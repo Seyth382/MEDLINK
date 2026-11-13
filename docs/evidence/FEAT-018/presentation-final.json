@@ -1,0 +1,91 @@
+{
+  "browser": "158.0.8127.18",
+  "actions": [],
+  "layouts": [
+    {
+      "name": "editor-final-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "INPUT"
+    },
+    {
+      "name": "editor-final-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "INPUT"
+    },
+    {
+      "name": "accepted-final-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "accepted-final-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "history-final-dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "history-final-dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "editor-final-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "INPUT"
+    },
+    {
+      "name": "editor-final-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "INPUT"
+    },
+    {
+      "name": "accepted-final-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "accepted-final-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    },
+    {
+      "name": "history-final-preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "focus": "H1"
+    },
+    {
+      "name": "history-final-preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "focus": "H1"
+    }
+  ],
+  "errors": []
+}

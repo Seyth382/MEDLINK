@@ -9,7 +9,14 @@ import {
   type MedicalDocument,
 } from '@/features/documents/api';
 
+export type ContributionAction = 'contribution_grant' | 'contribution_revoke';
+export type SharingAction = 'grant' | 'revoke' | ContributionAction;
 export type DocumentAccess = {
+  contribution_enabled: boolean;
+  contribution_granted_at: string | null;
+  contribution_revoked_at: string | null;
+  contribution_owner_reference: Candidate | null;
+  contribution_recipient_reference: Candidate | null;
   id: string;
   document_id: string;
   state: 'granted' | 'revoked';
@@ -34,7 +41,7 @@ export type Grant = Command & {
 };
 export type Operation = {
   operation_id: string;
-  action: 'grant' | 'revoke';
+  action: SharingAction;
   changed: boolean;
   expected_version: number;
   resulting_version: number;
@@ -42,6 +49,7 @@ export type Operation = {
   access: DocumentAccess;
 };
 export type Received = {
+  contribution_enabled: boolean;
   id: string;
   document: MedicalDocument;
   owner_reference: Candidate;
@@ -70,6 +78,11 @@ function exact(v: unknown, keys: string[]): v is Record<string, unknown> {
 export function parseAccess(v: unknown): DocumentAccess {
   if (
     !exact(v, [
+      'contribution_enabled',
+      'contribution_granted_at',
+      'contribution_revoked_at',
+      'contribution_owner_reference',
+      'contribution_recipient_reference',
       'id',
       'document_id',
       'state',
@@ -80,6 +93,15 @@ export function parseAccess(v: unknown): DocumentAccess {
       'owner_reference',
       'recipient_reference',
     ]) ||
+    typeof v.contribution_enabled !== 'boolean' ||
+    (v.contribution_granted_at !== null && !date(v.contribution_granted_at)) ||
+    (v.contribution_revoked_at !== null && !date(v.contribution_revoked_at)) ||
+    (v.contribution_enabled &&
+      (v.state !== 'granted' ||
+        !date(v.contribution_granted_at) ||
+        v.contribution_revoked_at !== null ||
+        v.contribution_owner_reference === null ||
+        v.contribution_recipient_reference === null)) ||
     !uuid(v.id) ||
     !uuid(v.document_id) ||
     !integer(v.version) ||
@@ -92,6 +114,14 @@ export function parseAccess(v: unknown): DocumentAccess {
     invalid();
   return {
     ...v,
+    contribution_owner_reference:
+      v.contribution_owner_reference === null
+        ? null
+        : parseCandidate(v.contribution_owner_reference),
+    contribution_recipient_reference:
+      v.contribution_recipient_reference === null
+        ? null
+        : parseCandidate(v.contribution_recipient_reference),
     owner_reference: parseCandidate(v.owner_reference),
     recipient_reference: parseCandidate(v.recipient_reference),
   } as DocumentAccess;
@@ -138,7 +168,9 @@ export function parseOperation(v: unknown, operationId: string): Operation {
       'access',
     ]) ||
     v.operation_id !== operationId ||
-    !['grant', 'revoke'].includes(String(v.action)) ||
+    !['grant', 'revoke', 'contribution_grant', 'contribution_revoke'].includes(
+      String(v.action),
+    ) ||
     typeof v.changed !== 'boolean' ||
     !integer(v.expected_version) ||
     !integer(v.resulting_version) ||
@@ -152,13 +184,21 @@ export function parseOperation(v: unknown, operationId: string): Operation {
 }
 export function parseReceived(v: unknown): Received {
   if (
-    !exact(v, ['id', 'document', 'owner_reference', 'granted_at']) ||
+    !exact(v, [
+      'id',
+      'document',
+      'owner_reference',
+      'granted_at',
+      'contribution_enabled',
+    ]) ||
+    typeof v.contribution_enabled !== 'boolean' ||
     !uuid(v.id) ||
     !date(v.granted_at)
   )
     invalid();
   return {
     id: v.id,
+    contribution_enabled: v.contribution_enabled as boolean,
     document: parseDocument(v.document),
     owner_reference: parseCandidate(v.owner_reference),
     granted_at: v.granted_at,
@@ -208,7 +248,7 @@ export const readAccesses = (id: string, page = 1) =>
     return access;
   });
 export async function changeAccess(
-  action: 'grant' | 'revoke',
+  action: SharingAction,
   resource: string,
   body: Grant | Command,
   csrf: string,
@@ -216,7 +256,9 @@ export async function changeAccess(
   const path =
     action === 'grant'
       ? `documents/${resource}/grant`
-      : `accesses/${resource}/revoke`;
+      : action === 'revoke'
+        ? `accesses/${resource}/revoke`
+        : `accesses/${resource}/contribution/${action === 'contribution_grant' ? 'grant' : 'revoke'}`;
   const { data, status } = await http(`/api/sharing/${path}/`, body, csrf);
   if (status !== 200) invalid();
   const result = parseOperation(data, body.operation_id);

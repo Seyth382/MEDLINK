@@ -1,6 +1,12 @@
+import {
+  parseCandidate,
+  type Candidate,
+} from '@/features/profile/discoveryApi';
 import { AccessError, object, responseJson } from '@/shared/http';
 
-export type HistoryEntry = {
+export type LaboratoryHistoryEntry = {
+  entry_type: 'laboratory';
+  entry_id: string;
   document_id: string;
   title: string;
   emission_date: string | null;
@@ -8,6 +14,16 @@ export type HistoryEntry = {
   result_count: number;
   confirmed_at: string;
 };
+export type ReportHistoryEntry = {
+  entry_type: 'report';
+  entry_id: string;
+  document_id: string;
+  title: string;
+  emission_date: string | null;
+  confirmed_at: string;
+  author_reference: Candidate;
+};
+export type HistoryEntry = LaboratoryHistoryEntry | ReportHistoryEntry;
 export type HistoryPage = {
   count: number;
   next: number | null;
@@ -28,33 +44,47 @@ export function historyPageNumber(search: string): number | null {
 function parseEntry(value: unknown): HistoryEntry {
   if (
     !object(value) ||
+    !['laboratory', 'report'].includes(String(value.entry_type)) ||
+    typeof value.entry_id !== 'string' ||
+    !/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value.entry_id) ||
     typeof value.document_id !== 'string' ||
     !/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value.document_id) ||
     typeof value.title !== 'string' ||
     !value.title.trim() ||
-    !['extracted', 'corrected', 'absent', 'unresolved'].includes(
-      String(value.date_mode),
-    ) ||
-    !Number.isSafeInteger(value.result_count) ||
-    Number(value.result_count) < 1 ||
     typeof value.confirmed_at !== 'string' ||
     !Number.isFinite(Date.parse(value.confirmed_at))
   )
     throw invalid();
-  const dated =
-    value.date_mode === 'extracted' || value.date_mode === 'corrected';
-  if (dated) {
-    if (
-      typeof value.emission_date !== 'string' ||
+  if (
+    value.emission_date !== null &&
+    (typeof value.emission_date !== 'string' ||
       !/^\d{4}-\d{2}-\d{2}$/.test(value.emission_date) ||
       !Number.isFinite(Date.parse(`${value.emission_date}T12:00:00Z`)) ||
       new Date(`${value.emission_date}T12:00:00Z`)
         .toISOString()
-        .slice(0, 10) !== value.emission_date
+        .slice(0, 10) !== value.emission_date)
+  )
+    throw invalid();
+  if (value.entry_type === 'laboratory') {
+    if (
+      !['extracted', 'corrected', 'absent', 'unresolved'].includes(
+        String(value.date_mode),
+      ) ||
+      !Number.isSafeInteger(value.result_count) ||
+      Number(value.result_count) < 1 ||
+      ['extracted', 'corrected'].includes(String(value.date_mode)) !==
+        (value.emission_date !== null) ||
+      value.entry_id !== value.document_id
     )
       throw invalid();
-  } else if (value.emission_date !== null) throw invalid();
-  return value as HistoryEntry;
+    return value as LaboratoryHistoryEntry;
+  }
+  if (Object.hasOwn(value, 'result_count') || Object.hasOwn(value, 'date_mode'))
+    throw invalid();
+  return {
+    ...value,
+    author_reference: parseCandidate(value.author_reference),
+  } as ReportHistoryEntry;
 }
 
 function linkedPage(value: unknown, expected: number | null): number | null {
@@ -114,7 +144,8 @@ export async function readHistory(
     throw invalid();
   const results = data.results.map(parseEntry);
   if (
-    new Set(results.map((entry) => entry.document_id)).size !== results.length
+    new Set(results.map((entry) => `${entry.entry_type}:${entry.entry_id}`))
+      .size !== results.length
   )
     throw invalid();
   return {

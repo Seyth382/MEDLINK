@@ -4,14 +4,26 @@ from .models import BLOOD_VALUES, STATES
 
 
 class HistoryEntrySerializer(serializers.Serializer):
+    entry_type = serializers.ChoiceField(choices=["laboratory", "report"])
+    entry_id = serializers.UUIDField()
     document_id = serializers.UUIDField()
     title = serializers.CharField()
     emission_date = serializers.DateField(allow_null=True)
-    date_mode = serializers.ChoiceField(
-        choices=["extracted", "corrected", "absent", "unresolved"]
-    )
-    result_count = serializers.IntegerField()
     confirmed_at = serializers.DateTimeField()
+
+    def to_representation(self, instance):
+        result = super().to_representation(instance)
+        if instance["entry_type"] == "laboratory":
+            result.update(
+                date_mode=instance["date_mode"], result_count=instance["result_count"]
+            )
+        else:
+            from apps.profiles.serializers import CandidateSerializer
+
+            result["author_reference"] = CandidateSerializer(
+                instance["author_reference"]
+            ).data
+        return result
 
 
 class StrictSerializer(serializers.Serializer):

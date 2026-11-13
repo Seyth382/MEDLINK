@@ -218,3 +218,15 @@ Confirmaciones y errores enfocan su contenido; enlaces ordinarios conservan
 Atrás/Adelante. Escrituras usan `privateWrite`; incertidumbre/conflicto exigen
 recuperación explícita, sin reenvíos. Las lecturas y descargas tardías se invalidan
 al desmontar o con `pagehide`. [Funcionamiento y contratos](../modules/sharing.md).
+
+## Informes — FEAT-018
+
+Las rutas protegidas `/informes/propios`, `/informes/recibidos`, sus detalles
+`/:reportId` y `/informes/nuevo` mantienen el control de sesión existente.
+`page` y `documento` conservan lista/contexto; `acceso` y `correccion` identifican
+redacción nueva sin escribir al navegar. Cada pantalla se monta por clave de
+ubicación y cuenta; elimina respuestas obsoletas y datos ante identidad incierta.
+El guard existente para cambios locales se comparte desde
+[`shared/unsavedNavigation.ts`](../../src/frontend/src/shared/unsavedNavigation.ts)
+con el editor de laboratorio. No guarda contenido médico en URL ni navegador.
+Contratos, permisos y recuperación en [Informes](../modules/reports.md).

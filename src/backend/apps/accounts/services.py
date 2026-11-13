@@ -74,3 +74,20 @@ def clean_expired_quotas(limit: int = 500) -> int:
             .values_list("pk", flat=True)[:limit]
         )
         return AccessQuota.objects.filter(pk__in=ids).delete()[0]
+
+
+def lock_accounts(*ids):
+    """Bloquear cuentas en orden común sin imponer actividad a la contraparte."""
+    from rest_framework.exceptions import NotFound
+
+    users = list(User.objects.select_for_update().filter(pk__in=ids).order_by("pk"))
+    if len(users) != len(set(ids)):
+        raise NotFound()
+    return {user.pk: user for user in users}
+
+
+def require_active(users, *ids):
+    from rest_framework.exceptions import NotFound
+
+    if any(not users[pk].is_active for pk in ids):
+        raise NotFound()
