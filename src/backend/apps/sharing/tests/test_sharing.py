@@ -288,7 +288,13 @@ def test_received_projection_download_no_implicit_faculties_or_reciprocity(
     access_id = result["access"]["id"]
     client = api(recipient)
     received = client.get(f"/api/sharing/received/{access_id}/")
-    assert set(received.data) == {"id", "document", "owner_reference", "granted_at"}
+    assert set(received.data) == {
+        "id",
+        "document",
+        "owner_reference",
+        "granted_at",
+        "contribution_enabled",
+    }
     assert set(received.data["document"]) == {
         "id",
         "title",

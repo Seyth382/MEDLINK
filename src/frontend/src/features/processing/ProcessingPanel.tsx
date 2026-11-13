@@ -9,7 +9,7 @@ import {
   type Review,
   type ReviewRow,
 } from './api';
-import { guardUnsavedReview } from './navigation';
+import { guardUnsavedReview } from '@/shared/unsavedNavigation';
 import './processing.css';
 
 type Access = ReturnType<typeof useAccess>;

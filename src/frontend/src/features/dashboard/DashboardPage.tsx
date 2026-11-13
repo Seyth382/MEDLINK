@@ -13,6 +13,7 @@ const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
   { label: 'Resumen · Mi perfil', icon: assets.summary, to: '/perfil' },
   { label: 'Historial médico', icon: assets.history, to: '/historial' },
+  { label: 'Informes', icon: assets.documents, to: '/informes/propios' },
   { label: 'Exámenes', icon: assets.exams },
   { label: 'Documentos', icon: assets.documents, to: '/documentos' },
   { label: 'Medicamentos', icon: assets.medications },

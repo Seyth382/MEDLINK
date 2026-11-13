@@ -29,6 +29,7 @@ import {
   type Page,
   type Received,
   type Selection,
+  type SharingAction,
 } from './api';
 import '@/features/documents/documents.css';
 import './sharing.css';
@@ -42,7 +43,7 @@ const message = (error: unknown) =>
       : 'No se pudo completar la consulta.';
 const moment = (value: string) => new Date(value).toLocaleString('es-CL');
 const scopeText =
-  'Se concede consulta del original, sus metadatos y descarga hasta revocación. No incluye resultados estructurados, aportes ni acceso general al historial.';
+  'Se concede consulta del original, sus metadatos y descarga hasta revocación. No incluye resultados estructurados ni acceso general al historial. El aporte requiere una habilitación separada.';
 const copyText =
   'Revocar impide nuevas consultas y descargas. Las copias ya descargadas fuera de MEDLINK no se pueden retirar.';
 
@@ -222,11 +223,15 @@ function Manage({ access }: { access: Access }) {
   const searchMemory = useRef<Search | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [revoking, setRevoking] = useState<DocumentAccess | null>(null);
+  const [contribution, setContribution] = useState<{
+    action: 'contribution_grant' | 'contribution_revoke';
+    item: DocumentAccess;
+  } | null>(null);
   const [working, setWorking] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const attempt = useRef<{
     id: string;
-    action: 'grant' | 'revoke';
+    action: SharingAction;
     resource: string;
     documentId: string;
   } | null>(null);
@@ -269,9 +274,13 @@ function Manage({ access }: { access: Access }) {
       if (valid()) setWorking(false);
     }
   }
+  function clearSelection() {
+    setSelection(null);
+    setContribution(null);
+  }
   function find(page?: number) {
     if (disabled) return;
-    setSelection(null);
+    clearSelection();
     setRevoking(null);
     setResult(null);
     const body =
@@ -288,7 +297,7 @@ function Manage({ access }: { access: Access }) {
   }
   function choose(candidate: Candidate) {
     if (disabled) return;
-    setSelection(null);
+    clearSelection();
     setRevoking(null);
     void run(async (valid) => {
       const response = await access.privateWrite((csrf) =>
@@ -297,23 +306,44 @@ function Manage({ access }: { access: Access }) {
       if (valid() && response.current) setSelection(response.value);
     });
   }
-  function change(action: 'grant' | 'revoke') {
+  function change(action: SharingAction) {
     if (disabled) return;
     const selected = selection;
     const revoke = revoking;
-    if ((action === 'grant' && !selected) || (action === 'revoke' && !revoke))
+    if (
+      (action === 'grant' && !selected) ||
+      (action === 'revoke' && !revoke) ||
+      (action === 'contribution_grant' &&
+        (!selected?.access ||
+          !contribution ||
+          selected.access.id !== contribution.item.id ||
+          selected.version !== contribution.item.version)) ||
+      (action === 'contribution_revoke' && !contribution)
+    )
       return;
     const operation_id = crypto.randomUUID();
-    const resource = action === 'grant' ? documentId : revoke!.id;
-    const body: Grant | Command =
+    const resource =
       action === 'grant'
+        ? documentId
+        : action === 'revoke'
+          ? revoke!.id
+          : (contribution?.item.id ?? selected?.access?.id ?? '');
+    if (!resource) return;
+    const body: Grant | Command =
+      action === 'grant' || action === 'contribution_grant'
         ? {
             version: selected!.version,
             operation_id,
             owner_username: selected!.owner_username,
             recipient_username: selected!.recipient.username,
           }
-        : { version: revoke!.version, operation_id };
+        : {
+            version:
+              action === 'revoke'
+                ? revoke!.version
+                : contribution!.item.version,
+            operation_id,
+          };
     attempt.current = { id: operation_id, action, resource, documentId };
     void run(async (valid) => {
       try {
@@ -321,15 +351,19 @@ function Manage({ access }: { access: Access }) {
           changeAccess(action, resource, body, csrf),
         );
         if (!valid() || !response.current) return;
-        setSelection(null);
+        clearSelection();
         setRevoking(null);
         setList(null);
         setReload((n) => n + 1);
         attempt.current = null;
         setNotice(
-          response.value.access.state === 'granted'
-            ? 'Acceso vigente comprobado.'
-            : 'Acceso revocado comprobado.',
+          action.startsWith('contribution_')
+            ? response.value.access.contribution_enabled
+              ? 'Aporte habilitado comprobado.'
+              : 'Aporte retirado comprobado.'
+            : response.value.access.state === 'granted'
+              ? 'Acceso vigente comprobado.'
+              : 'Acceso revocado comprobado.',
         );
       } catch (failure) {
         if (!valid()) return;
@@ -348,7 +382,7 @@ function Manage({ access }: { access: Access }) {
           if (
             result.action !== pending.action ||
             result.access.document_id !== pending.documentId ||
-            (pending.action === 'revoke' &&
+            (pending.action !== 'grant' &&
               result.access.id !== pending.resource)
           )
             throw new AccessError(
@@ -369,7 +403,7 @@ function Manage({ access }: { access: Access }) {
       setList(permissions);
       setUsername(user.username);
       setPage(1);
-      setSelection(null);
+      clearSelection();
       setRevoking(null);
       setResult(null);
       attempt.current = null;
@@ -415,6 +449,9 @@ function Manage({ access }: { access: Access }) {
               Cambiar o retirar tu usuario conserva los permisos documentales.
               Puedes revocarlos aquí por separado.
             </p>
+            <Link to={`/informes/recibidos?documento=${documentId}`}>
+              Informes de este documento
+            </Link>
             <Link to={`/documentos/${documentId}`}>Volver al documento</Link>
           </section>
           {blocked ? (
@@ -449,7 +486,7 @@ function Manage({ access }: { access: Access }) {
                           ...search,
                           mode: e.target.value as Search['mode'],
                         });
-                        setSelection(null);
+                        clearSelection();
                         setResult(null);
                       }}
                     >
@@ -464,7 +501,7 @@ function Manage({ access }: { access: Access }) {
                       required
                       onChange={(e) => {
                         setSearch({ ...search, criterion: e.target.value });
-                        setSelection(null);
+                        clearSelection();
                         setResult(null);
                       }}
                       autoComplete="off"
@@ -515,9 +552,22 @@ function Manage({ access }: { access: Access }) {
                     >
                       Conceder acceso
                     </button>
+                    {selection.access?.state === 'granted' && (
+                      <button
+                        disabled={disabled}
+                        onClick={() => {
+                          setContribution({
+                            action: 'contribution_grant',
+                            item: selection.access!,
+                          });
+                        }}
+                      >
+                        Revisar habilitación de aporte
+                      </button>
+                    )}
                     <button
                       disabled={disabled}
-                      onClick={() => setSelection(null)}
+                      onClick={() => clearSelection()}
                     >
                       Cancelar selección
                     </button>
@@ -547,6 +597,39 @@ function Manage({ access }: { access: Access }) {
                         Estado:{' '}
                         {item.state === 'granted' ? 'Vigente' : 'Revocado'}
                       </p>
+                      <p>
+                        Aporte:{' '}
+                        {item.contribution_enabled
+                          ? 'Habilitado'
+                          : 'No habilitado'}
+                      </p>
+                      {item.state === 'granted' &&
+                        (item.contribution_enabled ? (
+                          <button
+                            disabled={disabled}
+                            onClick={() => {
+                              clearSelection();
+                              setContribution({
+                                action: 'contribution_revoke',
+                                item,
+                              });
+                            }}
+                          >
+                            Retirar aporte de @
+                            {item.recipient_reference.username}
+                          </button>
+                        ) : (
+                          <button
+                            disabled={disabled}
+                            onClick={() => {
+                              setContribution(null);
+                              choose(item.recipient_reference);
+                            }}
+                          >
+                            Seleccionar para habilitar aporte a @
+                            {item.recipient_reference.username}
+                          </button>
+                        ))}
                       <p>Concesión: {moment(item.granted_at)}</p>
                       {item.revoked_at && (
                         <p>Revocación: {moment(item.revoked_at)}</p>
@@ -556,7 +639,7 @@ function Manage({ access }: { access: Access }) {
                           disabled={disabled}
                           onClick={() => {
                             setRevoking(item);
-                            setSelection(null);
+                            clearSelection();
                           }}
                         >
                           Revocar acceso a @{item.recipient_reference.username}
@@ -573,10 +656,43 @@ function Manage({ access }: { access: Access }) {
                     setList(null);
                     setPage(n);
                     setRevoking(null);
-                    setSelection(null);
+                    clearSelection();
                   }}
                 />
               </>
+            )}
+            {contribution && (
+              <Confirmation>
+                <p>
+                  {contribution.action === 'contribution_grant'
+                    ? 'Habilitar'
+                    : 'Retirar'}{' '}
+                  aporte para @
+                  {selection?.recipient.username ??
+                    contribution.item.recipient_reference.username}{' '}
+                  sobre «{document.title}».
+                </p>
+                <p>
+                  Permite presentar informes de texto para tu decisión. Retirar
+                  aporte conserva consulta; revocar consulta retira ambas
+                  facultades. No modifica propuestas anteriores.
+                </p>
+                <button
+                  disabled={disabled}
+                  onClick={() => change(contribution.action)}
+                >
+                  Confirmar{' '}
+                  {contribution.action === 'contribution_grant'
+                    ? 'habilitación de aporte'
+                    : 'retirada de aporte'}
+                </button>
+                <button
+                  disabled={disabled}
+                  onClick={() => setContribution(null)}
+                >
+                  Cancelar cambio de aporte
+                </button>
+              </Confirmation>
             )}
             {revoking && (
               <Confirmation>
@@ -713,8 +829,18 @@ function ReceivedContent({
             </dl>
             <p>
               Este acceso permite consultar y descargar el original. No permite
-              editar, procesar, aportar ni volver a compartir.
+              editar, procesar ni volver a compartir. El aporte se habilita por
+              separado.
             </p>
+            <p>
+              Aporte:{' '}
+              {value.contribution_enabled ? 'Habilitado' : 'No habilitado'}
+            </p>
+            {value.contribution_enabled && (
+              <Link to={`/informes/nuevo?acceso=${value.id}`}>
+                Redactar informe sobre este documento
+              </Link>
+            )}
             <p>{copyText}</p>
             <button
               className="documents-action"

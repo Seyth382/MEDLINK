@@ -103,6 +103,11 @@ async function choose() {
 }
 beforeEach(() => {
   permission = {
+    contribution_enabled: false,
+    contribution_granted_at: null,
+    contribution_revoked_at: null,
+    contribution_owner_reference: null,
+    contribution_recipient_reference: null,
     id: accessId,
     document_id: documentId,
     state: 'granted',
@@ -114,6 +119,7 @@ beforeEach(() => {
     recipient_reference: recipient,
   };
   received = {
+    contribution_enabled: false,
     id: accessId,
     document: doc,
     owner_reference: owner,
@@ -194,12 +200,35 @@ beforeEach(() => {
               409,
             );
           }
-          const action = path.includes('/grant/') ? 'grant' : 'revoke';
+          const action = path.includes('/contribution/')
+            ? path.includes('/grant/')
+              ? 'contribution_grant'
+              : 'contribution_revoke'
+            : path.includes('/grant/')
+              ? 'grant'
+              : 'revoke';
           const expected_version = Number(body.version);
           if (mode !== 'lost-absent') {
             permission = {
               ...permission,
-              state: action === 'grant' ? 'granted' : 'revoked',
+              state: action.startsWith('contribution_')
+                ? permission.state
+                : action === 'grant'
+                  ? 'granted'
+                  : 'revoked',
+              contribution_enabled: action === 'contribution_grant',
+              contribution_granted_at:
+                action === 'contribution_grant'
+                  ? permission.updated_at
+                  : permission.contribution_granted_at,
+              contribution_owner_reference:
+                action === 'contribution_grant'
+                  ? owner
+                  : permission.contribution_owner_reference,
+              contribution_recipient_reference:
+                action === 'contribution_grant'
+                  ? recipient
+                  : permission.contribution_recipient_reference,
               version: expected_version + 1,
               revoked_at: action === 'revoke' ? permission.updated_at : null,
             };
@@ -577,3 +606,85 @@ it('recupera la primera página si la última desaparece por revocación', async
     screen.getByRole('button', { name: 'Página anterior' }),
   ).toBeDisabled();
 });
+
+it('habilita aporte por selección vigente y retira solo aporte con confirmación separada', async () => {
+  mount();
+  await choose();
+  await click('Revisar habilitación de aporte');
+  expect(
+    commands.filter((c) => c.path.includes('/contribution/')),
+  ).toHaveLength(0);
+  await click('Confirmar habilitación de aporte');
+  await screen.findByText('Aporte habilitado comprobado.');
+  expect(
+    commands.find((c) => c.path.includes('/contribution/grant/'))?.body,
+  ).toMatchObject({
+    owner_username: 'titular',
+    recipient_username: 'destino',
+    version: 1,
+  });
+  await click('Retirar aporte de @destino');
+  await click('Confirmar retirada de aporte');
+  await screen.findByText('Aporte retirado comprobado.');
+  expect(permission.state).toBe('granted');
+  expect(permission.contribution_enabled).toBe(false);
+});
+it('ofrece redactar únicamente cuando el recibido incluye aporte habilitado', async () => {
+  received.contribution_enabled = true;
+  mount(`/documentos/recibidos/${accessId}`);
+  expect(
+    await screen.findByRole('link', {
+      name: 'Redactar informe sobre este documento',
+    }),
+  ).toHaveAttribute('href', `/informes/nuevo?acceso=${accessId}`);
+});
+
+it.each(['cancelar', 'criterio', 'modo', 'buscar', 'revocar', 'paginar'])(
+  'descarta confirmación de aporte al invalidar selección mediante %s',
+  async (action) => {
+    if (action === 'paginar') {
+      const original = vi.mocked(fetch).getMockImplementation()!;
+      vi.mocked(fetch).mockImplementation(async (url, init) => {
+        if (String(url).includes(`/documents/${documentId}/accesses/`))
+          return json({
+            count: 21,
+            next: String(url).endsWith('page=1')
+              ? `/api/sharing/documents/${documentId}/accesses/?page=2`
+              : null,
+            previous: null,
+            results: [permission],
+          });
+        return original(url, init);
+      });
+    }
+    mount();
+    await choose();
+    await click('Revisar habilitación de aporte');
+    await screen.findByRole('button', {
+      name: 'Confirmar habilitación de aporte',
+    });
+    if (action === 'cancelar') await click('Cancelar selección');
+    if (action === 'criterio')
+      fireEvent.change(screen.getByLabelText('Usuario o nombre'), {
+        target: { value: 'otra' },
+      });
+    if (action === 'modo')
+      fireEvent.change(screen.getByLabelText('Buscar por'), {
+        target: { value: 'name' },
+      });
+    if (action === 'buscar') await click('Buscar destinatario');
+    if (action === 'revocar') await click('Revocar acceso a @destino');
+    if (action === 'paginar')
+      fireEvent.click(
+        screen.getAllByRole('button', { name: 'Página siguiente' }).at(-1)!,
+      );
+    expect(
+      screen.queryByRole('button', {
+        name: 'Confirmar habilitación de aporte',
+      }),
+    ).not.toBeInTheDocument();
+    expect(
+      commands.filter((c) => c.path.includes('/contribution/')),
+    ).toHaveLength(0);
+  },
+);

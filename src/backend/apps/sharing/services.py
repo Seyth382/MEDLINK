@@ -3,12 +3,13 @@
 import hashlib
 import json
 
-from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, NotFound
 
+from apps.accounts.services import lock_accounts as lock_account_rows
+from apps.accounts.services import require_active
 from apps.documents.models import Document
 from apps.profiles.discovery import sharing_identity, sharing_reference
 
@@ -25,12 +26,9 @@ class SharingConflict(APIException):
 
 
 def lock_accounts(*ids):
-    users = list(
-        get_user_model().objects.select_for_update().filter(pk__in=ids).order_by("pk")
-    )
-    if len(users) != len(set(ids)) or any(not u.is_active for u in users):
-        raise NotFound()
-    return {u.pk: u for u in users}
+    users = lock_account_rows(*ids)
+    require_active(users, *ids)
+    return users
 
 
 def own_document(actor, document_id, *, lock=False):
@@ -59,6 +57,11 @@ def access_snapshot(access):
         "granted_at": access.granted_at,
         "revoked_at": access.revoked_at,
         "updated_at": access.updated_at,
+        "contribution_enabled": access.contribution_enabled,
+        "contribution_granted_at": access.contribution_granted_at,
+        "contribution_revoked_at": access.contribution_revoked_at,
+        "contribution_owner_reference": access.contribution_owner_reference,
+        "contribution_recipient_reference": access.contribution_recipient_reference,
         "owner_reference": access.owner_reference,
         "recipient_reference": access.recipient_reference,
     }
@@ -134,8 +137,16 @@ def record(actor, access, action, values, digest, changed):
         resulting_version=access.version,
         changed=changed,
         created_at=timezone.now(),
-        owner_reference=access.owner_reference,
-        recipient_reference=access.recipient_reference,
+        owner_reference=(
+            (access.contribution_owner_reference or access.owner_reference)
+            if action.startswith("contribution_")
+            else access.owner_reference
+        ),
+        recipient_reference=(
+            (access.contribution_recipient_reference or access.recipient_reference)
+            if action.startswith("contribution_")
+            else access.recipient_reference
+        ),
     )
     return operation_snapshot(operation, access)
 
@@ -209,14 +220,8 @@ def revoke(actor, access_id, values):
                 DocumentAccess, pk=access_id, document__owner=actor
             )
             # Revocar no exige actividad del destinatario ni usuarios vigentes.
-            users = list(
-                get_user_model()
-                .objects.select_for_update()
-                .filter(pk__in=[actor.pk, reference.recipient_id])
-                .order_by("pk")
-            )
-            if not any(u.pk == actor.pk and u.is_active for u in users):
-                raise NotFound()
+            users = lock_account_rows(actor.pk, reference.recipient_id)
+            require_active(users, actor.pk)
             own_document(actor, reference.document_id, lock=True)
             access = DocumentAccess.objects.select_for_update().get(pk=access_id)
             previous = prior_result(actor, values["operation_id"], digest)
@@ -227,6 +232,9 @@ def revoke(actor, access_id, values):
             changed = access.state != "revoked"
             if changed:
                 access.state = "revoked"
+                if access.contribution_enabled:
+                    access.contribution_enabled = False
+                    access.contribution_revoked_at = timezone.now()
                 access.version += 1
                 access.revoked_at = access.updated_at = timezone.now()
                 access.save()
@@ -245,3 +253,58 @@ def recover_operation(actor, operation_id):
     return operation_snapshot(
         operation, DocumentAccess.objects.get(pk=operation.access_id)
     )
+
+
+def effective_contribution(actor, access_id):
+    return get_object_or_404(
+        effective_accesses(actor).filter(contribution_enabled=True), pk=access_id
+    )
+
+
+def change_contribution(actor, access_id, values, *, enable):
+    action = "contribution_grant" if enable else "contribution_revoke"
+    digest = digest_request(action, access_id, values)
+    try:
+        with transaction.atomic():
+            reference = get_object_or_404(
+                DocumentAccess, pk=access_id, document__owner=actor
+            )
+            users = lock_account_rows(actor.pk, reference.recipient_id)
+            require_active(users, actor.pk)
+            own_document(actor, reference.document_id, lock=True)
+            access = DocumentAccess.objects.select_for_update().get(pk=access_id)
+            previous = prior_result(actor, values["operation_id"], digest)
+            if previous:
+                return previous
+            if access.version != values["version"]:
+                raise SharingConflict()
+            if enable:
+                require_active(users, access.recipient_id)
+                try:
+                    owner_ref = sharing_reference(users[actor.pk])
+                    recipient_ref = sharing_reference(users[access.recipient_id])
+                except NotFound:
+                    raise SharingConflict() from None
+                if (
+                    access.state != "granted"
+                    or owner_ref["username"] != values["owner_username"]
+                    or recipient_ref["username"] != values["recipient_username"]
+                ):
+                    raise SharingConflict()
+            changed = access.contribution_enabled != enable
+            if changed:
+                now = timezone.now()
+                access.contribution_enabled = enable
+                access.version += 1
+                access.updated_at = now
+                if enable:
+                    access.contribution_granted_at = now
+                    access.contribution_revoked_at = None
+                    access.contribution_owner_reference = owner_ref
+                    access.contribution_recipient_reference = recipient_ref
+                else:
+                    access.contribution_revoked_at = now
+                access.save()
+            return record(actor, access, action, values, digest, changed)
+    except IntegrityError as exc:
+        raise SharingConflict() from exc

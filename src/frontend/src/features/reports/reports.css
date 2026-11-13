@@ -1,0 +1,44 @@
+.reports-editor {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.reports-editor label,
+.reports-field {
+  display: grid;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+.reports-editor input,
+.reports-editor textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.6rem;
+  background: white;
+  font: inherit;
+  color: #172b35;
+}
+.reports-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  padding: 1.2rem 0;
+}
+.reports .sharing-metadata dd,
+.reports .sharing-list li {
+  overflow-wrap: anywhere;
+}
+.reports fieldset:disabled {
+  opacity: 0.7;
+}
+
+.reports .documents-panel nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}

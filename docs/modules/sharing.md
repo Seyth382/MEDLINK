@@ -119,3 +119,23 @@ Blob se crea solo en un contexto vigente y se libera tras entregar al navegador.
 [tareas aprobadas](../../spec/features/FEAT-017-comparticion-documentos/tasks.md).
 Revisión final y cierre de FEAT-017 aprobados por el usuario el 2026-11-12;
 60/60 tareas completadas.
+
+## Ampliación de aporte — FEAT-018
+
+La consulta documental sigue separada de aportar. FEAT-018 amplía el mismo
+`DocumentAccess` con `contribution_enabled`, momentos y referencias históricas
+propias de habilitación. Todos los accesos previos migran deshabilitados.
+Consulta y aporte comparten versión. Revocar consulta limpia aporte en la misma
+transacción; una nueva consulta no lo restaura.
+
+`POST /api/sharing/accesses/{id}/contribution/grant/` exige selección vigente
+(`owner_username`, `recipient_username`), versión y UUID. `contribution/revoke/`
+exige versión/UUID y conserva consulta; no exige usuarios vigentes ni actividad
+del destinatario. Ambas operaciones usan la recuperación existente y acciones
+`contribution_grant`/`contribution_revoke`. Los eventos conservan sus referencias.
+La proyección de gestión añade los cinco campos de aporte; recibidos solo añade
+`contribution_enabled`, sin revelar otros destinatarios.
+
+Las exclusiones de aporte descritas para FEAT-017 delimitan aquella entrega.
+El ciclo y los endpoints nuevos viven en [Informes](reports.md). Las consultas
+y descargas siguen sin conceder acceso al historial, resultados o informes ajenos.

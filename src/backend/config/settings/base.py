@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     "apps.health",
     "apps.processing",
     "apps.sharing",
+    "apps.reports",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",

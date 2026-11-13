@@ -10,13 +10,20 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router';
 import { App } from '@/app/App';
 import { profileFixture } from '@/test/profileFixture';
-import { historyPageNumber, readHistory, type HistoryEntry } from './api';
+import {
+  historyPageNumber,
+  readHistory,
+  type LaboratoryHistoryEntry,
+  type HistoryEntry,
+} from './api';
 
 function entry(
   index: number,
-  mode: HistoryEntry['date_mode'] = 'extracted',
-): HistoryEntry {
+  mode: LaboratoryHistoryEntry['date_mode'] = 'extracted',
+): LaboratoryHistoryEntry {
   return {
+    entry_type: 'laboratory',
+    entry_id: `00000000-0000-0000-0000-${String(index).padStart(12, '0')}`,
     document_id: `00000000-0000-0000-0000-${String(index).padStart(12, '0')}`,
     title: `Laboratorio ficticio ${index}`,
     emission_date: ['extracted', 'corrected'].includes(mode)
@@ -177,7 +184,7 @@ it('pagina por URL sin acumular, recarga directa y Atrás/Adelante', async () =>
   expect(screen.queryByText('Laboratorio ficticio 1')).not.toBeInTheDocument();
   expect(screen.getAllByRole('article')).toHaveLength(20);
   expect(
-    screen.getByRole('heading', { name: 'Sin fecha de emisión definida' }),
+    screen.getByRole('heading', { name: 'Sin fecha definida' }),
   ).toBeInTheDocument();
   expect(screen.getByLabelText('Ubicación')).toHaveTextContent(
     '/historial?page=2',
@@ -213,7 +220,7 @@ it('diferencia vacío, página inválida y error recuperable sin escrituras', as
   entries = [];
   const view = mount();
   await screen.findByRole('heading', {
-    name: 'Todavía no hay resultados confirmados',
+    name: 'Todavía no hay antecedentes confirmados',
   });
   expect(screen.getByRole('link', { name: 'Ir a Documentos' })).toHaveAttribute(
     'href',
@@ -226,7 +233,7 @@ it('diferencia vacío, página inválida y error recuperable sin escrituras', as
     screen.getByRole('link', { name: 'Volver a la primera página' }),
   );
   await screen.findByRole('heading', {
-    name: 'Todavía no hay resultados confirmados',
+    name: 'Todavía no hay antecedentes confirmados',
   });
   invalidView.unmount();
   fail = true;
@@ -236,7 +243,7 @@ it('diferencia vacío, página inválida y error recuperable sin escrituras', as
   );
   expect(
     screen.queryByRole('heading', {
-      name: 'Todavía no hay resultados confirmados',
+      name: 'Todavía no hay antecedentes confirmados',
     }),
   ).not.toBeInTheDocument();
   fail = false;
@@ -364,4 +371,46 @@ it('valida enlaces y proyección antes de consumirlos', async () => {
     credentials: 'same-origin',
     cache: 'no-store',
   });
+});
+
+it('distingue informes del mismo documento y colisiones de identidad entre tipos', async () => {
+  const lab = entry(1);
+  const reference = {
+    username: 'autor',
+    display_name: 'Persona Ficticia',
+    profession: '',
+  };
+  entries = [
+    lab,
+    {
+      entry_type: 'report',
+      entry_id: lab.entry_id,
+      document_id: lab.document_id,
+      title: 'Informe sin fecha',
+      emission_date: null,
+      confirmed_at: lab.confirmed_at,
+      author_reference: reference,
+    },
+    {
+      entry_type: 'report',
+      entry_id: entry(2).entry_id,
+      document_id: lab.document_id,
+      title: 'Segundo informe',
+      emission_date: '2026-11-01',
+      confirmed_at: lab.confirmed_at,
+      author_reference: reference,
+    },
+  ];
+  mount();
+  await screen.findByText('Informe sin fecha');
+  expect(screen.getAllByText('Informe aportado', { exact: true })).toHaveLength(
+    2,
+  );
+  expect(screen.getAllByText('2 resultados incluidos')).toHaveLength(1);
+  expect(screen.getAllByRole('link', { name: 'Ver informe' })).toHaveLength(2);
+  expect(screen.getAllByText(/Autoría: @autor/)).toHaveLength(2);
+  expect(screen.getByText('Fecha del informe no indicada')).toBeInTheDocument();
+  expect(
+    screen.getAllByRole('link', { name: 'Ver informe' })[0],
+  ).toHaveAttribute('href', `/informes/recibidos/${entry(2).entry_id}`);
 });

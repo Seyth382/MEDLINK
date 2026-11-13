@@ -77,6 +77,8 @@ def test_summary_categories_exclusions_and_dates(client, owner):
     }
     for entry in entries:
         assert set(entry) == {
+            "entry_type",
+            "entry_id",
             "document_id",
             "title",
             "emission_date",
@@ -209,7 +211,11 @@ def test_sql_bounded_projection_no_file_or_processing_and_no_mutation(client, ow
     assert "LIMIT 3 OFFSET 20" in sql
     assert "NULLS LAST" in sql
     assert "jsonb_path_query_array" in sql and "jsonb_array_length" in sql
+    assert "UNION ALL" in sql
     assert set(own_history(owner).query.selected) == {
+        "entry_type",
+        "entry_id",
+        "author_reference",
         "document_id",
         "title",
         "emission_date",

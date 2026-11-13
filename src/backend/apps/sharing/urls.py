@@ -3,6 +3,14 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path(
+        "accesses/<str:access_id>/contribution/grant/",
+        views.ContributionGrantView.as_view(),
+    ),
+    path(
+        "accesses/<str:access_id>/contribution/revoke/",
+        views.ContributionRevokeView.as_view(),
+    ),
     path("documents/<str:document_id>/selection/", views.SelectionView.as_view()),
     path("documents/<str:document_id>/accesses/", views.AccessListView.as_view()),
     path("documents/<str:document_id>/grant/", views.GrantView.as_view()),

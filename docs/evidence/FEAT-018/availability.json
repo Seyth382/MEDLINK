@@ -1,0 +1,13 @@
+{
+  "missing_original": {
+    "download_status": 503,
+    "detail_status": 200,
+    "history_count": 3
+  },
+  "restored_original_identical": true,
+  "inactive_owner": {
+    "own_count": 4,
+    "submit_status": 404
+  },
+  "reports_and_operations_unchanged": true
+}

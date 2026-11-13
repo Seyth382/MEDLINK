@@ -41,6 +41,11 @@ class AccessSerializer(serializers.Serializer):
     granted_at = serializers.DateTimeField()
     revoked_at = serializers.DateTimeField(allow_null=True)
     updated_at = serializers.DateTimeField()
+    contribution_enabled = serializers.BooleanField()
+    contribution_granted_at = serializers.DateTimeField(allow_null=True)
+    contribution_revoked_at = serializers.DateTimeField(allow_null=True)
+    contribution_owner_reference = CandidateSerializer(allow_null=True)
+    contribution_recipient_reference = CandidateSerializer(allow_null=True)
     owner_reference = CandidateSerializer()
     recipient_reference = CandidateSerializer()
 
@@ -55,7 +60,9 @@ class SelectionSerializer(serializers.Serializer):
 
 class OperationSerializer(serializers.Serializer):
     operation_id = serializers.UUIDField()
-    action = serializers.ChoiceField(choices=["grant", "revoke"])
+    action = serializers.ChoiceField(
+        choices=["grant", "revoke", "contribution_grant", "contribution_revoke"]
+    )
     changed = serializers.BooleanField()
     expected_version = serializers.IntegerField()
     resulting_version = serializers.IntegerField()
@@ -64,6 +71,7 @@ class OperationSerializer(serializers.Serializer):
 
 
 class ReceivedSerializer(serializers.Serializer):
+    contribution_enabled = serializers.BooleanField()
     id = serializers.UUIDField()
     document = DocumentSerializer()
     owner_reference = CandidateSerializer()

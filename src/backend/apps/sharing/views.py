@@ -156,3 +156,25 @@ class ReceivedDownloadView(SharingView):
         except Exception:
             file.close()
             raise
+
+
+class ContributionGrantView(SharingView):
+    def post(self, request, access_id):
+        return Response(
+            OperationSerializer(
+                services.change_contribution(
+                    request.user, access_id, self.values(GrantCommand), enable=True
+                )
+            ).data
+        )
+
+
+class ContributionRevokeView(SharingView):
+    def post(self, request, access_id):
+        return Response(
+            OperationSerializer(
+                services.change_contribution(
+                    request.user, access_id, self.values(VersionCommand), enable=False
+                )
+            ).data
+        )

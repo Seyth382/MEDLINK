@@ -1,0 +1,72 @@
+# Entorno efímero independiente: solo datos ficticios y ninguna base de desarrollo.
+services:
+  test-db:
+    image: postgres:17.11-bookworm@sha256:839fbb5a4942a7758dd93e18b42ea5649807491a0545b5eeeb8f0b8bb11857a5
+    environment:
+      POSTGRES_DB: medlink_tests
+      POSTGRES_USER: medlink_tests
+      POSTGRES_PASSWORD: ficticia-solo-pruebas-aisladas
+    volumes: [reports-db:/var/lib/postgresql/data]
+    networks: [testing]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U medlink_tests -d medlink_tests"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    image: medlink-backend-dev
+    working_dir: /app
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      DJANGO_SECRET_KEY: clave-ficticia-solo-pruebas-aisladas
+      POSTGRES_DB: medlink_tests
+      POSTGRES_USER: medlink_tests
+      POSTGRES_PASSWORD: ficticia-solo-pruebas-aisladas
+      POSTGRES_HOST: test-db
+      POSTGRES_PORT: "5432"
+      PRIVATE_STORAGE_ROOT: /tmp/medlink-test-private
+    volumes:
+      - ../../src/backend:/app
+      - .:/verification:ro
+      - ../../docs/evidence/FEAT-018:/evidence
+      - reports-private:/tmp/medlink-test-private
+    networks: [testing]
+    depends_on:
+      test-db: { condition: service_healthy }
+    command:
+      [
+        sh,
+        -c,
+        "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000 --noreload",
+      ]
+  ui:
+    image: medlink-frontend
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    volumes:
+      - ../../src/frontend/src:/app/src
+      - ../../src/frontend/vite.config.ts:/app/vite.config.ts
+    ports: ["127.0.0.1:5182:5175"]
+    networks: [testing, browser]
+  preview:
+    image: medlink-frontend
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    volumes:
+      - ../../src/frontend/src:/app/src
+      - ../../src/frontend/vite.config.ts:/app/vite.config.ts
+    ports: ["127.0.0.1:4182:4175"]
+    command:
+      [
+        sh,
+        -c,
+        "pnpm build && pnpm preview --host 0.0.0.0 --port 4175 --strictPort",
+      ]
+    networks: [testing, browser]
+networks:
+  testing: { internal: true }
+  browser: {}
+
+volumes:
+  reports-db:
+  reports-private:

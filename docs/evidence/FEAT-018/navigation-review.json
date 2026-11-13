@@ -1,0 +1,14 @@
+{
+  "browser": "158.0.8127.18",
+  "actions": [
+    "dev: save conserva UUID, contenido/estado al recargar y volver; exactamente una creación.",
+    "dev: submit conserva UUID, contenido/estado al recargar y volver; exactamente una creación.",
+    "dev: correction conserva UUID, contenido/estado al recargar y volver; exactamente una creación.",
+    "preview: save conserva UUID, contenido/estado al recargar y volver; exactamente una creación.",
+    "preview: submit conserva UUID, contenido/estado al recargar y volver; exactamente una creación.",
+    "preview: correction conserva UUID, contenido/estado al recargar y volver; exactamente una creación.",
+    "Cancelar selección cierra confirmación de aporte sin excepción ni POST."
+  ],
+  "layouts": [],
+  "errors": []
+}
