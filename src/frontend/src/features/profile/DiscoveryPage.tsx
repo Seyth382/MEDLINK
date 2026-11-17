@@ -6,8 +6,10 @@ import './profile.css';
 
 export function DiscoveryPage({
   controller,
+  onReturnToHeader,
 }: {
   controller: ReturnType<typeof useDiscovery>;
+  onReturnToHeader?: () => void;
 }) {
   const { mode, view, loading, busy, draft, go } = controller;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -210,7 +212,7 @@ export function DiscoveryPage({
           <button
             className="secondary mt-6"
             disabled={busy}
-            onClick={() => go('/perfiles')}
+            onClick={onReturnToHeader ?? (() => go('/perfiles'))}
           >
             Volver a búsqueda
           </button>

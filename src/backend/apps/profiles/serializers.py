@@ -108,7 +108,7 @@ class UsernameSerializer(OperationSerializer):
 
 
 class SearchSerializer(StrictSerializer):
-    mode = serializers.ChoiceField(choices=["username", "name"])
+    mode = serializers.ChoiceField(choices=["username", "name", "username_partial"])
     criterion = StrictTextField(max_length=80, trim_whitespace=False)
     page = StrictIntegerField(min_value=1, max_value=2147483647, default=1)
 

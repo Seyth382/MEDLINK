@@ -63,3 +63,23 @@ cambia la tipografía global ni la presentación de las otras pantallas.
 
 En las copias de las licencias solo se normalizaron espacios al final de línea;
 el contenido y los avisos de autoría se conservan completos.
+
+## Ilustración de bienestar — 2026-11-17
+
+Archivo local: [wellness-person.png](wellness-person.png). Creada para la tarjeta
+«Tu bienestar, paso a paso» mediante la herramienta integrada `image_gen`;
+sin API/CLI de respaldo ni imágenes de entrada. Las capturas del usuario solo
+orientaron el diseño de la tarjeta y no se enviaron al generador. Persona
+ficticia, ilustración decorativa, sin identidad real, texto ni marca.
+
+PNG RGBA de 1254 × 1254 px, 976375 bytes, transparencia comprobada. Copia
+íntegra del resultado generado, sin modificar; se sirve desde Vite con
+dimensiones reservadas, carga diferida y decodificación asíncrona. El original
+generado se conserva fuera del proyecto. No se incorpora al frontend una
+dependencia de generación ni se llama al generador al usar la aplicación.
+
+Prompt final utilizado:
+
+```text
+Use case: illustration-story. Asset type: decorative illustration for a small personal health dashboard card. Create an original friendly flat editorial illustration of one smiling young adult woman, waist-up, dark navy hair, wearing a soft blue casual sweater and holding a light blue clipboard with a small heart symbol. She is an ordinary person organizing her own health information, no white coat, no stethoscope. Soft rounded shapes, clean simple silhouettes readable at 120px tall, minimal gentle shading, muted blues with tiny teal accents matching a calm health app. A small pale blue abstract leaf sprig beside her is fine. Centered compact square composition, entire head and hands visible, no cropping, no lettering, no words, no logos, no border, no card background. Truly transparent background. This is an illustration asset only, not a screenshot or interface. Avoid photographic, 3D, clinical equipment, complicated details.
+```

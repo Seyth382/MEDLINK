@@ -25,6 +25,7 @@ import { useDiscovery } from '@/features/profile/useDiscovery';
 import { DiscoveryPage } from '@/features/profile/DiscoveryPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
 import { SharingPage } from '@/features/sharing/SharingPage';
+import { useHeaderSearch } from '@/features/profile/useHeaderSearch';
 
 export function App() {
   const access = useAccess();
@@ -33,6 +34,7 @@ export function App() {
   const visibility = useVisibility(access);
   const username = useUsername(access);
   const discovery = useDiscovery(access);
+  const headerSearch = useHeaderSearch(access);
   const location = useLocation();
   const routes = (
     <Routes>
@@ -45,7 +47,10 @@ export function App() {
               path === '/perfil/usuario' ? (
                 <UsernamePage controller={username} />
               ) : (
-                <DiscoveryPage controller={discovery} />
+                <DiscoveryPage
+                  controller={discovery}
+                  onReturnToHeader={headerSearch.returnToHeader}
+                />
               )
             ) : access.session.kind === 'checking' ? (
               <Checking />
@@ -89,6 +94,7 @@ export function App() {
             access={access}
             profile={profile}
             upload={upload}
+            headerSearch={headerSearch}
             page="entry"
           />
         }
@@ -100,6 +106,7 @@ export function App() {
             access={access}
             profile={profile}
             upload={upload}
+            headerSearch={headerSearch}
             page="login"
           />
         }
@@ -111,6 +118,7 @@ export function App() {
             access={access}
             profile={profile}
             upload={upload}
+            headerSearch={headerSearch}
             page="register"
           />
         }
@@ -122,6 +130,7 @@ export function App() {
             access={access}
             profile={profile}
             upload={upload}
+            headerSearch={headerSearch}
             page="home"
           />
         }
@@ -136,6 +145,7 @@ export function App() {
                 access={access}
                 profile={profile}
                 upload={upload}
+                headerSearch={headerSearch}
                 page="profile"
               />
             }
@@ -226,6 +236,7 @@ export function App() {
               access={access}
               profile={profile}
               upload={upload}
+              headerSearch={headerSearch}
               page={mode}
             />
           }
@@ -238,6 +249,7 @@ export function App() {
             access={access}
             profile={profile}
             upload={upload}
+            headerSearch={headerSearch}
             page="history"
           />
         }
@@ -281,11 +293,13 @@ function SessionPage({
   access,
   profile,
   upload,
+  headerSearch,
   page,
 }: {
   access: Access;
   profile: ReturnType<typeof useProfile>;
   upload: ReturnType<typeof useDocumentUpload>;
+  headerSearch: ReturnType<typeof useHeaderSearch>;
   page:
     | 'entry'
     | 'login'
@@ -349,6 +363,7 @@ function SessionPage({
         busy={busy}
         notice={notice}
         profile={profile}
+        search={headerSearch}
         logout={() => mutate('logout', {})}
       />
     );

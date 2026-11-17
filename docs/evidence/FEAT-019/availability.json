@@ -1,0 +1,10 @@
+{
+  "transport": "HTTP real dentro del entorno aislado",
+  "active_count": [
+    23,
+    22,
+    23
+  ],
+  "inactive_detail": 404,
+  "restored": true
+}

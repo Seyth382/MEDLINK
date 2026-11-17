@@ -1,5 +1,11 @@
 # MEDLINK — Índice de documentación
 
+En progreso: [FEAT-019 — Búsqueda de usuarios desde el header](../spec/features/FEAT-019-busqueda-header/spec.md).
+Spec, plan y [18 tareas](../spec/features/FEAT-019-busqueda-header/tasks.md) aprobados
+el 2026-11-16, con implementación autorizada. [Funcionamiento del buscador](modules/dashboard.md)
+y [evidencia](evidence/FEAT-019/README.md). Revisión final y cierre pendientes;
+primer ajuste de pulido antes de iniciar Soporte y Administración.
+
 Este índice permite recuperar el contexto del proyecto y encontrar la explicación
 del funcionamiento desarrollado. Las reglas de documentación están en las
 [convenciones](../spec/constitution/conventions.md#11-documentación-y-estado-sdd).

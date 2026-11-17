@@ -1,0 +1,86 @@
+{
+  "browser": "158.0.8127.18",
+  "states": [
+    {
+      "name": "dev",
+      "width": 1280,
+      "method": "mouse",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 1280
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "method": "keyboard",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 1280
+    },
+    {
+      "name": "dev",
+      "width": 360,
+      "method": "mouse",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 360
+    },
+    {
+      "name": "dev",
+      "width": 360,
+      "method": "keyboard",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 360
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "method": "mouse",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 1280
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "method": "keyboard",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 1280
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "method": "mouse",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 360
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "method": "keyboard",
+      "inputOutline": "none",
+      "fieldBorder": "rgb(2, 60, 119)",
+      "fieldShadow": "rgb(2, 60, 119) 0px 0px 0px 1px",
+      "focused": true,
+      "scroll": 360
+    }
+  ],
+  "pageErrors": []
+}

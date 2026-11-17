@@ -1,0 +1,483 @@
+{
+  "browser": "158.0.8127.18",
+  "mode": "frontend real con API interceptada; solo datos ficticios y sin conexión al backend",
+  "layouts": [
+    {
+      "viewport": 320,
+      "scroll": 320,
+      "cards": [
+        {
+          "label": "Documentos",
+          "box": {
+            "x": 32,
+            "y": 482.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 45.125,
+            "y": 490.109375,
+            "width": 21.734375,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Exámenes",
+          "box": {
+            "x": 32,
+            "y": 654.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 43.625,
+            "y": 662.109375,
+            "width": 24.75,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Medicamentos",
+          "box": {
+            "x": 32,
+            "y": 826.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 42.28125,
+            "y": 834.109375,
+            "width": 27.421875,
+            "height": 31.984375
+          },
+          "count": {
+            "text": "1",
+            "color": "rgb(103, 96, 190)",
+            "fontSize": "40px"
+          }
+        },
+        {
+          "label": "Próxima consulta",
+          "box": {
+            "x": 32,
+            "y": 998.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 42,
+            "y": 1008.921875,
+            "width": 28,
+            "height": 26.375
+          },
+          "count": null
+        }
+      ]
+    },
+    {
+      "viewport": 360,
+      "scroll": 360,
+      "cards": [
+        {
+          "label": "Documentos",
+          "box": {
+            "x": 32,
+            "y": 437.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 45.125,
+            "y": 445.109375,
+            "width": 21.734375,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Exámenes",
+          "box": {
+            "x": 32,
+            "y": 609.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 43.625,
+            "y": 617.109375,
+            "width": 24.75,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Medicamentos",
+          "box": {
+            "x": 32,
+            "y": 781.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 42.28125,
+            "y": 789.109375,
+            "width": 27.421875,
+            "height": 31.984375
+          },
+          "count": {
+            "text": "1",
+            "color": "rgb(103, 96, 190)",
+            "fontSize": "40px"
+          }
+        },
+        {
+          "label": "Próxima consulta",
+          "box": {
+            "x": 32,
+            "y": 953.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 42,
+            "y": 963.921875,
+            "width": 28,
+            "height": 26.375
+          },
+          "count": null
+        }
+      ]
+    },
+    {
+      "viewport": 768,
+      "scroll": 768,
+      "cards": [
+        {
+          "label": "Documentos",
+          "box": {
+            "x": 32,
+            "y": 437.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 45.125,
+            "y": 445.109375,
+            "width": 21.734375,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Exámenes",
+          "box": {
+            "x": 410,
+            "y": 437.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 421.625,
+            "y": 445.109375,
+            "width": 24.75,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Medicamentos",
+          "box": {
+            "x": 32,
+            "y": 609.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 42.28125,
+            "y": 617.109375,
+            "width": 27.421875,
+            "height": 31.984375
+          },
+          "count": {
+            "text": "1",
+            "color": "rgb(103, 96, 190)",
+            "fontSize": "40px"
+          }
+        },
+        {
+          "label": "Próxima consulta",
+          "box": {
+            "x": 410,
+            "y": 609.109375,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 420,
+            "y": 619.921875,
+            "width": 28,
+            "height": 26.375
+          },
+          "count": null
+        }
+      ]
+    },
+    {
+      "viewport": 1280,
+      "scroll": 1280,
+      "cards": [
+        {
+          "label": "Documentos",
+          "box": {
+            "x": 31,
+            "y": 299,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 44.125,
+            "y": 307,
+            "width": 21.734375,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Exámenes",
+          "box": {
+            "x": 348,
+            "y": 299,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 359.625,
+            "y": 307,
+            "width": 24.75,
+            "height": 31.984375
+          },
+          "count": null
+        },
+        {
+          "label": "Medicamentos",
+          "box": {
+            "x": 665,
+            "y": 299,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 675.28125,
+            "y": 307,
+            "width": 27.421875,
+            "height": 31.984375
+          },
+          "count": {
+            "text": "1",
+            "color": "rgb(103, 96, 190)",
+            "fontSize": "40px"
+          }
+        },
+        {
+          "label": "Próxima consulta",
+          "box": {
+            "x": 982,
+            "y": 299,
+            "width": 48,
+            "height": 48
+          },
+          "img": {
+            "x": 992,
+            "y": 309.8125,
+            "width": 28,
+            "height": 26.375
+          },
+          "count": null
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "state": "none",
+      "rendered": "0 morado"
+    },
+    {
+      "state": "unknown",
+      "rendered": "Desconocido sin recuento"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    }
+  ],
+  "errors": []
+}

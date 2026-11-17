@@ -1,7 +1,9 @@
 # Dashboard de inicio
 
 FEAT-006 presenta el inicio privado en `/inicio`. Usa el perfil propio de
-FEAT-005 y conserva sus estados, procedencia y fechas de actualización. No
+FEAT-005 y conserva sus estados. Las tarjetas omiten las líneas de procedencia
+y fecha de actualización por solicitud del usuario del 2026-11-17; esos
+metadatos siguen disponibles en el perfil completo. No
 incorpora datos del mockup ni una segunda copia editable de antecedentes.
 
 ## Datos y recorrido
@@ -25,8 +27,19 @@ se calculan al renderizar. Incluyen nombre o saludo neutro; condiciones, alergia
 medicamentos, terapias y sangre; hasta tres entradas en orden por lista, cantidad
 adicional y acceso al perfil completo. El indicador cuenta entradas declaradas,
 sin deduplicarlas: cero exige declaración negativa; desconocido y sin responder
-se distinguen. Las fechas mantienen el instante recibido y se formatean con la
-configuración local del navegador. No son fechas de diagnóstico.
+se distinguen. Retirar los metadatos de las tarjetas no modifica los datos
+guardados ni los presenta como validados clínicamente.
+Los indicadores usan iconos compactos de 48 × 48 px, con símbolos ajustados
+sin deformación. El recuento de medicamentos usa el morado de su icono;
+los estados sin recuento y la disponibilidad de las demás tarjetas conservan
+su presentación y comportamiento.
+El título del resumen y sus cinco tarjetas incorporan iconos SVG decorativos
+con colores suaves. Los rótulos conservan sus nombres accesibles y los iconos
+no representan diagnósticos o estados clínicos.
+Una tarjeta «Tu bienestar, paso a paso» ocupa la sexta celda junto al grupo
+sanguíneo, o aparece debajo en móvil. Combina un mensaje general de organización
+con una ilustración local decorativa de una persona, sin recomendaciones clínicas
+o controles nuevos. La imagen se carga de forma diferida.
 
 Pendiente ofrece completar; en curso y omitido ofrecen retomar. Un recorrido
 completado conserva edición aun con campos sin responder. El ofrecimiento inicial
@@ -38,6 +51,28 @@ añade a las proyecciones ni cambia el recordatorio.
 
 ## Navegación y funciones futuras
 
+La cabecera separa botón hamburguesa y marca, buscador y acciones. «Mi perfil» se presenta como icono
+circular con enlace a `/perfil`, nombre accesible y correo como descripción
+solo para tecnologías de asistencia; el correo y «Mi cuenta» dejan de mostrarse
+visualmente. «Cerrar sesión» permanece visible con su bloqueo y manejo de errores.
+En escritorio, Ayuda/Notificaciones/Perfil forman un grupo espaciado; en móvil,
+marca y perfil comparten fila y el buscador ocupa todo el ancho disponible.
+
+FEAT-019 integra [HeaderSearch](../../src/frontend/src/features/dashboard/HeaderSearch.tsx)
+en la cabecera: un único campo busca partes del usuario desde dos caracteres,
+con o sin `@`. Consulta tras 300 ms sin cambios o mediante Enter/lupa; resultados
+con usuario, nombre y profesión disponibles aparecen en un desplegable paginado.
+Consultar no abandona Inicio. Elegir un candidato abre su perfil visible; regresar
+recupera temporalmente criterio/página y vuelve a consultar, sin guardar la búsqueda
+en URL, historial persistente o almacenamiento web. Recargar inicia vacío.
+
+Escape, clic fuera, salida de foco o limpieza retiran el panel; la consulta no
+bloquea el resto del header. La lista usa enlaces y botones nativos, scroll
+interno y anuncios de estado, sin mover foco al llegar respuestas. La memoria
+pertenece a la cuenta vigente; sesión incierta oculta datos y respuestas
+abandonadas no reabren el panel. Los permisos del detalle siguen en backend.
+La [evidencia de FEAT-019](../evidence/FEAT-019/README.md) documenta controles y límites.
+
 Inicio, perfil, Documentos e Historial médico son destinos del dashboard. FEAT-009 habilita el
 menú Documentos y «Ver documentos» en su tarjeta, sin contador nuevo. Exámenes,
 medicamentos, consultas, calendario, alergias/condiciones y configuración
@@ -45,12 +80,16 @@ del menú permanecen identificados como «Próximamente», sin enlaces disponibl
 Ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
 aceptan texto o presentan cantidades, resultados o eventos inventados.
 
-Por debajo de 1100 px, «Menú» abre un `dialog.showModal()` con nombre accesible,
-cierre visible, Escape y ciclo de Tab/Mayús+Tab entre los controles disponibles.
-Bloquea el desplazamiento de fondo y devuelve el foco al disparador. Al cambiar
-a escritorio, cierra y enfoca el título visible; navegar o invalidar la sesión
-desmonta y limpia el panel. La navegación mantiene enlaces normales, sin roles
-de menú de comandos. Desde 600 px hay dos columnas de indicadores/resumen; en
+El botón hamburguesa «Menú», junto al logo y disponible en todos los tamaños,
+abre un `dialog.showModal()` con nombre accesible, cierre visible, Escape,
+clic fuera y ciclo de Tab/Mayús+Tab entre los controles disponibles. Empieza
+cerrado; el dashboard ocupa el ancho disponible sin una barra lateral fija.
+Al abrir, el panel se desliza desde el borde izquierdo durante 240 ms; con
+preferencia de movimiento reducido aparece directamente, sin animación.
+Bloquea el desplazamiento de fondo y devuelve el foco al disparador al cerrar.
+Cambiar de tamaño conserva el panel abierto; elegir un destino lo cierra y
+navegar o invalidar la sesión limpia el panel. La navegación mantiene enlaces
+normales, sin roles de menú de comandos. Desde 600 px hay dos columnas de indicadores/resumen; en
 escritorio hay cuatro indicadores y paneles en dos columnas. El contenido largo
 se ajusta sin truncarlo ni exigir desplazamiento horizontal.
 
@@ -59,8 +98,10 @@ se ajusta sin truncarlo ni exigir desplazamiento horizontal.
 Contexto de alta fidelidad y captura obtenidos por el conector de Figma tras
 resolver el acceso el 2026-11-03. Referencia: archivo
 `ZtrY86i5XJSVOcBGZxWzWC`, frame `1:3`, 1280 × 1170 px. Se conservan cabecera de
-128 px, lateral de 260 px, separación de 44 px, azul `#023c77`, fondo `#edefef`,
+128 px, azul `#023c77`, fondo `#edefef`,
 bordes `#dfdddd`, radio de paneles de 39 px y jerarquía K2D.
+El pulido solicitado el 2026-11-17 sustituye el lateral fijo original de 260 px
+y su separación de 44 px por el panel desplegable desde la cabecera.
 
 El resumen aumenta su altura para incluir los campos y estados aprobados. Los
 paneles futuros sustituyen los ejemplos del diseño por disponibilidad explícita.

@@ -238,7 +238,7 @@ cero sin crear filas.
 |---|---|
 | `GET /api/profile/username/` | Propio: `{username: texto o null, version, operation_id, updated_at}`; versión cero y nulos sin registro. |
 | `POST /api/profile/username/` | `{username: texto o null, version: entero, operation_id: UUID}`; texto elige, cambia o restaura, null retira; devuelve el estado propio confirmado. `@` no se guarda. |
-| `POST /api/profiles/search/` | `{mode: "username" o "name", criterion: texto, page: entero positivo}`; página opcional inicialmente 1. Respuesta `{count, page, previous_page, next_page, results}`. |
+| `POST /api/profiles/search/` | `{mode: "username", "name" o "username_partial", criterion: texto, page: entero positivo}`; página opcional inicialmente 1. Respuesta `{count, page, previous_page, next_page, results}`. |
 | `GET /api/profiles/by-username/{username}/` | Identidad permitida y `{sections}` según visibilidad actual; no usa el snapshot privado. |
 
 Todos requieren sesión; los POST también CSRF y JSON estricto. Se conserva
@@ -286,6 +286,22 @@ Las pruebas, recorrido aislado y capturas están en la
 [tareas](../../spec/features/FEAT-016-busqueda-perfiles/tasks.md).
 Revisión final y cierre de FEAT-016 aprobados por el usuario el 2026-11-12;
 50/50 tareas completadas.
+
+## Búsqueda parcial desde el header — FEAT-019
+
+El modo `username_partial` busca fragmentos literales de 2–30 caracteres ASCII
+del usuario vigente, sin distinguir mayúsculas y admitiendo un `@` inicial.
+No recorta espacios ni acepta comodines. El guion bajo se compara literalmente;
+no busca nombres para mostrar, profesiones o reservas. El servidor exige cuenta
+activa y usuario vigente antes de contar/ordenar/paginar, con el mismo contrato
+de identidad limitada. `canonical_username` conserva el mínimo de tres caracteres
+del usuario completo y los modos `username` y `name` mantienen sus reglas.
+
+El dashboard usa un campo único con consulta automática y desplegable; seleccionar
+abre el detalle existente con revalidación. La [navegación](../development/frontend-navigation.md)
+describe el canal `privateQuery`, cancelación y memoria temporal de retorno.
+La búsqueda separada `/perfiles` conserva selector y envío explícito. La
+[evidencia](../evidence/FEAT-019/README.md) identifica los escenarios comprobados.
 
 ## Relación con compartición documental — FEAT-017
 

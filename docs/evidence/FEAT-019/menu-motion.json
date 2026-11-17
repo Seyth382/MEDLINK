@@ -1,0 +1,138 @@
+{
+  "browser": "158.0.8127.18",
+  "cases": [
+    {
+      "name": "dev",
+      "width": 360,
+      "preference": "no-preference",
+      "animation": "dashboard-navigation-enter",
+      "duration": 240,
+      "start": -320,
+      "half": -92.69843292236328,
+      "panelWidth": 320,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": true,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "dev",
+      "width": 360,
+      "preference": "reduce",
+      "animation": null,
+      "x": 12,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": false,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "preference": "no-preference",
+      "animation": "dashboard-navigation-enter",
+      "duration": 240,
+      "start": -320,
+      "half": -92.69843292236328,
+      "panelWidth": 320,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": true,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "preference": "reduce",
+      "animation": null,
+      "x": 12,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": false,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "preference": "no-preference",
+      "animation": "dashboard-navigation-enter",
+      "duration": 240,
+      "start": -320,
+      "half": -92.69843292236328,
+      "panelWidth": 320,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": true,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "preference": "reduce",
+      "animation": null,
+      "x": 12,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": false,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "preference": "no-preference",
+      "animation": "dashboard-navigation-enter",
+      "duration": 240,
+      "start": -320,
+      "half": -92.69843292236328,
+      "panelWidth": 320,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": true,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "preference": "reduce",
+      "animation": null,
+      "x": 12,
+      "final": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "reopening": false,
+      "cancelDuringEntry": "closed immediately with focus and scroll restored"
+    }
+  ],
+  "pageErrors": []
+}

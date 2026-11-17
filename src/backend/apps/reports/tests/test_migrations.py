@@ -63,7 +63,10 @@ def test_additive_migration_preserves_preexisting_access_and_records():
 
         from apps.health.models import LaboratoryRecord
         from apps.health.tests.history_data import make_confirmed
+        from apps.processing.models import ExecutionSlot
 
+        # Un flush de otra prueba transaccional no vuelve a ejecutar datos de migración.
+        ExecutionSlot.objects.get_or_create(pk=1)
         make_confirmed(get_user_model().objects.get(pk=owner.pk))
         laboratories = list(LaboratoryRecord.objects.values())
         before = {
