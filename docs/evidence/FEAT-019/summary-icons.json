@@ -1,0 +1,779 @@
+{
+  "browser": "158.0.8127.18",
+  "mode": "frontend real con API interceptada; solo datos ficticios y sin conexión al backend",
+  "layouts": [
+    {
+      "viewport": 320,
+      "scroll": 320,
+      "icons": [
+        {
+          "title": "Resumen de salud",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 37,
+            "y": 1143.109375,
+            "width": 24,
+            "height": 24
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 37,
+            "width": 168.203125
+          },
+          "color": "rgb(67, 103, 132)"
+        },
+        {
+          "title": "Condiciones",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1248.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 204
+          },
+          "color": "rgb(53, 108, 155)"
+        },
+        {
+          "title": "Alergias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1374.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 204
+          },
+          "color": "rgb(188, 82, 108)"
+        },
+        {
+          "title": "Medicamentos",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1500.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 204
+          },
+          "color": "rgb(103, 96, 190)"
+        },
+        {
+          "title": "Otras terapias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1626.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 204
+          },
+          "color": "rgb(53, 124, 99)"
+        },
+        {
+          "title": "Grupo sanguíneo",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1752.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 204
+          },
+          "color": "rgb(185, 83, 80)"
+        }
+      ]
+    },
+    {
+      "viewport": 360,
+      "scroll": 360,
+      "icons": [
+        {
+          "title": "Resumen de salud",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 37,
+            "y": 1098.109375,
+            "width": 24,
+            "height": 24
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 37,
+            "width": 168.203125
+          },
+          "color": "rgb(67, 103, 132)"
+        },
+        {
+          "title": "Condiciones",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1203.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 244
+          },
+          "color": "rgb(53, 108, 155)"
+        },
+        {
+          "title": "Alergias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1329.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 244
+          },
+          "color": "rgb(188, 82, 108)"
+        },
+        {
+          "title": "Medicamentos",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1455.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 244
+          },
+          "color": "rgb(103, 96, 190)"
+        },
+        {
+          "title": "Otras terapias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1581.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 244
+          },
+          "color": "rgb(53, 124, 99)"
+        },
+        {
+          "title": "Grupo sanguíneo",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1707.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 244
+          },
+          "color": "rgb(185, 83, 80)"
+        }
+      ]
+    },
+    {
+      "viewport": 768,
+      "scroll": 768,
+      "icons": [
+        {
+          "title": "Resumen de salud",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 37,
+            "y": 754.109375,
+            "width": 24,
+            "height": 24
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 37,
+            "width": 168.203125
+          },
+          "color": "rgb(67, 103, 132)"
+        },
+        {
+          "title": "Condiciones",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 823.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 297
+          },
+          "color": "rgb(53, 108, 155)"
+        },
+        {
+          "title": "Alergias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 413,
+            "y": 823.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 413,
+            "width": 297
+          },
+          "color": "rgb(188, 82, 108)"
+        },
+        {
+          "title": "Medicamentos",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 949.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 297
+          },
+          "color": "rgb(103, 96, 190)"
+        },
+        {
+          "title": "Otras terapias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 413,
+            "y": 949.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 413,
+            "width": 297
+          },
+          "color": "rgb(53, 124, 99)"
+        },
+        {
+          "title": "Grupo sanguíneo",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 1075.109375,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 297
+          },
+          "color": "rgb(185, 83, 80)"
+        }
+      ]
+    },
+    {
+      "viewport": 1100,
+      "scroll": 1100,
+      "icons": [
+        {
+          "title": "Resumen de salud",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 37,
+            "y": 444,
+            "width": 24,
+            "height": 24
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 37,
+            "width": 168.203125
+          },
+          "color": "rgb(67, 103, 132)"
+        },
+        {
+          "title": "Condiciones",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 513,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 218.078125
+          },
+          "color": "rgb(53, 108, 155)"
+        },
+        {
+          "title": "Alergias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 334.078125,
+            "y": 513,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 334.078125,
+            "width": 218.078125
+          },
+          "color": "rgb(188, 82, 108)"
+        },
+        {
+          "title": "Medicamentos",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 639,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 218.078125
+          },
+          "color": "rgb(103, 96, 190)"
+        },
+        {
+          "title": "Otras terapias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 334.078125,
+            "y": 639,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 334.078125,
+            "width": 218.078125
+          },
+          "color": "rgb(53, 124, 99)"
+        },
+        {
+          "title": "Grupo sanguíneo",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 765,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 218.078125
+          },
+          "color": "rgb(185, 83, 80)"
+        }
+      ]
+    },
+    {
+      "viewport": 1280,
+      "scroll": 1280,
+      "icons": [
+        {
+          "title": "Resumen de salud",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 37,
+            "y": 444,
+            "width": 24,
+            "height": 24
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 37,
+            "width": 168.203125
+          },
+          "color": "rgb(67, 103, 132)"
+        },
+        {
+          "title": "Condiciones",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 513,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 267.734375
+          },
+          "color": "rgb(53, 108, 155)"
+        },
+        {
+          "title": "Alergias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 383.734375,
+            "y": 513,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 383.734375,
+            "width": 267.734375
+          },
+          "color": "rgb(188, 82, 108)"
+        },
+        {
+          "title": "Medicamentos",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 639,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 267.734375
+          },
+          "color": "rgb(103, 96, 190)"
+        },
+        {
+          "title": "Otras terapias",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 383.734375,
+            "y": 639,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 383.734375,
+            "width": 267.734375
+          },
+          "color": "rgb(53, 124, 99)"
+        },
+        {
+          "title": "Grupo sanguíneo",
+          "hidden": "true",
+          "focusable": "false",
+          "box": {
+            "x": 58,
+            "y": 765,
+            "width": 32,
+            "height": 32
+          },
+          "glyph": {
+            "width": 20,
+            "height": 20
+          },
+          "heading": {
+            "x": 58,
+            "width": 267.734375
+          },
+          "color": "rgb(185, 83, 80)"
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    }
+  ],
+  "errors": []
+}

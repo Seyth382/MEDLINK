@@ -2,12 +2,29 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-12 (FEAT-018 completada; fase 5 completada).
+Última actualización: 2026-11-17 (FEAT-019: pulido visual y publicación de rama autorizada).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**Prioridad actual — 2026-11-16:** el usuario solicita pulir las capacidades
+existentes antes de comenzar Soporte y Administración. La especificación de
+[FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md)
+tiene spec, plan y [18 tareas](../features/FEAT-019-busqueda-header/tasks.md)
+aprobados el mismo día, con implementación autorizada. Disponible campo único
+por usuario parcial y desplegable en el dashboard, con consulta sin bloqueo,
+cancelación y retorno en memoria de la cuenta. Pasaron 571 pruebas backend
+el 2026-11-16; la comprobación completa frontend del 2026-11-17 pasa 302 pruebas
+y controles/build; [evidencia](../../docs/evidence/FEAT-019/README.md)
+de desarrollo/preview a 360/1280 px, con regresión adicional de altura 360×320.
+Revisión técnica de implementación y seguimiento sin hallazgos pendientes,
+17/18 tareas completadas. FEAT-019 en progreso; revisión final del usuario y
+cierre pendientes. Commit y publicación de la rama autorizados el 2026-11-17;
+integración y despliegue conservan su autorización separada.
+Las fases 0–5 y las dieciocho features cerradas conservan su estado; fase 6 todavía
+sin iniciar.
 
 **Punto actual:** dieciocho features completadas, con revisión final del usuario
 registrada. [FEAT-017 — Compartición selectiva de documentos](../features/FEAT-017-comparticion-documentos/spec.md)
@@ -607,6 +624,16 @@ se mantienen las validaciones de compatibilidad diferidas.
 **Definido para FEAT-018:** vigencia, revocación, solicitudes repetidas, propuestas
 pendientes, rechazo, corrección y efecto de cambios de permisos. Compartir no
 concede acceso general ni recíproco al historial.
+
+### Pulido previo a fase 6 — Prioridad solicitada el 2026-11-16
+
+| Feature | Estado | Siguiente etapa |
+|---|---|---|
+| [FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md) | En progreso; [17/18 tareas](../features/FEAT-019-busqueda-header/tasks.md) completadas, controles/evidencia y revisión técnica con seguimiento sin hallazgos. | Revisión final del usuario y cierre. |
+
+Este ajuste modifica la interacción del header e incorpora coincidencias
+parciales por usuario para ese recorrido. Conserva las búsquedas existentes y
+los permisos; no reabre el cierre de FEAT-006 o FEAT-016 ni inicia fase 6.
 
 ### Fase 6 — Soporte y administración
 

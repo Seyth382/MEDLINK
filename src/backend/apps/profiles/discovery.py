@@ -13,7 +13,7 @@ from rest_framework.exceptions import (
 )
 
 from .models import ProfileUsername, UsernameRevision
-from .normalization import canonical_username, normalize_name
+from .normalization import canonical_username, normalize_name, username_fragment
 from .services import VersionConflict, lock_owner, visible_health_projection
 
 
@@ -109,6 +109,8 @@ def search_profiles(actor, mode, criterion, page=1):
     if mode == "username":
         criterion = canonical_username(criterion.removeprefix("@"))
         rows = rows.filter(username=criterion)
+    elif mode == "username_partial":
+        rows = rows.filter(username__contains=username_fragment(criterion))
     elif mode == "name":
         if len(criterion) > 80 or not normalize_name(criterion):
             raise ValidationError(

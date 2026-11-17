@@ -1,5 +1,125 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-17
+
+- Autorizados commit y publicación de FEAT-019 con el pulido del dashboard.
+  Verificación final: 302 pruebas frontend y controles/build correctos.
+  Adaptada la prueba de acceso a Historial al menú hamburguesa; la primera
+  corrida tuvo 301 correctas y esa prueba fallida. Revisión final y cierre
+  de la feature pendientes; sin integración o despliegue autorizados.
+
+- Añadida tarjeta «Tu bienestar, paso a paso» en el espacio libre del resumen,
+  con mensaje amable e ilustración local generada, adaptable y de carga diferida.
+
+- Añadidos iconos decorativos al título del resumen de salud y sus cinco
+  tarjetas, con colores suaves y sin cambiar antecedentes o estados.
+
+- Iconos de indicadores del dashboard más compactos y proporcionales, con
+  contador de medicamentos en morado a juego con su sección. Ajuste CSS.
+
+- Simplificado el resumen de salud del dashboard: retiradas las líneas
+  «Declarado por ti» y «Actualización del dato declarado» de sus cinco tarjetas.
+  Datos, estados y metadatos del perfil completo conservados.
+
+- Añadido deslizamiento de entrada al menú hamburguesa: 240 ms desde el borde
+  izquierdo, desactivado cuando se solicita movimiento reducido.
+
+- Navegación del dashboard desplegable desde botón hamburguesa junto al logo
+  en móvil y escritorio. Panel cerrado inicialmente, con cierre visible, Escape
+  y clic fuera; contenido aprovecha el ancho disponible. Destinos y bloqueos
+  conservados. Pasan 81 pruebas frontend afectadas, controles y build; doce
+  mediciones de navegador en desarrollo/preview sin desbordamientos o errores.
+  Seguimiento independiente sin hallazgos; evidencia en FEAT-019, sin cierre
+  de feature ni integración.
+
+- Continuación del pulido del header: sincronizada la retirada de memoria y
+  referencia de regreso al limpiar o cambiar de cuenta; el regreso revalida
+  el contexto al ejecutarse. Dos pruebas de recorrido añadidas, con 80 pruebas
+  frontend afectadas y controles/build correctos. Las dos pruebas ya pasaban
+  antes del refuerzo, sin atribuirles reproducción de un defecto visible.
+  Tratamiento y seguimiento en FEAT-019; sin cierre o integración autorizados.
+  Seguimiento independiente completado sin hallazgos pendientes; corregida
+  observación baja del texto accesible del icono bloqueado y matizada la
+  referencia residual como refuerzo de estado, sin regresión visible acreditada.
+
+## 2026-11-16
+
+- Ajuste visual del header solicitado por el usuario: icono circular para entrar
+  al perfil, correo solo como descripción accesible y mayor separación entre
+  marca, búsqueda y acciones. Cierre de sesión conservado. Diez mediciones
+  adaptables en desarrollo/preview, navegación por clic/teclado, 66 pruebas
+  afectadas y controles/build correctos; evidencia y límites en FEAT-019.
+  Sin otra ronda SDD, dependencias nuevas o cierre de la feature.
+  Corregida observación baja de revisión sobre texto alternativo durante bloqueo,
+  con regresión. Corregida carrera detectada al activar regreso antes de asignar
+  su referencia; 78 pruebas frontend afectadas y controles/build correctos.
+
+- Pulido visual de FEAT-019 solicitado por el usuario: eliminado el rectángulo
+  interior del input al enfocar y reforzado el contorno redondeado azul del
+  buscador. Indicadores individuales de botones/enlaces conservados. Formato,
+  build y ocho estados de ratón/teclado en desarrollo/preview verificados;
+  evidencia de foco y registro en tareas. Sin cambios de lógica ni cierre.
+
+- Aprobadas por el usuario las 18 tareas de FEAT-019 y autorizada implementación
+  y verificación. Incorporados modo `username_partial` compatible en Perfiles,
+  consulta privada sin bloqueo global, cancelación/descarte y memoria de retorno
+  por cuenta, campo y desplegable accesibles en el header. Sin dependencias,
+  modelos o migraciones nuevas; modos existentes y permisos conservados.
+  Controles, evidencia y revisión de implementación se registran en las tareas;
+  revisión final y cierre pendientes.
+  Pasan 571 pruebas backend y 298 frontend, controles y build; ensayos reales
+  aislados y seis mediciones de viewport. Tras un ajuste final de altura se
+  repitieron 35 pruebas afectadas, controles/build y ensayo real completo con
+  éxito. Corregida preparación de una prueba de migración dependiente del orden;
+  intentos fallidos y límites registrados. Revisión técnica independiente y
+  seguimiento sin hallazgos pendientes, 17/18 tareas; sin cierre, commits,
+  publicación, integración o despliegue.
+
+- Compactado por solicitud del usuario el desglose de FEAT-019 de 44 a
+  [18 tareas](../spec/features/FEAT-019-busqueda-header/tasks.md), agrupando trabajo
+  relacionado y conservando resultados, pruebas y cobertura de CA-01–CA-11.
+  Actualizados dependencias, matriz, roadmap e índices. Spec y enfoque técnico
+  aprobados conservados; revisión inicial de las 44 tareas preservada como
+  histórica y seguimiento del desglose actualizado solicitado. Sin código,
+  ejecución de tareas o autorización de implementación.
+  Seguimiento independiente del desglose compactado sin hallazgos; comparación
+  con el anterior confirmó conservación de alcance y verificaciones. Informe en
+  el plan; las 18 tareas continúan pendientes de aprobación y ejecución.
+
+- Aprobado el plan de FEAT-019 por el usuario y autorizada exclusivamente la
+  preparación de [tasks.md](../spec/features/FEAT-019-busqueda-header/tasks.md).
+  Preparadas 44 tareas pendientes desde spec y plan aprobados, con dependencias,
+  resultados observables y cobertura de los once criterios; sin decisiones
+  nuevas ni código. Registrada aprobación y actualizados roadmap e índices.
+  Desglose en borrador para revisión independiente del SDD completo y aprobación
+  humana; sin implementación autorizada ni pruebas de aplicación ejecutadas.
+  Revisión independiente posterior del diseño completo sin hallazgos, bloqueos,
+  preguntas indispensables o mejoras opcionales necesarias; informe en el plan.
+  Las 44 tareas conservan pendiente aprobación humana y ejecución. Comprobados
+  formato, enlaces, numeración/dependencias y cobertura; contenido aprobado de
+  spec y plan conservado durante el desglose.
+
+- Aprobada por el usuario la especificación completa de FEAT-019 y autorizada
+  exclusivamente la preparación de su [plan](../spec/features/FEAT-019-busqueda-header/plan.md).
+  Preparada hoja de ruta técnica: modo parcial compatible en la API, consulta
+  privada sin bloqueo de escritura, coordinador con memoria temporal de retorno,
+  desplegable accesible y verificación. Sin modelos, migraciones o dependencias
+  nuevas previstas. Plan en borrador para revisión; sin tareas, código ni pruebas
+  de aplicación ejecutadas. Registrada aprobación y actualizados roadmap e índices.
+  Revisión técnica preliminar independiente del plan sin hallazgos ni decisiones
+  indispensables pendientes; incorporada una precisión de verificación sobre
+  renovación CSRF tardía. Informe en el plan, sin sustituir la futura revisión
+  del SDD completo ni aprobar la etapa.
+
+- Priorizado por el usuario el pulido de las capacidades existentes antes de
+  Soporte y Administración. Preparado únicamente el borrador de
+  [FEAT-019](../spec/features/FEAT-019-busqueda-header/spec.md): búsqueda desde el
+  header del dashboard con desplegable, campo único y coincidencias parciales
+  por usuario confirmados. Reglas complementarias y criterios propuestos para
+  aprobación; sin plan, tareas ni código. Actualizado el roadmap, conservando
+  los cierres anteriores y sin iniciar fase 6. Revisión por lectura de fuentes;
+  sin nuevas pruebas de aplicación ni copia de la captura con datos personales.
+
 ## 2026-11-12
 
 - Revisión final y cierre de FEAT-018 aprobados por el usuario. Completadas sus

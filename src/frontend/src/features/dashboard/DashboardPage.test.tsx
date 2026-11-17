@@ -101,11 +101,14 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
   const allergy = screen.getByRole('region', { name: 'Alergias' });
   expect(within(allergy).getAllByRole('listitem')).toHaveLength(3);
   expect(within(allergy).getByText('17 más en tu perfil.')).toBeInTheDocument();
-  expect(within(allergy).getByText('Declarado por ti')).toBeInTheDocument();
-  expect(allergy.querySelector('time')).toHaveAttribute(
-    'dateTime',
-    '2026-11-03T12:00:00Z',
-  );
+  const summary = screen.getByRole('region', { name: 'Resumen de salud' });
+  expect(
+    within(summary).queryByText('Declarado por ti'),
+  ).not.toBeInTheDocument();
+  expect(
+    within(summary).queryByText(/Actualización del dato declarado:/),
+  ).not.toBeInTheDocument();
+  expect(summary.querySelector('time')).not.toBeInTheDocument();
   expect(screen.queryByText('Alergia ficticia 3')).not.toBeInTheDocument();
   expect(
     screen.getByText('Declaras no tener condiciones.'),
@@ -120,6 +123,9 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
   expect(
     screen.getByRole('link', { name: 'Ver perfil completo' }),
   ).toHaveAttribute('href', '/perfil');
+  const profileLink = screen.getByRole('link', { name: 'Mi perfil' });
+  expect(profileLink).toHaveAttribute('href', '/perfil');
+  expect(profileLink).toHaveAccessibleDescription('persona1@example.test');
 });
 
 it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', async () => {
@@ -129,7 +135,9 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
   for (const element of screen.getAllByText('Próximamente'))
     fireEvent.click(element);
   expect(calls).toEqual(before);
-  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  expect(
+    screen.getByRole('textbox', { name: 'Buscar perfiles por usuario' }),
+  ).toBeInTheDocument();
   expect(
     screen
       .getAllByRole('link')
@@ -145,10 +153,9 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
         ].includes(link.getAttribute('href') ?? ''),
       ),
   ).toBe(true);
-  expect(screen.getByRole('link', { name: 'Buscar perfiles' })).toHaveAttribute(
-    'href',
-    '/perfiles',
-  );
+  expect(
+    screen.getByRole('button', { name: 'Buscar perfiles' }),
+  ).toHaveAttribute('type', 'submit');
   expect(
     screen.getByRole('region', { name: 'Actividad reciente' }),
   ).toHaveTextContent('Próximamente');
@@ -231,6 +238,11 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
   await screen.findByRole('heading', { name: 'Completa tu perfil' });
   const before = [...calls];
   const trigger = screen.getByRole('button', { name: 'Menú' });
+  expect(
+    within(screen.getByRole('banner')).getByRole('button', { name: 'Menú' }),
+  ).toBe(trigger);
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   fireEvent.click(trigger);
   expect(trigger).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('dialog')).toHaveAccessibleName('Menú de MEDLINK');
@@ -254,7 +266,39 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
   expect(trigger).toHaveFocus();
   expect(calls).toEqual(before);
   fireEvent.click(trigger);
+  const panel = screen.getByRole('dialog');
+  vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue(
+    new DOMRect(12, 12, 320, 600),
+  );
+  fireEvent.click(panel, { clientX: 20, clientY: 20 });
+  expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(panel, { clientX: 350, clientY: 30 });
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  expect(trigger).toHaveFocus();
+  expect(document.body.style.overflow).toBe('');
+  fireEvent.click(trigger);
+  fireEvent.click(screen.getByRole('button', { name: 'Cerrar menú' }));
+  expect(trigger).toHaveFocus();
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.click(trigger);
   view.unmount();
+  expect(document.body.style.overflow).toBe('');
+});
+
+it('navega desde el panel y restaura el desplazamiento al salir', async () => {
+  mount();
+  await screen.findByRole('heading', { name: 'Completa tu perfil' });
+  fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
+  const panel = screen.getByRole('dialog');
+  expect(screen.getAllByRole('navigation')).toHaveLength(1);
+  expect(
+    within(panel).queryByRole('link', { name: /Exámenes/ }),
+  ).not.toBeInTheDocument();
+  fireEvent.click(
+    within(panel).getByRole('link', { name: 'Resumen · Mi perfil' }),
+  );
+  await screen.findByRole('heading', { name: 'Mi perfil' });
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(document.body.style.overflow).toBe('');
 });
 
@@ -272,4 +316,41 @@ it('un perfil completado permite edición sin recordatorio ni nuevo ofrecimiento
   ).not.toBeInTheDocument();
   expect(screen.getByRole('main')).toBeInTheDocument();
   expect(calls.some((call) => call.startsWith('POST'))).toBe(false);
+});
+
+it('mantiene texto alternativo del icono durante el bloqueo sin permitir navegar', async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: (() => void) | undefined;
+  let closed = false;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (input === '/api/auth/logout/') {
+      await new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      closed = true;
+      return new Response(null, { status: 204 });
+    }
+    if (input === '/api/auth/session/' && closed)
+      return json({ authenticated: false });
+    return original(input, init);
+  });
+  mount();
+  const link = await screen.findByRole('link', { name: 'Mi perfil' });
+  expect(link).toHaveAttribute('href', '/perfil');
+  fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+  await waitFor(() => expect(release).toBeDefined());
+  expect(
+    screen.queryByRole('link', { name: 'Mi perfil' }),
+  ).not.toBeInTheDocument();
+  const icon = screen
+    .getByText('Mi perfil', { exact: true })
+    .closest('.dashboard-avatar');
+  expect(icon).toHaveAttribute('aria-disabled', 'true');
+  expect(icon).not.toHaveAttribute('aria-label');
+  expect(icon).not.toHaveAttribute('href');
+  expect(screen.getByRole('button', { name: 'Procesando…' })).toBeDisabled();
+  await act(async () => {
+    release?.();
+  });
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
 });

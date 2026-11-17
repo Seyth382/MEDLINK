@@ -17,6 +17,14 @@ import {
   type HistoryEntry,
 } from './api';
 
+const dialogMethods = {
+  showModal: Object.getOwnPropertyDescriptor(
+    HTMLDialogElement.prototype,
+    'showModal',
+  ),
+  close: Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'close'),
+};
+
 function entry(
   index: number,
   mode: LaboratoryHistoryEntry['date_mode'] = 'extracted',
@@ -141,6 +149,11 @@ beforeEach(() => {
   );
 });
 afterEach(() => {
+  for (const [name, descriptor] of Object.entries(dialogMethods)) {
+    if (descriptor)
+      Object.defineProperty(HTMLDialogElement.prototype, name, descriptor);
+    else Reflect.deleteProperty(HTMLDialogElement.prototype, name);
+  }
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -320,7 +333,20 @@ it('retira el historial al perder sesión y aplica el acceso vigente', async () 
 });
 
 it('habilita el acceso Historial médico del dashboard', async () => {
+  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+    configurable: true,
+    value: function (this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    },
+  });
+  Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+    configurable: true,
+    value: function (this: HTMLDialogElement) {
+      this.removeAttribute('open');
+    },
+  });
   mount('/inicio');
+  fireEvent.click(await screen.findByRole('button', { name: 'Menú' }));
   const link = await screen.findByRole('link', { name: 'Historial médico' });
   expect(link).toHaveAttribute('href', '/historial');
   expect(within(link).queryByText('Próximamente')).not.toBeInTheDocument();

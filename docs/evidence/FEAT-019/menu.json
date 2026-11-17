@@ -1,0 +1,848 @@
+{
+  "browser": "158.0.8127.18",
+  "layouts": [
+    {
+      "name": "dev",
+      "width": 320,
+      "scroll": 320,
+      "brand": {
+        "x": 24,
+        "y": 41.78125,
+        "width": 156.734375,
+        "height": 48.421875,
+        "right": 180.734375,
+        "bottom": 90.203125
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 156.734375,
+        "height": 32.78125,
+        "right": 180.734375,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 204.734375,
+        "y": 132,
+        "width": 91.265625,
+        "height": 60.109375,
+        "right": 296,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 204.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 296,
+        "bottom": 108
+      },
+      "trigger": {
+        "x": 24,
+        "y": 43.984375,
+        "width": 44,
+        "height": 44,
+        "right": 68,
+        "bottom": 87.984375
+      },
+      "main": {
+        "x": 16,
+        "y": 328.109375,
+        "width": 288,
+        "height": 1871,
+        "right": 304,
+        "bottom": 2199.109375
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 296,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "dev",
+      "width": 360,
+      "scroll": 360,
+      "brand": {
+        "x": 24,
+        "y": 35.515625,
+        "width": 196.734375,
+        "height": 60.96875,
+        "right": 220.734375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 312,
+        "height": 56,
+        "right": 336,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 196.734375,
+        "height": 32.78125,
+        "right": 220.734375,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 244.734375,
+        "y": 132,
+        "width": 91.265625,
+        "height": 60.109375,
+        "right": 336,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 244.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 336,
+        "bottom": 108
+      },
+      "trigger": {
+        "x": 24,
+        "y": 44,
+        "width": 44,
+        "height": 44,
+        "right": 68,
+        "bottom": 88
+      },
+      "main": {
+        "x": 16,
+        "y": 328.109375,
+        "width": 328,
+        "height": 1815,
+        "right": 344,
+        "bottom": 2143.109375
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "dev",
+      "width": 768,
+      "scroll": 768,
+      "brand": {
+        "x": 24,
+        "y": 35.515625,
+        "width": 604.734375,
+        "height": 60.96875,
+        "right": 628.734375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 720,
+        "height": 56,
+        "right": 744,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 604.734375,
+        "height": 32.78125,
+        "right": 628.734375,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 652.734375,
+        "y": 132,
+        "width": 91.265625,
+        "height": 60.109375,
+        "right": 744,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 652.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 744,
+        "bottom": 108
+      },
+      "trigger": {
+        "x": 24,
+        "y": 44,
+        "width": 44,
+        "height": 44,
+        "right": 68,
+        "bottom": 88
+      },
+      "main": {
+        "x": 16,
+        "y": 328.109375,
+        "width": 736,
+        "height": 1471,
+        "right": 752,
+        "bottom": 1799.109375
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "dev",
+      "width": 1100,
+      "scroll": 1100,
+      "brand": {
+        "x": 44,
+        "y": 39.515625,
+        "width": 182.84375,
+        "height": 60.96875,
+        "right": 226.84375,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 270.84375,
+        "y": 42,
+        "width": 437.546875,
+        "height": 56,
+        "right": 708.390625,
+        "bottom": 98
+      },
+      "help": {
+        "x": 752.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 817.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 850.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 931.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 964.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1056,
+        "bottom": 112
+      },
+      "trigger": {
+        "x": 44,
+        "y": 48,
+        "width": 44,
+        "height": 44,
+        "right": 88,
+        "bottom": 92
+      },
+      "main": {
+        "x": 16,
+        "y": 175,
+        "width": 1068,
+        "height": 979,
+        "right": 1084,
+        "bottom": 1154
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "scroll": 1280,
+      "brand": {
+        "x": 51.1875,
+        "y": 39.515625,
+        "width": 182.84375,
+        "height": 60.96875,
+        "right": 234.03125,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 314.21875,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 834.21875,
+        "bottom": 98
+      },
+      "help": {
+        "x": 914.421875,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 979.25,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1017.640625,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1099.15625,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1137.546875,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1228.8125,
+        "bottom": 112
+      },
+      "trigger": {
+        "x": 51.1875,
+        "y": 48,
+        "width": 44,
+        "height": 44,
+        "right": 95.1875,
+        "bottom": 92
+      },
+      "main": {
+        "x": 16,
+        "y": 175,
+        "width": 1248,
+        "height": 979,
+        "right": 1264,
+        "bottom": 1154
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "dev",
+      "width": 1600,
+      "scroll": 1600,
+      "brand": {
+        "x": 64,
+        "y": 39.515625,
+        "width": 182.84375,
+        "height": 60.96875,
+        "right": 246.84375,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 464.609375,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 984.609375,
+        "bottom": 98
+      },
+      "help": {
+        "x": 1202.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 1267.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1315.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1396.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1444.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1536,
+        "bottom": 112
+      },
+      "trigger": {
+        "x": 64,
+        "y": 48,
+        "width": 44,
+        "height": 44,
+        "right": 108,
+        "bottom": 92
+      },
+      "main": {
+        "x": 16,
+        "y": 175,
+        "width": 1568,
+        "height": 909,
+        "right": 1584,
+        "bottom": 1084
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "preview",
+      "width": 320,
+      "scroll": 320,
+      "brand": {
+        "x": 24,
+        "y": 41.78125,
+        "width": 156.734375,
+        "height": 48.421875,
+        "right": 180.734375,
+        "bottom": 90.203125
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 156.734375,
+        "height": 32.78125,
+        "right": 180.734375,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 204.734375,
+        "y": 132,
+        "width": 91.265625,
+        "height": 60.109375,
+        "right": 296,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 204.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 296,
+        "bottom": 108
+      },
+      "trigger": {
+        "x": 24,
+        "y": 43.984375,
+        "width": 44,
+        "height": 44,
+        "right": 68,
+        "bottom": 87.984375
+      },
+      "main": {
+        "x": 16,
+        "y": 328.109375,
+        "width": 288,
+        "height": 1871,
+        "right": 304,
+        "bottom": 2199.109375
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 296,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "scroll": 360,
+      "brand": {
+        "x": 24,
+        "y": 35.515625,
+        "width": 196.734375,
+        "height": 60.96875,
+        "right": 220.734375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 312,
+        "height": 56,
+        "right": 336,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 196.734375,
+        "height": 32.78125,
+        "right": 220.734375,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 244.734375,
+        "y": 132,
+        "width": 91.265625,
+        "height": 60.109375,
+        "right": 336,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 244.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 336,
+        "bottom": 108
+      },
+      "trigger": {
+        "x": 24,
+        "y": 44,
+        "width": 44,
+        "height": 44,
+        "right": 68,
+        "bottom": 88
+      },
+      "main": {
+        "x": 16,
+        "y": 328.109375,
+        "width": 328,
+        "height": 1815,
+        "right": 344,
+        "bottom": 2143.109375
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "preview",
+      "width": 768,
+      "scroll": 768,
+      "brand": {
+        "x": 24,
+        "y": 35.515625,
+        "width": 604.734375,
+        "height": 60.96875,
+        "right": 628.734375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 720,
+        "height": 56,
+        "right": 744,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 604.734375,
+        "height": 32.78125,
+        "right": 628.734375,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 652.734375,
+        "y": 132,
+        "width": 91.265625,
+        "height": 60.109375,
+        "right": 744,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 652.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 744,
+        "bottom": 108
+      },
+      "trigger": {
+        "x": 24,
+        "y": 44,
+        "width": 44,
+        "height": 44,
+        "right": 68,
+        "bottom": 88
+      },
+      "main": {
+        "x": 16,
+        "y": 328.109375,
+        "width": 736,
+        "height": 1471,
+        "right": 752,
+        "bottom": 1799.109375
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "preview",
+      "width": 1100,
+      "scroll": 1100,
+      "brand": {
+        "x": 44,
+        "y": 39.515625,
+        "width": 182.84375,
+        "height": 60.96875,
+        "right": 226.84375,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 270.84375,
+        "y": 42,
+        "width": 437.546875,
+        "height": 56,
+        "right": 708.390625,
+        "bottom": 98
+      },
+      "help": {
+        "x": 752.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 817.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 850.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 931.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 964.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1056,
+        "bottom": 112
+      },
+      "trigger": {
+        "x": 44,
+        "y": 48,
+        "width": 44,
+        "height": 44,
+        "right": 88,
+        "bottom": 92
+      },
+      "main": {
+        "x": 16,
+        "y": 175,
+        "width": 1068,
+        "height": 979,
+        "right": 1084,
+        "bottom": 1154
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "scroll": 1280,
+      "brand": {
+        "x": 51.1875,
+        "y": 39.515625,
+        "width": 182.84375,
+        "height": 60.96875,
+        "right": 234.03125,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 314.21875,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 834.21875,
+        "bottom": 98
+      },
+      "help": {
+        "x": 914.421875,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 979.25,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1017.640625,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1099.15625,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1137.546875,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1228.8125,
+        "bottom": 112
+      },
+      "trigger": {
+        "x": 51.1875,
+        "y": 48,
+        "width": 44,
+        "height": 44,
+        "right": 95.1875,
+        "bottom": 92
+      },
+      "main": {
+        "x": 16,
+        "y": 175,
+        "width": 1248,
+        "height": 909,
+        "right": 1264,
+        "bottom": 1084
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    },
+    {
+      "name": "preview",
+      "width": 1600,
+      "scroll": 1600,
+      "brand": {
+        "x": 64,
+        "y": 39.515625,
+        "width": 182.84375,
+        "height": 60.96875,
+        "right": 246.84375,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 464.609375,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 984.609375,
+        "bottom": 98
+      },
+      "help": {
+        "x": 1202.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 1267.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1315.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1396.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1444.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1536,
+        "bottom": 112
+      },
+      "trigger": {
+        "x": 64,
+        "y": 48,
+        "width": 44,
+        "height": 44,
+        "right": 108,
+        "bottom": 92
+      },
+      "main": {
+        "x": 16,
+        "y": 175,
+        "width": 1568,
+        "height": 909,
+        "right": 1584,
+        "bottom": 1084
+      },
+      "dialog": {
+        "x": 12,
+        "y": 12,
+        "width": 320,
+        "height": 829
+      },
+      "keyboard": "Shift+Tab/Tab wrap, Escape restores focus",
+      "close": "button and backdrop; padding retains panel"
+    }
+  ],
+  "actions": [
+    {
+      "name": "dev",
+      "resize": "open panel survives 360 to 1280",
+      "navigation": "Inicio closes and profile opens /perfil with scroll restored",
+      "search": "opening menu dismisses search dropdown"
+    },
+    {
+      "name": "preview",
+      "resize": "open panel survives 360 to 1280",
+      "navigation": "Inicio closes and profile opens /perfil with scroll restored",
+      "search": "opening menu dismisses search dropdown"
+    }
+  ],
+  "pageErrors": []
+}

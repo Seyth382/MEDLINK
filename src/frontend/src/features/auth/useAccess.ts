@@ -30,6 +30,10 @@ export function useAccess() {
     session: CHECKING,
   });
   const [busy, setBusy] = useState(false);
+  const activeSnapshot = useRef(snapshot);
+  useLayoutEffect(() => {
+    activeSnapshot.current = snapshot;
+  }, [snapshot]);
   const [notice, setNotice] = useState({ location, message: '' });
   const current = useRef({ location, epoch: 0, hidden: false, mounted: false });
   const generation = useRef(0);
@@ -320,12 +324,59 @@ export function useAccess() {
     }
   }
 
+  // Las consultas POST no mutan: no ocupan el bloqueo ni reconcilian rutas abandonadas.
+  async function privateQuery<T>(
+    work: (csrf: string) => Promise<T>,
+    isCurrent: () => boolean = () => true,
+  ) {
+    const session = snapshot.session;
+    if (
+      pending.current ||
+      snapshot !== activeSnapshot.current ||
+      !isCurrent() ||
+      snapshot.location !== current.current.location ||
+      session.kind !== 'account' ||
+      !current.current.mounted ||
+      current.current.hidden
+    )
+      throw new AccessError('Espera a comprobar la sesión.', 'busy');
+    const epoch = current.current.epoch;
+    const query = generation.current;
+    const valid = () =>
+      current.current.mounted &&
+      !current.current.hidden &&
+      !pending.current &&
+      activeSnapshot.current === snapshot &&
+      current.current.epoch === epoch &&
+      generation.current === query &&
+      isCurrent();
+    try {
+      const value = await work(token.current);
+      return { value, current: valid() };
+    } catch (error) {
+      if (!valid()) return { current: false } as const;
+      if (error instanceof AccessError && error.code === 'csrf_failed') {
+        try {
+          const csrf = await prepareCsrf();
+          if (valid()) token.current = csrf;
+        } catch {
+          /* Sin reenvío. */
+        }
+      }
+      if (!valid()) return { current: false } as const;
+      if (error instanceof AccessError && error.code === 'session_required')
+        await check();
+      throw error;
+    }
+  }
+
   return {
     session: snapshot.location === location ? snapshot.session : CHECKING,
     busy,
     notice: notice.location === location ? notice.message : '',
     mutate,
     privateWrite,
+    privateQuery,
     retry: () => {
       if (!pending.current) void check();
     },

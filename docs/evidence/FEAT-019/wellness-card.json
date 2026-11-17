@@ -1,0 +1,471 @@
+{
+  "browser": "158.0.8127.18",
+  "mode": "frontend real con API interceptada; solo datos ficticios y sin conexión al backend",
+  "layouts": [
+    {
+      "viewport": 320,
+      "scroll": 320,
+      "card": {
+        "x": 37,
+        "y": 421.109375,
+        "width": 246,
+        "height": 158.75,
+        "right": 283,
+        "bottom": 579.859375
+      },
+      "blood": {
+        "x": 37,
+        "y": 295.109375,
+        "width": 246,
+        "height": 110,
+        "right": 283,
+        "bottom": 405.109375
+      },
+      "text": {
+        "x": 54,
+        "y": 438.109375,
+        "width": 132.171875,
+        "height": 124.75,
+        "right": 186.171875,
+        "bottom": 562.859375
+      },
+      "image": {
+        "x": 198.171875,
+        "y": 466.5625,
+        "width": 67.828125,
+        "height": 67.828125,
+        "right": 266,
+        "bottom": 534.390625
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    },
+    {
+      "viewport": 360,
+      "scroll": 360,
+      "card": {
+        "x": 37,
+        "y": 440.109375,
+        "width": 286,
+        "height": 119.5625,
+        "right": 323,
+        "bottom": 559.671875
+      },
+      "blood": {
+        "x": 37,
+        "y": 314.109375,
+        "width": 286,
+        "height": 110,
+        "right": 323,
+        "bottom": 424.109375
+      },
+      "text": {
+        "x": 54,
+        "y": 457.109375,
+        "width": 159.375,
+        "height": 85.5625,
+        "right": 213.375,
+        "bottom": 542.671875
+      },
+      "image": {
+        "x": 225.375,
+        "y": 459.578125,
+        "width": 80.625,
+        "height": 80.625,
+        "right": 306,
+        "bottom": 540.203125
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    },
+    {
+      "viewport": 600,
+      "scroll": 600,
+      "card": {
+        "x": 308,
+        "y": 430.109375,
+        "width": 255,
+        "height": 139.5625,
+        "right": 563,
+        "bottom": 569.671875
+      },
+      "blood": {
+        "x": 37,
+        "y": 430.109375,
+        "width": 255,
+        "height": 139.5625,
+        "right": 292,
+        "bottom": 569.671875
+      },
+      "text": {
+        "x": 325,
+        "y": 447.109375,
+        "width": 138.28125,
+        "height": 105.5625,
+        "right": 463.28125,
+        "bottom": 552.671875
+      },
+      "image": {
+        "x": 475.28125,
+        "y": 464.53125,
+        "width": 70.71875,
+        "height": 70.71875,
+        "right": 546,
+        "bottom": 535.25
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    },
+    {
+      "viewport": 768,
+      "scroll": 768,
+      "card": {
+        "x": 392,
+        "y": 434.109375,
+        "width": 339,
+        "height": 131.59375,
+        "right": 731,
+        "bottom": 565.703125
+      },
+      "blood": {
+        "x": 37,
+        "y": 434.109375,
+        "width": 339,
+        "height": 131.59375,
+        "right": 376,
+        "bottom": 565.703125
+      },
+      "text": {
+        "x": 409,
+        "y": 457.125,
+        "width": 195.40625,
+        "height": 85.5625,
+        "right": 604.40625,
+        "bottom": 542.6875
+      },
+      "image": {
+        "x": 616.40625,
+        "y": 451.109375,
+        "width": 97.59375,
+        "height": 97.59375,
+        "right": 714,
+        "bottom": 548.703125
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    },
+    {
+      "viewport": 1100,
+      "scroll": 1100,
+      "card": {
+        "x": 313.078125,
+        "y": 744,
+        "width": 260.078125,
+        "height": 139.5625,
+        "right": 573.15625,
+        "bottom": 883.5625
+      },
+      "blood": {
+        "x": 37,
+        "y": 744,
+        "width": 260.078125,
+        "height": 139.5625,
+        "right": 297.078125,
+        "bottom": 883.5625
+      },
+      "text": {
+        "x": 330.078125,
+        "y": 761,
+        "width": 141.734375,
+        "height": 105.5625,
+        "right": 471.8125,
+        "bottom": 866.5625
+      },
+      "image": {
+        "x": 483.8125,
+        "y": 777.609375,
+        "width": 72.34375,
+        "height": 72.34375,
+        "right": 556.15625,
+        "bottom": 849.953125
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    },
+    {
+      "viewport": 1280,
+      "scroll": 1280,
+      "card": {
+        "x": 362.734375,
+        "y": 744,
+        "width": 309.734375,
+        "height": 122.234375,
+        "right": 672.46875,
+        "bottom": 866.234375
+      },
+      "blood": {
+        "x": 37,
+        "y": 744,
+        "width": 309.734375,
+        "height": 122.234375,
+        "right": 346.734375,
+        "bottom": 866.234375
+      },
+      "text": {
+        "x": 379.734375,
+        "y": 762.328125,
+        "width": 175.5,
+        "height": 85.5625,
+        "right": 555.234375,
+        "bottom": 847.890625
+      },
+      "image": {
+        "x": 567.234375,
+        "y": 761,
+        "width": 88.234375,
+        "height": 88.234375,
+        "right": 655.46875,
+        "bottom": 849.234375
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    },
+    {
+      "viewport": 1600,
+      "scroll": 1600,
+      "card": {
+        "x": 451,
+        "y": 744,
+        "width": 398,
+        "height": 146,
+        "right": 849,
+        "bottom": 890
+      },
+      "blood": {
+        "x": 37,
+        "y": 744,
+        "width": 398,
+        "height": 146,
+        "right": 435,
+        "bottom": 890
+      },
+      "text": {
+        "x": 468,
+        "y": 783.8125,
+        "width": 240,
+        "height": 66.375,
+        "right": 708,
+        "bottom": 850.1875
+      },
+      "image": {
+        "x": 720,
+        "y": 761,
+        "width": 112,
+        "height": 112,
+        "right": 832,
+        "bottom": 873
+      },
+      "imageLoaded": true,
+      "tabStops": 0
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/csrf/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/session/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me/"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,551 @@
+{
+  "browser": "158.0.8127.18",
+  "layouts": [
+    {
+      "name": "dev",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "logo": {
+        "x": 24,
+        "y": 35.5,
+        "width": 126.84375,
+        "height": 60.984375,
+        "right": 150.84375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 312,
+        "height": 56,
+        "right": 336,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 144,
+        "height": 32.78125,
+        "right": 168,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 192,
+        "y": 132,
+        "width": 144,
+        "height": 60.109375,
+        "right": 336,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 244.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 336,
+        "bottom": 108
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "dev",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "logo": {
+        "x": 24,
+        "y": 35.5,
+        "width": 126.84375,
+        "height": 60.984375,
+        "right": 150.84375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 720,
+        "height": 56,
+        "right": 744,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 348,
+        "height": 32.78125,
+        "right": 372,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 396,
+        "y": 132,
+        "width": 348,
+        "height": 60.109375,
+        "right": 744,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 652.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 744,
+        "bottom": 108
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "dev",
+      "width": 1100,
+      "viewport": 1100,
+      "scroll": 1100,
+      "logo": {
+        "x": 44,
+        "y": 39.515625,
+        "width": 126.8125,
+        "height": 60.96875,
+        "right": 170.8125,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 214.84375,
+        "y": 42,
+        "width": 493.546875,
+        "height": 56,
+        "right": 708.390625,
+        "bottom": 98
+      },
+      "help": {
+        "x": 752.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 817.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 850.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 931.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 964.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1056,
+        "bottom": 112
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "dev",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "logo": {
+        "x": 51.1875,
+        "y": 39.515625,
+        "width": 126.8125,
+        "height": 60.96875,
+        "right": 178,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 286.21875,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 806.21875,
+        "bottom": 98
+      },
+      "help": {
+        "x": 914.421875,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 979.25,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1017.640625,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1099.15625,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1137.546875,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1228.8125,
+        "bottom": 112
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "dev",
+      "width": 1600,
+      "viewport": 1600,
+      "scroll": 1600,
+      "logo": {
+        "x": 64,
+        "y": 39.515625,
+        "width": 126.8125,
+        "height": 60.96875,
+        "right": 190.8125,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 436.609375,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 956.609375,
+        "bottom": 98
+      },
+      "help": {
+        "x": 1202.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 1267.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1315.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1396.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1444.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1536,
+        "bottom": 112
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "viewport": 360,
+      "scroll": 360,
+      "logo": {
+        "x": 24,
+        "y": 35.5,
+        "width": 126.84375,
+        "height": 60.984375,
+        "right": 150.84375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 312,
+        "height": 56,
+        "right": 336,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 144,
+        "height": 32.78125,
+        "right": 168,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 192,
+        "y": 132,
+        "width": 144,
+        "height": 60.109375,
+        "right": 336,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 244.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 336,
+        "bottom": 108
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "preview",
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768,
+      "logo": {
+        "x": 24,
+        "y": 35.5,
+        "width": 126.84375,
+        "height": 60.984375,
+        "right": 150.84375,
+        "bottom": 96.484375
+      },
+      "search": {
+        "x": 24,
+        "y": 216.109375,
+        "width": 720,
+        "height": 56,
+        "right": 744,
+        "bottom": 272.109375
+      },
+      "help": {
+        "x": 24,
+        "y": 145.65625,
+        "width": 348,
+        "height": 32.78125,
+        "right": 372,
+        "bottom": 178.4375
+      },
+      "notifications": {
+        "x": 396,
+        "y": 132,
+        "width": 348,
+        "height": 60.109375,
+        "right": 744,
+        "bottom": 192.109375
+      },
+      "account": {
+        "x": 652.734375,
+        "y": 24,
+        "width": 91.265625,
+        "height": 84,
+        "right": 744,
+        "bottom": 108
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "preview",
+      "width": 1100,
+      "viewport": 1100,
+      "scroll": 1100,
+      "logo": {
+        "x": 44,
+        "y": 39.515625,
+        "width": 126.8125,
+        "height": 60.96875,
+        "right": 170.8125,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 214.84375,
+        "y": 42,
+        "width": 493.546875,
+        "height": 56,
+        "right": 708.390625,
+        "bottom": 98
+      },
+      "help": {
+        "x": 752.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 817.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 850.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 931.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 964.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1056,
+        "bottom": 112
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280,
+      "logo": {
+        "x": 51.1875,
+        "y": 39.515625,
+        "width": 126.8125,
+        "height": 60.96875,
+        "right": 178,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 286.21875,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 806.21875,
+        "bottom": 98
+      },
+      "help": {
+        "x": 914.421875,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 979.25,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1017.640625,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1099.15625,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1137.546875,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1228.8125,
+        "bottom": 112
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    },
+    {
+      "name": "preview",
+      "width": 1600,
+      "viewport": 1600,
+      "scroll": 1600,
+      "logo": {
+        "x": 64,
+        "y": 39.515625,
+        "width": 126.8125,
+        "height": 60.96875,
+        "right": 190.8125,
+        "bottom": 100.484375
+      },
+      "search": {
+        "x": 436.609375,
+        "y": 42,
+        "width": 520,
+        "height": 56,
+        "right": 956.609375,
+        "bottom": 98
+      },
+      "help": {
+        "x": 1202.390625,
+        "y": 53.609375,
+        "width": 64.828125,
+        "height": 32.78125,
+        "right": 1267.21875,
+        "bottom": 86.390625
+      },
+      "notifications": {
+        "x": 1315.21875,
+        "y": 39.9375,
+        "width": 81.515625,
+        "height": 60.109375,
+        "right": 1396.734375,
+        "bottom": 100.046875
+      },
+      "account": {
+        "x": 1444.734375,
+        "y": 28,
+        "width": 91.265625,
+        "height": 84,
+        "right": 1536,
+        "bottom": 112
+      },
+      "email": {
+        "width": 1,
+        "height": 1,
+        "position": "absolute",
+        "clip": "auto",
+        "clipPath": "inset(50%)"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "dev",
+      "profile": "click and keyboard Enter navigate to /perfil",
+      "search": "partial search and Escape retained"
+    },
+    {
+      "name": "preview",
+      "profile": "click and keyboard Enter navigate to /perfil",
+      "search": "partial search and Escape retained"
+    },
+    {
+      "logout": "real logout retained"
+    }
+  ],
+  "pageErrors": []
+}

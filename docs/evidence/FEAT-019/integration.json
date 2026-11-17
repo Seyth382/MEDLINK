@@ -1,0 +1,78 @@
+{
+  "browser": "158.0.8127.18",
+  "api": [
+    "sesión y CSRF obligatorios; validación; 23 candidatos/20+3; identidad limitada; modo exacto conservado",
+    "retiro y restauración reales del usuario; conteo 23→22→23; detalle retirado 404"
+  ],
+  "actions": [
+    {
+      "name": "dev",
+      "result": "búsqueda automática/expresa, páginas, detalle, regreso, Atrás/Adelante, recarga, teclado/Escape/foco, clic fuera, limpiar, fallo offline real y reintento; sin storage"
+    },
+    {
+      "name": "preview",
+      "result": "búsqueda automática/expresa, páginas, detalle, regreso, Atrás/Adelante, recarga, teclado/Escape/foco, clic fuera, limpiar, fallo offline real y reintento; sin storage"
+    },
+    {
+      "name": "logout-pending",
+      "result": "consulta demorada por ruta de Playwright, cierre real de sesión disponible y sin resultados posteriores; no representa una red lenta real"
+    }
+  ],
+  "layouts": [
+    {
+      "name": "header-dev",
+      "width": 1280,
+      "scroll": 1280,
+      "top": 106.140625,
+      "bottom": 526.140625,
+      "viewport": 900,
+      "panelScroll": 1120,
+      "panelHeight": 418
+    },
+    {
+      "name": "header-dev",
+      "width": 360,
+      "scroll": 360,
+      "top": 284.390625,
+      "bottom": 704.390625,
+      "viewport": 900,
+      "panelScroll": 1136,
+      "panelHeight": 418
+    },
+    {
+      "name": "short-dev",
+      "width": 360,
+      "height": 320,
+      "bottom": 308,
+      "scroll": 360
+    },
+    {
+      "name": "header-preview",
+      "width": 1280,
+      "scroll": 1280,
+      "top": 106.140625,
+      "bottom": 526.140625,
+      "viewport": 900,
+      "panelScroll": 1120,
+      "panelHeight": 418
+    },
+    {
+      "name": "header-preview",
+      "width": 360,
+      "scroll": 360,
+      "top": 284.390625,
+      "bottom": 704.390625,
+      "viewport": 900,
+      "panelScroll": 1136,
+      "panelHeight": 418
+    },
+    {
+      "name": "short-preview",
+      "width": 360,
+      "height": 320,
+      "bottom": 308,
+      "scroll": 360
+    }
+  ],
+  "errors": []
+}

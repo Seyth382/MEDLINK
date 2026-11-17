@@ -1,5 +1,12 @@
 # MEDLINK
 
+En progreso: [FEAT-019 — Búsqueda de usuarios desde el header](spec/features/FEAT-019-busqueda-header/spec.md),
+primer ajuste de pulido antes de Soporte y Administración. Spec, plan y
+[18 tareas](spec/features/FEAT-019-busqueda-header/tasks.md) aprobados el 2026-11-16,
+con implementación autorizada. El header permite buscar fragmentos de usuario
+y elegir perfiles desde un desplegable; [funcionamiento](docs/modules/dashboard.md)
+y [evidencia](docs/evidence/FEAT-019/README.md). Revisión final y cierre pendientes.
+
 Completada: [FEAT-018 — Aportes de informes y aceptación del titular](spec/features/FEAT-018-aportes-informes/spec.md).
 SDD completo y tareas aprobados por el usuario el 2026-11-12. Aporte adicional
 por documento, borradores privados, envío inmutable, decisiones del titular,

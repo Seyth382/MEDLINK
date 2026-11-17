@@ -34,6 +34,24 @@ inmediato, sin datos privados en URL, estado del historial o almacenamiento web.
 
 ## Escrituras y recuperación
 
+FEAT-019 añade `useAccess.privateQuery` para la consulta POST sin efectos del
+header. Comparte CSRF y comprueba snapshot de sesión, ubicación, época y generación,
+sin ocupar el bloqueo de escritura; comenzar una escritura o revalidar sesión
+invalida las lecturas anteriores. Una función capturada desde un snapshot antiguo
+no inicia otra consulta. Solo errores vigentes pueden comprobar sesión o preparar
+CSRF; renovar vuelve a validar el ámbito antes de modificar el token, sin reenvío.
+
+[useHeaderSearch](../../src/frontend/src/features/profile/useHeaderSearch.ts)
+permanece en `App`, independiente de `useDiscovery`. Temporizador, aborto y
+generación local retiran trabajo abandonado, incluidos sus errores. La memoria
+de retorno contiene criterio/página/perfil elegido y cuenta, sin candidatos o
+`location.state`; sobrevive oculta a `checking` entre Inicio y ese detalle.
+Regresar reconstruye el estado para la ubicación actual y reconsulta una vez,
+también con Atrás/Adelante. Otra cuenta, otro recorrido o `pagehide` la descartan.
+El detalle directo conserva el regreso a `/perfiles` y recargar pierde la memoria.
+La extensión opcional de `http` con `AbortSignal` se usa en esta consulta; las
+escrituras existentes conservan su recuperación y no se cancelan por navegar.
+
 El bloqueo impide dos envíos simultáneos y sustituye enlaces por texto inactivo
 mientras se espera. Atrás/Adelante permanece disponible. Una escritura enviada
 continúa aunque se abandone la pantalla: no se aborta ni reenvía automáticamente.

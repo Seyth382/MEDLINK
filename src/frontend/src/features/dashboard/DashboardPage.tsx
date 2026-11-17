@@ -2,12 +2,11 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { useProfile } from '@/features/profile/useProfile';
 import { assets } from './assets';
-import {
-  dashboardPresentation,
-  formatUpdatedAt,
-  type SummarySection,
-} from './presentation';
+import { dashboardPresentation, type SummarySection } from './presentation';
 import './dashboard.css';
+import { HeaderSearch } from './HeaderSearch';
+import type { useHeaderSearch } from '@/features/profile/useHeaderSearch';
+import wellnessPerson from './assets/wellness-person.png';
 
 const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
@@ -86,11 +85,81 @@ function Navigation({
   );
 }
 
+const summaryIcons: Record<string, { tone: string; shape: ReactNode }> = {
+  'Resumen de salud': {
+    tone: 'health',
+    shape: <path d="M2 12h5l3-8 4 16 3-8h5" />,
+  },
+  Condiciones: {
+    tone: 'conditions',
+    shape: (
+      <>
+        <path d="M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-4 4 0 9 8 15 8-6 12-11 8-15Z" />
+        <path d="M3 12h5l2-4 3 8 2-4h6" />
+      </>
+    ),
+  },
+  Alergias: {
+    tone: 'allergies',
+    shape: (
+      <>
+        <path d="M9 6a3 3 0 0 1 6 0 3 3 0 0 1 5 3 3 3 0 0 1 0 6 3 3 0 0 1-5 3 3 3 0 0 1-6 0 3 3 0 0 1-5-3 3 3 0 0 1 0-6 3 3 0 0 1 5-3Z" />
+        <circle cx="12" cy="12" r="3" />
+      </>
+    ),
+  },
+  Medicamentos: {
+    tone: 'medications',
+    shape: (
+      <path
+        d="m8 20 12-12a5.7 5.7 0 0 0-8-8L0 12a5.7 5.7 0 0 0 8 8ZM6 6l8 8"
+        transform="translate(2 2) scale(.83)"
+      />
+    ),
+  },
+  'Otras terapias': {
+    tone: 'therapies',
+    shape: (
+      <path d="M20 4C10 3 4 7 4 13a7 7 0 0 0 7 7c6 0 10-6 9-16ZM4 21 16 9" />
+    ),
+  },
+  'Grupo sanguíneo': {
+    tone: 'blood',
+    shape: (
+      <path d="M12 3c-3 4-7 8-7 12a7 7 0 0 0 14 0c0-4-4-8-7-12ZM8 15a4 4 0 0 0 4 4" />
+    ),
+  },
+};
+
+function SummaryIcon({ title }: { title: string }) {
+  const icon = summaryIcons[title];
+  if (!icon) return null;
+  return (
+    <span className={`dashboard-summary-icon ${icon.tone}`} aria-hidden="true">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        focusable="false"
+      >
+        {icon.shape}
+      </svg>
+    </span>
+  );
+}
+
 function Summary({ section }: { section: SummarySection }) {
-  const updated = section.updatedAt ? formatUpdatedAt(section.updatedAt) : null;
   return (
     <section className="dashboard-summary-section" aria-label={section.title}>
-      <h3>{section.title}</h3>
+      <h3>
+        <SummaryIcon title={section.title} />
+        {section.title}
+      </h3>
       {section.state === 'provided' ? (
         <ul>
           {section.entries.map((text, index) => (
@@ -102,15 +171,6 @@ function Summary({ section }: { section: SummarySection }) {
       )}
       {section.remaining > 0 && (
         <p className="dashboard-muted">{section.remaining} más en tu perfil.</p>
-      )}
-      {section.source === 'self_declared' && (
-        <p className="dashboard-metadata">Declarado por ti</p>
-      )}
-      {updated && (
-        <p className="dashboard-metadata">
-          Actualización del dato declarado:{' '}
-          <time dateTime={section.updatedAt ?? undefined}>{updated}</time>
-        </p>
       )}
     </section>
   );
@@ -139,17 +199,38 @@ function FuturePanel({
   );
 }
 
+function ProfileIcon() {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+    </svg>
+  );
+}
+
 export function DashboardPage({
   email,
   busy,
   notice,
   profile,
+  search,
   logout,
 }: {
   email: string;
   busy: boolean;
   notice: string;
   profile: ReturnType<typeof useProfile>;
+  search: ReturnType<typeof useHeaderSearch>;
   logout: () => Promise<void>;
 }) {
   const blocked = busy || profile.blocked;
@@ -179,20 +260,14 @@ export function DashboardPage({
     const panel = dialog.current;
     const button = trigger.current;
     const title = heading.current;
-    const media = window.matchMedia('(min-width: 1100px)');
     const previousOverflow = document.body.style.overflow;
     panel?.showModal();
     closeButton.current?.focus();
     document.body.style.overflow = 'hidden';
-    const resize = () => {
-      if (media.matches) setOpen(false);
-    };
-    media.addEventListener('change', resize);
     return () => {
-      media.removeEventListener('change', resize);
       panel?.close();
       document.body.style.overflow = previousOverflow;
-      if (button?.isConnected && !media.matches) button.focus();
+      if (button?.isConnected) button.focus();
       else if (title?.isConnected) title.focus();
     };
   }, [open]);
@@ -200,64 +275,85 @@ export function DashboardPage({
   return (
     <div className="dashboard medlink-visual">
       <header className="dashboard-header">
-        <img className="dashboard-logo" src={assets.logo} alt="MEDLINK" />
-        {blocked ? (
-          <span className="dashboard-search" aria-disabled="true">
-            Buscar perfiles
-          </span>
-        ) : (
-          <Link className="dashboard-search" to="/perfiles">
-            <span>Buscar perfiles</span>
-            <img src={assets.search} alt="" />
-          </Link>
-        )}
-        <div className="dashboard-header-future" aria-disabled="true">
-          Ayuda<small>Próximamente</small>
-        </div>
-        <div className="dashboard-account">
-          <ProfileLink blocked={blocked}>
-            Mi cuenta <img src={assets.arrow} alt="" />
-          </ProfileLink>
-          <p>{email}</p>
-          <button
-            disabled={blocked}
-            onClick={() => {
-              setError('');
-              void logout().catch((failure: unknown) => {
-                if (!mounted.current) return;
-                setError(
-                  failure instanceof Error
-                    ? failure.message
-                    : 'No se pudo cerrar la sesión.',
-                );
-                queueMicrotask(() => errorSummary.current?.focus());
-              });
-            }}
-          >
-            {busy ? 'Procesando…' : 'Cerrar sesión'}
-          </button>
-        </div>
-        <div className="dashboard-header-future" aria-disabled="true">
-          <img src={assets.notifications} alt="" />
-          <span>Notificaciones</span>
-          <small>Próximamente</small>
-        </div>
-      </header>
-      <div className="dashboard-layout">
-        <aside className="dashboard-sidebar">
-          <Navigation blocked={blocked} />
-        </aside>
-        <main className="dashboard-content" id="dashboard-content">
+        <div className="dashboard-brand">
           <button
             ref={trigger}
             type="button"
             className="dashboard-menu"
+            aria-label="Menú"
+            aria-haspopup="dialog"
+            title="Abrir menú de navegación"
             aria-expanded={open}
             aria-controls="dashboard-navigation"
             onClick={() => setOpen(true)}
           >
-            Menú
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
           </button>
+          <img className="dashboard-logo" src={assets.logo} alt="MEDLINK" />
+        </div>
+        <HeaderSearch search={search} blocked={blocked} />
+        <div className="dashboard-header-actions">
+          <div className="dashboard-header-future" aria-disabled="true">
+            Ayuda<small>Próximamente</small>
+          </div>
+          <div className="dashboard-header-future" aria-disabled="true">
+            <img src={assets.notifications} alt="" />
+            <span>Notificaciones</span>
+            <small>Próximamente</small>
+          </div>
+          <div className="dashboard-account">
+            {blocked ? (
+              <span className="dashboard-avatar" aria-disabled="true">
+                <ProfileIcon />
+                <span className="sr-only">Mi perfil</span>
+              </span>
+            ) : (
+              <Link
+                className="dashboard-avatar"
+                to="/perfil"
+                aria-label="Mi perfil"
+                aria-describedby="dashboard-account-email"
+                title="Mi perfil"
+              >
+                <ProfileIcon />
+              </Link>
+            )}
+            <span className="sr-only" id="dashboard-account-email">
+              {email}
+            </span>
+            <button
+              disabled={blocked}
+              onClick={() => {
+                setError('');
+                void logout().catch((failure: unknown) => {
+                  if (!mounted.current) return;
+                  setError(
+                    failure instanceof Error
+                      ? failure.message
+                      : 'No se pudo cerrar la sesión.',
+                  );
+                  queueMicrotask(() => errorSummary.current?.focus());
+                });
+              }}
+            >
+              {busy ? 'Procesando…' : 'Cerrar sesión'}
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className="dashboard-layout">
+        <main className="dashboard-content" id="dashboard-content">
           <h1 ref={heading} tabIndex={-1}>
             {presentation?.greeting ?? '¡Hola!'}
           </h1>
@@ -391,7 +487,10 @@ export function DashboardPage({
               aria-label="Resumen de salud"
             >
               <div className="dashboard-panel-heading">
-                <h2>Resumen de salud</h2>
+                <h2 className="dashboard-health-title">
+                  <SummaryIcon title="Resumen de salud" />
+                  Resumen de salud
+                </h2>
                 <ProfileLink blocked={blocked}>Ver perfil completo</ProfileLink>
               </div>
               {presentation ? (
@@ -400,6 +499,28 @@ export function DashboardPage({
                     {presentation.sections.map((section) => (
                       <Summary key={section.title} section={section} />
                     ))}
+                    <aside
+                      className="dashboard-wellness"
+                      aria-labelledby="dashboard-wellness-title"
+                    >
+                      <div>
+                        <h3 id="dashboard-wellness-title">
+                          Tu bienestar, paso a paso
+                        </h3>
+                        <p>
+                          Reúne tu información de salud y tenla a mano para tu
+                          próxima consulta.
+                        </p>
+                      </div>
+                      <img
+                        src={wellnessPerson}
+                        alt=""
+                        width="112"
+                        height="112"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </aside>
                   </div>
                   {!presentation.reminder && (
                     <div className="dashboard-edit">
@@ -458,6 +579,17 @@ export function DashboardPage({
         onCancel={(event) => {
           event.preventDefault();
           setOpen(false);
+        }}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
+          )
+            setOpen(false);
         }}
         onClose={(event) => {
           if (!event.currentTarget.open) setOpen(false);

@@ -142,3 +142,21 @@ export async function readVisibleProfile(name: string) {
   if (result.username !== name.toLowerCase()) invalid();
   return result;
 }
+
+export async function searchPartialUsername(
+  criterion: string,
+  page: number,
+  csrf: string,
+  signal: AbortSignal,
+) {
+  const response = await http(
+    '/api/profiles/search/',
+    { mode: 'username_partial', criterion, page },
+    csrf,
+    signal,
+  );
+  if (response.status !== 200) invalid();
+  const result = parseSearchResult(response.data);
+  if (result.page !== page) invalid();
+  return result;
+}
