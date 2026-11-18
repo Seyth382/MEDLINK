@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "name": "dev",
+      "width": 1280,
+      "scroll": 1280,
+      "providedLabels": 0,
+      "entries": 4,
+      "unknownAndNoneVisible": true
+    },
+    {
+      "name": "dev",
+      "width": 360,
+      "scroll": 360,
+      "providedLabels": 0,
+      "entries": 4,
+      "unknownAndNoneVisible": true
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "scroll": 1280,
+      "providedLabels": 0,
+      "entries": 4,
+      "unknownAndNoneVisible": true
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "scroll": 360,
+      "providedLabels": 0,
+      "entries": 4,
+      "unknownAndNoneVisible": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "dev",
+      "questionnaireReview": true
+    },
+    {
+      "name": "preview",
+      "questionnaireReview": true
+    }
+  ],
+  "errors": [],
+  "simulatedRead": true,
+  "profileUnchanged": true
+}

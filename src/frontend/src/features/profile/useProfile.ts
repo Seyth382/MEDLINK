@@ -375,7 +375,8 @@ export function useProfile(access: Access) {
       owner: view.owner,
       index: view.index,
       section: step,
-      route: step === 'profession' ? 'profession' : `steps/${step}`,
+      route:
+        step === 'profession' || step === 'avatar' ? step : `steps/${step}`,
       body: {
         version: view.baseVersion,
         operation_id: crypto.randomUUID(),

@@ -9,7 +9,22 @@ export const STEPS = [
   'blood',
 ] as const;
 export type Step = (typeof STEPS)[number];
-export const SECTIONS = [...STEPS, 'profession'] as const;
+export const SECTIONS = [...STEPS, 'profession', 'avatar'] as const;
+export const AVATARS = [
+  'default',
+  'man',
+  'woman',
+  'doctor_man',
+  'doctor_woman',
+] as const;
+export type Avatar = (typeof AVATARS)[number];
+export const AVATAR_LABELS: Record<Avatar, string> = {
+  default: 'Icono predeterminado',
+  man: 'Hombre',
+  woman: 'Mujer',
+  doctor_man: 'Doctor',
+  doctor_woman: 'Doctora',
+};
 export type EditableSection = (typeof SECTIONS)[number];
 export type ResponseState = 'unanswered' | 'unknown' | 'none' | 'provided';
 export type Entry = { id?: string | null; text: string };
@@ -26,7 +41,7 @@ export type StepData = {
   treatments: { medications: Section; therapies: Section };
   blood: { state: Exclude<ResponseState, 'none'>; value: string };
 };
-export type Data = StepData[Step] | { profession: string };
+export type Data = StepData[Step] | { profession: string } | { avatar: Avatar };
 export type SavedSection<T = Data> = {
   data: T;
   version: number;
@@ -46,6 +61,7 @@ export type Profile = {
     action: string;
   };
   profession: SavedSection<{ profession: string }>;
+  avatar: SavedSection<{ avatar: Avatar }>;
   steps: {
     [K in Step]: {
       data: StepData[K];
@@ -81,6 +97,11 @@ function section(value: unknown): boolean {
 }
 function validData(step: EditableSection, data: unknown) {
   if (!object(data)) return false;
+  if (step === 'avatar')
+    return (
+      typeof data.avatar === 'string' &&
+      AVATARS.some((value) => value === data.avatar)
+    );
   if (step === 'profession')
     return (
       typeof data.profession === 'string' && [...data.profession].length <= 100
@@ -117,7 +138,10 @@ function parseProfile(data: unknown): Profile {
       'invalid_response',
     );
   for (const step of SECTIONS) {
-    const value = step === 'profession' ? data.profession : data.steps[step];
+    const value =
+      step === 'profession' || step === 'avatar'
+        ? data[step]
+        : data.steps[step];
     if (
       !object(value) ||
       !version(value.version) ||
@@ -165,7 +189,9 @@ export function savedSection(
   profile: Profile,
   section: EditableSection,
 ): SavedSection {
-  return section === 'profession' ? profile.profession : profile.steps[section];
+  return section === 'profession' || section === 'avatar'
+    ? profile[section]
+    : profile.steps[section];
 }
 export function editorSection(pathname: string): EditableSection | null {
   pathname = pathname.replace(/\/+$/, '');

@@ -15,6 +15,7 @@ from .discovery import (
 )
 from .serializers import (
     PAYLOAD_SERIALIZERS,
+    AvatarSerializer,
     JourneySerializer,
     OperationSerializer,
     ProfessionSerializer,
@@ -32,6 +33,7 @@ from .services import (
     offer_profile,
     read_profile,
     read_visibility_preview,
+    save_avatar,
     save_profession,
     save_step,
 )
@@ -96,6 +98,13 @@ class ProfessionView(PrivateProfileView):
         payload.is_valid(raise_exception=True)
         command["data"] = payload.validated_data
         return Response(save_profession(request.user, **command))
+
+
+class AvatarView(PrivateProfileView):
+    def post(self, request):
+        serializer = AvatarSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(save_avatar(request.user, **serializer.validated_data))
 
 
 class JourneyView(PrivateProfileView):

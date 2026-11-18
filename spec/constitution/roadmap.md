@@ -2,12 +2,37 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-17 (FEAT-019: pulido visual y publicación de rama autorizada).
+Última actualización: 2026-11-18 (FEAT-020: pulido del perfil como ficha continua; cierre pendiente).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**Pulido adicional — 2026-11-17:** el usuario aprobó spec, plan y las
+[16 tareas de FEAT-020 — Avatar de perfil elegible](../features/FEAT-020-avatar-perfil/tasks.md),
+y autorizó implementar y verificar. Disponible preferencia persistente,
+API privada, editor y SVG locales para Hombre, Mujer, Doctor y Doctora en el
+header. Pasan 618 pruebas backend y 321 frontend, controles/build; ensayo real,
+ocho mediciones adaptables y persistencia verificados. Revisión independiente
+de implementación sin hallazgos ni bloqueos; **15/16 tareas completadas**,
+con [evidencia](../../docs/evidence/FEAT-020/README.md). Revisión final y cierre
+pendientes. No cierra FEAT-019 ni inicia la fase 6.
+Pulido posterior autorizado del perfil: retiradas las líneas repetidas de
+declaración/actualización de sus tarjetas, con 64 pruebas afectadas y
+controles/build correctos; cuatro mediciones adaptables sin desbordamiento.
+Seguimiento técnico del ajuste en las tareas; conserva revisión final pendiente.
+El 2026-11-18 el usuario solicita presentar Mi perfil como ficha médica continua:
+implementada una sola hoja con cabecera, datos y antecedentes por filas,
+conservando edición y opciones. Pasan 109 pruebas afectadas y controles/build;
+seis mediciones adaptables con datos ficticios, sin desbordamiento. Seguimiento
+en FEAT-020; revisión final y cierre conservan su estado pendiente.
+En otro ajuste del mismo día, las listas de datos se muestran directamente,
+sin «Información ingresada»: 64 pruebas afectadas y controles/build correctos,
+con cuatro comprobaciones visuales aisladas. Seguimiento en tareas §12.
+Commit y publicación de la rama de FEAT-020 autorizados por el usuario el
+2026-11-18; revisión final y cierre pendientes. Integración y despliegue
+conservan su autorización separada.
 
 **Prioridad actual — 2026-11-16:** el usuario solicita pulir las capacidades
 existentes antes de comenzar Soporte y Administración. La especificación de
@@ -630,6 +655,7 @@ concede acceso general ni recíproco al historial.
 | Feature | Estado | Siguiente etapa |
 |---|---|---|
 | [FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md) | En progreso; [17/18 tareas](../features/FEAT-019-busqueda-header/tasks.md) completadas, controles/evidencia y revisión técnica con seguimiento sin hallazgos. | Revisión final del usuario y cierre. |
+| [FEAT-020 — Avatar de perfil elegible](../features/FEAT-020-avatar-perfil/spec.md) | SDD aprobado e implementación autorizada; 15/16 tareas, pruebas/controles/evidencia correctos y revisión técnica sin hallazgos. | Revisión final del usuario y cierre. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

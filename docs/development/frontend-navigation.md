@@ -1,5 +1,13 @@
 # Navegación y coordinación de sesión
 
+FEAT-020 habilita `/perfil/editar/avatar` dentro del editor de secciones.
+La tarjeta «Avatar» de `/perfil` ofrece cambiar el icono; guardar/cancelar vuelve
+al perfil, con decisiones explícitas al salir con cambios. `useProfile` usa la
+ruta de API `avatar/`, revisión independiente y la recuperación existente,
+sin nuevo coordinador o paso del cuestionario. El header de Inicio muestra el
+snapshot confirmado mediante `ProfileAvatar`, sin reflejar borradores ni
+persistir preferencias en almacenamiento del navegador.
+
 Implementación de [FEAT-004](../../spec/features/FEAT-004-navegacion-rutas/spec.md),
 autorizada el 2026-11-01. El [README](../../README.md#navegación-y-sesión) describe
 las rutas disponibles y comandos; las [tareas](../../spec/features/FEAT-004-navegacion-rutas/tasks.md)

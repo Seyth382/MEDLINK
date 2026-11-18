@@ -19,6 +19,7 @@ export function profileFixture(): Profile {
       action: '',
     },
     profession: { data: { profession: '' }, ...meta },
+    avatar: { data: { avatar: 'default' }, ...meta },
     steps: {
       name: { ...meta, data: { display_name: '' } },
       birth: { ...meta, data: { birth_date: null } },
