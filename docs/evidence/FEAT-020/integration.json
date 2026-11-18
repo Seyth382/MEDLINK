@@ -1,0 +1,76 @@
+{
+  "browser": "158.0.8127.18",
+  "api": [
+    "sesión, CSRF, catálogo estricto y rechazo de titular enviado; sin cambios tras rechazos",
+    "preferencia privada, otra cuenta neutra; salud/profesión/cuestionario conservados"
+  ],
+  "actions": [
+    {
+      "name": "dev",
+      "result": "cuatro variantes, vista previa sin escribir, guardar, recarga, radios con teclado/foco, cancelar/descartar, restablecer; búsqueda/menú conservados; sin storage"
+    },
+    {
+      "name": "preview",
+      "result": "cuatro variantes, vista previa sin escribir, guardar, recarga, radios con teclado/foco, cancelar/descartar, restablecer; búsqueda/menú conservados; sin storage"
+    },
+    {
+      "name": "conflict",
+      "result": "dos sesiones reales, 409 conserva borrador y bloquea; recuperación explícita adopta vigente"
+    },
+    {
+      "name": "recovery",
+      "result": "guardado y reconciliación offline reales, consulta/revisión explícitas, guardar Doctora, logout/login recupera, otra cuenta neutra"
+    }
+  ],
+  "layouts": [
+    {
+      "name": "selector-dev",
+      "width": 1280,
+      "scroll": 1280,
+      "radios": 5
+    },
+    {
+      "name": "selector-dev",
+      "width": 360,
+      "scroll": 360,
+      "radios": 5
+    },
+    {
+      "name": "header-dev",
+      "width": 1280,
+      "scroll": 1280,
+      "radios": 0
+    },
+    {
+      "name": "header-dev",
+      "width": 360,
+      "scroll": 360,
+      "radios": 0
+    },
+    {
+      "name": "selector-preview",
+      "width": 1280,
+      "scroll": 1280,
+      "radios": 5
+    },
+    {
+      "name": "selector-preview",
+      "width": 360,
+      "scroll": 360,
+      "radios": 5
+    },
+    {
+      "name": "header-preview",
+      "width": 1280,
+      "scroll": 1280,
+      "radios": 0
+    },
+    {
+      "name": "header-preview",
+      "width": 360,
+      "scroll": 360,
+      "radios": 0
+    }
+  ],
+  "errors": []
+}

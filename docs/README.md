@@ -1,5 +1,12 @@
 # MEDLINK — Índice de documentación
 
+En progreso: [FEAT-020 — Avatar de perfil elegible](../spec/features/FEAT-020-avatar-perfil/spec.md).
+Spec, plan y [16 tareas](../spec/features/FEAT-020-avatar-perfil/tasks.md) aprobados el
+2026-11-17; implementación autorizada. [Funcionamiento](modules/profiles.md#avatar-privado-de-la-cuenta)
+y [evidencia](evidence/FEAT-020/README.md) de la preferencia privada y el selector.
+618 pruebas backend y 321 frontend, controles/build y revisión técnica sin
+hallazgos; 15/16 tareas. Revisión final del usuario y cierre pendientes.
+
 En progreso: [FEAT-019 — Búsqueda de usuarios desde el header](../spec/features/FEAT-019-busqueda-header/spec.md).
 Spec, plan y [18 tareas](../spec/features/FEAT-019-busqueda-header/tasks.md) aprobados
 el 2026-11-16, con implementación autorizada. [Funcionamiento del buscador](modules/dashboard.md)

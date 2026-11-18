@@ -3,6 +3,8 @@ from rest_framework import serializers
 
 from apps.health.serializers import BloodSerializer, SectionSerializer, StrictSerializer
 
+from .models import AVATARS
+
 
 class NameSerializer(StrictSerializer):
     display_name = serializers.CharField(
@@ -105,6 +107,20 @@ class UsernameSerializer(OperationSerializer):
         from .normalization import canonical_username
 
         return canonical_username(value) if value is not None else None
+
+
+class AvatarDataSerializer(StrictSerializer):
+    avatar = StrictTextField(max_length=16, trim_whitespace=False)
+
+    def validate_avatar(self, value):
+        if value not in AVATARS:
+            raise serializers.ValidationError("Elige un icono del catálogo.")
+        return value
+
+
+class AvatarSerializer(OperationSerializer):
+    version = StrictIntegerField(min_value=0)
+    data = AvatarDataSerializer()
 
 
 class SearchSerializer(StrictSerializer):

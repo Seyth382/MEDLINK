@@ -1,0 +1,391 @@
+{
+  "before": {
+    "avatar020-otra@example.test": {
+      "initialized": true,
+      "offered_at": null,
+      "offer_operation_id": null,
+      "journey": {
+        "status": "completed",
+        "last_saved_step": "blood",
+        "version": 2,
+        "operation_id": null,
+        "action": ""
+      },
+      "steps": {
+        "name": {
+          "data": {
+            "display_name": "Persona ficticia"
+          },
+          "version": 1,
+          "operation_id": "5596a667-6ebf-464f-a499-2441197a7cfa",
+          "updated_at": "2026-11-17T17:28:52.594001+00:00",
+          "source": "self_declared"
+        },
+        "birth": {
+          "data": {
+            "birth_date": null
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "allergies": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "conditions": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "treatments": {
+          "data": {
+            "medications": {
+              "state": "unanswered",
+              "entries": []
+            },
+            "therapies": {
+              "state": "unanswered",
+              "entries": []
+            }
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "blood": {
+          "data": {
+            "state": "provided",
+            "value": "O+"
+          },
+          "version": 1,
+          "operation_id": "170ac9bc-bb9a-4ef8-af06-70464b8fe395",
+          "updated_at": "2026-11-17T17:28:52.605657+00:00",
+          "source": "self_declared"
+        }
+      },
+      "profession": {
+        "data": {
+          "profession": "Profesi\u00f3n ficticia"
+        },
+        "version": 1,
+        "operation_id": "a8176f59-1e0c-4831-98e9-24045bded24d",
+        "updated_at": "2026-11-17T17:28:52.582920+00:00",
+        "source": "self_declared"
+      },
+      "avatar": {
+        "data": {
+          "avatar": "default"
+        },
+        "version": 0,
+        "operation_id": null,
+        "updated_at": null,
+        "source": null
+      }
+    },
+    "avatar020-titular@example.test": {
+      "initialized": true,
+      "offered_at": null,
+      "offer_operation_id": null,
+      "journey": {
+        "status": "completed",
+        "last_saved_step": "blood",
+        "version": 2,
+        "operation_id": null,
+        "action": ""
+      },
+      "steps": {
+        "name": {
+          "data": {
+            "display_name": "Persona ficticia"
+          },
+          "version": 1,
+          "operation_id": "377cfb01-0926-4b11-8e66-3c484b5f415a",
+          "updated_at": "2026-11-17T17:28:52.100937+00:00",
+          "source": "self_declared"
+        },
+        "birth": {
+          "data": {
+            "birth_date": null
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "allergies": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "conditions": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "treatments": {
+          "data": {
+            "medications": {
+              "state": "unanswered",
+              "entries": []
+            },
+            "therapies": {
+              "state": "unanswered",
+              "entries": []
+            }
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "blood": {
+          "data": {
+            "state": "provided",
+            "value": "O+"
+          },
+          "version": 1,
+          "operation_id": "b5cfcba7-e6bf-43dc-b3ae-7f916e1834f8",
+          "updated_at": "2026-11-17T17:28:52.115468+00:00",
+          "source": "self_declared"
+        }
+      },
+      "profession": {
+        "data": {
+          "profession": "Profesi\u00f3n ficticia"
+        },
+        "version": 1,
+        "operation_id": "a6a2c451-dcb6-4d0e-abc3-59f03a824fdb",
+        "updated_at": "2026-11-17T17:28:52.085282+00:00",
+        "source": "self_declared"
+      },
+      "avatar": {
+        "data": {
+          "avatar": "doctor_woman"
+        },
+        "version": 21,
+        "operation_id": "b4f54dac-fe7b-4c9d-9b72-c612c5ed2b22",
+        "updated_at": "2026-11-17T17:33:46.695386+00:00",
+        "source": "self_declared"
+      }
+    }
+  },
+  "after": {
+    "avatar020-otra@example.test": {
+      "initialized": true,
+      "offered_at": null,
+      "offer_operation_id": null,
+      "journey": {
+        "status": "completed",
+        "last_saved_step": "blood",
+        "version": 2,
+        "operation_id": null,
+        "action": ""
+      },
+      "steps": {
+        "name": {
+          "data": {
+            "display_name": "Persona ficticia"
+          },
+          "version": 1,
+          "operation_id": "5596a667-6ebf-464f-a499-2441197a7cfa",
+          "updated_at": "2026-11-17T17:28:52.594001+00:00",
+          "source": "self_declared"
+        },
+        "birth": {
+          "data": {
+            "birth_date": null
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "allergies": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "conditions": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "treatments": {
+          "data": {
+            "medications": {
+              "state": "unanswered",
+              "entries": []
+            },
+            "therapies": {
+              "state": "unanswered",
+              "entries": []
+            }
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "blood": {
+          "data": {
+            "state": "provided",
+            "value": "O+"
+          },
+          "version": 1,
+          "operation_id": "170ac9bc-bb9a-4ef8-af06-70464b8fe395",
+          "updated_at": "2026-11-17T17:28:52.605657+00:00",
+          "source": "self_declared"
+        }
+      },
+      "profession": {
+        "data": {
+          "profession": "Profesi\u00f3n ficticia"
+        },
+        "version": 1,
+        "operation_id": "a8176f59-1e0c-4831-98e9-24045bded24d",
+        "updated_at": "2026-11-17T17:28:52.582920+00:00",
+        "source": "self_declared"
+      },
+      "avatar": {
+        "data": {
+          "avatar": "default"
+        },
+        "version": 0,
+        "operation_id": null,
+        "updated_at": null,
+        "source": null
+      }
+    },
+    "avatar020-titular@example.test": {
+      "initialized": true,
+      "offered_at": null,
+      "offer_operation_id": null,
+      "journey": {
+        "status": "completed",
+        "last_saved_step": "blood",
+        "version": 2,
+        "operation_id": null,
+        "action": ""
+      },
+      "steps": {
+        "name": {
+          "data": {
+            "display_name": "Persona ficticia"
+          },
+          "version": 1,
+          "operation_id": "377cfb01-0926-4b11-8e66-3c484b5f415a",
+          "updated_at": "2026-11-17T17:28:52.100937+00:00",
+          "source": "self_declared"
+        },
+        "birth": {
+          "data": {
+            "birth_date": null
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "allergies": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "conditions": {
+          "data": {
+            "state": "unanswered",
+            "entries": []
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "treatments": {
+          "data": {
+            "medications": {
+              "state": "unanswered",
+              "entries": []
+            },
+            "therapies": {
+              "state": "unanswered",
+              "entries": []
+            }
+          },
+          "version": 0,
+          "operation_id": null,
+          "updated_at": null,
+          "source": null
+        },
+        "blood": {
+          "data": {
+            "state": "provided",
+            "value": "O+"
+          },
+          "version": 1,
+          "operation_id": "b5cfcba7-e6bf-43dc-b3ae-7f916e1834f8",
+          "updated_at": "2026-11-17T17:28:52.115468+00:00",
+          "source": "self_declared"
+        }
+      },
+      "profession": {
+        "data": {
+          "profession": "Profesi\u00f3n ficticia"
+        },
+        "version": 1,
+        "operation_id": "a6a2c451-dcb6-4d0e-abc3-59f03a824fdb",
+        "updated_at": "2026-11-17T17:28:52.085282+00:00",
+        "source": "self_declared"
+      },
+      "avatar": {
+        "data": {
+          "avatar": "doctor_woman"
+        },
+        "version": 21,
+        "operation_id": "b4f54dac-fe7b-4c9d-9b72-c612c5ed2b22",
+        "updated_at": "2026-11-17T17:33:46.695386+00:00",
+        "source": "self_declared"
+      }
+    }
+  },
+  "equal": true
+}

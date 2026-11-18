@@ -13,9 +13,29 @@ el módulo con profesión declarada y separa estas vistas protegidas:
 
 | Ruta | Funcionamiento |
 |---|---|
-| `/perfil` | Mi perfil: consulta todas las respuestas guardadas, estados, procedencia y fechas, con edición por sección. No consume el ofrecimiento ni cambia el recorrido. |
+| `/perfil` | Mi perfil: consulta todas las respuestas guardadas y sus estados, con edición por sección. No consume el ofrecimiento ni cambia el recorrido. |
 | `/perfil/editar/:section` | Edita una sección y vuelve al perfil tras guardar; cancelar o navegar con cambios permite guardar, descartar o seguir editando. Una sección desconocida muestra página no encontrada. |
-| `/perfil/configuracion` | Cuestionario opcional de seis pasos y revisión; retoma después del último paso guardado. Profesión queda fuera de esta secuencia. |
+| `/perfil/configuracion` | Cuestionario opcional de seis pasos y revisión; retoma después del último paso guardado. Profesión y avatar quedan fuera de esta secuencia. |
+
+Desde el ajuste visual solicitado el 2026-11-18, Mi perfil se presenta como una
+**ficha personal de salud** en una sola hoja: cabecera con avatar, grupo de datos
+personales y grupo de antecedentes. Las filas separadas por líneas sustituyen
+las tarjetas individuales. Nombre, nacimiento y profesión se leen juntos;
+sangre, alergias, condiciones y tratamientos forman el segundo grupo. Cada fila
+ofrece «Editar» con nombre accesible que identifica el dato.
+
+La cabecera conserva «Cambiar icono»; usuario, visibilidad y vista previa están
+en «Opciones del perfil» al pie. El recordatorio del cuestionario aparece allí
+cuando corresponde. La composición se adapta a una columna en móvil. Este
+ajuste solo afecta la vista general; editores, cuestionario, lectura de datos,
+estados, permisos y persistencia conservan su funcionamiento. El motivo gráfico
+de portapapeles es un SVG decorativo local; no representa acreditación clínica.
+
+Por solicitud del usuario del mismo día, las secciones con entradas muestran
+directamente sus listas, sin el rótulo redundante «Información ingresada».
+La revisión del cuestionario comparte esa presentación. Los estados de ausencia,
+desconocimiento y declaración negativa siguen siendo explícitos para distinguir
+su significado; los datos guardados y la edición no cambian.
 
 Al ingresar, `/inicio` consulta el perfil y coordina el ofrecimiento explícito
 por POST. Solo una concesión vigente redirige al cuestionario sustituyendo el
@@ -37,6 +57,13 @@ recortar espacios externos; vacío retira el valor y la ausencia se muestra como
 «Sin informar». MEDLINK no acredita credenciales ni concede permisos por ese texto.
 Su revisión, operación y fecha se conservan incluso al retirar el valor.
 
+Por solicitud del usuario del 2026-11-17, las tarjetas del perfil y la revisión
+del cuestionario ya no muestran la línea repetida «Declarado por ti · Última
+actualización…». Se conserva el aviso general de datos declarados y los estados
+de las respuestas. Los metadatos siguen guardados y presentes en el contrato
+privado, sin mostrarse en cada tarjeta. Este ajuste visual posterior actualiza
+la presentación histórica de FEAT-005/014, sin reabrir sus cierres.
+
 `apps.profiles` mantiene datos personales, estado del recorrido y revisiones por
 sección. Profesión se guarda en `Profile` y reutiliza `StepRevision`, pero no
 pertenece a `STEPS` ni a `last_saved_step`. La migración `profiles.0002` añade el
@@ -52,6 +79,33 @@ filas. Las migraciones iniciales de ambos módulos solo añaden tablas. Los dato
 son declarados por el titular; revisión y fecha técnica no acreditan verificación
 clínica ni fecha de diagnóstico. Una respuesta ausente nunca implica negativa.
 
+## Avatar privado de la cuenta
+
+[FEAT-020](../../spec/features/FEAT-020-avatar-perfil/spec.md) añade el avatar
+elegible a Mi perfil, ahora situado en la cabecera de la ficha. «Cambiar icono» abre `/perfil/editar/avatar`, con vista
+previa y radios para Hombre, Mujer, Doctor, Doctora y el icono predeterminado.
+Guardar confirma la elección; cancelar o navegar con cambios ofrece guardar,
+descartar o seguir editando. La preferencia es visual, sin acreditar profesión,
+registrar género o modificar permisos. No se añade un paso al cuestionario.
+
+El catálogo persistido es `default`, `man`, `woman`, `doctor_man`, `doctor_woman`.
+`Profile.avatar` empieza en `default`; `profiles.0005` añade el campo y las
+restricciones, conservando perfiles/revisiones y sin inicializar cuentas que
+carecen de perfil. `StepRevision` mantiene una revisión independiente de avatar;
+su guardado no altera ofrecimiento, avance, profesión o salud. Leer sin perfil
+devuelve neutro sin escribir. No se admiten archivos, URL ni valores desconocidos.
+
+El editor y el header comparten los SVG locales de `ProfileAvatar`. Inicio usa
+el avatar confirmado del snapshot vigente, nunca el borrador. Durante carga o
+error el acceso puede conservar la silueta neutra, con el estado de lectura
+visible; eso no afirma ausencia de elección guardada. Al regresar al inicio
+se reconsulta. El avatar permanece fuera de búsquedas, perfiles ajenos, vistas
+previas de salud y Compartición. No se promete sincronización en vivo entre
+pestañas; sus escrituras se coordinan por versión y recuperación explícita.
+
+La [evidencia](../evidence/FEAT-020/README.md) documenta pruebas, ensayos aislados
+y límites. Revisión final del usuario y cierre pendientes.
+
 ## API privada
 
 Todas las rutas requieren sesión. Las escrituras requieren CSRF y JSON; titularidad
@@ -66,12 +120,13 @@ Las respuestas, incluidos errores del módulo, usan `Cache-Control: no-store`.
 | `POST /api/profile/offer/` | `{operation_id: UUID}` → `{granted: boolean, profile: snapshot}`. Repetir la operación no concede una segunda presentación. |
 | `POST /api/profile/steps/{step}/` | `{version: entero, operation_id: UUID, data: datos del paso}` → snapshot confirmado. |
 | `POST /api/profile/profession/` | `{version: entero, operation_id: UUID, data: {profession: texto}}` → snapshot confirmado, sin modificar el recorrido. |
+| `POST /api/profile/avatar/` | `{version: entero real no negativo, operation_id: UUID, data: {avatar: opción}}` → snapshot confirmado. `default` restablece la silueta; no cambia el recorrido. |
 | `POST /api/profile/journey/` | `{version: entero, operation_id: UUID, action: "omit" o "complete"}` → snapshot confirmado. |
 
 Pasos: `name`, `birth`, `allergies`, `conditions`, `treatments`, `blood`.
 El snapshot contiene `initialized`, `offered_at`, `offer_operation_id`, `journey`
-y `steps`, además de `profession` paralelo a `steps`. El bloque de profesión y
-cada paso devuelven `data`, `version`, `operation_id`, `updated_at`
+y `steps`, además de `profession` y `avatar` paralelos a `steps`. Cada paso y
+los bloques de profesión y avatar devuelven `data`, `version`, `operation_id`, `updated_at`
 e indicador `source` (`self_declared` o `null`). `journey` devuelve `status`,
 `last_saved_step`, `version`, `operation_id` y `action`.
 
@@ -108,6 +163,10 @@ unicidad diferida dentro de la transacción para permitir reordenar conservando 
 Profesión compara su revisión y confirma valor y metadatos en la misma transacción,
 sin cambiar avance ni ofrecimiento. Su comando tiene las mismas garantías de
 idempotencia y recuperación. `/steps/profession/` no es una ruta de guardado válida.
+Avatar usa el mismo mecanismo con revisión propia y validación de catálogo
+en serializer y servicio; `/steps/avatar/` también es inválida. Restablecer el
+icono conserva metadatos de revisión. La etiqueta `self_declared` del transporte
+describe una elección propia; no se presenta como procedencia clínica del avatar.
 
 El recorrido tiene su propia versión, modificada también por guardados de pasos.
 Omitir/finalizar exige la versión vigente y nunca revierte `completed`. La última
@@ -150,9 +209,11 @@ Windows y la matriz de navegadores/teléfonos permanecen diferidos.
 ## Presentación y evidencia de la ampliación
 
 Las tres vistas usan marca, K2D y variables de `shared/visual.css`, con fondo gris,
-paneles claros y acciones azules como el dashboard. La vista general distribuye
-secciones en dos columnas y en una a 360 px; editores y cuestionario limitan el
-ancho de lectura. Etiquetas, foco inicial, mensajes y decisiones se conservan
+paneles claros y acciones azules como el dashboard. La vista general presenta
+actualmente una ficha continua con datos personales y antecedentes en filas;
+el ajuste del 2026-11-18 sustituye la distribución inicial en dos columnas de
+FEAT-014. Editores y cuestionario limitan el ancho de lectura.
+Etiquetas, foco inicial, mensajes y decisiones se conservan
 para teclado. Fallos de lectura se distinguen de ausencia y permiten consultar.
 Un rechazo de sesión durante el guardado solicita revalidación y retira la vista.
 

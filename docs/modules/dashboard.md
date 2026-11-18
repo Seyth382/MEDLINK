@@ -3,7 +3,8 @@
 FEAT-006 presenta el inicio privado en `/inicio`. Usa el perfil propio de
 FEAT-005 y conserva sus estados. Las tarjetas omiten las líneas de procedencia
 y fecha de actualización por solicitud del usuario del 2026-11-17; esos
-metadatos siguen disponibles en el perfil completo. No
+metadatos siguen conservados en el contrato privado. El perfil también omite
+sus líneas repetidas por solicitud posterior del mismo día. No
 incorpora datos del mockup ni una segunda copia editable de antecedentes.
 
 ## Datos y recorrido
@@ -55,6 +56,12 @@ La cabecera separa botón hamburguesa y marca, buscador y acciones. «Mi perfil�
 circular con enlace a `/perfil`, nombre accesible y correo como descripción
 solo para tecnologías de asistencia; el correo y «Mi cuenta» dejan de mostrarse
 visualmente. «Cerrar sesión» permanece visible con su bloqueo y manejo de errores.
+FEAT-020 sustituye la silueta fija por la elección privada confirmada desde
+Mi perfil: Hombre, Mujer, Doctor o Doctora, con opción de restablecer el icono
+predeterminado. Usa SVG locales compartidos, sin consulta adicional, modificación
+de profesión o permisos. El enlace conserva «Mi perfil» como nombre accesible;
+el dibujo es decorativo. [Funcionamiento](profiles.md#avatar-privado-de-la-cuenta)
+y [evidencia](../evidence/FEAT-020/README.md).
 En escritorio, Ayuda/Notificaciones/Perfil forman un grupo espaciado; en móvil,
 marca y perfil comparten fila y el buscador ocupa todo el ancho disponible.
 

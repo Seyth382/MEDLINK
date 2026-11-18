@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    AvatarView,
     JourneyView,
     OfferView,
     ProfessionView,
@@ -17,6 +18,7 @@ urlpatterns = [
     path("visibility/", VisibilityView.as_view()),
     path("visibility/preview/", VisibilityPreviewView.as_view()),
     path("profession/", ProfessionView.as_view()),
+    path("avatar/", AvatarView.as_view()),
     path("offer/", OfferView.as_view()),
     path("steps/<str:step>/", StepView.as_view()),
     path("journey/", JourneyView.as_view()),

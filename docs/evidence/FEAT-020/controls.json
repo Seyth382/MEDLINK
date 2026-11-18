@@ -1,0 +1,27 @@
+{
+  "backend-final": {
+    "summary": [
+      "All checks passed!",
+      "140 files already formatted",
+      "System check identified no issues (0 silenced).",
+      "No changes detected",
+      "618 passed in 432.78s (0:07:12)"
+    ]
+  },
+  "frontend-final": {
+    "summary": [
+      " Test Files  15 passed (15)",
+      "      Tests  321 passed (321)",
+      "   Duration  32.50s (tests 69%, environment 19%, transform 6%, setup 4%, import 3%)",
+      "✓ built in 1.08s"
+    ]
+  },
+  "frontend-layout": {
+    "summary": [
+      " Test Files  3 passed (3)",
+      "      Tests  75 passed (75)",
+      "   Duration  14.69s (tests 61%, transform 17%, environment 16%, setup 3%, import 2%)",
+      "✓ built in 850ms"
+    ]
+  }
+}

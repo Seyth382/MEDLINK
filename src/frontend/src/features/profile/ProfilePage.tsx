@@ -1,9 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import logo from '@/shared/assets/5328d.svg';
 import type { useProfile } from './useProfile';
+import { ProfileAvatar } from './ProfileAvatar';
 import {
   STEPS,
-  SECTIONS,
+  AVATARS,
+  AVATAR_LABELS,
   savedSection,
   type EditableSection,
   type Data,
@@ -27,6 +29,7 @@ const LABELS: Record<EditableSection, string> = {
   name: 'Nombre para mostrar',
   birth: 'Fecha de nacimiento',
   profession: 'Profesión declarada',
+  avatar: 'Avatar',
   allergies: 'Alergias',
   conditions: 'Condiciones de salud',
   treatments: 'Medicamentos y otros tratamientos',
@@ -122,12 +125,6 @@ export function ProfilePage({
           </div>
         ) : (
           <>
-            {mode === 'overview' && (
-              <p className="profile-intro">
-                Tu información y tus antecedentes, en un solo lugar. Puedes
-                completar o editar cada sección cuando quieras.
-              </p>
-            )}
             {error && (
               <p
                 ref={alert}
@@ -195,34 +192,109 @@ export function ProfilePage({
                 </button>
               </div>
             ) : mode === 'overview' ? (
-              <>
-                <aside className="profile-reminder">
-                  <div>
-                    <h2>Tu nombre de usuario</h2>
-                    <p>
-                      Elige cómo encontrarte en MEDLINK. Sin usuario, tu perfil
-                      no es consultable por otras cuentas.
+              <section
+                className="profile-sheet"
+                aria-labelledby="profile-sheet-title"
+              >
+                <header className="profile-sheet-heading">
+                  <ProfileAvatar
+                    avatar={view.profile.avatar.data.avatar}
+                    size={72}
+                  />
+                  <div className="profile-sheet-heading-copy">
+                    <p className="profile-sheet-kicker">
+                      MEDLINK · INFORMACIÓN PERSONAL
                     </p>
+                    <h2 id="profile-sheet-title">Ficha personal de salud</h2>
+                    <div className="profile-sheet-avatar-actions">
+                      <span>
+                        Icono:{' '}
+                        <span>
+                          {AVATAR_LABELS[view.profile.avatar.data.avatar]}
+                        </span>
+                      </span>
+                      <button
+                        className="secondary"
+                        disabled={blocked}
+                        onClick={() => go('/perfil/editar/avatar')}
+                      >
+                        Cambiar icono
+                      </button>
+                    </div>
                   </div>
-                  <button
-                    className="primary"
-                    disabled={blocked}
-                    onClick={() => go('/perfil/usuario')}
+                  <svg
+                    className="profile-sheet-emblem"
+                    viewBox="0 0 64 76"
+                    fill="none"
+                    aria-hidden="true"
                   >
-                    Gestionar usuario
-                  </button>
-                </aside>
-                <aside className="profile-reminder">
+                    <rect
+                      x="10"
+                      y="9"
+                      width="46"
+                      height="62"
+                      rx="6"
+                      fill="#e9f2fa"
+                    />
+                    <rect
+                      x="7"
+                      y="6"
+                      width="46"
+                      height="62"
+                      rx="5"
+                      fill="white"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                    <path
+                      d="M23 9V6a7 7 0 0 1 14 0v3"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                    <rect
+                      x="19"
+                      y="6"
+                      width="22"
+                      height="8"
+                      rx="3"
+                      fill="currentColor"
+                    />
+                    <circle cx="30" cy="29" r="9" fill="#e9f2fa" />
+                    <path
+                      d="M30 25v8m-4-4h8M17 47h26M17 54h26M17 61h17"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </header>
+                <Review
+                  profile={view.profile}
+                  edit={(target) => go(`/perfil/editar/${target}`)}
+                  blocked={blocked}
+                  overview
+                />
+                <footer className="profile-sheet-settings">
                   <div>
-                    <h2>Elige qué mostrar de tu resumen</h2>
+                    <h2>Opciones del perfil</h2>
                     <p>
-                      Configura las cinco secciones de salud y revisa su vista
-                      previa.
+                      Gestiona cómo encontrarte y qué información de salud
+                      mostrar.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-3">
+                  <nav
+                    className="profile-sheet-setting-actions"
+                    aria-label="Configuración del perfil"
+                  >
                     <button
-                      className="primary"
+                      className="secondary"
+                      disabled={blocked}
+                      onClick={() => go('/perfil/usuario')}
+                    >
+                      Gestionar usuario
+                    </button>
+                    <button
+                      className="secondary"
                       disabled={blocked}
                       onClick={() => go('/perfil/visibilidad')}
                     >
@@ -235,32 +307,30 @@ export function ProfilePage({
                     >
                       Ver vista previa
                     </button>
-                  </div>
-                </aside>
-                {view.profile.journey.status !== 'completed' && (
-                  <aside className="profile-reminder">
-                    <div>
-                      <h2>Configura tu perfil a tu ritmo</h2>
-                      <p>Responde lo que sepas y deja el resto para después.</p>
+                  </nav>
+                  <p className="profile-sheet-setting-help">
+                    Sin nombre de usuario, tu perfil no es consultable por otras
+                    cuentas.
+                  </p>
+                  {view.profile.journey.status !== 'completed' && (
+                    <div className="profile-sheet-questionnaire">
+                      <p>
+                        <strong>Completa tu ficha a tu ritmo.</strong> Responde
+                        lo que sepas y deja el resto para después.
+                      </p>
+                      <button
+                        className="secondary"
+                        disabled={blocked}
+                        onClick={() => go('/perfil/configuracion')}
+                      >
+                        {view.profile.journey.status === 'pending'
+                          ? 'Configurar perfil'
+                          : 'Retomar configuración'}
+                      </button>
                     </div>
-                    <button
-                      className="primary"
-                      disabled={blocked}
-                      onClick={() => go('/perfil/configuracion')}
-                    >
-                      {view.profile.journey.status === 'pending'
-                        ? 'Configurar perfil'
-                        : 'Retomar configuración'}
-                    </button>
-                  </aside>
-                )}
-                <Review
-                  profile={view.profile}
-                  edit={(target) => go(`/perfil/editar/${target}`)}
-                  blocked={blocked}
-                  overview
-                />
-              </>
+                  )}
+                </footer>
+              </section>
             ) : (
               <div className="profile-panel profile-editor">
                 {mode === 'questionnaire' && (
@@ -414,6 +484,49 @@ function Questions({
   edit: (data: Data) => void;
   step: string;
 }) {
+  if ('avatar' in data)
+    return (
+      <div>
+        <div
+          className="profile-avatar-preview"
+          aria-label={`Vista previa: ${AVATAR_LABELS[data.avatar]}`}
+        >
+          <ProfileAvatar avatar={data.avatar} size={96} />
+          <span>{AVATAR_LABELS[data.avatar]}</span>
+        </div>
+        <fieldset aria-describedby="avatar-help">
+          <legend className="font-medium">Elige tu icono</legend>
+          <p id="avatar-help" className="help">
+            Es una elección visual. No cambia tu profesión ni acredita
+            credenciales médicas.
+          </p>
+          <div className="profile-avatar-options">
+            {(
+              [
+                ...AVATARS.filter((value) => value !== 'default'),
+                'default',
+              ] as const
+            ).map((avatar) => (
+              <label key={avatar} className="profile-avatar-option">
+                <ProfileAvatar avatar={avatar} size={52} />
+                <span>
+                  {avatar === 'default'
+                    ? 'Usar icono predeterminado'
+                    : AVATAR_LABELS[avatar]}
+                </span>
+                <input
+                  type="radio"
+                  name="avatar"
+                  value={avatar}
+                  checked={data.avatar === avatar}
+                  onChange={() => edit({ avatar })}
+                />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+    );
   if ('profession' in data)
     return (
       <div>
@@ -713,9 +826,9 @@ function ListQuestion({
 function SectionReview({ value }: { value: Section }) {
   return (
     <>
-      <p>{STATES[value.state]}</p>
+      {value.state !== 'provided' && <p>{STATES[value.state]}</p>}
       {value.entries.length > 0 && (
-        <ul className="mt-2 list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-2 pl-5">
           {value.entries.map((entry) => (
             <li key={entry.id} className="whitespace-pre-wrap break-words">
               {entry.text}
@@ -737,63 +850,77 @@ function Review({
   blocked: boolean;
   overview?: boolean;
 }) {
-  const Heading = overview ? 'h2' : 'h3';
-  const Subheading = overview ? 'h3' : 'h4';
+  const Heading = 'h3';
+  const Subheading = 'h4';
   return (
-    <div className="profile-sections">
+    <div className={overview ? 'profile-record' : 'profile-sections'}>
       <p className="profile-disclaimer">
         Estos datos son declarados por ti. MEDLINK no los presenta como
         verificados.
         {!overview && ' Puedes finalizar aunque queden preguntas pendientes.'}
       </p>
-      {(overview ? SECTIONS : STEPS).map((step) => {
+      {(overview
+        ? ([
+            'name',
+            'birth',
+            'profession',
+            'blood',
+            'allergies',
+            'conditions',
+            'treatments',
+          ] as const)
+        : STEPS
+      ).map((step) => {
         const saved = savedSection(profile, step);
         const data = saved.data;
         return (
-          <section key={step} className="profile-section">
-            <Heading className="font-semibold">{LABELS[step]}</Heading>
-            <div className="mt-2 break-words">
-              {'profession' in data ? (
-                <p>{data.profession || 'Sin informar'}</p>
-              ) : 'display_name' in data ? (
-                <p>{data.display_name || 'Sin responder'}</p>
-              ) : 'birth_date' in data ? (
-                <p>
-                  {data.birth_date
-                    ? data.birth_date.split('-').reverse().join('/')
-                    : 'Sin responder'}
-                </p>
-              ) : 'medications' in data ? (
-                <>
-                  <Subheading>Medicamentos</Subheading>
-                  <SectionReview value={data.medications} />
-                  <Subheading className="mt-3">Otros tratamientos</Subheading>
-                  <SectionReview value={data.therapies} />
-                </>
-              ) : 'value' in data ? (
-                <p>
-                  {data.state === 'provided' ? data.value : STATES[data.state]}
-                </p>
-              ) : (
-                <SectionReview value={data} />
-              )}
-            </div>
-            {saved.updated_at && (
-              <p className="mt-3 text-sm text-slate-600">
-                Declarado por ti · Última actualización:{' '}
-                <time dateTime={saved.updated_at}>
-                  {new Date(saved.updated_at).toLocaleString('es-CL')}
-                </time>
-              </p>
+          <Fragment key={step}>
+            {overview && step === 'name' && (
+              <h2 className="profile-record-title">Datos personales</h2>
             )}
-            <button
-              className="secondary mt-3"
-              disabled={blocked}
-              onClick={() => edit(step)}
-            >
-              Editar {LABELS[step].toLowerCase()}
-            </button>
-          </section>
+            {overview && step === 'blood' && (
+              <h2 className="profile-record-title">Antecedentes de salud</h2>
+            )}
+            <section className="profile-section">
+              <Heading className="font-semibold">{LABELS[step]}</Heading>
+              <div className="profile-field-value mt-2 break-words">
+                {'avatar' in data ? null : 'profession' in data ? (
+                  <p>{data.profession || 'Sin informar'}</p>
+                ) : 'display_name' in data ? (
+                  <p>{data.display_name || 'Sin responder'}</p>
+                ) : 'birth_date' in data ? (
+                  <p>
+                    {data.birth_date
+                      ? data.birth_date.split('-').reverse().join('/')
+                      : 'Sin responder'}
+                  </p>
+                ) : 'medications' in data ? (
+                  <>
+                    <Subheading>Medicamentos</Subheading>
+                    <SectionReview value={data.medications} />
+                    <Subheading className="mt-3">Otros tratamientos</Subheading>
+                    <SectionReview value={data.therapies} />
+                  </>
+                ) : 'value' in data ? (
+                  <p>
+                    {data.state === 'provided'
+                      ? data.value
+                      : STATES[data.state]}
+                  </p>
+                ) : (
+                  <SectionReview value={data} />
+                )}
+              </div>
+              <button
+                className="profile-field-edit secondary mt-3"
+                aria-label={`Editar ${LABELS[step].toLowerCase()}`}
+                disabled={blocked}
+                onClick={() => edit(step)}
+              >
+                {overview ? 'Editar' : `Editar ${LABELS[step].toLowerCase()}`}
+              </button>
+            </section>
+          </Fragment>
         );
       })}
     </div>

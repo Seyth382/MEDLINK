@@ -1,6 +1,87 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-18
+
+- Autorizados por el usuario commit y publicación de la rama de FEAT-020,
+  incluidos avatar y pulido de ficha personal. Revisados diff, alcance de
+  archivos y patrones de secretos; evidencia y revisiones previas conservadas.
+  Sin cambios nuevos de código ni repetición de suites por preparar Git.
+  Revisión final y cierre pendientes; integración y despliegue sin autorización.
+
+- Retirado por solicitud del usuario el rótulo «Información ingresada» de las
+  secciones con datos del perfil y revisión del cuestionario. Listas presentadas
+  directamente, con estados sin datos conservados. Pasan 64 pruebas del perfil,
+  controles/build y cuatro mediciones adaptables en desarrollo/preview con
+  lecturas ficticias simuladas; sin cambios en datos o backend. Evidencia y
+  seguimiento en FEAT-020; referencia personal no copiada al repositorio.
+  Revisión independiente acotada sin hallazgos ni bloqueos técnicos.
+
+- Rediseñada por solicitud del usuario la vista general de Mi perfil como una
+  ficha personal de salud continua: cabecera con avatar, datos personales y
+  antecedentes en filas con separadores. Acciones de usuario/visibilidad al pie;
+  edición por dato conservada. Solo presentación, sin dependencias o cambios
+  de contratos, datos o permisos; capturas personales no copiadas al repositorio.
+  Pasan 109 pruebas frontend afectadas, lint, formato, tipos y build; seis
+  mediciones de navegador con datos ficticios y recorridos de edición/opciones.
+  Evidencia y seguimiento técnico en FEAT-020, sin cierre de feature.
+  Revisión independiente sin defectos funcionales confirmados; corregida una
+  descripción documental antigua y seguimiento sin observaciones pendientes.
+
 ## 2026-11-17
+
+- Retiradas por solicitud del usuario las líneas repetidas «Declarado por ti ·
+  Última actualización…» de las tarjetas del perfil y la revisión del cuestionario.
+  Cambio de presentación con metadatos privados conservados; aviso general y
+  estados de las respuestas presentes. No se incorpora la captura personal al
+  repositorio. Seguimiento y verificaciones en FEAT-020.
+  Pasan 64 pruebas del perfil y controles/build; cuatro mediciones de navegador
+  a 360/1280 px en desarrollo/preview, sin desbordamiento ni errores JavaScript.
+  Seguimiento técnico independiente del ajuste sin hallazgos ni bloqueos;
+  no cierra la feature.
+
+- El usuario aprobó las 16 tareas de FEAT-020 y autorizó implementar y verificar.
+  Disponibles Hombre, Mujer, Doctor y Doctora desde Mi perfil, vista previa,
+  guardado por cuenta, restablecimiento y SVG locales en el header. API privada,
+  catálogo estricto, revisión por sección y migración aditiva conservan
+  cuestionario, antecedentes y permisos; sin dependencias nuevas.
+  Pasan 618 pruebas backend y 321 frontend, controles/build; ensayo aislado,
+  ocho mediciones 360/1280 en desarrollo/preview y persistencia al recrear
+  servicios. Migración aditiva aplicada al entorno local, sin usar sus datos
+  para pruebas. Evidencia e intentos fallidos en FEAT-020. Revisión de
+  implementación independiente completada sin hallazgos ni bloqueos;
+  informe en tareas, 15/16 completadas. Revisión final/cierre aún pendientes.
+
+- Aprobado por el usuario el plan completo de FEAT-020 y autorizada
+  exclusivamente la preparación de [tasks.md](../spec/features/FEAT-020-avatar-perfil/tasks.md).
+  Preparadas 16 tareas verificables desde spec y plan aprobados, con dependencias
+  anteriores y cobertura de CA-01–CA-07; todas pendientes. Registrada aprobación
+  y actualizados roadmap e índices. Desglose en borrador para revisión técnica
+  independiente del SDD completo y aprobación humana; sin código, ejecución
+  de tareas ni nuevas pruebas de aplicación.
+  Revisión del diseño completo por `technical-reviewer` sin hallazgos, bloqueos,
+  decisiones pendientes o mejoras necesarias; informe en el plan. Comprobados
+  formato, enlaces, numeración, dependencias y matriz de criterios. Las 16
+  tareas conservan pendiente aprobación humana y ejecución.
+
+- Aprobada por el usuario la especificación completa de FEAT-020 y autorizada
+  exclusivamente la preparación del [plan técnico](../spec/features/FEAT-020-avatar-perfil/plan.md).
+  Preparado enfoque de preferencia por sección, migración aditiva, API privada,
+  reutilización del editor y recuperación, SVG locales y verificación.
+  Sin dependencias nuevas, tareas ni código; plan pendiente de aprobación.
+  Registrada aprobación y actualizados roadmap e índices; sin nuevas pruebas
+  de aplicación por este cambio documental.
+  Revisión técnica preliminar independiente sin hallazgos ni decisiones
+  indispensables pendientes; informe en el plan. Incorporadas dos precisiones
+  de verificación dentro del alcance. No sustituye la revisión del SDD completo
+  ni la aprobación humana del plan.
+
+- Preparado únicamente el borrador de
+  [FEAT-020 — Avatar de perfil elegible](../spec/features/FEAT-020-avatar-perfil/spec.md)
+  por solicitud del usuario: hombre, mujer, doctor y doctora para el header.
+  Propuestos selector en Mi perfil, persistencia por cuenta y retorno a silueta
+  neutra, sin inferir profesión ni conceder permisos. Reglas y siete criterios
+  pendientes de aprobación; sin plan, tareas, código o pruebas de aplicación.
+  Actualizados roadmap e índices; FEAT-019 conserva su cierre pendiente.
 
 - Autorizados commit y publicación de FEAT-019 con el pulido del dashboard.
   Verificación final: 302 pruebas frontend y controles/build correctos.

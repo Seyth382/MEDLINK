@@ -1,5 +1,14 @@
 # MEDLINK
 
+En progreso: [FEAT-020 — Avatar de perfil elegible](spec/features/FEAT-020-avatar-perfil/spec.md).
+Spec, plan y [16 tareas](spec/features/FEAT-020-avatar-perfil/tasks.md) aprobados el
+2026-11-17, con implementación y verificación autorizadas. Disponible elección
+persistente de Hombre, Mujer, Doctor o Doctora en Mi perfil, con icono en el header.
+[Funcionamiento](docs/modules/profiles.md#avatar-privado-de-la-cuenta) y
+[evidencia](docs/evidence/FEAT-020/README.md). Pasan 618 pruebas backend y 321
+frontend, controles/build; revisión técnica sin hallazgos, 15/16 tareas.
+Revisión final y cierre pendientes.
+
 En progreso: [FEAT-019 — Búsqueda de usuarios desde el header](spec/features/FEAT-019-busqueda-header/spec.md),
 primer ajuste de pulido antes de Soporte y Administración. Spec, plan y
 [18 tareas](spec/features/FEAT-019-busqueda-header/tasks.md) aprobados el 2026-11-16,

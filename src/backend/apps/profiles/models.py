@@ -2,7 +2,8 @@ from django.conf import settings
 from django.db import models
 
 STEPS = ("name", "birth", "allergies", "conditions", "treatments", "blood")
-SECTIONS = (*STEPS, "profession")
+SECTIONS = (*STEPS, "profession", "avatar")
+AVATARS = ("default", "man", "woman", "doctor_man", "doctor_woman")
 
 
 class Profile(models.Model):
@@ -10,6 +11,7 @@ class Profile(models.Model):
     display_name = models.CharField(max_length=80, blank=True)
     search_name = models.CharField(max_length=240, blank=True)
     profession = models.CharField(max_length=100, blank=True)
+    avatar = models.CharField(max_length=16, default="default")
     birth_date = models.DateField(null=True)
     offered_at = models.DateTimeField(null=True)
     offer_operation = models.UUIDField(null=True)
@@ -21,6 +23,9 @@ class Profile(models.Model):
 
     class Meta:
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(avatar__in=AVATARS), name="profile_valid_avatar"
+            ),
             models.CheckConstraint(
                 condition=models.Q(
                     status__in=["pending", "in_progress", "omitted", "completed"]

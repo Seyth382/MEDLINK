@@ -10,7 +10,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { MemoryRouter, useNavigate } from 'react-router';
 import { App } from '@/app/App';
 import { profileFixture } from '@/test/profileFixture';
-import { resume, STEPS, type Profile, type Step } from './api';
+import { resume, STEPS, type Profile, type Step, type Avatar } from './api';
 
 let profile: Profile;
 let account: number | null;
@@ -99,6 +99,13 @@ beforeEach(() => {
           403,
         );
       if (mode === 'conflict') {
+        if (input.endsWith('/avatar/'))
+          profile.avatar = {
+            ...profile.avatar,
+            version: 2,
+            data: { avatar: 'woman' },
+            operation_id: 'posterior',
+          };
         if (input.endsWith('/profession/'))
           profile.profession = {
             ...profile.profession,
@@ -133,6 +140,14 @@ beforeEach(() => {
             body.action === 'complete' || profile.journey.status === 'completed'
               ? 'completed'
               : 'omitted',
+        };
+      } else if (input.endsWith('/avatar/')) {
+        profile.avatar = {
+          data: { avatar: (body.data as { avatar: Avatar }).avatar },
+          version: Number(body.version) + 1,
+          operation_id: String(body.operation_id),
+          source: 'self_declared',
+          updated_at: '2026-11-17T16:00:00Z',
         };
       } else if (input.endsWith('/profession/')) {
         profile.profession = {
@@ -190,6 +205,207 @@ beforeEach(() => {
   );
 });
 afterEach(() => vi.unstubAllGlobals());
+
+it.each([
+  ['Hombre', 'man'],
+  ['Mujer', 'woman'],
+  ['Doctor', 'doctor_man'],
+  ['Doctora', 'doctor_woman'],
+] as const)(
+  'elige %s, confirma y muestra el avatar en el header',
+  async (label, avatar) => {
+    profile.journey.status = 'completed';
+    const journey = structuredClone(profile.journey);
+    mount('/perfil');
+    await click('Cambiar icono');
+    fireEvent.click(await screen.findByRole('radio', { name: label }));
+    expect(screen.getByLabelText(`Vista previa: ${label}`)).toBeInTheDocument();
+    expect(profile.avatar.data.avatar).toBe('default');
+    await click('Guardar cambios');
+    await screen.findByRole('heading', { name: 'Mi perfil' });
+    expect(profile.avatar.data.avatar).toBe(avatar);
+    expect(profile.journey).toEqual(journey);
+    expect(commands.map((command) => command.path)).toEqual([
+      '/api/profile/avatar/',
+    ]);
+    await click('Inicio');
+    await screen.findByRole('link', { name: 'Mi perfil' });
+    await waitFor(() =>
+      expect(document.querySelector('.dashboard-avatar svg')).toHaveAttribute(
+        'data-avatar',
+        avatar,
+      ),
+    );
+  },
+);
+
+it('cancela el borrador, decide sobre cambios y restablece la silueta', async () => {
+  profile.avatar.data.avatar = 'doctor_man';
+  mount('/perfil/editar/avatar');
+  fireEvent.click(await screen.findByRole('radio', { name: 'Mujer' }));
+  await click('Cancelar');
+  await click('Seguir editando');
+  expect(screen.getByRole('radio', { name: 'Mujer' })).toBeChecked();
+  await click('Cancelar');
+  await click('Descartar cambios y continuar');
+  await screen.findByText('Doctor', { exact: true });
+  expect(commands).toHaveLength(0);
+  await click('Cambiar icono');
+  fireEvent.click(
+    await screen.findByRole('radio', { name: 'Usar icono predeterminado' }),
+  );
+  await click('Mi perfil');
+  await click('Guardar cambios y continuar');
+  await screen.findByText('Icono predeterminado');
+  expect(profile.avatar.data.avatar).toBe('default');
+  expect(commands).toHaveLength(1);
+});
+
+it.each(['lost', 'lost-unreadable', 'conflict', 'validation', 'csrf'] as const)(
+  'el avatar recupera %s sin duplicar el guardado',
+  async (failure) => {
+    mount('/perfil/editar/avatar');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Doctora' }));
+    mode = failure;
+    await click('Guardar cambios');
+    if (failure === 'lost') {
+      await screen.findByRole('heading', { name: 'Mi perfil' });
+      expect(profile.avatar.data.avatar).toBe('doctor_woman');
+    } else {
+      await screen.findByRole('alert');
+      expect(screen.getByRole('radio', { name: 'Doctora' })).toBeChecked();
+      if (failure === 'lost-unreadable') {
+        expect(
+          screen.getByRole('button', { name: 'Guardar cambios' }),
+        ).toBeDisabled();
+        readsFail = false;
+        await click('Consultar estado guardado');
+        await screen.findByRole('heading', { name: 'Editar avatar' });
+        expect(screen.getByRole('radio', { name: 'Doctora' })).toBeChecked();
+      } else if (failure === 'conflict') {
+        expect(
+          screen.getByRole('button', { name: 'Guardar cambios' }),
+        ).toBeDisabled();
+        await click('Recuperar la versión vigente');
+        expect(screen.getByRole('radio', { name: 'Mujer' })).toBeChecked();
+      }
+    }
+    expect(commands).toHaveLength(1);
+  },
+);
+
+it('un intento de avatar perdido antes de guardar recupera vigente y conserva el borrador', async () => {
+  mount('/perfil/editar/avatar');
+  fireEvent.click(await screen.findByRole('radio', { name: 'Doctor' }));
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/avatar/')) throw new TypeError('sin envío');
+    return original(input, init);
+  });
+  await click('Guardar cambios');
+  await screen.findByRole('alert');
+  expect(screen.getByRole('radio', { name: 'Doctor' })).toBeChecked();
+  expect(
+    screen.getByRole('button', { name: 'Guardar cambios' }),
+  ).toBeDisabled();
+  await click('Recuperar la versión vigente');
+  expect(
+    screen.getByRole('radio', { name: 'Usar icono predeterminado' }),
+  ).toBeChecked();
+  expect(profile.avatar.version).toBe(0);
+});
+
+it('oculta el avatar en sesión incierta, recupera solo la misma cuenta y descarta la respuesta al navegar', async () => {
+  mount('/perfil/editar/avatar');
+  fireEvent.click(await screen.findByRole('radio', { name: 'Doctor' }));
+  fireEvent(window, new Event('focus'));
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+  expect(await screen.findByRole('radio', { name: 'Doctor' })).toBeChecked();
+  hold = true;
+  await click('Guardar cambios');
+  await click('Historial atrás');
+  await act(async () => release?.());
+  await screen.findByRole('heading', { name: /^¡Hola/ });
+  expect(
+    screen.queryByRole('heading', { name: 'Mi perfil' }),
+  ).not.toBeInTheDocument();
+  account = 2;
+  profile = profileFixture();
+  fireEvent(window, new Event('focus'));
+  await screen.findByText('persona2@example.test');
+  fireEvent.click(screen.getByRole('link', { name: 'Mi perfil' }));
+  await screen.findByText('Icono predeterminado');
+  expect(screen.queryByText('Doctor', { exact: true })).not.toBeInTheDocument();
+});
+
+it('pagehide retira el borrador de avatar y una sesión rechazada vuelve al ingreso', async () => {
+  mount('/perfil/editar/avatar');
+  fireEvent.click(await screen.findByRole('radio', { name: 'Doctora' }));
+  fireEvent(window, new Event('pagehide'));
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+  fireEvent(window, new Event('focus'));
+  expect(
+    await screen.findByRole('radio', { name: 'Usar icono predeterminado' }),
+  ).toBeChecked();
+  fireEvent.click(screen.getByRole('radio', { name: 'Doctora' }));
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (String(input).endsWith('/avatar/')) {
+      account = null;
+      return json({ code: 'session_required', message: 'Inicia sesión.' }, 403);
+    }
+    return original(input, init);
+  });
+  await click('Guardar cambios');
+  await screen.findByRole('button', { name: 'Iniciar sesión' });
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+});
+
+it.each([2, null])(
+  'descarta un guardado de avatar tardío tras cambiar la sesión a %s',
+  async (nextAccount) => {
+    mount('/perfil/editar/avatar');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Doctor' }));
+    const original = vi.mocked(fetch).getMockImplementation()!;
+    let finish: (() => void) | undefined;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (String(input).endsWith('/avatar/')) {
+        const body = JSON.parse(String(init?.body)) as { operation_id: string };
+        const old = structuredClone(profile);
+        old.avatar = {
+          ...old.avatar,
+          data: { avatar: 'doctor_man' },
+          version: 1,
+          operation_id: body.operation_id,
+        };
+        await new Promise<void>((resolve) => {
+          finish = resolve;
+        });
+        return json(old);
+      }
+      return original(input, init);
+    });
+    await click('Guardar cambios');
+    await waitFor(() => expect(finish).toBeDefined());
+    account = nextAccount;
+    profile = profileFixture();
+    fireEvent(window, new Event('focus'));
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    await act(async () => finish?.());
+    if (nextAccount === null) {
+      await screen.findByRole('button', { name: 'Iniciar sesión' });
+      expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    } else {
+      expect(
+        await screen.findByRole('radio', { name: 'Usar icono predeterminado' }),
+      ).toBeChecked();
+      expect(
+        screen.getByRole('heading', { name: 'Editar avatar' }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: 'Doctor' })).not.toBeChecked();
+    }
+  },
+);
 
 it('ofrece una sola vez, omite y vuelve voluntariamente sin repetir el comando', async () => {
   profile.offered_at = null;
@@ -417,7 +633,7 @@ it('diferencia estados de listas, pide confirmación y conserva terapias indepen
   );
 });
 
-it('permite completar sin respuestas y muestra procedencia al revisar un perfil completado', async () => {
+it('permite completar sin respuestas y editar después un perfil completado', async () => {
   mount();
   await nameField();
   for (let index = 0; index < STEPS.length; index++) await skip();
@@ -485,8 +701,10 @@ it('foco, títulos y fecha sin hora se conservan; permite retirar fecha y sangre
   await screen.findByRole('heading', { name: 'Revisa tu perfil' });
   expect(screen.getByText('O-')).toBeInTheDocument();
   expect(
-    screen.getAllByText(/Declarado por ti · Última actualización/),
-  ).toHaveLength(2);
+    screen.queryByText(/Declarado por ti · Última actualización/),
+  ).not.toBeInTheDocument();
+  expect(profile.steps.birth.updated_at).not.toBeNull();
+  expect(profile.steps.blood.updated_at).not.toBeNull();
   await click('Editar grupo sanguíneo');
   await click('Retirar grupo informado');
   await click('Guardar y continuar');
@@ -767,8 +985,10 @@ it('edita profesión, corrige y retira sin alterar cuestionario ni consumir ofre
   expect(profile.steps).toEqual(before.steps);
   expect(profile.offered_at).toBeNull();
   expect(
-    screen.getByText(/Declarado por ti · Última actualización/),
-  ).toBeInTheDocument();
+    screen.queryByText(/Declarado por ti · Última actualización/),
+  ).not.toBeInTheDocument();
+  expect(profile.profession.source).toBe('self_declared');
+  expect(profile.profession.updated_at).not.toBeNull();
   await click('Editar profesión declarada');
   fireEvent.change(await screen.findByLabelText('Profesión declarada'), {
     target: { value: 'Docente ficticia' },

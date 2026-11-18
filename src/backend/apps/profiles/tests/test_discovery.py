@@ -532,6 +532,7 @@ def test_additive_migration_backfills_only_derived_field():
         after = (
             apps.get_model("profiles", "Profile").objects.values().get(pk=profile.pk)
         )
+        assert after.pop("avatar") == "default"
         assert after.pop("search_name") == "maria ficticia"
         assert after == before
         assert (

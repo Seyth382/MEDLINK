@@ -4,12 +4,12 @@ import json
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, ValidationError
 
 from apps.health.services import read_health, save_blood, save_section
 from apps.health.visibility import read_visibility
 
-from .models import SECTIONS, STEPS, Profile, StepRevision
+from .models import AVATARS, SECTIONS, STEPS, Profile, StepRevision
 from .normalization import normalize_name
 
 
@@ -34,6 +34,7 @@ def snapshot(owner):
     }
     health = read_health(owner)
     data = {
+        "avatar": {"avatar": profile.avatar if profile else "default"},
         "profession": {"profession": profile.profession if profile else ""},
         "name": {"display_name": profile.display_name if profile else ""},
         "birth": {
@@ -78,6 +79,7 @@ def snapshot(owner):
         },
         "steps": {step: steps[step] for step in STEPS},
         "profession": steps["profession"],
+        "avatar": steps["avatar"],
     }
 
 
@@ -150,7 +152,9 @@ def _save_section(owner, step, version, operation_id, data):
         return snapshot(owner)
     if revision.version != version:
         raise VersionConflict()
-    if step == "profession":
+    if step == "avatar":
+        profile.avatar = data["avatar"]
+    elif step == "profession":
         profile.profession = data["profession"]
     elif step == "name":
         profile.display_name = data["display_name"]
@@ -188,6 +192,17 @@ def save_step(owner, step, version, operation_id, data):
 
 def save_profession(owner, version, operation_id, data):
     return _save_section(owner, "profession", version, operation_id, data)
+
+
+def save_avatar(owner, version, operation_id, data):
+    if (
+        not isinstance(data, dict)
+        or set(data) != {"avatar"}
+        or not isinstance(data["avatar"], str)
+        or data["avatar"] not in AVATARS
+    ):
+        raise ValidationError({"avatar": "Elige un icono del catálogo."})
+    return _save_section(owner, "avatar", version, operation_id, data)
 
 
 @transaction.atomic

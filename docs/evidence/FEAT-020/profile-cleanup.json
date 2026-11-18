@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "name": "dev",
+      "width": 1280,
+      "scroll": 1280,
+      "cards": 7,
+      "dates": 0,
+      "repeated": false,
+      "editButtons": 7,
+      "generalNotice": 1
+    },
+    {
+      "name": "dev",
+      "width": 360,
+      "scroll": 360,
+      "cards": 7,
+      "dates": 0,
+      "repeated": false,
+      "editButtons": 7,
+      "generalNotice": 1
+    },
+    {
+      "name": "preview",
+      "width": 1280,
+      "scroll": 1280,
+      "cards": 7,
+      "dates": 0,
+      "repeated": false,
+      "editButtons": 7,
+      "generalNotice": 1
+    },
+    {
+      "name": "preview",
+      "width": 360,
+      "scroll": 360,
+      "cards": 7,
+      "dates": 0,
+      "repeated": false,
+      "editButtons": 7,
+      "generalNotice": 1
+    }
+  ],
+  "errors": [],
+  "metadataRetained": true
+}
