@@ -3,8 +3,7 @@
 Estado: Aprobado como especificación de la feature.
 Fecha de preparación: 2026-11-17.
 Aprobación del documento completo: Usuario, 2026-11-17; sección 8.
-Autorización actual: Implementación y verificación autorizadas el 2026-11-17;
-tasks.md §7. Revisión final y cierre pendientes.
+Revisión final y cierre aprobados por el usuario el 2026-11-23; tasks.md §14.
 
 ## 1. Problema y objetivo
 
@@ -22,7 +21,7 @@ el cierre de FEAT-019 ni reabre features completadas.
   [arquitectura](../../constitution/architecture.md) y
   [convenciones](../../constitution/conventions.md).
 - [FEAT-019](../FEAT-019-busqueda-header/spec.md), su plan y sus tareas:
-  búsqueda y pulido del header ya disponibles, con cierre pendiente.
+  búsqueda y pulido del header ya disponibles; cierre aprobado el 2026-11-23.
 - [Funcionamiento de perfiles](../../../docs/modules/profiles.md).
 - [DashboardPage.tsx](../../../src/frontend/src/features/dashboard/DashboardPage.tsx):
   `ProfileIcon` dibuja cabeza y hombros mediante SVG; el enlace circular
@@ -102,8 +101,9 @@ el plan posterior a la aprobación de esta especificación.
 
 La especificación, el [plan técnico](plan.md) y las [16 tareas](tasks.md) están
 aprobados, con revisión independiente del SDD completo sin hallazgos.
-Implementación y verificación autorizadas; resultados y pendientes en tasks.md.
-La revisión final del usuario y el cierre siguen pendientes.
+Implementación y verificaciones completadas; evidencia y revisión técnica en
+tasks.md. Revisión final y cierre aprobados por el usuario el 2026-11-23,
+con 16/16 tareas completadas; registro en tasks.md §14.
 
 ## 8. Aprobación y autorización del plan — 2026-11-17
 

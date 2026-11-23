@@ -1,5 +1,15 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-23
+
+- Registradas la revisión final y la aprobación expresa del usuario para cerrar
+  FEAT-019 y FEAT-020. Completadas T18 y T16, respectivamente: 18/18 y 16/16
+  tareas; veinte features cerradas en total. Actualizados SDD, roadmap, índices
+  y cabeceras de evidencia, conservando verificaciones y revisiones técnicas
+  anteriores. Integración previa en `main` comprobada en el historial local
+  mediante PR #17 (`37389e1`) y PR #18 (`993c214`). Cambio exclusivamente
+  documental, sin repetir suites de aplicación ni iniciar la fase 6.
+
 ## 2026-11-18
 
 - Autorizados por el usuario commit y publicación de la rama de FEAT-020,

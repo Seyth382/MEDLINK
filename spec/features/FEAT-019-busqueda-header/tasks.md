@@ -1,13 +1,13 @@
 # FEAT-019 — Tareas de búsqueda de usuarios desde el header
 
-Estado: Aprobado; implementación autorizada y en progreso.
+Estado: Aprobado; 18/18 tareas completadas, con cierre aprobado por el usuario.
 Fecha de preparación y compactación: 2026-11-16.
 Fuentes exclusivas: [spec.md](spec.md) y [plan.md](plan.md), aprobados por el
 usuario el 2026-11-16.
 Aprobación de las 18 tareas: Usuario, 2026-11-16; sección 9.
-Autorización actual: Implementar y verificar el alcance aprobado.
+Revisión final y cierre: Usuario, 2026-11-23; sección 22.
 Commit y publicación de la rama autorizados por el usuario el 2026-11-17;
-sección 21. Revisión final y cierre siguen pendientes.
+sección 21. Las secciones fechadas conservan su contexto histórico.
 
 ## 1. Condiciones de ejecución
 
@@ -205,7 +205,7 @@ Fuentes: plan §2, etapa 5; spec §6 y revisiones previstas en el plan.
   sin resolver ni riesgos importantes aceptados por el agente. Esta revisión es
   distinta de la revisión previa del diseño SDD.
 
-- [ ] **T18 — Entregar para revisión final y registrar el cierre aprobado.**
+- [x] **T18 — Entregar para revisión final y registrar el cierre aprobado.**
   Dependencias: T17.
   Resultado observable: entrega al usuario presenta cambios, criterios/evidencia,
   controles, límites y tratamiento de observaciones. La tarea permanece pendiente
@@ -723,3 +723,19 @@ el diff de la prueba, documentos y ambos logs sin editar ni ejecutar controles.
 Confirma el ajuste del recorrido y restauración de descriptores; distingue la
 publicación autorizada de la aceptación final pendiente. No constituye una
 auditoría global ni comprobación independiente del remoto. T18 sigue pendiente.
+
+## 22. Revisión final y cierre — 2026-11-23
+
+El usuario confirma que FEAT-019 y FEAT-020 ya están revisadas y solicita
+marcarlas como cerradas. Se registra hoy la aprobación final expresa de
+FEAT-019 y se completa T18: **18/18 tareas completadas**.
+
+Se conservan los resultados y límites de las verificaciones y las revisiones
+técnicas independientes anteriores, sin hallazgos pendientes. El cierre incluye
+el alcance implementado y sus ajustes posteriores documentados en estas tareas.
+No se repiten pruebas de aplicación por este registro exclusivamente documental.
+Actualizados especificación, plan, roadmap, índices y registro de cambios.
+
+La integración previa en `main` está comprobada en el historial local mediante
+el PR #17, commit `37389e1`. Este cierre no inicia la fase 6
+ni autoriza un despliegue o nuevas operaciones de Git.

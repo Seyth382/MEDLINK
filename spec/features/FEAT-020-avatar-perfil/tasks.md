@@ -1,13 +1,13 @@
 # FEAT-020 — Tareas de avatar de perfil elegible
 
-Estado: Aprobado; implementación y verificación autorizadas.
+Estado: Aprobado; 16/16 tareas completadas, con cierre aprobado por el usuario.
 Fecha de preparación: 2026-11-17.
 Fuentes exclusivas: [spec.md](spec.md) y [plan.md](plan.md), aprobados por el
 usuario el 2026-11-17.
 Aprobación de las 16 tareas: Usuario, 2026-11-17; sección 7.
-Autorización actual: Implementar y verificar el alcance aprobado.
+Revisión final y cierre: Usuario, 2026-11-23; sección 14.
 Commit y publicación de la rama autorizados por el usuario el 2026-11-18;
-sección 13. Revisión final y cierre siguen pendientes.
+sección 13. Las secciones fechadas conservan su contexto histórico.
 
 ## 1. Condiciones de ejecución
 
@@ -175,7 +175,7 @@ Fuentes: plan §2, etapa 5; spec CA-01–CA-07 y reglas de revisión del proyect
   hallazgos críticos/altos se resuelven antes de avanzar y decisiones relevantes
   o aceptación de riesgos corresponden al usuario. No sustituye revisión final.
 
-- [ ] **T16 — Presentar revisión final y registrar el cierre del usuario.**
+- [x] **T16 — Presentar revisión final y registrar el cierre del usuario.**
   Dependencias: T15.
   Resultado observable: entrega de criterios/evidencia, cambios y límites al
   usuario, con documentación vigente. Se completa solo tras revisión final y
@@ -408,3 +408,19 @@ Se conserva la evidencia ejecutada de implementación y seguimientos, incluida
 la última comprobación de 64 pruebas del perfil, controles/build y revisión
 independiente sin hallazgos. No se repiten suites por registrar la autorización
 o preparar Git; no hay cambios nuevos de código en esta etapa.
+
+## 14. Revisión final y cierre — 2026-11-23
+
+El usuario confirma que FEAT-019 y FEAT-020 ya están revisadas y solicita
+marcarlas como cerradas. Se registra hoy la aprobación final expresa de
+FEAT-020 y se completa T16: **16/16 tareas completadas**.
+
+Se conservan los resultados y límites de las verificaciones y las revisiones
+técnicas independientes anteriores, sin hallazgos pendientes. El cierre incluye
+el alcance implementado y sus ajustes posteriores documentados en estas tareas.
+No se repiten pruebas de aplicación por este registro exclusivamente documental.
+Actualizados especificación, plan, roadmap, índices y registro de cambios.
+
+La integración previa en `main` está comprobada en el historial local mediante
+el PR #18, commit `993c214`. Este cierre no inicia la fase 6
+ni autoriza un despliegue o nuevas operaciones de Git.

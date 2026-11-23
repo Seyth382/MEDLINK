@@ -2,12 +2,25 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-18 (FEAT-020: pulido del perfil como ficha continua; cierre pendiente).
+Última actualización: 2026-11-23 (cierre de FEAT-019 y FEAT-020).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**Estado actual — 2026-11-23:** veinte features completadas. El usuario confirma
+la revisión final de FEAT-019 y FEAT-020 y solicita cerrarlas: **18/18** y
+**16/16 tareas**, respectivamente. Aprobación y cierre registrados en
+[tareas de FEAT-019 §22](../features/FEAT-019-busqueda-header/tasks.md#22-revisión-final-y-cierre--2026-11-23) y
+[tareas de FEAT-020 §14](../features/FEAT-020-avatar-perfil/tasks.md#14-revisión-final-y-cierre--2026-11-23).
+La integración previa en `main` consta en el historial local mediante PR #17
+(`37389e1`) y PR #18 (`993c214`). Se conserva la evidencia de pruebas y revisión
+técnica sin repetir suites por este cierre documental. Las fases 0–5 y el
+pulido de FEAT-019/020 están completados; Soporte y Administración sigue
+pendiente de preparación SDD y el despliegue conserva su alcance por acordar.
+
+Los apartados fechados siguientes conservan los antecedentes de cada entrega.
 
 **Pulido adicional — 2026-11-17:** el usuario aprobó spec, plan y las
 [16 tareas de FEAT-020 — Avatar de perfil elegible](../features/FEAT-020-avatar-perfil/tasks.md),
@@ -34,7 +47,7 @@ Commit y publicación de la rama de FEAT-020 autorizados por el usuario el
 2026-11-18; revisión final y cierre pendientes. Integración y despliegue
 conservan su autorización separada.
 
-**Prioridad actual — 2026-11-16:** el usuario solicita pulir las capacidades
+**Prioridad de esa entrega — 2026-11-16:** el usuario solicita pulir las capacidades
 existentes antes de comenzar Soporte y Administración. La especificación de
 [FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md)
 tiene spec, plan y [18 tareas](../features/FEAT-019-busqueda-header/tasks.md)
@@ -51,7 +64,7 @@ integración y despliegue conservan su autorización separada.
 Las fases 0–5 y las dieciocho features cerradas conservan su estado; fase 6 todavía
 sin iniciar.
 
-**Punto actual:** dieciocho features completadas, con revisión final del usuario
+**Estado al cierre de FEAT-018 — 2026-11-12:** dieciocho features completadas, con revisión final del usuario
 registrada. [FEAT-017 — Compartición selectiva de documentos](../features/FEAT-017-comparticion-documentos/spec.md)
 está **completada**, con revisión final y cierre aprobados el 2026-11-12.
 Compartición y recibidos verificados, 60/60 tareas y revisión técnica sin hallazgos
@@ -654,8 +667,8 @@ concede acceso general ni recíproco al historial.
 
 | Feature | Estado | Siguiente etapa |
 |---|---|---|
-| [FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md) | En progreso; [17/18 tareas](../features/FEAT-019-busqueda-header/tasks.md) completadas, controles/evidencia y revisión técnica con seguimiento sin hallazgos. | Revisión final del usuario y cierre. |
-| [FEAT-020 — Avatar de perfil elegible](../features/FEAT-020-avatar-perfil/spec.md) | SDD aprobado e implementación autorizada; 15/16 tareas, pruebas/controles/evidencia correctos y revisión técnica sin hallazgos. | Revisión final del usuario y cierre. |
+| [FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md) | Completada; [18/18 tareas](../features/FEAT-019-busqueda-header/tasks.md), controles/evidencia y revisión técnica sin hallazgos pendientes. Revisión final y cierre aprobados el 2026-11-23. | Sin pendientes de cierre. |
+| [FEAT-020 — Avatar de perfil elegible](../features/FEAT-020-avatar-perfil/spec.md) | Completada; [16/16 tareas](../features/FEAT-020-avatar-perfil/tasks.md), pruebas/controles/evidencia correctos y revisión técnica sin hallazgos. Revisión final y cierre aprobados el 2026-11-23. | Sin pendientes de cierre. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

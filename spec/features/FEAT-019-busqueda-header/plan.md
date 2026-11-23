@@ -4,8 +4,8 @@ Estado: Aprobado como plan técnico de la feature.
 Fecha de preparación: 2026-11-16.
 Base: [spec.md](spec.md), aprobada por el usuario el 2026-11-16.
 Aprobación del plan completo: Usuario, 2026-11-16; sección 5.
-Autorización actual: Implementación y verificación autorizadas el 2026-11-16;
-tasks.md §9. Las secciones de preparación conservan su contexto histórico.
+Revisión final y cierre aprobados por el usuario el 2026-11-23; tasks.md §22.
+Las secciones de preparación conservan su contexto histórico.
 
 ## 1. Enfoque y límites técnicos
 
