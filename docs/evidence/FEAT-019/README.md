@@ -3,7 +3,8 @@
 Fecha: 2026-11-16, America/Santiago. Implementación autorizada tras aprobación
 de spec, plan y 18 tareas. Cuentas exclusivamente ficticias `example.test`,
 PostgreSQL y archivos aislados del entorno habitual; no se copia la captura
-personal. Revisión final del usuario y cierre pendientes.
+personal. Revisión final y cierre aprobados por el usuario el 2026-11-23;
+registro en [tareas §22](../../../spec/features/FEAT-019-busqueda-header/tasks.md#22-revisión-final-y-cierre--2026-11-23).
 
 Controles: **571 pruebas backend y 298 frontend correctas**, Ruff, formato,
 Django, coherencia de migraciones, lint, tipos y build. Comandos, intentos

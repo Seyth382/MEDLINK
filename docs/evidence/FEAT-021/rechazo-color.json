@@ -1,0 +1,19 @@
+{
+  "chromium": "158.0.8127.18",
+  "viewport": 360,
+  "mode": "dev",
+  "realLogin": 204,
+  "realRejection": "403 csrf_failed",
+  "originalLabel": "Neutro",
+  "chosenLabel": "Azul",
+  "unchangedAfterRejection": true,
+  "writes": 2,
+  "retry": "explicit keyboard",
+  "persistedAfterReload": true,
+  "focus": [
+    "Guardar color",
+    "Azul",
+    "Guardar color",
+    "Cambiar color"
+  ]
+}

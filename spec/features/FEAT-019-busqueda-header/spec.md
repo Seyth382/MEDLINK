@@ -3,8 +3,7 @@
 Estado: Aprobado como especificación de la feature.
 Fecha de preparación: 2026-11-16.
 Aprobación del documento completo: Usuario, 2026-11-16; sección 8.
-Autorización actual: Implementación y verificación autorizadas el 2026-11-16;
-tasks.md §9. Revisión final y cierre pendientes.
+Revisión final y cierre aprobados por el usuario el 2026-11-23; tasks.md §22.
 
 ## 1. Problema y objetivo
 
@@ -137,8 +136,9 @@ No se eligen nuevas dependencias ni contratos técnicos en esta etapa.
 
 La especificación, el [plan técnico](plan.md) y las [18 tareas](tasks.md) están
 aprobados, con revisión del SDD y seguimiento de la compactación sin hallazgos.
-Implementación y verificación autorizadas; evidencia y estado de ejecución en
-tasks.md. La revisión final del usuario y el cierre siguen pendientes.
+Implementación y verificaciones completadas; evidencia y revisión técnica en
+tasks.md. Revisión final y cierre aprobados por el usuario el 2026-11-23,
+con 18/18 tareas completadas; registro en tasks.md §22.
 
 ## 8. Aprobación y autorización del plan — 2026-11-16
 

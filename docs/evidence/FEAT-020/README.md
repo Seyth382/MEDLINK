@@ -1,7 +1,8 @@
 # FEAT-020 — Evidencia de avatar de perfil elegible
 
 Fecha: 2026-11-17. Implementación y verificación autorizadas por el usuario;
-revisión final y cierre pendientes. Fuentes: [spec](../../../spec/features/FEAT-020-avatar-perfil/spec.md),
+revisión final y cierre aprobados por el usuario el 2026-11-23; registro en
+[tareas §14](../../../spec/features/FEAT-020-avatar-perfil/tasks.md#14-revisión-final-y-cierre--2026-11-23). Fuentes: [spec](../../../spec/features/FEAT-020-avatar-perfil/spec.md),
 [plan](../../../spec/features/FEAT-020-avatar-perfil/plan.md) y
 [tareas](../../../spec/features/FEAT-020-avatar-perfil/tasks.md).
 

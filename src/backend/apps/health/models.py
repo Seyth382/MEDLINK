@@ -98,3 +98,52 @@ class LaboratoryRecord(models.Model):
         related_name="laboratory_confirmations",
     )
     confirmed_at = models.DateTimeField(auto_now_add=True)
+
+
+TREATMENT_COLORS = ("neutral", "blue", "green", "yellow", "coral", "violet")
+
+
+class HistoryTreatment(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    name = models.CharField(max_length=100)
+    name_key = models.TextField(db_collation="C")
+    color = models.CharField(
+        max_length=7,
+        choices=[(color, color) for color in TREATMENT_COLORS],
+        default="neutral",
+    )
+    version = models.PositiveIntegerField(default=1)
+    creation_id = models.UUIDField()
+    creation_digest = models.CharField(max_length=64)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner", "name_key"], name="history_treatment_owner_name"
+            ),
+            models.UniqueConstraint(
+                fields=["owner", "creation_id"], name="history_treatment_owner_creation"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1), name="history_treatment_version"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(color__in=TREATMENT_COLORS),
+                name="history_treatment_color",
+            ),
+        ]
+
+
+class TreatmentDocument(models.Model):
+    treatment = models.ForeignKey(
+        HistoryTreatment, on_delete=models.PROTECT, related_name="document_links"
+    )
+    document = models.ForeignKey("documents.Document", on_delete=models.PROTECT)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["treatment", "document"], name="history_treatment_document"
+            )
+        ]

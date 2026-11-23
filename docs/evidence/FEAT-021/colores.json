@@ -1,0 +1,269 @@
+{
+  "chromium": "158.0.8127.18",
+  "runs": [
+    {
+      "mode": "dev",
+      "width": 360,
+      "ratios": [
+        {
+          "color": "neutral",
+          "tileName": 13.077819303725546,
+          "tileCount": 6.147542645829173,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.077819303725546,
+          "selection": 10.044526083042966,
+          "pickerFocus": 10.044526083042966
+        },
+        {
+          "color": "blue",
+          "tileName": 12.501619103261524,
+          "tileCount": 5.8766859209714735,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.501619103261524,
+          "selection": 9.601970806188307,
+          "pickerFocus": 9.601970806188307
+        },
+        {
+          "color": "green",
+          "tileName": 12.645380617877516,
+          "tileCount": 5.944264469153358,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.645380617877516,
+          "selection": 9.71238801335118,
+          "pickerFocus": 9.71238801335118
+        },
+        {
+          "color": "yellow",
+          "tileName": 13.115802493713309,
+          "tileCount": 6.165397555340568,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.115802493713309,
+          "selection": 10.073699382787256,
+          "pickerFocus": 10.073699382787256
+        },
+        {
+          "color": "coral",
+          "tileName": 12.424973325341384,
+          "tileCount": 5.8406567346489044,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.424973325341384,
+          "selection": 9.543102389551395,
+          "pickerFocus": 9.543102389551395
+        },
+        {
+          "color": "violet",
+          "tileName": 12.217712263778207,
+          "tileCount": 5.743228701336311,
+          "tileFocus": 9.38391383597676,
+          "pickerText": 12.217712263778207,
+          "selection": 9.38391383597676,
+          "pickerFocus": 9.38391383597676
+        }
+      ],
+      "keyboard": true,
+      "focusRestored": true,
+      "reload": true,
+      "relogin": false,
+      "linkedDocumentPreserved": true,
+      "otherColorPreserved": true
+    },
+    {
+      "mode": "dev",
+      "width": 1280,
+      "ratios": [
+        {
+          "color": "neutral",
+          "tileName": 13.077819303725546,
+          "tileCount": 6.147542645829173,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.077819303725546,
+          "selection": 10.044526083042966,
+          "pickerFocus": 10.044526083042966
+        },
+        {
+          "color": "blue",
+          "tileName": 12.501619103261524,
+          "tileCount": 5.8766859209714735,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.501619103261524,
+          "selection": 9.601970806188307,
+          "pickerFocus": 9.601970806188307
+        },
+        {
+          "color": "green",
+          "tileName": 12.645380617877516,
+          "tileCount": 5.944264469153358,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.645380617877516,
+          "selection": 9.71238801335118,
+          "pickerFocus": 9.71238801335118
+        },
+        {
+          "color": "yellow",
+          "tileName": 13.115802493713309,
+          "tileCount": 6.165397555340568,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.115802493713309,
+          "selection": 10.073699382787256,
+          "pickerFocus": 10.073699382787256
+        },
+        {
+          "color": "coral",
+          "tileName": 12.424973325341384,
+          "tileCount": 5.8406567346489044,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.424973325341384,
+          "selection": 9.543102389551395,
+          "pickerFocus": 9.543102389551395
+        },
+        {
+          "color": "violet",
+          "tileName": 12.217712263778207,
+          "tileCount": 5.743228701336311,
+          "tileFocus": 9.38391383597676,
+          "pickerText": 12.217712263778207,
+          "selection": 9.38391383597676,
+          "pickerFocus": 9.38391383597676
+        }
+      ],
+      "keyboard": true,
+      "focusRestored": true,
+      "reload": true,
+      "relogin": true,
+      "linkedDocumentPreserved": true,
+      "otherColorPreserved": true
+    },
+    {
+      "mode": "preview",
+      "width": 360,
+      "ratios": [
+        {
+          "color": "neutral",
+          "tileName": 13.077819303725546,
+          "tileCount": 6.147542645829173,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.077819303725546,
+          "selection": 10.044526083042966,
+          "pickerFocus": 10.044526083042966
+        },
+        {
+          "color": "blue",
+          "tileName": 12.501619103261524,
+          "tileCount": 5.8766859209714735,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.501619103261524,
+          "selection": 9.601970806188307,
+          "pickerFocus": 9.601970806188307
+        },
+        {
+          "color": "green",
+          "tileName": 12.645380617877516,
+          "tileCount": 5.944264469153358,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.645380617877516,
+          "selection": 9.71238801335118,
+          "pickerFocus": 9.71238801335118
+        },
+        {
+          "color": "yellow",
+          "tileName": 13.115802493713309,
+          "tileCount": 6.165397555340568,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.115802493713309,
+          "selection": 10.073699382787256,
+          "pickerFocus": 10.073699382787256
+        },
+        {
+          "color": "coral",
+          "tileName": 12.424973325341384,
+          "tileCount": 5.8406567346489044,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.424973325341384,
+          "selection": 9.543102389551395,
+          "pickerFocus": 9.543102389551395
+        },
+        {
+          "color": "violet",
+          "tileName": 12.217712263778207,
+          "tileCount": 5.743228701336311,
+          "tileFocus": 9.38391383597676,
+          "pickerText": 12.217712263778207,
+          "selection": 9.38391383597676,
+          "pickerFocus": 9.38391383597676
+        }
+      ],
+      "keyboard": true,
+      "focusRestored": true,
+      "reload": true,
+      "relogin": true,
+      "linkedDocumentPreserved": true,
+      "otherColorPreserved": true
+    },
+    {
+      "mode": "preview",
+      "width": 1280,
+      "ratios": [
+        {
+          "color": "neutral",
+          "tileName": 13.077819303725546,
+          "tileCount": 6.147542645829173,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.077819303725546,
+          "selection": 10.044526083042966,
+          "pickerFocus": 10.044526083042966
+        },
+        {
+          "color": "blue",
+          "tileName": 12.501619103261524,
+          "tileCount": 5.8766859209714735,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.501619103261524,
+          "selection": 9.601970806188307,
+          "pickerFocus": 9.601970806188307
+        },
+        {
+          "color": "green",
+          "tileName": 12.645380617877516,
+          "tileCount": 5.944264469153358,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.645380617877516,
+          "selection": 9.71238801335118,
+          "pickerFocus": 9.71238801335118
+        },
+        {
+          "color": "yellow",
+          "tileName": 13.115802493713309,
+          "tileCount": 6.165397555340568,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 13.115802493713309,
+          "selection": 10.073699382787256,
+          "pickerFocus": 10.073699382787256
+        },
+        {
+          "color": "coral",
+          "tileName": 12.424973325341384,
+          "tileCount": 5.8406567346489044,
+          "tileFocus": 9.499212932150657,
+          "pickerText": 12.424973325341384,
+          "selection": 9.543102389551395,
+          "pickerFocus": 9.543102389551395
+        },
+        {
+          "color": "violet",
+          "tileName": 12.217712263778207,
+          "tileCount": 5.743228701336311,
+          "tileFocus": 9.38391383597676,
+          "pickerText": 12.217712263778207,
+          "selection": 9.38391383597676,
+          "pickerFocus": 9.38391383597676
+        }
+      ],
+      "keyboard": true,
+      "focusRestored": true,
+      "reload": true,
+      "relogin": true,
+      "linkedDocumentPreserved": true,
+      "otherColorPreserved": true
+    }
+  ]
+}

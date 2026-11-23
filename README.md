@@ -1,20 +1,32 @@
 # MEDLINK
 
-En progreso: [FEAT-020 — Avatar de perfil elegible](spec/features/FEAT-020-avatar-perfil/spec.md).
+Completada: [FEAT-021 — Historial por tratamientos](spec/features/FEAT-021-historial-tratamientos/spec.md).
+El usuario aprobó el SDD completo el 2026-11-23. Historial permite crear
+tratamientos y asociar documentos propios guardados, incluidos los que aún
+no tienen resultados confirmados. Un documento puede pertenecer a varios
+tratamientos. Cada tarjeta del tablero admite un color de la paleta, elegido
+al crear el tratamiento o desde su detalle. La cronología tiene su propia entrada.
+[Funcionamiento](docs/modules/history.md) y
+[evidencia](docs/evidence/FEAT-021/README.md). Completadas 20/20 tareas base
+y 10/10 de color. El usuario aprobó la revisión final el 2026-11-23.
+[Tareas](spec/features/FEAT-021-historial-tratamientos/tasks.md).
+
+Completada: [FEAT-020 — Avatar de perfil elegible](spec/features/FEAT-020-avatar-perfil/spec.md).
 Spec, plan y [16 tareas](spec/features/FEAT-020-avatar-perfil/tasks.md) aprobados el
 2026-11-17, con implementación y verificación autorizadas. Disponible elección
 persistente de Hombre, Mujer, Doctor o Doctora en Mi perfil, con icono en el header.
 [Funcionamiento](docs/modules/profiles.md#avatar-privado-de-la-cuenta) y
 [evidencia](docs/evidence/FEAT-020/README.md). Pasan 618 pruebas backend y 321
-frontend, controles/build; revisión técnica sin hallazgos, 15/16 tareas.
-Revisión final y cierre pendientes.
+frontend, controles/build; revisión técnica sin hallazgos, 16/16 tareas.
+Revisión final y cierre aprobados por el usuario el 2026-11-23.
 
-En progreso: [FEAT-019 — Búsqueda de usuarios desde el header](spec/features/FEAT-019-busqueda-header/spec.md),
+Completada: [FEAT-019 — Búsqueda de usuarios desde el header](spec/features/FEAT-019-busqueda-header/spec.md),
 primer ajuste de pulido antes de Soporte y Administración. Spec, plan y
 [18 tareas](spec/features/FEAT-019-busqueda-header/tasks.md) aprobados el 2026-11-16,
 con implementación autorizada. El header permite buscar fragmentos de usuario
 y elegir perfiles desde un desplegable; [funcionamiento](docs/modules/dashboard.md)
-y [evidencia](docs/evidence/FEAT-019/README.md). Revisión final y cierre pendientes.
+y [evidencia](docs/evidence/FEAT-019/README.md). Revisión final y cierre aprobados
+por el usuario el 2026-11-23: 18/18 tareas completadas.
 
 Completada: [FEAT-018 — Aportes de informes y aceptación del titular](spec/features/FEAT-018-aportes-informes/spec.md).
 SDD completo y tareas aprobados por el usuario el 2026-11-12. Aporte adicional

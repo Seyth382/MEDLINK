@@ -1,0 +1,329 @@
+{
+  "chromium": "158.0.8127.18",
+  "measurements": [
+    {
+      "mode": "dev",
+      "viewport": 360,
+      "document": 360,
+      "columns": 2,
+      "cards": [
+        {
+          "name": "Chequeo anual",
+          "titleHeight": 20,
+          "titleScrollHeight": 20,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 98,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Control de rodilla",
+          "titleHeight": 40,
+          "titleScrollHeight": 40,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 78,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Oftalmología",
+          "titleHeight": 20,
+          "titleScrollHeight": 20,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 98,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Seguimiento de alergias",
+          "titleHeight": 40,
+          "titleScrollHeight": 40,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 78,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de alfa",
+          "titleHeight": 160,
+          "titleScrollHeight": 160,
+          "width": 158,
+          "height": 249,
+          "titleOffset": 49,
+          "arrowBottom": 41,
+          "countBottom": 232
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de beta",
+          "titleHeight": 160,
+          "titleScrollHeight": 160,
+          "width": 158,
+          "height": 249,
+          "titleOffset": 49,
+          "arrowBottom": 41,
+          "countBottom": 232
+        },
+        {
+          "name": "Tratamiento con un nombre largo para verificar el ajuste en pantallas de tamaño reducido",
+          "titleHeight": 120,
+          "titleScrollHeight": 120,
+          "width": 158,
+          "height": 209,
+          "titleOffset": 49,
+          "arrowBottom": 41,
+          "countBottom": 192
+        }
+      ],
+      "pointer": true,
+      "keyboard": true,
+      "back": true
+    },
+    {
+      "mode": "dev",
+      "viewport": 1280,
+      "document": 1280,
+      "columns": 4,
+      "cards": [
+        {
+          "name": "Chequeo anual",
+          "titleHeight": 23,
+          "titleScrollHeight": 23,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 159,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Control de rodilla",
+          "titleHeight": 23,
+          "titleScrollHeight": 23,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 159,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Oftalmología",
+          "titleHeight": 23,
+          "titleScrollHeight": 23,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 159,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Seguimiento de alergias",
+          "titleHeight": 45,
+          "titleScrollHeight": 46,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 136.5,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de alfa",
+          "titleHeight": 135,
+          "titleScrollHeight": 136,
+          "width": 228,
+          "height": 238.5,
+          "titleOffset": 57,
+          "arrowBottom": 49,
+          "countBottom": 217.5
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de beta",
+          "titleHeight": 135,
+          "titleScrollHeight": 136,
+          "width": 228,
+          "height": 238.5,
+          "titleOffset": 57,
+          "arrowBottom": 49,
+          "countBottom": 217.5
+        },
+        {
+          "name": "Tratamiento con un nombre largo para verificar el ajuste en pantallas de tamaño reducido",
+          "titleHeight": 113,
+          "titleScrollHeight": 113,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 69,
+          "arrowBottom": 49,
+          "countBottom": 207
+        }
+      ],
+      "pointer": true,
+      "keyboard": true,
+      "back": true
+    },
+    {
+      "mode": "preview",
+      "viewport": 360,
+      "document": 360,
+      "columns": 2,
+      "cards": [
+        {
+          "name": "Chequeo anual",
+          "titleHeight": 20,
+          "titleScrollHeight": 20,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 98,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Control de rodilla",
+          "titleHeight": 40,
+          "titleScrollHeight": 40,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 78,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Oftalmología",
+          "titleHeight": 20,
+          "titleScrollHeight": 20,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 98,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Seguimiento de alergias",
+          "titleHeight": 40,
+          "titleScrollHeight": 40,
+          "width": 158,
+          "height": 158,
+          "titleOffset": 78,
+          "arrowBottom": 41,
+          "countBottom": 141
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de alfa",
+          "titleHeight": 160,
+          "titleScrollHeight": 160,
+          "width": 158,
+          "height": 249,
+          "titleOffset": 49,
+          "arrowBottom": 41,
+          "countBottom": 232
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de beta",
+          "titleHeight": 160,
+          "titleScrollHeight": 160,
+          "width": 158,
+          "height": 249,
+          "titleOffset": 49,
+          "arrowBottom": 41,
+          "countBottom": 232
+        },
+        {
+          "name": "Tratamiento con un nombre largo para verificar el ajuste en pantallas de tamaño reducido",
+          "titleHeight": 120,
+          "titleScrollHeight": 120,
+          "width": 158,
+          "height": 209,
+          "titleOffset": 49,
+          "arrowBottom": 41,
+          "countBottom": 192
+        }
+      ],
+      "pointer": true,
+      "keyboard": true,
+      "back": true
+    },
+    {
+      "mode": "preview",
+      "viewport": 1280,
+      "document": 1280,
+      "columns": 4,
+      "cards": [
+        {
+          "name": "Chequeo anual",
+          "titleHeight": 23,
+          "titleScrollHeight": 23,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 159,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Control de rodilla",
+          "titleHeight": 23,
+          "titleScrollHeight": 23,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 159,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Oftalmología",
+          "titleHeight": 23,
+          "titleScrollHeight": 23,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 159,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Seguimiento de alergias",
+          "titleHeight": 45,
+          "titleScrollHeight": 46,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 136.5,
+          "arrowBottom": 49,
+          "countBottom": 207
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de alfa",
+          "titleHeight": 135,
+          "titleScrollHeight": 136,
+          "width": 228,
+          "height": 238.5,
+          "titleOffset": 57,
+          "arrowBottom": 49,
+          "countBottom": 217.5
+        },
+        {
+          "name": "Seguimiento ficticio con nombre extenso y con un comienzo compartido para probar la tarjeta de beta",
+          "titleHeight": 135,
+          "titleScrollHeight": 136,
+          "width": 228,
+          "height": 238.5,
+          "titleOffset": 57,
+          "arrowBottom": 49,
+          "countBottom": 217.5
+        },
+        {
+          "name": "Tratamiento con un nombre largo para verificar el ajuste en pantallas de tamaño reducido",
+          "titleHeight": 113,
+          "titleScrollHeight": 113,
+          "width": 228,
+          "height": 228,
+          "titleOffset": 69,
+          "arrowBottom": 49,
+          "countBottom": 207
+        }
+      ],
+      "pointer": true,
+      "keyboard": true,
+      "back": true
+    }
+  ]
+}

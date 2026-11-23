@@ -1,0 +1,122 @@
+{
+  "chromium": "158.0.8127.18",
+  "measurements": [
+    {
+      "mode": "dev",
+      "viewport": 360,
+      "measures": [
+        {
+          "label": "detalle",
+          "viewport": 360,
+          "document": 360
+        },
+        {
+          "label": "índice",
+          "viewport": 360,
+          "document": 360
+        }
+      ],
+      "keyboard": true,
+      "focusTransfer": [
+        "crear: Nombre, Cancelar, Nuevo tratamiento",
+        "renombrar: Nombre, Cambiar nombre",
+        "agregar: encabezado del selector, Agregar documento",
+        "asociar: encabezado del selector, disparador o Sin tratamiento",
+        "quitar: Agregar documento"
+      ],
+      "download": true,
+      "legacyPage": true,
+      "report": true,
+      "unassignedRoundTrip": true,
+      "reload": true
+    },
+    {
+      "mode": "dev",
+      "viewport": 1280,
+      "measures": [
+        {
+          "label": "detalle",
+          "viewport": 1280,
+          "document": 1280
+        },
+        {
+          "label": "índice",
+          "viewport": 1280,
+          "document": 1280
+        }
+      ],
+      "keyboard": true,
+      "focusTransfer": [
+        "crear: Nombre, Cancelar, Nuevo tratamiento",
+        "renombrar: Nombre, Cambiar nombre",
+        "agregar: encabezado del selector, Agregar documento",
+        "asociar: encabezado del selector, disparador o Sin tratamiento",
+        "quitar: Agregar documento"
+      ],
+      "download": true,
+      "legacyPage": true,
+      "report": true,
+      "unassignedRoundTrip": true,
+      "reload": true
+    },
+    {
+      "mode": "preview",
+      "viewport": 360,
+      "measures": [
+        {
+          "label": "detalle",
+          "viewport": 360,
+          "document": 360
+        },
+        {
+          "label": "índice",
+          "viewport": 360,
+          "document": 360
+        }
+      ],
+      "keyboard": true,
+      "focusTransfer": [
+        "crear: Nombre, Cancelar, Nuevo tratamiento",
+        "renombrar: Nombre, Cambiar nombre",
+        "agregar: encabezado del selector, Agregar documento",
+        "asociar: encabezado del selector, disparador o Sin tratamiento",
+        "quitar: Agregar documento"
+      ],
+      "download": true,
+      "legacyPage": true,
+      "report": true,
+      "unassignedRoundTrip": true,
+      "reload": true
+    },
+    {
+      "mode": "preview",
+      "viewport": 1280,
+      "measures": [
+        {
+          "label": "detalle",
+          "viewport": 1280,
+          "document": 1280
+        },
+        {
+          "label": "índice",
+          "viewport": 1280,
+          "document": 1280
+        }
+      ],
+      "keyboard": true,
+      "focusTransfer": [
+        "crear: Nombre, Cancelar, Nuevo tratamiento",
+        "renombrar: Nombre, Cambiar nombre",
+        "agregar: encabezado del selector, Agregar documento",
+        "asociar: encabezado del selector, disparador o Sin tratamiento",
+        "quitar: Agregar documento"
+      ],
+      "download": true,
+      "legacyPage": true,
+      "report": true,
+      "unassignedRoundTrip": true,
+      "reload": true
+    }
+  ],
+  "isolation": true
+}

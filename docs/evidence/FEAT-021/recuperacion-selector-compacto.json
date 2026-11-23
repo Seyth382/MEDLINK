@@ -1,0 +1,16 @@
+{
+  "chromium": "158.0.8127.18",
+  "viewport": 360,
+  "conflictWithSecondSession": 409,
+  "recoveredColor": "coral",
+  "interruptedListingRefresh": 503,
+  "confirmedColorAfterRefreshError": "coral",
+  "retryWrites": 0,
+  "selectedColor": "blue",
+  "explicitWrites": 2,
+  "focus": [
+    "Consultar de nuevo",
+    "Azul",
+    "Cambiar color"
+  ]
+}

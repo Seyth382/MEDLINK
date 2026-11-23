@@ -1,17 +1,28 @@
 # MEDLINK — Índice de documentación
 
-En progreso: [FEAT-020 — Avatar de perfil elegible](../spec/features/FEAT-020-avatar-perfil/spec.md).
+Completada: [FEAT-021 — Historial por tratamientos](../spec/features/FEAT-021-historial-tratamientos/spec.md).
+SDD aprobado el 2026-11-23 e implementación disponible. El
+[historial](modules/history.md) explica tratamientos, color de tarjetas, pertenencia,
+«Sin tratamiento», cronología y contratos privados. El estado del trabajo
+y la [evidencia](evidence/FEAT-021/README.md) se registran en las
+[tareas](../spec/features/FEAT-021-historial-tratamientos/tasks.md).
+La revisión técnica concluyó sin hallazgos pendientes. La revisión final del
+usuario quedó registrada el 2026-11-23.
+
+Completada: [FEAT-020 — Avatar de perfil elegible](../spec/features/FEAT-020-avatar-perfil/spec.md).
 Spec, plan y [16 tareas](../spec/features/FEAT-020-avatar-perfil/tasks.md) aprobados el
 2026-11-17; implementación autorizada. [Funcionamiento](modules/profiles.md#avatar-privado-de-la-cuenta)
 y [evidencia](evidence/FEAT-020/README.md) de la preferencia privada y el selector.
 618 pruebas backend y 321 frontend, controles/build y revisión técnica sin
-hallazgos; 15/16 tareas. Revisión final del usuario y cierre pendientes.
+hallazgos; 16/16 tareas. Revisión final y cierre aprobados por el usuario
+el 2026-11-23.
 
-En progreso: [FEAT-019 — Búsqueda de usuarios desde el header](../spec/features/FEAT-019-busqueda-header/spec.md).
+Completada: [FEAT-019 — Búsqueda de usuarios desde el header](../spec/features/FEAT-019-busqueda-header/spec.md).
 Spec, plan y [18 tareas](../spec/features/FEAT-019-busqueda-header/tasks.md) aprobados
 el 2026-11-16, con implementación autorizada. [Funcionamiento del buscador](modules/dashboard.md)
-y [evidencia](evidence/FEAT-019/README.md). Revisión final y cierre pendientes;
-primer ajuste de pulido antes de iniciar Soporte y Administración.
+y [evidencia](evidence/FEAT-019/README.md). Revisión final y cierre aprobados
+por el usuario el 2026-11-23: 18/18 tareas. Soporte y Administración conserva
+su preparación pendiente.
 
 Este índice permite recuperar el contexto del proyecto y encontrar la explicación
 del funcionamiento desarrollado. Las reglas de documentación están en las

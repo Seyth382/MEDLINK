@@ -1,5 +1,88 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-23
+
+- Registrada la revisión final de FEAT-021. El usuario aprobó el resultado
+  de Historial y autorizó crear y publicar los commits en GitHub. Se
+  completaron las 20 tareas base, las 10 de color y el ajuste del selector.
+  [Cierre de FEAT-021](../spec/features/FEAT-021-historial-tratamientos/tasks.md#11-revisión-final-y-cierre--2026-11-23).
+
+- El círculo de color de Historial muestra un ícono de paleta de pintor
+  con el color actual, tanto al crear un tratamiento como en su detalle.
+
+- El selector de color de Historial ahora es un círculo que muestra el
+  color actual y abre los otros cinco. En el detalle, elegir otro color
+  guarda al instante. En el alta, se guarda al crear el tratamiento.
+  Pasaron las 337 pruebas de frontend y se verificó el recorrido con
+  teclado y persistencia en Chromium. [Evidencia](evidence/FEAT-021/README.md#selector-compacto-y-guardado-al-elegir--2026-11-23).
+
+- El usuario aprobó las tareas de color por tratamiento y autorizó la implementación.
+  «Mi historial» permite elegir entre seis colores al crear o editar un
+  tratamiento, con vista previa y retorno a neutro. La preferencia se guarda
+  por tratamiento. Salud 0006 asigna el color neutro a los tratamientos
+  existentes y se aplicó en la instancia local. Pasaron 87 pruebas de Salud
+  e Informes y 336 de frontend. Se resolvieron los cuatro hallazgos de la
+  revisión independiente y se completaron las diez tareas de la ampliación.
+  [Evidencia](evidence/FEAT-021/README.md#color-por-tratamiento--2026-11-23).
+
+- El usuario aprobó el plan de color por tratamiento. Se prepararon
+  [diez tareas](../spec/features/FEAT-021-historial-tratamientos/tasks.md#9-tareas-de-color-por-tratamiento--2026-11-23)
+  para la persistencia, el selector, la verificación y la revisión de la
+  ampliación. La revisión independiente confirmó resueltas dos observaciones
+  sobre recuperación del alta y accesibilidad. La implementación queda
+  pendiente de aprobación de tareas.
+
+- El usuario confirma la elección individual de color en cada tarjeta.
+  Preparado el [plan de color](../spec/features/FEAT-021-historial-tratamientos/plan.md#8-plan-de-color-por-tratamiento--2026-11-23)
+  para revisión, con elección al crear y editar, persistencia por tratamiento
+  y compatibilidad con los tratamientos y reintentos previos.
+
+- El índice de Historial muestra los tratamientos como tarjetas cuadradas
+  con recuento. Toda la tarjeta abre el detalle. Pasaron 23 pruebas de
+  Historial, controles y build, con cuatro recorridos de Chromium para
+  toque, clic y teclado. La elección de color queda en borrador en la
+  especificación de FEAT-021.
+
+- El usuario aprobó las 20 tareas y autorizó implementar FEAT-021. «Mi historial»
+  abre tratamientos privados con asociación múltiple de documentos, «Sin
+  tratamiento» y una cronología accesible por enlace. Migración aditiva y API
+  versionada. La [evidencia](evidence/FEAT-021/README.md) registra pruebas en
+  PostgreSQL, frontend y recorrido con dos cuentas ficticias. La revisión
+  independiente y su seguimiento confirmaron resueltas las observaciones de
+  paginación concurrente y foco. Migración aditiva aplicada en desarrollo
+  local. Completadas 19/20 tareas, con revisión final del usuario pendiente.
+
+- El usuario aprobó el plan técnico de FEAT-021 y autorizó preparar las
+  [20 tareas](../spec/features/FEAT-021-historial-tratamientos/tasks.md).
+  El desglose cubre los once criterios de aceptación. La revisión independiente
+  y su seguimiento confirmaron resueltas dos observaciones de diseño sobre
+  coherencia de lecturas y recuperación de páginas. Las tareas quedan
+  pendientes de aprobación humana antes de implementar.
+
+- El usuario aprobó la especificación de FEAT-021 y autorizó preparar su
+  [plan técnico](../spec/features/FEAT-021-historial-tratamientos/plan.md).
+  El plan describe la relación entre tratamientos y documentos, las consultas
+  privadas con estados, la navegación y la verificación. Queda en revisión
+  antes de preparar las tareas. La verificación de esta etapa es documental.
+
+- Preparado únicamente el borrador de especificación de FEAT-021, solicitado
+  para organizar Historial en tratamientos y consultar documentos relacionados.
+  Registradas la solicitud confirmada y las propuestas de recorrido, privacidad,
+  integridad y aceptación. El usuario confirmó nombres libres, documentos en
+  varios tratamientos y consulta de todos los documentos relacionados con su
+  estado. Esas aclaraciones no aprueban el resto del borrador.
+  Actualizados roadmap e índices, conservando
+  los cierres anteriores. Sin aprobación completa, plan, tareas o código nuevos;
+  captura personal no copiada al repositorio. Verificación exclusivamente documental.
+
+- Registradas la revisión final y la aprobación expresa del usuario para cerrar
+  FEAT-019 y FEAT-020. Completadas T18 y T16, respectivamente: 18/18 y 16/16
+  tareas; veinte features cerradas en total. Actualizados SDD, roadmap, índices
+  y cabeceras de evidencia, conservando verificaciones y revisiones técnicas
+  anteriores. Integración previa en `main` comprobada en el historial local
+  mediante PR #17 (`37389e1`) y PR #18 (`993c214`). Cambio exclusivamente
+  documental, sin repetir suites de aplicación ni iniciar la fase 6.
+
 ## 2026-11-18
 
 - Autorizados por el usuario commit y publicación de la rama de FEAT-020,
