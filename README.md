@@ -1,5 +1,16 @@
 # MEDLINK
 
+Completada: [FEAT-021 — Historial por tratamientos](spec/features/FEAT-021-historial-tratamientos/spec.md).
+El usuario aprobó el SDD completo el 2026-11-23. Historial permite crear
+tratamientos y asociar documentos propios guardados, incluidos los que aún
+no tienen resultados confirmados. Un documento puede pertenecer a varios
+tratamientos. Cada tarjeta del tablero admite un color de la paleta, elegido
+al crear el tratamiento o desde su detalle. La cronología tiene su propia entrada.
+[Funcionamiento](docs/modules/history.md) y
+[evidencia](docs/evidence/FEAT-021/README.md). Completadas 20/20 tareas base
+y 10/10 de color. El usuario aprobó la revisión final el 2026-11-23.
+[Tareas](spec/features/FEAT-021-historial-tratamientos/tasks.md).
+
 Completada: [FEAT-020 — Avatar de perfil elegible](spec/features/FEAT-020-avatar-perfil/spec.md).
 Spec, plan y [16 tareas](spec/features/FEAT-020-avatar-perfil/tasks.md) aprobados el
 2026-11-17, con implementación y verificación autorizadas. Disponible elección

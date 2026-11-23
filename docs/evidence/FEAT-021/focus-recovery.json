@@ -1,0 +1,14 @@
+{
+  "chromium": "158.0.8127.18",
+  "viewport": 360,
+  "mode": "dev",
+  "simulated": "pérdida de conexión antes de enviar y en primera lectura de recuperación",
+  "operations": 1,
+  "recoveries": 2,
+  "focus": [
+    "Nombre del tratamiento",
+    "Crear tratamiento",
+    "Comprobar el cambio",
+    "Nombre del tratamiento"
+  ]
+}

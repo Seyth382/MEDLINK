@@ -1,0 +1,46 @@
+{
+  "chromium": "158.0.8127.18",
+  "environment": "Compose aislado con datos ficticios",
+  "results": [
+    {
+      "width": 360,
+      "touchTarget": [
+        44,
+        44
+      ],
+      "paletteAlternatives": 5,
+      "draftWrites": 0,
+      "keyboardNavigationWrites": 0,
+      "creationWrites": 1,
+      "automaticColorWrites": 1,
+      "persistedOnReload": true,
+      "persistedInNewSession": true,
+      "contrast": {
+        "text": 12.217712263778207,
+        "swatch": 3.8653821666392494,
+        "outline": 9.499212932150657
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "touchTarget": [
+        44,
+        44
+      ],
+      "paletteAlternatives": 5,
+      "draftWrites": 0,
+      "keyboardNavigationWrites": 0,
+      "creationWrites": 1,
+      "automaticColorWrites": 1,
+      "persistedOnReload": true,
+      "persistedInNewSession": true,
+      "contrast": {
+        "text": 12.217712263778207,
+        "swatch": 3.8653821666392494,
+        "outline": 9.499212932150657
+      },
+      "errors": []
+    }
+  ]
+}
