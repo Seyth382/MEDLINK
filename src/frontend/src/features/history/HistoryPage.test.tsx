@@ -80,7 +80,7 @@ function Probe() {
     </>
   );
 }
-function mount(path = '/historial') {
+function mount(path = '/historial/cronologia') {
   return render(
     <MemoryRouter initialEntries={[path]} useTransitions={false}>
       <App />
@@ -176,7 +176,7 @@ it('muestra resumen, cuatro modos y fechas calendario sin desplazamiento', async
   expect(screen.getByText('Fecha de emisión en conflicto')).toBeInTheDocument();
   expect(screen.getAllByText('1 de noviembre de 2026')).toHaveLength(2);
   expect(screen.getAllByText(/Confirmado el/)).toHaveLength(4);
-  expect(screen.getByRole('heading', { name: 'Mi historial' })).toHaveFocus();
+  expect(screen.getByRole('heading', { name: 'Cronología' })).toHaveFocus();
   expect(screen.getByRole('link', { name: 'Mis documentos' })).toHaveAttribute(
     'href',
     '/documentos',
@@ -200,7 +200,7 @@ it('pagina por URL sin acumular, recarga directa y Atrás/Adelante', async () =>
     screen.getByRole('heading', { name: 'Sin fecha definida' }),
   ).toBeInTheDocument();
   expect(screen.getByLabelText('Ubicación')).toHaveTextContent(
-    '/historial?page=2',
+    '/historial/cronologia?page=2',
   );
   fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
   await screen.findByText('Laboratorio ficticio 1');
@@ -225,7 +225,7 @@ it('enlaza resultados y documento, y Atrás recupera la página del historial', 
   fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
   await screen.findByText('Laboratorio ficticio 21');
   expect(screen.getByLabelText('Ubicación')).toHaveTextContent(
-    '/historial?page=2',
+    '/historial/cronologia?page=2',
   );
 });
 

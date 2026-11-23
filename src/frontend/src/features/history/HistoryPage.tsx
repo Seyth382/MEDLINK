@@ -31,7 +31,7 @@ export function HistoryPage({
     retrySession.current = access.retry;
   });
   useLayoutEffect(() => {
-    document.title = 'Mi historial | MEDLINK';
+    document.title = 'Cronología | MEDLINK';
     heading.current?.focus({ preventScroll: true });
   }, []);
   useLayoutEffect(() => {
@@ -163,12 +163,13 @@ export function HistoryPage({
         <nav aria-label="Historial">
           {navigation('/inicio', 'Inicio')}
           {navigation('/documentos', 'Mis documentos')}
+          {navigation('/historial', 'Tratamientos')}
         </nav>
         <div className="documents-heading">
           <div>
             <p className="documents-eyebrow">TU ESPACIO PERSONAL</p>
             <h1 tabIndex={-1} ref={heading}>
-              Mi historial
+              Cronología
             </h1>
             <p>
               Laboratorios confirmados e informes aceptados, con su autoría y
@@ -183,7 +184,7 @@ export function HistoryPage({
               Esta página del historial no existe. Vuelve a la primera para
               consultar tus resultados.
             </p>
-            {navigation('/historial', 'Volver a la primera página')}
+            {navigation('/historial/cronologia', 'Volver a la primera página')}
           </div>
         ) : state.kind === 'loading' ? (
           <p role="status">Consultando historial…</p>
@@ -239,12 +240,12 @@ export function HistoryPage({
               >
                 {data.previous !== null &&
                   navigation(
-                    `/historial?page=${data.previous}`,
+                    `/historial/cronologia?page=${data.previous}`,
                     'Página anterior',
                   )}
                 {data.next !== null &&
                   navigation(
-                    `/historial?page=${data.next}`,
+                    `/historial/cronologia?page=${data.next}`,
                     'Página siguiente',
                   )}
               </nav>

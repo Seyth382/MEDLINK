@@ -22,3 +22,174 @@
 .history-pagination {
   @apply mt-8 flex flex-wrap justify-between gap-6;
 }
+
+.treatment-main {
+  @apply min-w-0;
+  --treatment-indicator: #023c77;
+}
+
+.treatment-main h1,
+.treatment-main h2,
+.treatment-tile-title,
+.treatment-picker span {
+  overflow-wrap: anywhere;
+}
+
+.treatment-list,
+.treatment-picker {
+  @apply grid list-none gap-3 p-0;
+}
+
+.treatment-picker li {
+  @apply flex flex-wrap items-baseline justify-between gap-3;
+}
+
+.treatment-grid {
+  @apply grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 md:gap-4 lg:grid-cols-4;
+}
+
+.documents .treatment-tile {
+  @apply relative grid min-w-0 grid-cols-1 rounded-3xl border;
+  border-color: var(--treatment-edge, #ccdce9);
+  background: var(--treatment-bg, #f0f6fb);
+  color: inherit;
+  text-decoration: none;
+}
+
+.treatment-tile::before {
+  content: '';
+  grid-area: 1 / 1;
+  @apply aspect-square w-full self-start;
+}
+
+.treatment-tile-copy {
+  grid-area: 1 / 1;
+  @apply grid min-w-0 gap-2 self-end px-4 pt-12 pb-4 md:px-5 md:pt-14 md:pb-5;
+}
+
+.documents .treatment-tile:hover {
+  border-color: var(--medlink-blue);
+  background: var(--treatment-accent, #e4eff8);
+}
+
+.treatment-tile-title {
+  @apply text-base leading-tight font-semibold md:text-lg;
+}
+
+.treatment-tile-count {
+  @apply text-xs leading-tight md:text-sm;
+  color: var(--medlink-muted);
+}
+
+.treatment-tile-arrow {
+  @apply absolute top-3 right-3 grid size-7 place-items-center rounded-full text-base leading-none md:top-4 md:right-4 md:size-8;
+  background: var(--treatment-accent, #dcebf7);
+  color: #154776;
+}
+
+.treatment-actions {
+  @apply my-4 flex flex-wrap items-center gap-4;
+}
+
+.treatment-form {
+  @apply my-5 grid gap-3;
+}
+
+.treatment-form input {
+  @apply w-full max-w-lg rounded-xl border px-4 py-2;
+  background: var(--medlink-surface, white);
+  color: inherit;
+}
+
+[data-treatment-color='neutral'] {
+  --treatment-bg: #f4f5f6;
+  --treatment-accent: #e6eaee;
+  --treatment-edge: #d2d9e0;
+  --treatment-swatch: #667581;
+}
+
+[data-treatment-color='blue'] {
+  --treatment-bg: #e6f1ff;
+  --treatment-accent: #d4e7fd;
+  --treatment-edge: #b2cde8;
+  --treatment-swatch: #356eae;
+}
+
+[data-treatment-color='green'] {
+  --treatment-bg: #e6f5e9;
+  --treatment-accent: #d6eedc;
+  --treatment-edge: #b0d1b9;
+  --treatment-swatch: #3d7951;
+}
+
+[data-treatment-color='yellow'] {
+  --treatment-bg: #fff5d7;
+  --treatment-accent: #faebb4;
+  --treatment-edge: #e1cd89;
+  --treatment-swatch: #a67111;
+}
+
+[data-treatment-color='coral'] {
+  --treatment-bg: #ffebe6;
+  --treatment-accent: #f9ddd5;
+  --treatment-edge: #e3baaf;
+  --treatment-swatch: #b75440;
+}
+
+[data-treatment-color='violet'] {
+  --treatment-bg: #f3eafb;
+  --treatment-accent: #e9dbf6;
+  --treatment-edge: #d0bce2;
+  --treatment-swatch: #8052a6;
+}
+
+.treatment-color-control {
+  display: contents;
+}
+
+.documents .treatment-color-trigger {
+  @apply inline-grid size-11 shrink-0 place-items-center justify-self-start rounded-full border p-0;
+  background: var(--treatment-bg);
+  border-color: var(--treatment-edge);
+}
+
+.treatment-color-swatch {
+  @apply size-3 shrink-0 rounded-full;
+  background: var(--treatment-swatch);
+}
+
+.treatment-color-icon {
+  @apply size-6;
+  color: var(--treatment-swatch);
+}
+
+.treatment-color-options {
+  @apply flex basis-full flex-wrap gap-2;
+}
+
+.documents .treatment-color-option {
+  @apply inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 py-1 text-sm;
+  background: var(--treatment-bg);
+  border-color: var(--treatment-edge);
+}
+
+.documents .treatment-color-trigger:hover:not(:disabled),
+.documents .treatment-color-option:hover:not(:disabled) {
+  background: var(--treatment-bg);
+  border-color: var(--treatment-swatch);
+}
+
+.documents .treatment-tile:focus-visible,
+.documents .treatment-color-trigger:focus-visible,
+.documents .treatment-color-option:focus-visible {
+  outline: 2px solid var(--treatment-indicator);
+  outline-offset: 2px;
+}
+
+.treatment-document h2 {
+  @apply mb-2 mt-3 text-xl font-semibold;
+}
+
+.treatment-document .treatment-actions {
+  @apply mb-0 text-sm;
+}

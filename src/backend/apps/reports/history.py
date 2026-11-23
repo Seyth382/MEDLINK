@@ -17,9 +17,13 @@ COLUMNS = (
 )
 
 
+def own_accepted_reports(owner):
+    return Report.objects.filter(document__owner=owner, state="accepted")
+
+
 def accepted_history(owner):
     return (
-        Report.objects.filter(document__owner=owner, state="accepted")
+        own_accepted_reports(owner)
         .order_by()
         .annotate(
             entry_type=Value("report", output_field=CharField()),

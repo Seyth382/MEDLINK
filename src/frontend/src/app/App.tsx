@@ -17,6 +17,7 @@ import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
+import { TreatmentHistoryPage } from '@/features/history/TreatmentHistoryPage';
 import { useVisibility } from '@/features/profile/useVisibility';
 import { VisibilityPage } from '@/features/profile/VisibilityPage';
 import { useUsername } from '@/features/profile/useUsername';
@@ -242,18 +243,27 @@ export function App() {
           }
         />
       ))}
-      <Route
-        path="/historial"
-        element={
-          <SessionPage
-            access={access}
-            profile={profile}
-            upload={upload}
-            headerSearch={headerSearch}
-            page="history"
-          />
-        }
-      />
+      {[
+        '/historial',
+        '/historial/cronologia',
+        '/historial/sin-tratamiento',
+        '/historial/tratamientos/:treatmentId',
+        '/historial/documentos/:documentId/informes',
+      ].map((path) => (
+        <Route
+          key={path}
+          path={path}
+          element={
+            <SessionPage
+              access={access}
+              profile={profile}
+              upload={upload}
+              headerSearch={headerSearch}
+              page="history"
+            />
+          }
+        />
+      ))}
       <Route path="*" element={<NotFound busy={access.busy} />} />
     </Routes>
   );
@@ -262,7 +272,7 @@ export function App() {
       matchPath('/perfil/*', location.pathname) ||
       matchPath('/perfiles/*', location.pathname) ||
       location.pathname === '/inicio' ||
-      location.pathname === '/historial' ||
+      matchPath('/historial/*', location.pathname) ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
   )
@@ -326,11 +336,18 @@ function SessionPage({
     );
   if (page === 'history') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
-    return (
-      <HistoryPage
-        key={`${location.key}:${session.account.id}`}
-        access={access}
-      />
+    const key = `${location.key}:${session.account.id}`;
+    if (
+      matchPath('/historial', location.pathname) &&
+      new URLSearchParams(location.search).has('page')
+    )
+      return (
+        <Navigate replace to={`/historial/cronologia${location.search}`} />
+      );
+    return matchPath('/historial/cronologia', location.pathname) ? (
+      <HistoryPage key={key} access={access} />
+    ) : (
+      <TreatmentHistoryPage key={key} access={access} />
     );
   }
   if (
