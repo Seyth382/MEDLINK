@@ -16,6 +16,7 @@ import { ProfilePage } from '@/features/profile/ProfilePage';
 import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { ExamsPage } from '@/features/exams/ExamsPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { TreatmentHistoryPage } from '@/features/history/TreatmentHistoryPage';
 import { useVisibility } from '@/features/profile/useVisibility';
@@ -244,6 +245,7 @@ export function App() {
         />
       ))}
       {[
+        '/examenes',
         '/historial',
         '/historial/cronologia',
         '/historial/sin-tratamiento',
@@ -273,6 +275,7 @@ export function App() {
       matchPath('/perfiles/*', location.pathname) ||
       location.pathname === '/inicio' ||
       matchPath('/historial/*', location.pathname) ||
+      matchPath('/examenes', location.pathname) ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
   )
@@ -337,6 +340,8 @@ function SessionPage({
   if (page === 'history') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     const key = `${location.key}:${session.account.id}`;
+    if (matchPath('/examenes', location.pathname))
+      return <ExamsPage key={key} access={access} />;
     if (
       matchPath('/historial', location.pathname) &&
       new URLSearchParams(location.search).has('page')

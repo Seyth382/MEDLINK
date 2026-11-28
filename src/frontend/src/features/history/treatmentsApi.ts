@@ -132,7 +132,7 @@ function option<T extends string>(
   return choice;
 }
 
-function documentSummary(value: unknown): HistoryDocument {
+export function documentSummary(value: unknown): HistoryDocument {
   const data = record(value);
   const confirmed = flag(data.confirmed);
   const draft = option(data.draft_state, [
@@ -194,7 +194,7 @@ function acceptedReport(value: unknown): AcceptedReport {
   };
 }
 
-function parsePage<T>(
+export function parsePage<T>(
   value: unknown,
   path: string,
   page: number,

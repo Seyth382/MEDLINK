@@ -14,7 +14,7 @@ const navigation = [
   { label: 'Resumen · Mi perfil', icon: assets.summary, to: '/perfil' },
   { label: 'Historial médico', icon: assets.history, to: '/historial' },
   { label: 'Informes', icon: assets.documents, to: '/informes/propios' },
-  { label: 'Exámenes', icon: assets.exams },
+  { label: 'Exámenes', icon: assets.exams, to: '/examenes' },
   { label: 'Documentos', icon: assets.documents, to: '/documentos' },
   { label: 'Medicamentos', icon: assets.medications },
   { label: 'Consultas', icon: assets.appointments },
@@ -22,6 +22,33 @@ const navigation = [
   { label: 'Alergias y condiciones', icon: assets.allergies },
   { label: 'Configuración', icon: assets.settings },
 ];
+
+const indicators = [
+  {
+    title: 'Documentos',
+    icon: assets.documentsIndicator,
+    color: 'documents',
+    to: '/documentos',
+  },
+  {
+    title: 'Exámenes',
+    icon: assets.examsIndicator,
+    color: 'exams',
+    to: '/examenes',
+  },
+  {
+    title: 'Medicamentos',
+    icon: assets.medicationsIndicator,
+    color: 'medications',
+    to: '/perfil/editar/treatments',
+  },
+  {
+    title: 'Próxima consulta',
+    icon: assets.appointmentsIndicator,
+    color: 'appointments',
+    to: undefined,
+  },
+] as const;
 
 function ProfileLink({
   blocked,
@@ -409,75 +436,69 @@ export function DashboardPage({
             </section>
           )}
           <section className="dashboard-indicators" aria-label="Indicadores">
-            {[
-              {
-                title: 'Documentos',
-                icon: assets.documentsIndicator,
-                color: 'documents',
-              },
-              {
-                title: 'Exámenes',
-                icon: assets.examsIndicator,
-                color: 'exams',
-              },
-              {
-                title: 'Medicamentos',
-                icon: assets.medicationsIndicator,
-                color: 'medications',
-              },
-              {
-                title: 'Próxima consulta',
-                icon: assets.appointmentsIndicator,
-                color: 'appointments',
-              },
-            ].map((item) => (
-              <article
-                key={item.title}
-                className={`dashboard-indicator ${item.color}`}
-                aria-label={item.title}
-              >
-                <div className="dashboard-indicator-icon">
-                  <img src={item.icon} alt="" />
-                </div>
-                <div>
-                  <h2>{item.title}</h2>
-                  {item.color === 'documents' ? (
-                    <p className="dashboard-indicator-state">
-                      {blocked ? (
-                        <span aria-disabled="true">Ver documentos</span>
-                      ) : (
-                        <Link to="/documentos">Ver documentos</Link>
-                      )}
-                    </p>
-                  ) : item.color === 'medications' ? (
-                    <>
-                      <p
-                        className={
-                          presentation?.medicationCount !== null && presentation
-                            ? 'dashboard-count'
-                            : 'dashboard-indicator-state'
-                        }
-                      >
-                        {presentation
-                          ? (presentation.medicationCount ??
-                            presentation.medicationState)
-                          : profile.error
-                            ? 'No disponible'
-                            : 'Cargando…'}
-                      </p>
-                      {presentation?.medicationCount !== null &&
-                        presentation && (
-                          <p className="dashboard-metadata">
-                            Entradas declaradas
-                          </p>
-                        )}
-                    </>
-                  ) : (
-                    <p className="dashboard-indicator-state">Próximamente</p>
-                  )}
-                </div>
-              </article>
-            ))}
+            {indicators.map((item) => {
+              const { to } = item;
+              const className = `dashboard-indicator dashboard-indicator--${item.color}`;
+              const titleId = `dashboard-indicator-${item.color}`;
+              const content = (
+                <>
+                  <div className="dashboard-indicator-icon">
+                    <img src={item.icon} alt="" />
+                  </div>
+                  <div>
+                    <h2 id={titleId}>{item.title}</h2>
+                    {item.color === 'medications' && (
+                      <>
+                        <p
+                          className={
+                            presentation?.medicationCount !== null &&
+                            presentation
+                              ? 'dashboard-count'
+                              : 'dashboard-indicator-state'
+                          }
+                        >
+                          {presentation
+                            ? (presentation.medicationCount ??
+                              presentation.medicationState)
+                            : profile.error
+                              ? 'No disponible'
+                              : 'Cargando…'}
+                        </p>
+                        {presentation?.medicationCount !== null &&
+                          presentation && (
+                            <p className="dashboard-metadata">
+                              Entradas declaradas
+                            </p>
+                          )}
+                      </>
+                    )}
+                    {!to && (
+                      <p className="dashboard-indicator-state">Próximamente</p>
+                    )}
+                  </div>
+                </>
+              );
+
+              return to && !blocked ? (
+                <Link
+                  key={item.color}
+                  to={to}
+                  className={className}
+                  aria-labelledby={titleId}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <article
+                  key={item.color}
+                  className={className}
+                  aria-labelledby={titleId}
+                  aria-disabled={to ? true : undefined}
+                >
+                  {content}
+                </article>
+              );
+            })}
           </section>
           <div className="dashboard-panels">
             <section

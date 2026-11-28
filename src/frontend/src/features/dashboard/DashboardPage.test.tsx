@@ -45,6 +45,11 @@ beforeEach(() => {
         if (readsFail) throw new TypeError('Lectura fallida');
         return json(structuredClone(profile));
       }
+      if (
+        input.startsWith('/api/documents/?') ||
+        input.startsWith('/api/history/exams/')
+      )
+        return json({ count: 0, next: null, previous: null, results: [] });
       throw new Error(`Solicitud inesperada: ${input}`);
     }),
   );
@@ -114,9 +119,7 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
     screen.getByText('Declaras no tener condiciones.'),
   ).toBeInTheDocument();
   expect(
-    within(screen.getByRole('article', { name: 'Medicamentos' })).getByText(
-      '2',
-    ),
+    within(screen.getByRole('link', { name: 'Medicamentos' })).getByText('2'),
   ).toBeInTheDocument();
   expect(screen.queryByText('Activos')).not.toBeInTheDocument();
   expect(screen.getByText('O+')).toBeInTheDocument();
@@ -146,8 +149,10 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
           '/inicio',
           '/perfil',
           '/perfil/configuracion',
+          '/perfil/editar/treatments',
           '/documentos',
           '/historial',
+          '/examenes',
           '/perfiles',
           '/informes/propios',
         ].includes(link.getAttribute('href') ?? ''),
@@ -161,6 +166,35 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
   ).toHaveTextContent('Próximamente');
   expect(calls.every((call) => call.startsWith('GET'))).toBe(true);
 });
+
+it.each([
+  ['Documentos', '/documentos', 'Mis documentos'],
+  ['Exámenes', '/examenes', 'Exámenes'],
+  [
+    'Medicamentos',
+    '/perfil/editar/treatments',
+    'Editar medicamentos y otros tratamientos',
+  ],
+])(
+  'abre %s al seleccionar el contenido de su tarjeta',
+  async (label, path, title) => {
+    mount();
+    await screen.findByRole('heading', { name: 'Completa tu perfil' });
+    const indicators = screen.getByRole('region', { name: 'Indicadores' });
+    const card = within(indicators).getByRole('link', { name: label });
+    expect(card).toHaveAttribute('href', path);
+    expect(
+      within(card).queryByText(/^Ver (documentos|exámenes)$/i),
+    ).not.toBeInTheDocument();
+    expect(
+      within(indicators).queryByRole('link', { name: 'Próxima consulta' }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(within(card).getByRole('heading', { name: label }));
+    expect(
+      await screen.findByRole('heading', { name: title, level: 1 }),
+    ).toBeVisible();
+  },
+);
 
 it('el error de lectura permite recuperar sin representar un perfil vacío', async () => {
   readsFail = true;
@@ -291,9 +325,10 @@ it('navega desde el panel y restaura el desplazamiento al salir', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
   const panel = screen.getByRole('dialog');
   expect(screen.getAllByRole('navigation')).toHaveLength(1);
-  expect(
-    within(panel).queryByRole('link', { name: /Exámenes/ }),
-  ).not.toBeInTheDocument();
+  expect(within(panel).getByRole('link', { name: 'Exámenes' })).toHaveAttribute(
+    'href',
+    '/examenes',
+  );
   fireEvent.click(
     within(panel).getByRole('link', { name: 'Resumen · Mi perfil' }),
   );
@@ -348,6 +383,11 @@ it('mantiene texto alternativo del icono durante el bloqueo sin permitir navegar
   expect(icon).toHaveAttribute('aria-disabled', 'true');
   expect(icon).not.toHaveAttribute('aria-label');
   expect(icon).not.toHaveAttribute('href');
+  const indicators = screen.getByRole('region', { name: 'Indicadores' });
+  expect(within(indicators).queryByRole('link')).not.toBeInTheDocument();
+  expect(
+    within(indicators).getByRole('article', { name: 'Exámenes' }),
+  ).toHaveAttribute('aria-disabled', 'true');
   expect(screen.getByRole('button', { name: 'Procesando…' })).toBeDisabled();
   await act(async () => {
     release?.();
