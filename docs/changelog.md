@@ -1,6 +1,66 @@
 # MEDLINK — Registro de cambios
 
+## 2026-11-28
+
+- El usuario aprobó el cierre de [FEAT-022](../spec/features/FEAT-022-ventana-examenes/tasks.md#10-revisión-final-y-cierre--2026-11-28)
+  y [FEAT-023](../spec/features/FEAT-023-medicamentos-otros-tratamientos/tasks.md#9-revisión-final-y-cierre--2026-11-28),
+  con 18/18 y 17/17 tareas respectivamente. Pasaron 324 pruebas de Exámenes y
+  perfiles, 358 pruebas de frontend y la compilación. Autorizó publicar los
+  commits en la rama de trabajo de GitHub. [Regresión de cierre](evidence/FEAT-023/README.md#regresión-de-cierre-de-feat-022-y-feat-023).
+
+- Por indicación del usuario, Otros tratamientos aparece en el Resumen de
+  salud de Inicio. La cuadrícula superior vuelve a mostrar cuatro tarjetas.
+
+- Aprobada la [especificación de FEAT-023](../spec/features/FEAT-023-medicamentos-otros-tratamientos/spec.md)
+  para separar medicamentos y otros tratamientos en cuestionario, perfil e
+  Inicio. Aprobado el [plan técnico](../spec/features/FEAT-023-medicamentos-otros-tratamientos/plan.md)
+  con guardado por categoría y compatibilidad con datos previos. El usuario
+  aprobó las [17 tareas](../spec/features/FEAT-023-medicamentos-otros-tratamientos/tasks.md)
+  y autorizó implementar. Disponibles los editores, tarjetas y pasos separados
+  con la migración local aplicada. Pasaron 318 pruebas de perfiles, siete
+  comprobaciones posteriores sobre el ajuste final y 359 pruebas frontend.
+  [Evidencia](evidence/FEAT-023/README.md). La revisión de código terminó sin
+  hallazgos antes del cierre.
+
+- Las tarjetas de Documentos, Exámenes y Medicamentos se pueden seleccionar
+  completas y toman el color de su icono con el cursor o el foco de teclado.
+  Medicamentos abre la sección existente de Mi perfil y Próxima consulta
+  indica «Próximamente». [Funcionamiento](modules/dashboard.md#navegación-y-funciones-futuras).
+
 ## 2026-11-23
+
+- El usuario aprobó las 18 tareas de FEAT-022 y autorizó implementar y verificar.
+  Disponible la pantalla `/examenes` con consulta privada, pertenencia múltiple,
+  paginación y enlaces a las fuentes existentes. No requiere migraciones ni
+  dependencias nuevas. [Funcionamiento](modules/exams.md) y seguimiento en las
+  [tareas](../spec/features/FEAT-022-ventana-examenes/tasks.md): 17/18 completadas,
+  revisión independiente sin hallazgos. Backend inicial 637 correctas y un fallo
+  de fixture corregido con 6/6 temáticas; frontend afectado 22/22, controles/build
+  y cuatro recorridos adaptables correctos. [Evidencia y límites](evidence/FEAT-022/README.md).
+  Revisión final del usuario pendiente.
+
+- El usuario aprobó el plan de FEAT-022 y autorizó preparar las
+  [18 tareas de Exámenes](../spec/features/FEAT-022-ventana-examenes/tasks.md).
+  El desglose cubre consultas, privacidad, consistencia, pantalla, navegación,
+  controles, evidencia y revisión final, con trazabilidad a los once criterios.
+  La [revisión independiente del SDD](../spec/features/FEAT-022-ventana-examenes/plan.md#8-revisión-independiente-del-diseño-sdd--2026-11-23)
+  concluyó sin hallazgos ni bloqueos técnicos. Pendiente de aprobación humana
+  de tareas; sin implementación ni pruebas de producto en esta etapa documental.
+
+- El usuario aprobó la especificación de FEAT-022 y autorizó preparar el
+  [plan técnico de Exámenes](../spec/features/FEAT-022-ventana-examenes/plan.md).
+  El plan propone una consulta privada con exámenes únicos, todos sus
+  tratamientos en una misma lectura y la pantalla paginada `/examenes`.
+  Reutiliza modelos, estados y recorridos existentes sin nuevas dependencias.
+  Pendiente de aprobación del plan antes de preparar tareas. Sin implementación;
+  verificación documental y consulta de documentación oficial de Django/PostgreSQL.
+
+- Preparado el [borrador de especificación de FEAT-022 — Ventana de Exámenes](../spec/features/FEAT-022-ventana-examenes/spec.md)
+  a solicitud del usuario: consultar solo exámenes cargados y reconocer sus
+  tratamientos. Propone reutilizar categoría documental y asociaciones de
+  Historial, con varios tratamientos o «Sin tratamiento». Actualizados roadmap
+  e índices. Pendiente de aprobación de la especificación; sin plan, tareas ni
+  código de la feature. La verificación de esta etapa es exclusivamente documental.
 
 - Registrada la revisión final de FEAT-021. El usuario aprobó el resultado
   de Historial y autorizó crear y publicar los commits en GitHub. Se

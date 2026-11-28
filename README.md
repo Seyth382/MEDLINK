@@ -1,5 +1,18 @@
 # MEDLINK
 
+Completada: [FEAT-023 — Medicamentos y otros tratamientos por separado](spec/features/FEAT-023-medicamentos-otros-tratamientos/spec.md).
+El cuestionario y Mi perfil guardan ambas categorías por separado. Inicio
+muestra Otros tratamientos en el Resumen de salud. Revisión final y
+[cierre](spec/features/FEAT-023-medicamentos-otros-tratamientos/tasks.md#9-revisión-final-y-cierre--2026-11-28) aprobados el 2026-11-28.
+
+Completada: [FEAT-022 — Ventana de Exámenes](spec/features/FEAT-022-ventana-examenes/spec.md).
+SDD y tareas aprobados; implementación y verificación autorizadas el 2026-11-23.
+`/examenes` reúne exámenes propios guardados con sus tratamientos o «Sin tratamiento»,
+paginación y enlaces privados a documentos y resultados confirmados.
+[Funcionamiento](docs/modules/exams.md). Verificación y revisión final en las
+[tareas](spec/features/FEAT-022-ventana-examenes/tasks.md), con 18/18 completadas,
+[evidencia](docs/evidence/FEAT-022/README.md) y cierre aprobado el 2026-11-28.
+
 Completada: [FEAT-021 — Historial por tratamientos](spec/features/FEAT-021-historial-tratamientos/spec.md).
 El usuario aprobó el SDD completo el 2026-11-23. Historial permite crear
 tratamientos y asociar documentos propios guardados, incluidos los que aún
@@ -258,7 +271,7 @@ el servicio. No copiar dependencias del host al contenedor.
 ### Documentos personales
 
 Con sesión válida, abrir [Documentos](http://127.0.0.1:5175/documentos) o usar el
-menú y «Ver documentos» del dashboard. Se admite un PDF, JPEG o PNG de hasta
+menú y la tarjeta «Documentos» del dashboard. Se admite un PDF, JPEG o PNG de hasta
 10 MiB, con título y categoría obligatorios y fecha opcional. El original queda
 privado y se descarga desde su detalle. Desde allí, «Compartir documento» permite
 conceder consulta y descarga a una cuenta; «Documentos recibidos» los presenta

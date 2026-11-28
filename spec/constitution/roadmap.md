@@ -2,12 +2,44 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-23 (revisión final y cierre de FEAT-021).
+Última actualización: 2026-11-28 (cierre de FEAT-022 y FEAT-023).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**Estado actual — 2026-11-28:** veintitrés features completadas. El usuario
+aprobó la revisión final y el cierre de FEAT-022 y FEAT-023 y autorizó publicar
+los commits en la rama de trabajo de GitHub. Soporte y Administración sigue
+pendiente de preparación SDD.
+
+**FEAT-023 — 2026-11-28:** el usuario solicita separar Medicamentos y Otros
+tratamientos en el cuestionario, Mi perfil e Inicio. Aprobada la
+[especificación](../features/FEAT-023-medicamentos-otros-tratamientos/spec.md)
+y el [plan técnico](../features/FEAT-023-medicamentos-otros-tratamientos/plan.md)
+por el usuario, al igual que las [17 tareas](../features/FEAT-023-medicamentos-otros-tratamientos/tasks.md).
+El cuestionario y los editores separados están disponibles en desarrollo local,
+con la migración `profiles.0006` aplicada. Controles, recorrido en Chromium y
+revisión independiente de código completados. Otros tratamientos aparece en el
+Resumen de salud de Inicio, según el ajuste solicitado. Completadas 17/17 tareas.
+[Evidencia](../../docs/evidence/FEAT-023/README.md).
+
+**FEAT-022 — 2026-11-23:** el usuario solicita continuar con la ventana de
+Exámenes para ver solo los exámenes cargados y saber a qué tratamiento pertenecen.
+El usuario aprobó la [especificación](../features/FEAT-022-ventana-examenes/spec.md)
+y luego el [plan técnico](../features/FEAT-022-ventana-examenes/plan.md).
+El plan define una consulta propia y una pantalla paginada de exámenes con
+todos sus tratamientos o «Sin tratamiento», reutilizando FEAT-021 sin nuevas
+tablas o dependencias. El usuario autorizó preparar las
+[18 tareas](../features/FEAT-022-ventana-examenes/tasks.md), después aprobadas
+con implementación y verificación autorizadas. Disponible `/examenes`;
+completadas 18/18 tareas con [evidencia](../../docs/evidence/FEAT-022/README.md).
+La revisión independiente de diseño y código concluyó sin hallazgos. La suite
+backend inicial tuvo 637 correctas y un fallo de fixture corregido y repetido
+con 6/6 temáticas; se conserva el límite de no repetir toda la suite final.
+Frontend afectado, controles/build y cuatro recorridos adaptables comprobados.
+Revisión final y cierre aprobados el 2026-11-28.
 
 **FEAT-021 — 2026-11-23:** organizar Historial por tratamientos,
 con secciones que permitan abrir los exámenes relacionados. El usuario aprobó
@@ -36,7 +68,7 @@ Durante la revisión final se ajustó el selector a un círculo con paleta.
 En el detalle se guarda al elegir. En el alta se guarda al crear.
 [Verificación del ajuste](../../docs/evidence/FEAT-021/README.md#selector-compacto-y-guardado-al-elegir--2026-11-23).
 
-**Estado actual — 2026-11-23:** veintiuna features completadas. El usuario confirma
+**Estado al 2026-11-23:** veintiuna features completadas. El usuario confirma
 la revisión final de FEAT-019 y FEAT-020 y solicita cerrarlas: **18/18** y
 **16/16 tareas**, respectivamente. Aprobación y cierre registrados en
 [tareas de FEAT-019 §22](../features/FEAT-019-busqueda-header/tasks.md#22-revisión-final-y-cierre--2026-11-23) y
@@ -697,6 +729,8 @@ concede acceso general ni recíproco al historial.
 | [FEAT-019 — Búsqueda de usuarios desde el header](../features/FEAT-019-busqueda-header/spec.md) | Completada; [18/18 tareas](../features/FEAT-019-busqueda-header/tasks.md), controles/evidencia y revisión técnica sin hallazgos pendientes. Revisión final y cierre aprobados el 2026-11-23. | Sin pendientes de cierre. |
 | [FEAT-020 — Avatar de perfil elegible](../features/FEAT-020-avatar-perfil/spec.md) | Completada; [16/16 tareas](../features/FEAT-020-avatar-perfil/tasks.md), pruebas/controles/evidencia correctos y revisión técnica sin hallazgos. Revisión final y cierre aprobados el 2026-11-23. | Sin pendientes de cierre. |
 | [FEAT-021 — Historial por tratamientos](../features/FEAT-021-historial-tratamientos/spec.md) | Completada. [20/20 tareas base y 10/10 de color](../features/FEAT-021-historial-tratamientos/tasks.md). Revisión final del usuario registrada el 2026-11-23. | Sin pendientes de cierre. |
+| [FEAT-022 — Ventana de Exámenes](../features/FEAT-022-ventana-examenes/spec.md) | Completada. [18/18 tareas](../features/FEAT-022-ventana-examenes/tasks.md) y cierre aprobado el 2026-11-28. | Publicación de la rama autorizada. |
+| [FEAT-023 — Medicamentos y otros tratamientos por separado](../features/FEAT-023-medicamentos-otros-tratamientos/spec.md) | Completada. [17/17 tareas](../features/FEAT-023-medicamentos-otros-tratamientos/tasks.md) y cierre aprobado el 2026-11-28. | Publicación de la rama autorizada. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

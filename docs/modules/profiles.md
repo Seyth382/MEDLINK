@@ -15,13 +15,13 @@ el módulo con profesión declarada y separa estas vistas protegidas:
 |---|---|
 | `/perfil` | Mi perfil: consulta todas las respuestas guardadas y sus estados, con edición por sección. No consume el ofrecimiento ni cambia el recorrido. |
 | `/perfil/editar/:section` | Edita una sección y vuelve al perfil tras guardar; cancelar o navegar con cambios permite guardar, descartar o seguir editando. Una sección desconocida muestra página no encontrada. |
-| `/perfil/configuracion` | Cuestionario opcional de seis pasos y revisión; retoma después del último paso guardado. Profesión y avatar quedan fuera de esta secuencia. |
+| `/perfil/configuracion` | Cuestionario opcional de siete pasos y revisión. Retoma después del último paso guardado. Profesión y avatar se editan desde Mi perfil. |
 
 Desde el ajuste visual solicitado el 2026-11-18, Mi perfil se presenta como una
 **ficha personal de salud** en una sola hoja: cabecera con avatar, grupo de datos
 personales y grupo de antecedentes. Las filas separadas por líneas sustituyen
 las tarjetas individuales. Nombre, nacimiento y profesión se leen juntos;
-sangre, alergias, condiciones y tratamientos forman el segundo grupo. Cada fila
+sangre, alergias, condiciones, medicamentos y otros tratamientos forman el segundo grupo. Cada fila
 ofrece «Editar» con nombre accesible que identifica el dato.
 
 La cabecera conserva «Cambiar icono»; usuario, visibilidad y vista previa están
@@ -45,12 +45,15 @@ conserva la marca y no vuelve a imponer la configuración. Un recorrido completa
 permite editar desde Mi perfil. El recordatorio del dashboard depende únicamente
 del recorrido, sin exigir profesión ni todos los campos opcionales.
 
-Nombre, nacimiento, alergias, condiciones, sangre y profesión se editan por
-separado. Medicamentos y otras terapias conservan respuestas independientes y
-su guardado conjunto. El perfil completo muestra todas las entradas; solo el
-dashboard limita sus listas a tres. Los formularios se reutilizan entre editor
-y cuestionario. Saltar no guarda; finalizar admite datos ausentes. El cálculo
-de edad permanece fuera del alcance.
+Cada fila se edita por separado. Desde
+[FEAT-023](../../spec/features/FEAT-023-medicamentos-otros-tratamientos/spec.md),
+Medicamentos y Otros tratamientos tienen dos preguntas consecutivas y editores
+en `/perfil/editar/medications` y `/perfil/editar/therapies`. El enlace combinado
+anterior vuelve a Mi perfil. Los dos editores guardan su categoría y su revisión.
+Desde el cuestionario, el guardado de cada paso también confirma el avance.
+Un recorrido anterior con el marcador `treatments` retoma en Grupo sanguíneo.
+El perfil completo muestra todas las entradas y el dashboard muestra hasta tres
+por lista. Los formularios se reutilizan entre editor y cuestionario.
 
 La profesión es texto opcional, Unicode, de hasta 100 caracteres después de
 recortar espacios externos; vacío retira el valor y la ausencia se muestra como
@@ -70,9 +73,10 @@ pertenece a `STEPS` ni a `last_saved_step`. La migración `profiles.0002` añade
 campo sin reconstruir perfiles ni cambiar marcas, respuestas o revisiones previas.
 `apps.health` mantiene sangre, cuatro secciones y filas individuales por
 entrada, sin listas clínicas en JSON. Las entradas conservan UUID al corregirse
-y tienen orden explícito. Medicamentos y terapias son independientes y se guardan
-juntos bajo una revisión. Las relaciones de titularidad usan `PROTECT`; no se
-expone una operación de eliminación de cuentas o de historia clínica.
+y tienen orden explícito. La migración `profiles.0006` amplía las restricciones
+para guardar revisiones independientes en medicamentos y otros tratamientos.
+Cada categoría usa la fecha y procedencia de la revisión conjunta anterior hasta
+su primer guardado separado. Las relaciones de titularidad usan `PROTECT`.
 
 Las lecturas de un perfil sin inicializar devuelven ausencia explícita sin crear
 filas. Las migraciones iniciales de ambos módulos solo añaden tablas. Los datos
@@ -113,17 +117,23 @@ proviene exclusivamente de `request.user`. No se aceptan campos adicionales ni
 identificadores de titular en el cuerpo. La consulta ajena usa los recursos
 limitados de FEAT-016, descritos más abajo.
 Las respuestas, incluidos errores del módulo, usan `Cache-Control: no-store`.
+Las rutas de esta tabla requieren `X-Medlink-Profile-Contract: 2`. Un valor
+distinto o ausente devuelve `profile_refresh_required` (409) con indicación de
+recargar, antes de cualquier cambio. El guardado conjunto anterior devuelve el
+mismo error.
 
 | Método y ruta | Cuerpo / respuesta |
 |---|---|
 | `GET /api/profile/` | Snapshot propio, sin escrituras. |
 | `POST /api/profile/offer/` | `{operation_id: UUID}` → `{granted: boolean, profile: snapshot}`. Repetir la operación no concede una segunda presentación. |
 | `POST /api/profile/steps/{step}/` | `{version: entero, operation_id: UUID, data: datos del paso}` → snapshot confirmado. |
+| `POST /api/profile/sections/{section}/` | Usa el mismo cuerpo para `medications` y `therapies`. Devuelve el snapshot sin avanzar el cuestionario. |
 | `POST /api/profile/profession/` | `{version: entero, operation_id: UUID, data: {profession: texto}}` → snapshot confirmado, sin modificar el recorrido. |
 | `POST /api/profile/avatar/` | `{version: entero real no negativo, operation_id: UUID, data: {avatar: opción}}` → snapshot confirmado. `default` restablece la silueta; no cambia el recorrido. |
 | `POST /api/profile/journey/` | `{version: entero, operation_id: UUID, action: "omit" o "complete"}` → snapshot confirmado. |
 
-Pasos: `name`, `birth`, `allergies`, `conditions`, `treatments`, `blood`.
+Pasos en orden `name`, `birth`, `allergies`, `conditions`, `medications`, `therapies`
+y `blood`. `last_saved_step` admite además el marcador histórico `treatments`.
 El snapshot contiene `initialized`, `offered_at`, `offer_operation_id`, `journey`
 y `steps`, además de `profession` y `avatar` paralelos a `steps`. Cada paso y
 los bloques de profesión y avatar devuelven `data`, `version`, `operation_id`, `updated_at`
@@ -134,8 +144,7 @@ e indicador `source` (`self_declared` o `null`). `journey` devuelve `status`,
 |---|---|
 | `name` | `display_name`: texto recortado, vacío para retirar, hasta 80 caracteres. |
 | `birth` | `birth_date`: `YYYY-MM-DD` o `null`; fecha válida no futura, referencia UTC del backend. No se calcula edad. |
-| `allergies`, `conditions` | `state`, `entries` y confirmación opcional `discard_entries`. |
-| `treatments` | Objetos `medications` y `therapies`, cada uno con el contrato de sección. |
+| `allergies`, `conditions`, `medications`, `therapies` | `state`, `entries` y confirmación opcional `discard_entries`. |
 | `blood` | `state`: `unanswered`, `unknown` o `provided`; `value` vacío o uno de los ocho grupos ABO/Rh. |
 
 Las secciones usan `unanswered`, `unknown`, `none` o `provided`. Solo `provided`
@@ -228,7 +237,7 @@ Mi perfil enlaza a `/perfil/visibilidad` y a
 `/perfil/visibilidad/vista-previa`. Son vistas del titular con sesión, separadas
 del cuestionario y de los editores. FEAT-016 habilita la consulta ajena cuando
 la cuenta tiene un usuario vigente.
-Se configuran alergias, condiciones, medicamentos, otras terapias y sangre por
+Se configuran alergias, condiciones, medicamentos, otros tratamientos y sangre por
 separado. Las cinco comienzan visibles en cuentas nuevas y existentes por la
 decisión de producto aprobada; la pantalla lo explica sin atribuir consentimiento.
 Una sección visible incluye su estado y todas sus entradas actuales guardadas.
@@ -252,8 +261,9 @@ primero la cuenta dentro de una transacción y confirma conjunto/revisión de fo
 atómica. Repetir la última operación con igual contenido y versión original
 devuelve lo guardado; otra reutilización o versión obsoleta produce conflicto.
 La vista previa bloquea esa misma cuenta antes de leer preferencias, salud y
-`StepRevision`. Para medicamentos/terapias conserva la fecha conjunta de
-`treatments`, sin inventar fechas clínicas o revisiones independientes.
+`StepRevision`. Para medicamentos y otros tratamientos usa la procedencia y
+fecha de su revisión propia. Antes del primer guardado de cada categoría toma
+esos metadatos de la revisión anterior `treatments`, si existe.
 
 `useVisibility` permanece junto al acceso. Solo lee configuración o proyección
 en las rutas correspondientes; mantiene borradores e intentos en memoria y usa

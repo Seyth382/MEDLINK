@@ -31,9 +31,7 @@ sin deduplicarlas: cero exige declaración negativa; desconocido y sin responder
 se distinguen. Retirar los metadatos de las tarjetas no modifica los datos
 guardados ni los presenta como validados clínicamente.
 Los indicadores usan iconos compactos de 48 × 48 px, con símbolos ajustados
-sin deformación. El recuento de medicamentos usa el morado de su icono;
-los estados sin recuento y la disponibilidad de las demás tarjetas conservan
-su presentación y comportamiento.
+sin deformación. El recuento de medicamentos usa el morado de su icono en reposo.
 El título del resumen y sus cinco tarjetas incorporan iconos SVG decorativos
 con colores suaves. Los rótulos conservan sus nombres accesibles y los iconos
 no representan diagnósticos o estados clínicos.
@@ -80,10 +78,14 @@ pertenece a la cuenta vigente; sesión incierta oculta datos y respuestas
 abandonadas no reabren el panel. Los permisos del detalle siguen en backend.
 La [evidencia de FEAT-019](../evidence/FEAT-019/README.md) documenta controles y límites.
 
-Inicio, perfil, Documentos e Historial médico son destinos del dashboard. FEAT-009 habilita el
-menú Documentos y «Ver documentos» en su tarjeta, sin contador nuevo. Exámenes,
-medicamentos, consultas, calendario, alergias/condiciones y configuración
-del menú permanecen identificados como «Próximamente», sin enlaces disponibles.
+Las tarjetas completas de Documentos, Exámenes y Medicamentos son enlaces.
+Al pasar el cursor o recibir foco por teclado, el fondo toma el color del icono.
+Documentos abre el listado. Exámenes abre la [consulta propia y tratamientos](exams.md).
+Medicamentos abre su editor de Mi perfil. Otros tratamientos aparece en el
+Resumen de salud de Inicio, que presenta ambas categorías por separado.
+Las tarjetas respetan el bloqueo de navegación vigente. Próxima consulta muestra
+«Próximamente». Las entradas del menú de Medicamentos, Consultas, Calendario,
+Alergias y condiciones y Configuración siguen identificadas como «Próximamente».
 Ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
 aceptan texto o presentan cantidades, resultados o eventos inventados.
 
@@ -118,9 +120,8 @@ y la búsqueda ocupa una fila completa. No se modificó el archivo Figma.
 La marca y K2D se sirven desde
 [shared/assets](../../src/frontend/src/shared/assets/); los 21 SVG restantes e
 Inter, desde [assets](../../src/frontend/src/features/dashboard/assets/), con importación por
-Vite y sin URLs temporales en ejecución. Los fondos de indicadores se referencian
-desde CSS para permitir la integración de recursos inline de Vite; sus iconos
-conservan las dimensiones originales. El detalle de procedencia y uso está en el
+Vite y sin URLs temporales en ejecución. Los indicadores usan fondos CSS y sus
+iconos conservan las dimensiones originales. El detalle de procedencia está en el
 [inventario](../../src/frontend/src/features/dashboard/assets/README.md).
 
 ## Verificación y límites

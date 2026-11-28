@@ -76,6 +76,10 @@ Al abrir un editor o selector, el foco pasa al campo o encabezado del panel.
 Al cerrar o guardar vuelve al control que abrió el panel, o al encabezado
 cuando desaparece su documento de la lista.
 
+La [pantalla de Exámenes](exams.md) reutiliza estas asociaciones y muestra
+solo los documentos propios guardados de categoría examen con todos sus
+tratamientos. La administración de vínculos sigue en Historial.
+
 ## Consulta y contrato de la cronología
 
 `GET /api/history/?page=N` requiere sesión. Devuelve `count`, `next`, `previous`

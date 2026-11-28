@@ -10,7 +10,7 @@ con API separada. No hay visor, edición o eliminación de originales.
 
 ## Recorrido y contrato
 
-El menú Documentos y «Ver documentos» del dashboard abren el listado. El
+El menú y la tarjeta «Documentos» del dashboard abren el listado. El
 formulario pide un archivo, título y categoría; la fecha del documento es
 opcional. Las reglas aprobadas están en la
 [spec](../../spec/features/FEAT-009-documentos-personales/spec.md).
