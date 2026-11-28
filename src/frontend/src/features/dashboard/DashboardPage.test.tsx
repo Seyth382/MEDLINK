@@ -93,12 +93,16 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
   profile.steps.allergies.source = 'self_declared';
   profile.steps.allergies.updated_at = '2026-11-03T12:00:00Z';
   profile.steps.conditions.data.state = 'none';
-  profile.steps.treatments.data.medications = {
+  profile.steps.medications.data = {
     state: 'provided',
     entries: [
       { id: 'm1', text: 'Medicación ficticia' },
       { id: 'm2', text: 'Medicación ficticia' },
     ],
+  };
+  profile.steps.therapies.data = {
+    state: 'provided',
+    entries: [{ id: 't1', text: 'Otro tratamiento ficticio' }],
   };
   profile.steps.blood.data = { state: 'provided', value: 'O+' };
   mount();
@@ -107,6 +111,16 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
   expect(within(allergy).getAllByRole('listitem')).toHaveLength(3);
   expect(within(allergy).getByText('17 más en tu perfil.')).toBeInTheDocument();
   const summary = screen.getByRole('region', { name: 'Resumen de salud' });
+  const therapies = within(summary).getByRole('region', {
+    name: 'Otros tratamientos',
+  });
+  expect(
+    within(therapies).getByText('Otro tratamiento ficticio'),
+  ).toBeInTheDocument();
+  const indicators = screen.getByRole('region', { name: 'Indicadores' });
+  expect(
+    within(indicators).queryByText('Otros tratamientos'),
+  ).not.toBeInTheDocument();
   expect(
     within(summary).queryByText('Declarado por ti'),
   ).not.toBeInTheDocument();
@@ -149,7 +163,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
           '/inicio',
           '/perfil',
           '/perfil/configuracion',
-          '/perfil/editar/treatments',
+          '/perfil/editar/medications',
           '/documentos',
           '/historial',
           '/examenes',
@@ -170,11 +184,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
 it.each([
   ['Documentos', '/documentos', 'Mis documentos'],
   ['Exámenes', '/examenes', 'Exámenes'],
-  [
-    'Medicamentos',
-    '/perfil/editar/treatments',
-    'Editar medicamentos y otros tratamientos',
-  ],
+  ['Medicamentos', '/perfil/editar/medications', 'Editar medicamentos'],
 ])(
   'abre %s al seleccionar el contenido de su tarjeta',
   async (label, path, title) => {

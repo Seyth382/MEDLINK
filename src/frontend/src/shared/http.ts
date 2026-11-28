@@ -19,6 +19,7 @@ export async function http(
   body?: unknown,
   token?: string,
   signal?: AbortSignal,
+  headers?: Record<string, string>,
 ): Promise<{ data: unknown; status: number }> {
   let response: Response;
   try {
@@ -27,9 +28,12 @@ export async function http(
       credentials: 'same-origin',
       cache: 'no-store',
       ...(signal ? { signal } : {}),
-      headers: body
-        ? { 'Content-Type': 'application/json', 'X-CSRFToken': token ?? '' }
-        : {},
+      headers: {
+        ...headers,
+        ...(body
+          ? { 'Content-Type': 'application/json', 'X-CSRFToken': token ?? '' }
+          : {}),
+      },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
   } catch {

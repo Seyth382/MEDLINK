@@ -210,7 +210,7 @@ it('keeps medications and therapies independent and cancels without writing', as
   await settings();
   await toggle('Medicamentos');
   expect(
-    screen.getByRole('checkbox', { name: 'Otras terapias' }),
+    screen.getByRole('checkbox', { name: 'Otros tratamientos' }),
   ).toBeChecked();
   expect(screen.getByText('Cambios sin guardar.')).toBeVisible();
   await click('Cancelar cambios');

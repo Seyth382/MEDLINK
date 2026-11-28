@@ -36,17 +36,13 @@ class BirthSerializer(StrictSerializer):
         return value
 
 
-class TreatmentsSerializer(StrictSerializer):
-    medications = SectionSerializer()
-    therapies = SectionSerializer()
-
-
 PAYLOAD_SERIALIZERS = {
     "name": NameSerializer,
     "birth": BirthSerializer,
     "allergies": SectionSerializer,
     "conditions": SectionSerializer,
-    "treatments": TreatmentsSerializer,
+    "medications": SectionSerializer,
+    "therapies": SectionSerializer,
     "blood": BloodSerializer,
 }
 

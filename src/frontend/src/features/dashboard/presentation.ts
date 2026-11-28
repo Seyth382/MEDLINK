@@ -1,4 +1,5 @@
 import type { Profile, ResponseState, Section } from '@/features/profile/api';
+import { DECLARED_TREATMENT_LABELS } from '@/features/profile/api';
 
 export type SummarySection = {
   title: string;
@@ -37,19 +38,20 @@ function section(
 }
 
 export function dashboardPresentation(profile: Profile) {
-  const { name, allergies, conditions, treatments, blood } = profile.steps;
+  const { name, allergies, conditions, medications, therapies, blood } =
+    profile.steps;
   const displayName = name.data.display_name.trim();
-  const medications = treatments.data.medications;
+  const medicationState = medications.data.state;
   return {
     greeting: displayName ? `¡Hola, ${displayName}!` : '¡Hola!',
     medicationCount:
-      medications.state === 'provided'
-        ? medications.entries.length
-        : medications.state === 'none'
+      medicationState === 'provided'
+        ? medications.data.entries.length
+        : medicationState === 'none'
           ? 0
           : null,
     medicationState:
-      medications.state === 'unknown' ? 'Desconocido' : 'Sin responder',
+      medicationState === 'unknown' ? 'Desconocido' : 'Sin responder',
     reminder:
       profile.journey.status === 'completed'
         ? null
@@ -70,16 +72,16 @@ export function dashboardPresentation(profile: Profile) {
         allergies,
       ),
       section(
-        'Medicamentos',
-        medications,
+        DECLARED_TREATMENT_LABELS.medications,
+        medications.data,
         'Declaras no tomar medicamentos.',
-        treatments,
+        medications,
       ),
       section(
-        'Otras terapias',
-        treatments.data.therapies,
-        'Declaras no realizar otras terapias.',
-        treatments,
+        DECLARED_TREATMENT_LABELS.therapies,
+        therapies.data,
+        'Declaras no seguir otros tratamientos.',
+        therapies,
       ),
       {
         title: 'Grupo sanguíneo',

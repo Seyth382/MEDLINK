@@ -373,6 +373,8 @@ function SessionPage({
   }
   if (page === 'profile') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    if (matchPath('/perfil/editar/treatments', location.pathname))
+      return <Navigate replace to="/perfil" />;
     if (!profileMode(location.pathname)) return <NotFound busy={busy} />;
     return <ProfilePage controller={profile} logout={busy} />;
   }

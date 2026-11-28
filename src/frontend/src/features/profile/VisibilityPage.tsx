@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import logo from '@/shared/assets/5328d.svg';
+import { DECLARED_TREATMENT_LABELS } from './api';
 import { VisibleHealth } from './VisibleHealth';
 import { VISIBILITY_KEYS, type VisibilityKey } from './visibilityApi';
 import type { useVisibility } from './useVisibility';
@@ -8,8 +9,7 @@ import './profile.css';
 const LABELS: Record<VisibilityKey, string> = {
   allergies: 'Alergias',
   conditions: 'Condiciones de salud',
-  medications: 'Medicamentos',
-  therapies: 'Otras terapias',
+  ...DECLARED_TREATMENT_LABELS,
   blood: 'Grupo sanguíneo',
 };
 

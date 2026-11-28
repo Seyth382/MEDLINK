@@ -25,13 +25,8 @@ export function profileFixture(): Profile {
       birth: { ...meta, data: { birth_date: null } },
       allergies: { ...meta, data: { state: 'unanswered', entries: [] } },
       conditions: { ...meta, data: { state: 'unanswered', entries: [] } },
-      treatments: {
-        ...meta,
-        data: {
-          medications: { state: 'unanswered', entries: [] },
-          therapies: { state: 'unanswered', entries: [] },
-        },
-      },
+      medications: { ...meta, data: { state: 'unanswered', entries: [] } },
+      therapies: { ...meta, data: { state: 'unanswered', entries: [] } },
       blood: { ...meta, data: { state: 'unanswered', value: '' } },
     },
   };

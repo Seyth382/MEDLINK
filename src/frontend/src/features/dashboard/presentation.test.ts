@@ -20,7 +20,7 @@ it.each([
   'conserva el estado %s de medicamentos y su recuento',
   (state, count, message) => {
     const profile = profileFixture();
-    profile.steps.treatments.data.medications = {
+    profile.steps.medications.data = {
       state,
       entries:
         state === 'provided'
@@ -30,8 +30,16 @@ it.each([
             }))
           : [],
     };
+    profile.steps.therapies.data = {
+      state: 'provided',
+      entries: [{ id: 'terapia', text: 'Otro tratamiento ficticio' }],
+    };
     const result = dashboardPresentation(profile);
     expect(result.medicationCount).toBe(count);
+    expect(
+      result.sections.find((section) => section.title === 'Otros tratamientos')
+        ?.entries,
+    ).toEqual(['Otro tratamiento ficticio']);
     const section = result.sections.find(
       (section) => section.title === 'Medicamentos',
     )!;
@@ -105,7 +113,7 @@ it.each(['unanswered', 'unknown', 'provided'] as const)(
       'Condiciones',
       'Alergias',
       'Medicamentos',
-      'Otras terapias',
+      'Otros tratamientos',
       'Grupo sanguíneo',
     ]);
   },

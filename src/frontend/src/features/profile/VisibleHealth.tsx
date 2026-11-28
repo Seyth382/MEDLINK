@@ -1,4 +1,5 @@
 import { formatUpdatedAt } from '@/features/dashboard/presentation';
+import { DECLARED_TREATMENT_LABELS } from './api';
 import {
   VISIBILITY_KEYS,
   type VisibilityKey,
@@ -8,8 +9,7 @@ import {
 const LABELS: Record<VisibilityKey, string> = {
   allergies: 'Alergias',
   conditions: 'Condiciones de salud',
-  medications: 'Medicamentos',
-  therapies: 'Otras terapias',
+  ...DECLARED_TREATMENT_LABELS,
   blood: 'Grupo sanguíneo',
 };
 const STATES = {

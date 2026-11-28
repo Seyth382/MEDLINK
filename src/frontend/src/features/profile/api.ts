@@ -5,10 +5,17 @@ export const STEPS = [
   'birth',
   'allergies',
   'conditions',
-  'treatments',
+  'medications',
+  'therapies',
   'blood',
 ] as const;
 export type Step = (typeof STEPS)[number];
+const LEGACY_TREATMENTS_STEP = 'treatments';
+const PROFILE_HEADERS = { 'X-Medlink-Profile-Contract': '2' };
+export const DECLARED_TREATMENT_LABELS = {
+  medications: 'Medicamentos',
+  therapies: 'Otros tratamientos',
+} as const;
 export const SECTIONS = [...STEPS, 'profession', 'avatar'] as const;
 export const AVATARS = [
   'default',
@@ -38,7 +45,8 @@ export type StepData = {
   birth: { birth_date: string | null };
   allergies: Section;
   conditions: Section;
-  treatments: { medications: Section; therapies: Section };
+  medications: Section;
+  therapies: Section;
   blood: { state: Exclude<ResponseState, 'none'>; value: string };
 };
 export type Data = StepData[Step] | { profession: string } | { avatar: Avatar };
@@ -55,7 +63,7 @@ export type Profile = {
   offer_operation_id: string | null;
   journey: {
     status: 'pending' | 'in_progress' | 'omitted' | 'completed';
-    last_saved_step: Step | '';
+    last_saved_step: Step | typeof LEGACY_TREATMENTS_STEP | '';
     version: number;
     operation_id: string | null;
     action: string;
@@ -113,8 +121,6 @@ function validData(step: EditableSection, data: unknown) {
       ['unanswered', 'unknown', 'provided'].includes(String(data.state)) &&
       typeof data.value === 'string'
     );
-  if (step === 'treatments')
-    return section(data.medications) && section(data.therapies);
   return section(data);
 }
 function parseProfile(data: unknown): Profile {
@@ -127,7 +133,9 @@ function parseProfile(data: unknown): Profile {
     !['pending', 'in_progress', 'omitted', 'completed'].includes(
       String(data.journey.status),
     ) ||
-    !['', ...STEPS].includes(String(data.journey.last_saved_step)) ||
+    !['', ...STEPS, LEGACY_TREATMENTS_STEP].includes(
+      String(data.journey.last_saved_step),
+    ) ||
     !version(data.journey.version) ||
     !nullableString(data.journey.operation_id) ||
     typeof data.journey.action !== 'string' ||
@@ -158,10 +166,23 @@ function parseProfile(data: unknown): Profile {
   return data as Profile;
 }
 export async function readProfile() {
-  return parseProfile((await http('/api/profile/')).data);
+  const { data } = await http(
+    '/api/profile/',
+    undefined,
+    undefined,
+    undefined,
+    PROFILE_HEADERS,
+  );
+  return parseProfile(data);
 }
 export async function writeProfile(route: string, body: unknown, csrf: string) {
-  const result = await http(`/api/profile/${route}/`, body, csrf);
+  const result = await http(
+    `/api/profile/${route}/`,
+    body,
+    csrf,
+    undefined,
+    PROFILE_HEADERS,
+  );
   if (result.status !== 200)
     throw new AccessError('No se confirmó el guardado.', 'invalid_response');
   if (route === 'offer') {
@@ -178,11 +199,12 @@ export async function writeProfile(route: string, body: unknown, csrf: string) {
   return { profile: parseProfile(result.data), granted: false };
 }
 export function resume(profile: Profile) {
-  return profile.journey.status === 'completed'
-    ? STEPS.length
-    : profile.journey.last_saved_step === ''
-      ? 0
-      : STEPS.indexOf(profile.journey.last_saved_step) + 1;
+  if (profile.journey.status === 'completed') return STEPS.length;
+  const last = profile.journey.last_saved_step;
+  if (last === '') return 0;
+  return (
+    STEPS.indexOf(last === LEGACY_TREATMENTS_STEP ? 'therapies' : last) + 1
+  );
 }
 
 export function savedSection(

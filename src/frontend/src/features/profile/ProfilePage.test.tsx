@@ -16,7 +16,13 @@ let profile: Profile;
 let account: number | null;
 let readsFail: boolean;
 let mode:
-  'ok' | 'lost' | 'lost-unreadable' | 'conflict' | 'validation' | 'csrf';
+  | 'ok'
+  | 'lost'
+  | 'lost-unreadable'
+  | 'conflict'
+  | 'validation'
+  | 'csrf'
+  | 'refresh';
 let hold: boolean;
 let release: (() => void) | null;
 let commands: Array<{ path: string; body: Record<string, unknown> }>;
@@ -74,6 +80,9 @@ beforeEach(() => {
           return new Response(null, { status: 204 });
         }
       }
+      expect(new Headers(init.headers).get('X-Medlink-Profile-Contract')).toBe(
+        '2',
+      );
       if (init.method === 'GET') {
         if (readsFail) throw new TypeError('sin conexión');
         return json(structuredClone(profile));
@@ -97,6 +106,14 @@ beforeEach(() => {
         return json(
           { code: 'csrf_failed', message: 'Preparar protección.' },
           403,
+        );
+      if (mode === 'refresh')
+        return json(
+          {
+            code: 'profile_refresh_required',
+            message: 'Recarga la página para continuar.',
+          },
+          409,
         );
       if (mode === 'conflict') {
         if (input.endsWith('/avatar/'))
@@ -165,16 +182,12 @@ beforeEach(() => {
         const data = structuredClone(
           body.data,
         ) as Profile['steps'][Step]['data'];
-        for (const value of 'medications' in data
-          ? [data.medications, data.therapies]
-          : 'entries' in data
-            ? [data]
-            : []) {
-          value.entries = value.entries.map((entry) => ({
+        if ('entries' in data) {
+          data.entries = data.entries.map((entry) => ({
             ...entry,
             id: entry.id ?? crypto.randomUUID(),
           }));
-          delete value.discard_entries;
+          delete data.discard_entries;
         }
         profile.steps = {
           ...profile.steps,
@@ -186,16 +199,17 @@ beforeEach(() => {
             updated_at: '2026-11-02T14:00:00Z',
           },
         };
-        profile.journey = {
-          ...profile.journey,
-          version: profile.journey.version + 1,
-          last_saved_step: step,
-          status:
-            profile.journey.status === 'completed'
-              ? 'completed'
-              : 'in_progress',
-          operation_id: null,
-        };
+        if (input.includes('/steps/'))
+          profile.journey = {
+            ...profile.journey,
+            version: profile.journey.version + 1,
+            last_saved_step: step,
+            status:
+              profile.journey.status === 'completed'
+                ? 'completed'
+                : 'in_progress',
+            operation_id: null,
+          };
       }
       if (mode === 'lost-unreadable') readsFail = true;
       if (mode === 'lost' || mode === 'lost-unreadable')
@@ -614,23 +628,35 @@ it('diferencia estados de listas, pide confirmación y conserva terapias indepen
     entries: [],
   });
   await skip();
-  const medications = screen.getByRole('group', {
+  await screen.findByRole('heading', {
     name: '¿Tomas algún medicamento actualmente?',
   });
-  const therapies = screen.getByRole('group', {
+  const medications = screen.getByRole('group', { name: 'Tu respuesta' });
+  const before = structuredClone(profile.steps.therapies);
+  fireEvent.click(within(medications).getByLabelText('No que yo sepa'));
+  await click('Guardar y continuar');
+  await screen.findByRole('heading', {
     name: '¿Sigues algún otro tratamiento o terapia?',
   });
-  fireEvent.click(within(medications).getByLabelText('No que yo sepa'));
-  fireEvent.click(within(therapies).getByLabelText('Sí'));
-  fireEvent.change(within(therapies).getByLabelText('Respuesta 1'), {
+  expect(profile.steps.medications.data.state).toBe('none');
+  expect(profile.steps.therapies).toEqual(before);
+  expect(profile.journey.last_saved_step).toBe('medications');
+  await skip();
+  await screen.findByLabelText('Grupo sanguíneo');
+  expect(profile.steps.therapies).toEqual(before);
+  await click('Volver');
+  await screen.findByRole('heading', {
+    name: '¿Sigues algún otro tratamiento o terapia?',
+  });
+  const reopened = screen.getByRole('group', { name: 'Tu respuesta' });
+  fireEvent.click(within(reopened).getByLabelText('Sí'));
+  fireEvent.change(within(reopened).getByLabelText('Respuesta 1'), {
     target: { value: 'Terapia ficticia' },
   });
   await click('Guardar y continuar');
   await screen.findByLabelText('Grupo sanguíneo');
-  expect(profile.steps.treatments.data.medications.state).toBe('none');
-  expect(profile.steps.treatments.data.therapies.entries[0].text).toBe(
-    'Terapia ficticia',
-  );
+  expect(profile.steps.medications.data.state).toBe('none');
+  expect(profile.steps.therapies.data.entries[0].text).toBe('Terapia ficticia');
 });
 
 it('permite completar sin respuestas y editar después un perfil completado', async () => {
@@ -671,9 +697,92 @@ it('reanudación deriva del último guardado y del estado completado', () => {
     profile.journey.last_saved_step = step;
     expect(resume(profile)).toBe(index + 1);
   }
+  profile.journey.last_saved_step = 'treatments';
+  expect(STEPS[resume(profile)]).toBe('blood');
   profile.journey.status = 'completed';
   profile.journey.last_saved_step = 'name';
   expect(resume(profile)).toBe(STEPS.length);
+});
+
+it.each([
+  ['medications', '¿Sigues algún otro tratamiento o terapia?'],
+  ['treatments', '¿Conoces tu grupo sanguíneo?'],
+  ['blood', 'Revisa tu perfil'],
+] as const)('retoma después de %s en el paso correcto', async (saved, next) => {
+  profile.journey.status = 'in_progress';
+  profile.journey.last_saved_step = saved;
+  mount();
+  expect(
+    await screen.findByRole('heading', { name: next, level: 1 }),
+  ).toHaveFocus();
+  expect(commands).toHaveLength(0);
+});
+
+it('el enlace anterior abre Mi perfil y permite guardar cada fila por separado', async () => {
+  profile.journey.status = 'completed';
+  profile.journey.last_saved_step = 'blood';
+  profile.steps.medications.data = {
+    state: 'provided',
+    entries: [{ id: 'med-ficticio', text: 'Medicamento ficticio' }],
+  };
+  profile.steps.therapies.data = {
+    state: 'provided',
+    entries: [{ id: 'terapia-ficticia', text: 'Tratamiento ficticio' }],
+  };
+  const before = structuredClone(profile);
+  mount('/perfil/editar/treatments');
+  await screen.findByRole('heading', { name: 'Mi perfil' });
+  await click('Editar medicamentos');
+  await screen.findByRole('heading', { name: 'Editar medicamentos' });
+  expect(
+    screen.queryByDisplayValue('Tratamiento ficticio'),
+  ).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Respuesta 1'), {
+    target: { value: 'Medicamento corregido ficticio' },
+  });
+  mode = 'lost';
+  await click('Guardar cambios');
+  await screen.findByText('Medicamento corregido ficticio');
+  expect(profile.steps.therapies).toEqual(before.steps.therapies);
+
+  mode = 'ok';
+  const medications = structuredClone(profile.steps.medications);
+  await click('Editar otros tratamientos');
+  await screen.findByRole('heading', { name: 'Editar otros tratamientos' });
+  expect(
+    screen.queryByDisplayValue('Medicamento corregido ficticio'),
+  ).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Respuesta 1'), {
+    target: { value: 'Tratamiento corregido ficticio' },
+  });
+  await click('Guardar cambios');
+  await screen.findByText('Tratamiento corregido ficticio');
+  expect(profile.steps.medications).toEqual(medications);
+  expect(profile.journey).toEqual(before.journey);
+  expect(commands.map((command) => command.path)).toEqual([
+    '/api/profile/sections/medications/',
+    '/api/profile/sections/therapies/',
+  ]);
+});
+
+it('muestra la indicación de recargar ante un contrato de perfil anterior', async () => {
+  mount('/perfil/editar/medications');
+  await screen.findByRole('heading', { name: 'Editar medicamentos' });
+  fireEvent.click(await screen.findByLabelText('No que yo sepa'));
+  const reads = () =>
+    vi
+      .mocked(fetch)
+      .mock.calls.filter(
+        ([path, init]) => path === '/api/profile/' && init?.method === 'GET',
+      ).length;
+  const before = reads();
+  mode = 'refresh';
+  await click('Guardar cambios');
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Recarga la página',
+  );
+  expect(reads()).toBe(before);
+  expect(profile.steps.medications.data.state).toBe('unanswered');
 });
 
 it('foco, títulos y fecha sin hora se conservan; permite retirar fecha y sangre', async () => {
@@ -691,6 +800,7 @@ it('foco, títulos y fecha sin hora se conservan; permite retirar fecha y sangre
   await click('Guardar y continuar');
   await screen.findByText('¿Tienes alguna alergia que conozcas?');
   expect(profile.steps.birth.data.birth_date).toBeNull();
+  await skip();
   await skip();
   await skip();
   await skip();

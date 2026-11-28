@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { useProfile } from '@/features/profile/useProfile';
+import { DECLARED_TREATMENT_LABELS } from '@/features/profile/api';
 import { ProfileAvatar } from '@/features/profile/ProfileAvatar';
 import { assets } from './assets';
 import { dashboardPresentation, type SummarySection } from './presentation';
@@ -37,10 +38,10 @@ const indicators = [
     to: '/examenes',
   },
   {
-    title: 'Medicamentos',
+    title: DECLARED_TREATMENT_LABELS.medications,
     icon: assets.medicationsIndicator,
     color: 'medications',
-    to: '/perfil/editar/treatments',
+    to: '/perfil/editar/medications',
   },
   {
     title: 'Próxima consulta',
@@ -136,7 +137,7 @@ const summaryIcons: Record<string, { tone: string; shape: ReactNode }> = {
       </>
     ),
   },
-  Medicamentos: {
+  [DECLARED_TREATMENT_LABELS.medications]: {
     tone: 'medications',
     shape: (
       <path
@@ -145,7 +146,7 @@ const summaryIcons: Record<string, { tone: string; shape: ReactNode }> = {
       />
     ),
   },
-  'Otras terapias': {
+  [DECLARED_TREATMENT_LABELS.therapies]: {
     tone: 'therapies',
     shape: (
       <path d="M20 4C10 3 4 7 4 13a7 7 0 0 0 7 7c6 0 10-6 9-16ZM4 21 16 9" />
