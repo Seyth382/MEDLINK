@@ -330,7 +330,8 @@ function NameForm({
               found?.(saved);
               return `Se encontró el tratamiento. Su color guardado es ${treatmentColorLabels[saved.color]}.`;
             },
-            absentCanRetry: true,
+            absentMessage:
+              'Aún no se encontró el tratamiento guardado. Puedes volver a intentar la creación.',
           });
         }
       }}

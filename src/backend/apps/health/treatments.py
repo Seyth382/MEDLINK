@@ -157,6 +157,12 @@ def lock_owner(owner):
     require_active(lock_accounts(owner.pk), owner.pk)
 
 
+def history_name_key(value):
+    return unicodedata.normalize(
+        "NFC", unicodedata.normalize("NFC", value.strip()).casefold()
+    )
+
+
 def normalized_name(value):
     if not isinstance(value, str):
         raise ValidationError({"name": ["Introduce un nombre."]})
@@ -167,8 +173,7 @@ def normalized_name(value):
         raise ValidationError(
             {"name": ["Introduce un nombre válido de 1 a 100 caracteres."]}
         )
-    key = unicodedata.normalize("NFC", unicodedata.normalize("NFC", name).casefold())
-    return name, key
+    return name, history_name_key(name)
 
 
 def unique_name(query, key):

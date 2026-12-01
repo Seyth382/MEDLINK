@@ -38,20 +38,10 @@ function section(
 }
 
 export function dashboardPresentation(profile: Profile) {
-  const { name, allergies, conditions, medications, therapies, blood } =
-    profile.steps;
+  const { name, allergies, conditions, therapies, blood } = profile.steps;
   const displayName = name.data.display_name.trim();
-  const medicationState = medications.data.state;
   return {
     greeting: displayName ? `¡Hola, ${displayName}!` : '¡Hola!',
-    medicationCount:
-      medicationState === 'provided'
-        ? medications.data.entries.length
-        : medicationState === 'none'
-          ? 0
-          : null,
-    medicationState:
-      medicationState === 'unknown' ? 'Desconocido' : 'Sin responder',
     reminder:
       profile.journey.status === 'completed'
         ? null
@@ -70,12 +60,6 @@ export function dashboardPresentation(profile: Profile) {
         allergies.data,
         'Declaras no tener alergias.',
         allergies,
-      ),
-      section(
-        DECLARED_TREATMENT_LABELS.medications,
-        medications.data,
-        'Declaras no tomar medicamentos.',
-        medications,
       ),
       section(
         DECLARED_TREATMENT_LABELS.therapies,

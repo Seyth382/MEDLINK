@@ -1,16 +1,14 @@
-from rest_framework import serializers
-
 from .exams import own_exams
-from .treatment_views import DocumentSummarySerializer, TreatmentView, paginated
-
-
-class ExamTreatmentSerializer(serializers.Serializer):
-    id = serializers.UUIDField()
-    name = serializers.CharField()
+from .treatment_views import (
+    DocumentSummarySerializer,
+    TreatmentReferenceSerializer,
+    TreatmentView,
+    paginated,
+)
 
 
 class ExamSerializer(DocumentSummarySerializer):
-    treatments = ExamTreatmentSerializer(many=True)
+    treatments = TreatmentReferenceSerializer(many=True)
 
 
 class ExamListView(TreatmentView):

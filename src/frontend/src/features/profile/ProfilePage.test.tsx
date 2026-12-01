@@ -80,6 +80,8 @@ beforeEach(() => {
           return new Response(null, { status: 204 });
         }
       }
+      if (input === '/api/history/medications/summary/')
+        return json({ count: 0, names: [], state: 'unanswered' });
       expect(new Headers(init.headers).get('X-Medlink-Profile-Contract')).toBe(
         '2',
       );

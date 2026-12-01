@@ -24,12 +24,13 @@ vacío. La recuperación y el eventual reintento del ofrecimiento son explícito
 El cierre usa la operación de acceso existente y conserva bloqueo y errores.
 
 [Las proyecciones](../../src/frontend/src/features/dashboard/presentation.ts)
-se calculan al renderizar. Incluyen nombre o saludo neutro; condiciones, alergias,
-medicamentos, terapias y sangre; hasta tres entradas en orden por lista, cantidad
-adicional y acceso al perfil completo. El indicador cuenta entradas declaradas,
-sin deduplicarlas: cero exige declaración negativa; desconocido y sin responder
-se distinguen. Retirar los metadatos de las tarjetas no modifica los datos
-guardados ni los presenta como validados clínicamente.
+se calculan al renderizar. Incluyen el saludo, condiciones, alergias, terapias y
+grupo sanguíneo. Cada lista muestra hasta tres entradas y el recuento adicional.
+La tarjeta y la sección de Medicamentos usan un
+[resumen privado común](medications.md#contrato-privado) que combina las fichas
+registradas y las declaraciones del perfil por nombre. Al volver a Inicio,
+ambas vistas se actualizan con la lectura confirmada. Cuando la combinación
+está vacía, Inicio conserva el estado de la respuesta del cuestionario.
 Los indicadores usan iconos compactos de 48 × 48 px, con símbolos ajustados
 sin deformación. El recuento de medicamentos usa el morado de su icono en reposo.
 El título del resumen y sus cinco tarjetas incorporan iconos SVG decorativos
@@ -81,10 +82,12 @@ La [evidencia de FEAT-019](../evidence/FEAT-019/README.md) documenta controles y
 Las tarjetas completas de Documentos, Exámenes y Medicamentos son enlaces.
 Al pasar el cursor o recibir foco por teclado, el fondo toma el color del icono.
 Documentos abre el listado. Exámenes abre la [consulta propia y tratamientos](exams.md).
-Medicamentos abre su editor de Mi perfil. Otros tratamientos aparece en el
-Resumen de salud de Inicio, que presenta ambas categorías por separado.
+Medicamentos abre el [listado de fichas](medications.md) desde su tarjeta y
+desde el menú. El indicador cuenta nombres únicos y el Resumen de salud
+muestra hasta tres, con prioridad para los registros más recientes. Las
+respuestas de Medicamentos y Otros tratamientos se editan desde Mi perfil.
 Las tarjetas respetan el bloqueo de navegación vigente. Próxima consulta muestra
-«Próximamente». Las entradas del menú de Medicamentos, Consultas, Calendario,
+«Próximamente». Las entradas del menú de Consultas, Calendario,
 Alergias y condiciones y Configuración siguen identificadas como «Próximamente».
 Ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
 aceptan texto o presentan cantidades, resultados o eventos inventados.

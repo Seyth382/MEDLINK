@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import type { useAccess } from '@/features/auth/useAccess';
-import { AccessError } from '@/shared/http';
+import { AccessError, type FieldErrors } from '@/shared/http';
 import { PAGE_SIZE, type TreatmentPage } from './treatmentsApi';
 
 export type HistoryAccess = ReturnType<typeof useAccess>;
@@ -32,6 +32,7 @@ export function useTreatmentCollection<T extends TreatmentPage<unknown>>(
   page: number | null,
   access: HistoryAccess,
   recoverUrl?: string,
+  recoveryState?: () => Record<string, unknown> | undefined,
 ) {
   const [state, setState] = useState<{
     loading: boolean;
@@ -43,6 +44,7 @@ export function useTreatmentCollection<T extends TreatmentPage<unknown>>(
   const navigate = useNavigate();
   const location = useLocation();
   const arrivingAfterRecovery = location.state?.historyPageRecovery === true;
+  const validPage = useRef<number | null>(null);
 
   useLayoutEffect(() => {
     sessionRetry.current = access.retry;
@@ -57,25 +59,33 @@ export function useTreatmentCollection<T extends TreatmentPage<unknown>>(
     async function read() {
       try {
         const data = await load(currentPage, signal);
-        if (!signal.aborted) setState({ loading: false, data });
+        if (!signal.aborted) {
+          validPage.current = currentPage;
+          setState({ loading: false, data });
+        }
       } catch (error) {
         if (signal.aborted) return;
         let failure = error;
+        const continuation = recoveryState?.();
+        const unresolvedArrival =
+          arrivingAfterRecovery &&
+          validPage.current !== currentPage &&
+          (!recoveryState || !!continuation);
         if (
           currentPage > 1 &&
           recoverUrl &&
           hasCode(error, 'invalid_page') &&
-          (request.afterWrite || arrivingAfterRecovery)
+          (request.afterWrite || unresolvedArrival || continuation)
         ) {
           try {
             const first = await load(1, signal);
             if (signal.aborted) return;
-            const last = arrivingAfterRecovery
+            const last = unresolvedArrival
               ? 1
               : Math.max(1, Math.ceil(first.count / PAGE_SIZE));
             void navigate(pageUrl(recoverUrl, last), {
               replace: true,
-              state: { historyPageRecovery: last > 1 },
+              state: { ...continuation, historyPageRecovery: last > 1 },
             });
             return;
           } catch (recoveryError) {
@@ -99,7 +109,15 @@ export function useTreatmentCollection<T extends TreatmentPage<unknown>>(
       controller.abort();
       window.removeEventListener('pagehide', hide);
     };
-  }, [load, page, request, recoverUrl, navigate, arrivingAfterRecovery]);
+  }, [
+    load,
+    page,
+    request,
+    recoverUrl,
+    navigate,
+    arrivingAfterRecovery,
+    recoveryState,
+  ]);
 
   function refresh(afterWrite = false, update?: (data: T) => T) {
     setState((previous) => ({
@@ -118,12 +136,15 @@ export function useTreatmentCollection<T extends TreatmentPage<unknown>>(
 
 type Change<T> = {
   write: (csrf: string, signal: AbortSignal) => Promise<T>;
+  renewCsrf?: (signal: AbortSignal) => Promise<string>;
   read: (signal: AbortSignal) => Promise<T>;
   matches: (state: T) => boolean;
   saved: (state: T) => void;
   reloaded?: (state?: T) => void;
   different?: (state: T) => string;
-  absentCanRetry?: boolean;
+  absentMessage?: string;
+  retryMessage?: string;
+  terminalError?: (error: AccessError) => string | undefined;
 };
 
 export function useTreatmentMutation(access: HistoryAccess) {
@@ -131,6 +152,7 @@ export function useTreatmentMutation(access: HistoryAccess) {
   const [message, setMessage] = useState<{
     text: string;
     error: boolean;
+    fields?: FieldErrors;
   } | null>(null);
   const [needsRecovery, setNeedsRecovery] = useState(false);
   const recovery = useRef<(() => Promise<void>) | null>(null);
@@ -170,6 +192,16 @@ export function useTreatmentMutation(access: HistoryAccess) {
     return run(async (signal) => {
       setMessage(null);
 
+      function reportTerminal(error: unknown) {
+        if (!(error instanceof AccessError)) return false;
+        const text = change.terminalError?.(error);
+        if (!text) return false;
+        recovery.current = null;
+        setNeedsRecovery(false);
+        setMessage({ text, error: true });
+        return true;
+      }
+
       function accept(value: T, savedMessage: string) {
         if (change.matches(value)) {
           change.saved(value);
@@ -194,20 +226,21 @@ export function useTreatmentMutation(access: HistoryAccess) {
           accept(value, 'El cambio está guardado.');
         } catch (error) {
           if (activeSignal.aborted) return;
+          if (reportTerminal(error)) return;
           if (hasCode(error, 'session_required')) currentAccess.current.retry();
           if (hasCode(error, 'not_found')) {
             recovery.current = null;
             setNeedsRecovery(false);
             change.reloaded?.();
             setMessage({
-              text: change.absentCanRetry
-                ? 'Aún no se encontró el tratamiento guardado. Puedes volver a intentar la creación.'
-                : 'El recurso ya no está disponible.',
+              text: change.absentMessage ?? 'El recurso ya no está disponible.',
               error: true,
             });
           } else {
             setMessage({
-              text: 'No se pudo comprobar el cambio. Consulta el estado antes de volver a guardar.',
+              text:
+                change.retryMessage ??
+                'No se pudo comprobar el cambio. Consulta el estado antes de volver a guardar.',
               error: true,
             });
           }
@@ -215,13 +248,16 @@ export function useTreatmentMutation(access: HistoryAccess) {
       }
 
       try {
+        const renewCsrf = change.renewCsrf;
         const { current, value } = await currentAccess.current.privateWrite(
           (csrf) => change.write(csrf, signal),
+          renewCsrf ? () => renewCsrf(signal) : undefined,
         );
         if (!current || signal.aborted) return;
         accept(value, 'Cambio guardado.');
       } catch (error) {
         if (signal.aborted) return;
+        if (reportTerminal(error)) return;
         if (
           !(error instanceof AccessError) ||
           [
@@ -239,6 +275,7 @@ export function useTreatmentMutation(access: HistoryAccess) {
           setMessage({
             text: Object.values(error.errors).flat()[0] ?? error.message,
             error: true,
+            fields: error.errors,
           });
         }
       }

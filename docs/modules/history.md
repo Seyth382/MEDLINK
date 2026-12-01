@@ -80,6 +80,10 @@ La [pantalla de Exámenes](exams.md) reutiliza estas asociaciones y muestra
 solo los documentos propios guardados de categoría examen con todos sus
 tratamientos. La administración de vínculos sigue en Historial.
 
+La [pantalla de Medicamentos](medications.md) permite vincular una ficha a un
+tratamiento propio o elegir «Sin tratamiento». Las fichas vinculadas enlazan
+al detalle de Historial y reflejan el nombre vigente al volver a consultar.
+
 ## Consulta y contrato de la cronología
 
 `GET /api/history/?page=N` requiere sesión. Devuelve `count`, `next`, `previous`

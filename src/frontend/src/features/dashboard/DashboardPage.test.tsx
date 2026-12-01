@@ -14,6 +14,8 @@ import { profileFixture } from '@/test/profileFixture';
 let profile = profileFixture();
 let account = 1;
 let readsFail = false;
+let medicationSummary: unknown;
+const medicationSummaryUrl = '/api/history/medications/summary/';
 const calls: string[] = [];
 const json = (value: unknown) =>
   new Response(JSON.stringify(value), {
@@ -32,22 +34,26 @@ beforeEach(() => {
   profile = profileFixture();
   account = 1;
   readsFail = false;
+  medicationSummary = { count: 0, names: [], state: 'unanswered' };
   calls.length = 0;
   vi.stubGlobal(
     'fetch',
     vi.fn(async (input: string, init: RequestInit) => {
       calls.push(`${init.method} ${input}`);
       if (input === '/api/auth/csrf/') return json({ csrf_token: 'ficticio' });
-      if (input === '/api/auth/session/') return json({ authenticated: true });
+      if (input === '/api/auth/session/')
+        return json({ authenticated: account !== 0 });
       if (input === '/api/auth/me/')
         return json({ id: account, email: `persona${account}@example.test` });
       if (input === '/api/profile/') {
         if (readsFail) throw new TypeError('Lectura fallida');
         return json(structuredClone(profile));
       }
+      if (input === medicationSummaryUrl) return json(medicationSummary);
       if (
         input.startsWith('/api/documents/?') ||
-        input.startsWith('/api/history/exams/')
+        input.startsWith('/api/history/exams/') ||
+        input.startsWith('/api/history/medications/')
       )
         return json({ count: 0, next: null, previous: null, results: [] });
       throw new Error(`Solicitud inesperada: ${input}`);
@@ -81,7 +87,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('muestra el resumen declarado y limita listas sin inventar estados clínicos', async () => {
+it('muestra el resumen y limita listas sin inventar estados clínicos', async () => {
   profile.steps.name.data.display_name = 'Nombre ficticio';
   profile.steps.allergies.data = {
     state: 'provided',
@@ -99,6 +105,11 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
       { id: 'm1', text: 'Medicación ficticia' },
       { id: 'm2', text: 'Medicación ficticia' },
     ],
+  };
+  medicationSummary = {
+    count: 1,
+    names: ['Medicación ficticia'],
+    state: 'provided',
   };
   profile.steps.therapies.data = {
     state: 'provided',
@@ -133,7 +144,9 @@ it('muestra el resumen declarado y limita listas sin inventar estados clínicos'
     screen.getByText('Declaras no tener condiciones.'),
   ).toBeInTheDocument();
   expect(
-    within(screen.getByRole('link', { name: 'Medicamentos' })).getByText('2'),
+    await within(screen.getByRole('link', { name: 'Medicamentos' })).findByText(
+      '1',
+    ),
   ).toBeInTheDocument();
   expect(screen.queryByText('Activos')).not.toBeInTheDocument();
   expect(screen.getByText('O+')).toBeInTheDocument();
@@ -163,7 +176,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
           '/inicio',
           '/perfil',
           '/perfil/configuracion',
-          '/perfil/editar/medications',
+          '/medicamentos',
           '/documentos',
           '/historial',
           '/examenes',
@@ -184,7 +197,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
 it.each([
   ['Documentos', '/documentos', 'Mis documentos'],
   ['Exámenes', '/examenes', 'Exámenes'],
-  ['Medicamentos', '/perfil/editar/medications', 'Editar medicamentos'],
+  ['Medicamentos', '/medicamentos', 'Medicamentos'],
 ])(
   'abre %s al seleccionar el contenido de su tarjeta',
   async (label, path, title) => {
@@ -210,7 +223,9 @@ it('el error de lectura permite recuperar sin representar un perfil vacío', asy
   readsFail = true;
   mount();
   await screen.findByRole('button', { name: 'Consultar perfil de nuevo' });
-  expect(screen.queryByText('Sin responder')).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole('region', { name: 'Condiciones' }),
+  ).not.toBeInTheDocument();
   expect(
     screen.queryByRole('heading', { name: 'Completa tu perfil' }),
   ).not.toBeInTheDocument();
@@ -296,11 +311,11 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
     key: 'Tab',
     shiftKey: true,
   });
-  const mobileProfile = within(screen.getByRole('dialog')).getByRole('link', {
-    name: 'Documentos',
+  const lastLink = within(screen.getByRole('dialog')).getByRole('link', {
+    name: 'Medicamentos',
   });
-  expect(mobileProfile).toHaveFocus();
-  fireEvent.keyDown(mobileProfile, { key: 'Tab' });
+  expect(lastLink).toHaveFocus();
+  fireEvent.keyDown(lastLink, { key: 'Tab' });
   expect(screen.getByRole('button', { name: 'Cerrar menú' })).toHaveFocus();
   fireEvent(
     screen.getByRole('dialog'),
@@ -345,6 +360,136 @@ it('navega desde el panel y restaura el desplazamiento al salir', async () => {
   await screen.findByRole('heading', { name: 'Mi perfil' });
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(document.body.style.overflow).toBe('');
+});
+
+it('abre Medicamentos desde el menú e incluye las declaraciones anteriores en Inicio', async () => {
+  profile.steps.medications.data = {
+    state: 'provided',
+    entries: [{ id: 'm1', text: 'Solo declarado' }],
+  };
+  medicationSummary = {
+    count: 1,
+    names: ['Solo declarado'],
+    state: 'provided',
+  };
+  mount();
+  const card = await screen.findByRole('link', { name: 'Medicamentos' });
+  await within(card).findByText('Medicamentos en el resumen');
+  expect(within(card).getByText('1')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Menú' }));
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('link', {
+      name: 'Medicamentos',
+    }),
+  );
+  expect(
+    await screen.findByText('Todavía no tienes medicamentos registrados'),
+  ).toBeVisible();
+  expect(screen.queryByText('Solo declarado')).not.toBeInTheDocument();
+});
+
+it.each([
+  ['none', '0', 'Declaras no tomar medicamentos.'],
+  ['unknown', 'Desconocido', 'Desconocido'],
+  ['unanswered', 'Sin responder', 'Sin responder'],
+])(
+  'sin nombres conserva el estado %s de la respuesta',
+  async (state, indicator, message) => {
+    medicationSummary = { count: 0, names: [], state };
+    mount();
+    const card = await screen.findByRole('link', { name: 'Medicamentos' });
+    expect(await within(card).findByText(indicator)).toBeVisible();
+    const panel = screen.getByRole('region', { name: 'Medicamentos' });
+    expect(within(panel).getByText(message)).toBeVisible();
+  },
+);
+
+it('recupera ambos espacios de medicamentos aunque el perfil general falle', async () => {
+  readsFail = true;
+  medicationSummary = { count: 3, names: [], state: 'provided' };
+  mount();
+  const card = await screen.findByRole('link', { name: 'Medicamentos' });
+  expect(await within(card).findByText('No disponible')).toBeVisible();
+  const panel = screen.getByRole('region', { name: 'Medicamentos' });
+  const declared = 'Declaración anterior\n' + 'x'.repeat(140);
+  medicationSummary = {
+    count: 4,
+    names: ['Ficha reciente', declared, 'Otra declaración'],
+    state: 'provided',
+  };
+  fireEvent.click(
+    within(panel).getByRole('button', {
+      name: 'Consultar medicamentos de nuevo',
+    }),
+  );
+  expect(await within(card).findByText('4')).toBeVisible();
+  expect(
+    within(panel)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Ficha reciente', declared, 'Otra declaración']);
+  expect(within(panel).getByText('1 más')).toBeVisible();
+});
+
+it('descarta un resumen antiguo aunque el transporte ignore el aborto', async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((value: Response) => void) | undefined;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (input === medicationSummaryUrl && account === 1) {
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    }
+    return original(input, init);
+  });
+  mount();
+  await waitFor(() => expect(release).toBeDefined());
+  medicationSummary = {
+    count: 1,
+    names: ['Medicamento de la segunda cuenta'],
+    state: 'provided',
+  };
+  account = 2;
+  fireEvent(window, new Event('focus'));
+  expect(
+    await screen.findByText('Medicamento de la segunda cuenta'),
+  ).toBeVisible();
+  await act(async () =>
+    release?.(
+      json({
+        count: 1,
+        names: ['Medicamento de la primera cuenta'],
+        state: 'provided',
+      }),
+    ),
+  );
+  expect(
+    screen.queryByText('Medicamento de la primera cuenta'),
+  ).not.toBeInTheDocument();
+});
+
+it('revalida el acceso si se pierde la sesión al consultar el resumen', async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (input === medicationSummaryUrl) {
+      account = 0;
+      return new Response(
+        JSON.stringify({
+          code: 'session_required',
+          message: 'Sesión vencida.',
+        }),
+        { status: 403 },
+      );
+    }
+    return original(input, init);
+  });
+  mount();
+  expect(
+    await screen.findByRole('heading', { name: /iniciar sesión/i }),
+  ).toBeVisible();
+  expect(
+    screen.queryByRole('region', { name: 'Medicamentos' }),
+  ).not.toBeInTheDocument();
 });
 
 it('un perfil completado permite edición sin recordatorio ni nuevo ofrecimiento', async () => {
