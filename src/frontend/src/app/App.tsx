@@ -18,6 +18,9 @@ import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { ExamsPage } from '@/features/exams/ExamsPage';
 import { MedicationsPage } from '@/features/medications/MedicationsPage';
+import { AppointmentsPage } from '@/features/appointments/AppointmentsPage';
+import { appointmentsPath } from '@/features/appointments/api';
+import { usePendingAppointment } from '@/features/appointments/usePendingAppointment';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { TreatmentHistoryPage } from '@/features/history/TreatmentHistoryPage';
 import { useVisibility } from '@/features/profile/useVisibility';
@@ -38,6 +41,7 @@ export function App() {
   const username = useUsername(access);
   const discovery = useDiscovery(access);
   const headerSearch = useHeaderSearch(access);
+  const appointment = usePendingAppointment(access.session);
   const location = useLocation();
   const routes = (
     <Routes>
@@ -191,6 +195,27 @@ export function App() {
           }
         />
       ))}
+      <Route
+        path={appointmentsPath}
+        element={
+          access.session.kind === 'account' ? (
+            <AppointmentsPage
+              key={`${location.key}:${access.session.account.id}`}
+              access={access}
+              pending={appointment}
+            />
+          ) : access.session.kind === 'checking' ? (
+            <Checking />
+          ) : access.session.kind === 'error' ? (
+            <SessionError
+              message={access.session.message}
+              retry={access.retry}
+            />
+          ) : (
+            <Navigate replace to="/ingresar" />
+          )
+        }
+      />
       {[
         '/informes/propios',
         '/informes/propios/:reportId',
@@ -279,6 +304,7 @@ export function App() {
       matchPath('/historial/*', location.pathname) ||
       matchPath('/examenes', location.pathname) ||
       matchPath('/medicamentos', location.pathname) ||
+      matchPath(appointmentsPath, location.pathname) ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
   )

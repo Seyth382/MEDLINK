@@ -1,5 +1,10 @@
 # MEDLINK — Índice de documentación
 
+Disponible en desarrollo: [FEAT-025 — Ventana de Consultas](../spec/features/FEAT-025-ventana-consultas/spec.md).
+La [agenda personal](modules/appointments.md) permite anotar, editar y retirar
+consultas próximas y mostrarlas en Inicio. El estado de revisión está en las
+[tareas](../spec/features/FEAT-025-ventana-consultas/tasks.md).
+
 Completada: [FEAT-024 — Medicamentos por tratamiento](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md).
 La [pantalla de Medicamentos](modules/medications.md) permite registrar, editar
 y eliminar medicamentos con o sin tratamiento y consultarlos en Inicio. La

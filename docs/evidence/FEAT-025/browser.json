@@ -1,0 +1,33 @@
+{
+  "version": "158.0.8127.18",
+  "layouts": [
+    {
+      "name": "agenda",
+      "viewport": 360,
+      "document": 360
+    },
+    {
+      "name": "agenda",
+      "viewport": 1280,
+      "document": 1280
+    },
+    {
+      "name": "inicio",
+      "viewport": 1280,
+      "document": 1280
+    },
+    {
+      "name": "inicio",
+      "viewport": 360,
+      "document": 360
+    }
+  ],
+  "checks": [
+    "ruta directa con perfil incompleto, agenda vacía y foco por teclado",
+    "alta con y sin hora, orden y persistencia tras recarga, permisos de otra cuenta",
+    "edición y resumen de Inicio, acceso por menú, Escape conserva la ficha, retiro actualiza la próxima",
+    "GET confirma un alta con respuesta 201 perdida, sin duplicado ni comprobante visible a otra cuenta",
+    "Cambio de visibilidad simulado en la misma pestaña durante un alta confirmada: se consultó el comprobante sin repetir el POST y al cambiar de sesión no quedaron datos de la cuenta original."
+  ],
+  "pageErrors": []
+}

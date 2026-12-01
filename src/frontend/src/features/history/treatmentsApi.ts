@@ -208,6 +208,7 @@ export function parsePage<T>(
   path: string,
   page: number,
   parse: (item: unknown) => T,
+  apiPrefix = prefix,
 ) {
   const data = record(value);
   const count = integer(data.count);
@@ -234,7 +235,7 @@ export function parsePage<T>(
         : url.searchParams.get('page') === String(expected);
     if (
       url.origin !== window.location.origin ||
-      url.pathname !== `${prefix}${path}` ||
+      url.pathname !== `${apiPrefix}${path}` ||
       url.username ||
       url.password ||
       url.hash ||

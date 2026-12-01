@@ -310,6 +310,25 @@ a.dashboard-indicator:is(:hover, :focus-visible) .dashboard-indicator-icon {
 .dashboard-panel h2 {
   @apply text-base font-bold;
 }
+
+.dashboard-appointments,
+.dashboard-indicator--appointments {
+  overflow-wrap: anywhere;
+}
+
+.dashboard-appointments ul {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-appointments-link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: underline;
+}
 .dashboard-panel-heading {
   @apply mb-6 flex flex-wrap items-center justify-between gap-4 text-sm;
 }

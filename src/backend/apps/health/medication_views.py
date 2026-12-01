@@ -5,25 +5,18 @@ from rest_framework.response import Response
 from apps.profiles.serializers import StrictIntegerField, StrictTextField
 
 from . import medications
-from .serializers import StrictSerializer
+from .serializers import StrictSerializer, StrictUUIDField
 from .treatment_views import TreatmentReferenceSerializer, TreatmentView, paginated
-
-
-class MedicationUUIDField(serializers.UUIDField):
-    def to_internal_value(self, data):
-        if not isinstance(data, str):
-            raise serializers.ValidationError("Introduce un UUID.")
-        return super().to_internal_value(data)
 
 
 class MedicationCommand(StrictSerializer):
     name = StrictTextField(max_length=100)
-    treatment_id = MedicationUUIDField(allow_null=True)
+    treatment_id = StrictUUIDField(allow_null=True)
 
 
 class CreateMedicationCommand(MedicationCommand):
-    treatment_id = MedicationUUIDField(allow_null=True, default=None)
-    operation_id = MedicationUUIDField()
+    treatment_id = StrictUUIDField(allow_null=True, default=None)
+    operation_id = StrictUUIDField()
 
 
 class MedicationVersionCommand(StrictSerializer):

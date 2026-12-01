@@ -35,6 +35,13 @@ class StrictSerializer(serializers.Serializer):
         return super().to_internal_value(data)
 
 
+class StrictUUIDField(serializers.UUIDField):
+    def to_internal_value(self, data):
+        if not isinstance(data, str):
+            raise serializers.ValidationError("Introduce un UUID.")
+        return super().to_internal_value(data)
+
+
 class EntrySerializer(StrictSerializer):
     id = serializers.UUIDField(required=False, allow_null=True)
     text = serializers.CharField(max_length=200, trim_whitespace=True)
