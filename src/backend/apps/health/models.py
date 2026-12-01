@@ -147,3 +147,52 @@ class TreatmentDocument(models.Model):
                 fields=["treatment", "document"], name="history_treatment_document"
             )
         ]
+
+
+class TreatmentMedication(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    treatment = models.ForeignKey(HistoryTreatment, on_delete=models.PROTECT, null=True)
+    name = models.CharField(max_length=100)
+    name_key = models.TextField(db_collation="C")
+    created_at = models.DateTimeField(auto_now_add=True)
+    version = models.PositiveIntegerField(default=1)
+    creation_id = models.UUIDField()
+    creation_digest = models.CharField(max_length=64)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["treatment", "name_key"], name="treatment_medication_name"
+            ),
+            models.UniqueConstraint(
+                fields=["owner", "name_key"],
+                condition=models.Q(treatment__isnull=True),
+                name="unassigned_medication_name",
+            ),
+            models.UniqueConstraint(
+                fields=["owner", "creation_id"], name="treatment_medication_creation"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1), name="treatment_medication_version"
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["owner", "-created_at", "-id"],
+                name="treatment_medication_recent",
+            ),
+        ]
+
+
+class MedicationDeletion(models.Model):
+    medication_id = models.UUIDField(primary_key=True, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    creation_id = models.UUIDField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner", "creation_id"], name="medication_deleted_creation"
+            )
+        ]

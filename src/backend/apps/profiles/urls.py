@@ -1,5 +1,6 @@
 from django.urls import path
 
+from .models import DECLARED_TREATMENT_STEPS
 from .views import (
     AvatarView,
     JourneyView,
@@ -21,5 +22,9 @@ urlpatterns = [
     path("avatar/", AvatarView.as_view()),
     path("offer/", OfferView.as_view()),
     path("steps/<str:step>/", StepView.as_view()),
+    path(
+        "sections/<str:step>/",
+        StepView.as_view(steps=DECLARED_TREATMENT_STEPS, advance_journey=False),
+    ),
     path("journey/", JourneyView.as_view()),
 ]

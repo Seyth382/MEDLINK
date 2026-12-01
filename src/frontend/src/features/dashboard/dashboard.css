@@ -229,29 +229,56 @@
   @apply grid min-w-0 grid-cols-1 gap-5;
 }
 .dashboard-indicator {
-  @apply flex min-w-0 items-center gap-4 px-4 py-5;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  @apply flex min-w-0 items-center gap-4 border px-4 py-5;
+  background: #fff;
+  border-color: var(--dashboard-border);
+  border-radius: 36px;
   min-height: 152px;
 }
 .dashboard-indicator > div:last-child {
   min-width: 0;
 }
-.dashboard-indicator.documents,
-.dashboard-indicator.exams {
-  background-image: url('./assets/a9f51.svg');
+.dashboard-indicator--documents {
+  --indicator-accent: #4ca7ab;
 }
-.dashboard-indicator.medications {
-  background-image: url('./assets/38274.svg');
+.dashboard-indicator--exams {
+  --indicator-accent: #60ae94;
 }
-.dashboard-indicator.appointments {
-  background-image: url('./assets/563b5.svg');
+.dashboard-indicator--medications {
+  --indicator-accent: #6760be;
+  --indicator-active-text: #fff;
+}
+.dashboard-indicator--appointments {
+  --indicator-accent: #c78142;
+  background: var(--dashboard-surface);
+}
+.dashboard a.dashboard-indicator {
+  color: inherit;
+  text-decoration: none;
+  font-weight: inherit;
+}
+.dashboard a.dashboard-indicator:is(:hover, :focus-visible) {
+  background: var(--indicator-accent);
+  border-color: var(--indicator-accent);
+  color: var(--indicator-active-text, #000);
+}
+.dashboard a.dashboard-indicator:focus-visible {
+  outline: 2px solid var(--dashboard-blue);
+  outline-offset: 3px;
+}
+a.dashboard-indicator:is(:hover, :focus-visible)
+  :is(.dashboard-count, .dashboard-metadata) {
+  color: inherit;
+}
+a.dashboard-indicator:is(:hover, :focus-visible) .dashboard-indicator-icon {
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 .dashboard-indicator h2 {
   @apply text-sm font-medium;
 }
 .dashboard-indicator-icon {
   @apply flex shrink-0 items-center justify-center rounded-xl;
+  background: var(--indicator-accent);
   width: 48px;
   height: 48px;
 }
@@ -261,23 +288,11 @@
   width: auto;
   height: auto;
 }
-.documents .dashboard-indicator-icon {
-  background: #4ca7ab;
-}
-.exams .dashboard-indicator-icon {
-  background: #60ae94;
-}
-.medications .dashboard-indicator-icon {
-  background: #6760be;
-}
-.appointments .dashboard-indicator-icon {
-  background: #c78142;
-}
 .dashboard-count {
   @apply text-[40px] font-bold;
 }
-.medications .dashboard-count {
-  color: #6760be;
+.dashboard-indicator--medications .dashboard-count {
+  color: var(--indicator-accent);
 }
 .dashboard-indicator-state {
   @apply mt-3 text-sm font-semibold;

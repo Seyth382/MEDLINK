@@ -291,14 +291,8 @@ def test_detail_matches_projection_and_only_allowed_identity(owner, visitor, fla
         section("provided", *[f"Entrada ficticia {i}" for i in range(20)]),
     )
     save(owner, "conditions", section("none"))
-    save(
-        owner,
-        "treatments",
-        {
-            "medications": section("unknown"),
-            "therapies": section("provided", "Terapia ficticia"),
-        },
-    )
+    save(owner, "medications", section("unknown"))
+    save(owner, "therapies", section("provided", "Terapia ficticia"))
     write(owner)
     save_visibility(
         owner, 0, uuid.uuid4(), dict(zip(VISIBILITY_SECTIONS, flags, strict=True))

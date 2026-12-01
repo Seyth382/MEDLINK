@@ -7,8 +7,14 @@ export async function request(
   route: string,
   body?: Record<string, string>,
   token?: string,
+  signal?: AbortSignal,
 ): Promise<unknown> {
-  const { data, status } = await http(`/api/auth/${route}/`, body, token);
+  const { data, status } = await http(
+    `/api/auth/${route}/`,
+    body,
+    token,
+    signal,
+  );
   const valid =
     route === 'csrf'
       ? status === 200 && object(data) && typeof data.csrf_token === 'string'
@@ -32,8 +38,10 @@ export async function request(
   return data;
 }
 
-export async function prepareCsrf(): Promise<string> {
-  const data = (await request('csrf')) as { csrf_token: string };
+export async function prepareCsrf(signal?: AbortSignal): Promise<string> {
+  const data = (await request('csrf', undefined, undefined, signal)) as {
+    csrf_token: string;
+  };
   return data.csrf_token;
 }
 

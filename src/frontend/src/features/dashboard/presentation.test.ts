@@ -11,40 +11,18 @@ it('usa el nombre guardado o un saludo neutro sin identidad del mockup', () => {
   );
 });
 
-it.each([
-  ['unanswered', null, 'Sin responder'],
-  ['unknown', null, 'Desconocido'],
-  ['none', 0, 'Declaras no tomar medicamentos.'],
-  ['provided', 20, ''],
-] as const)(
-  'conserva el estado %s de medicamentos y su recuento',
-  (state, count, message) => {
-    const profile = profileFixture();
-    profile.steps.treatments.data.medications = {
-      state,
-      entries:
-        state === 'provided'
-          ? Array.from({ length: 20 }, (_, index) => ({
-              id: String(index),
-              text: 'Medicación declarada ficticia',
-            }))
-          : [],
-    };
-    const result = dashboardPresentation(profile);
-    expect(result.medicationCount).toBe(count);
-    const section = result.sections.find(
-      (section) => section.title === 'Medicamentos',
-    )!;
-    expect(section.state).toBe(state);
-    if (state === 'provided') {
-      expect(section.entries).toHaveLength(3);
-      expect(section.remaining).toBe(17);
-    } else {
-      expect(section.message).toBe(message);
-      expect(section.entries).toEqual([]);
-    }
-  },
-);
+it('conserva Otros tratamientos como sección del perfil', () => {
+  const profile = profileFixture();
+  profile.steps.therapies.data = {
+    state: 'provided',
+    entries: [{ id: 'terapia', text: 'Otro tratamiento ficticio' }],
+  };
+  expect(
+    dashboardPresentation(profile).sections.find(
+      (section) => section.title === 'Otros tratamientos',
+    )?.entries,
+  ).toEqual(['Otro tratamiento ficticio']);
+});
 
 it('conserva orden, textos completos, procedencia e instante sin mutar el perfil', () => {
   const profile = profileFixture();
@@ -104,8 +82,7 @@ it.each(['unanswered', 'unknown', 'provided'] as const)(
     expect(result.sections.map((section) => section.title)).toEqual([
       'Condiciones',
       'Alergias',
-      'Medicamentos',
-      'Otras terapias',
+      'Otros tratamientos',
       'Grupo sanguíneo',
     ]);
   },

@@ -4,6 +4,7 @@ import {
   type Candidate,
 } from '@/features/profile/discoveryApi';
 import { AccessError, http, object } from '@/shared/http';
+import { isHistoryName } from './historyName';
 import { treatmentColors, type TreatmentColor } from './treatmentColors';
 
 export const PAGE_SIZE = 20;
@@ -34,9 +35,11 @@ export const processingLabels = {
 } as const;
 
 type Processing = keyof typeof processingLabels;
-export type Treatment = {
+export type TreatmentReference = {
   id: string;
   name: string;
+};
+export type Treatment = TreatmentReference & {
   version: number;
   color: TreatmentColor;
 };
@@ -104,14 +107,20 @@ function flag(value: unknown) {
   return value;
 }
 
-function treatment(value: unknown, matchingId?: string): Treatment {
+export function treatmentReference(value: unknown): TreatmentReference {
   const data = record(value);
   const id = uuid(data.id);
+  if (!isHistoryName(data.name)) throw invalid();
+  return { id, name: data.name };
+}
+
+function treatment(value: unknown, matchingId?: string): Treatment {
+  const data = record(value);
+  const { id, name } = treatmentReference(data);
   if (matchingId && id.toLowerCase() !== matchingId.toLowerCase())
     throw invalid();
-  const name = string(data.name);
   const color = option(data.color, treatmentColors);
-  if ([...name].length > 100 || !color) throw invalid();
+  if (!color) throw invalid();
   return { id, name, version: integer(data.version, 1), color };
 }
 
@@ -132,7 +141,7 @@ function option<T extends string>(
   return choice;
 }
 
-function documentSummary(value: unknown): HistoryDocument {
+export function documentSummary(value: unknown): HistoryDocument {
   const data = record(value);
   const confirmed = flag(data.confirmed);
   const draft = option(data.draft_state, [
@@ -194,7 +203,7 @@ function acceptedReport(value: unknown): AcceptedReport {
   };
 }
 
-function parsePage<T>(
+export function parsePage<T>(
   value: unknown,
   path: string,
   page: number,

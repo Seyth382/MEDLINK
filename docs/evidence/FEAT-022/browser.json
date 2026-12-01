@@ -1,0 +1,54 @@
+{
+  "browser": "158.0.8127.18",
+  "measurements": [
+    {
+      "mode": "dev",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "count": 26,
+      "pagination": true,
+      "keyboard": true,
+      "download": true,
+      "treatment": true
+    },
+    {
+      "mode": "dev",
+      "width": 1280,
+      "viewport": 1280,
+      "document": 1280,
+      "count": 26,
+      "pagination": true,
+      "keyboard": true,
+      "download": true,
+      "treatment": true
+    },
+    {
+      "associationRefresh": true,
+      "restored": true,
+      "twoAccounts": true
+    },
+    {
+      "mode": "preview",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "count": 26,
+      "pagination": true,
+      "keyboard": true,
+      "download": true,
+      "treatment": true
+    },
+    {
+      "mode": "preview",
+      "width": 1280,
+      "viewport": 1280,
+      "document": 1280,
+      "count": 26,
+      "pagination": true,
+      "keyboard": true,
+      "download": true,
+      "treatment": true
+    }
+  ]
+}

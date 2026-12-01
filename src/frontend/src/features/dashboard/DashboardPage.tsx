@@ -1,12 +1,17 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import type { useProfile } from '@/features/profile/useProfile';
+import { DECLARED_TREATMENT_LABELS } from '@/features/profile/api';
 import { ProfileAvatar } from '@/features/profile/ProfileAvatar';
 import { assets } from './assets';
 import { dashboardPresentation, type SummarySection } from './presentation';
 import './dashboard.css';
 import { HeaderSearch } from './HeaderSearch';
 import type { useHeaderSearch } from '@/features/profile/useHeaderSearch';
+import {
+  useDashboardMedications,
+  type MedicationSummaryState,
+} from './useDashboardMedications';
 import wellnessPerson from './assets/wellness-person.png';
 
 const navigation = [
@@ -14,14 +19,41 @@ const navigation = [
   { label: 'Resumen · Mi perfil', icon: assets.summary, to: '/perfil' },
   { label: 'Historial médico', icon: assets.history, to: '/historial' },
   { label: 'Informes', icon: assets.documents, to: '/informes/propios' },
-  { label: 'Exámenes', icon: assets.exams },
+  { label: 'Exámenes', icon: assets.exams, to: '/examenes' },
   { label: 'Documentos', icon: assets.documents, to: '/documentos' },
-  { label: 'Medicamentos', icon: assets.medications },
+  { label: 'Medicamentos', icon: assets.medications, to: '/medicamentos' },
   { label: 'Consultas', icon: assets.appointments },
   { label: 'Calendario', icon: assets.calendar },
   { label: 'Alergias y condiciones', icon: assets.allergies },
   { label: 'Configuración', icon: assets.settings },
 ];
+
+const indicators = [
+  {
+    title: 'Documentos',
+    icon: assets.documentsIndicator,
+    color: 'documents',
+    to: '/documentos',
+  },
+  {
+    title: 'Exámenes',
+    icon: assets.examsIndicator,
+    color: 'exams',
+    to: '/examenes',
+  },
+  {
+    title: DECLARED_TREATMENT_LABELS.medications,
+    icon: assets.medicationsIndicator,
+    color: 'medications',
+    to: '/medicamentos',
+  },
+  {
+    title: 'Próxima consulta',
+    icon: assets.appointmentsIndicator,
+    color: 'appointments',
+    to: undefined,
+  },
+] as const;
 
 function ProfileLink({
   blocked,
@@ -109,7 +141,7 @@ const summaryIcons: Record<string, { tone: string; shape: ReactNode }> = {
       </>
     ),
   },
-  Medicamentos: {
+  [DECLARED_TREATMENT_LABELS.medications]: {
     tone: 'medications',
     shape: (
       <path
@@ -118,7 +150,7 @@ const summaryIcons: Record<string, { tone: string; shape: ReactNode }> = {
       />
     ),
   },
-  'Otras terapias': {
+  [DECLARED_TREATMENT_LABELS.therapies]: {
     tone: 'therapies',
     shape: (
       <path d="M20 4C10 3 4 7 4 13a7 7 0 0 0 7 7c6 0 10-6 9-16ZM4 21 16 9" />
@@ -177,6 +209,61 @@ function Summary({ section }: { section: SummarySection }) {
   );
 }
 
+function medicationIndicator(summary: MedicationSummaryState) {
+  if (summary.kind === 'loading') return 'Cargando…';
+  if (summary.kind === 'error') return 'No disponible';
+  if (summary.data.state === 'unknown') return 'Desconocido';
+  if (summary.data.state === 'unanswered') return 'Sin responder';
+  return summary.data.count;
+}
+
+function DashboardMedicationSummary({
+  summary,
+  retry,
+}: {
+  summary: MedicationSummaryState;
+  retry: () => void;
+}) {
+  const title = DECLARED_TREATMENT_LABELS.medications;
+  return (
+    <section className="dashboard-summary-section" aria-label={title}>
+      <h3>
+        <SummaryIcon title={title} />
+        {title}
+      </h3>
+      {summary.kind === 'loading' ? (
+        <p role="status">Cargando medicamentos…</p>
+      ) : summary.kind === 'error' ? (
+        <>
+          <p role="alert">No se pudieron consultar los medicamentos.</p>
+          <button type="button" onClick={retry}>
+            Consultar medicamentos de nuevo
+          </button>
+        </>
+      ) : summary.data.state === 'provided' ? (
+        <>
+          <ul>
+            {summary.data.names.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          {summary.data.count > summary.data.names.length && (
+            <p className="dashboard-muted">
+              {summary.data.count - summary.data.names.length} más
+            </p>
+          )}
+        </>
+      ) : (
+        <p>
+          {summary.data.state === 'none'
+            ? 'Declaras no tomar medicamentos.'
+            : medicationIndicator(summary)}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function FuturePanel({
   title,
   children,
@@ -206,6 +293,7 @@ export function DashboardPage({
   notice,
   profile,
   search,
+  revalidateSession,
   logout,
 }: {
   email: string;
@@ -213,12 +301,16 @@ export function DashboardPage({
   notice: string;
   profile: ReturnType<typeof useProfile>;
   search: ReturnType<typeof useHeaderSearch>;
+  revalidateSession: () => void;
   logout: () => Promise<void>;
 }) {
   const blocked = busy || profile.blocked;
   const snapshot =
     !profile.loading && !profile.error ? profile.view?.profile : null;
   const presentation = snapshot ? dashboardPresentation(snapshot) : null;
+  const { summary: medications, retry: retryMedications } =
+    useDashboardMedications(revalidateSession);
+  const medicationCountOrState = medicationIndicator(medications);
   const heading = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -409,75 +501,62 @@ export function DashboardPage({
             </section>
           )}
           <section className="dashboard-indicators" aria-label="Indicadores">
-            {[
-              {
-                title: 'Documentos',
-                icon: assets.documentsIndicator,
-                color: 'documents',
-              },
-              {
-                title: 'Exámenes',
-                icon: assets.examsIndicator,
-                color: 'exams',
-              },
-              {
-                title: 'Medicamentos',
-                icon: assets.medicationsIndicator,
-                color: 'medications',
-              },
-              {
-                title: 'Próxima consulta',
-                icon: assets.appointmentsIndicator,
-                color: 'appointments',
-              },
-            ].map((item) => (
-              <article
-                key={item.title}
-                className={`dashboard-indicator ${item.color}`}
-                aria-label={item.title}
-              >
-                <div className="dashboard-indicator-icon">
-                  <img src={item.icon} alt="" />
-                </div>
-                <div>
-                  <h2>{item.title}</h2>
-                  {item.color === 'documents' ? (
-                    <p className="dashboard-indicator-state">
-                      {blocked ? (
-                        <span aria-disabled="true">Ver documentos</span>
-                      ) : (
-                        <Link to="/documentos">Ver documentos</Link>
-                      )}
-                    </p>
-                  ) : item.color === 'medications' ? (
-                    <>
-                      <p
-                        className={
-                          presentation?.medicationCount !== null && presentation
-                            ? 'dashboard-count'
-                            : 'dashboard-indicator-state'
-                        }
-                      >
-                        {presentation
-                          ? (presentation.medicationCount ??
-                            presentation.medicationState)
-                          : profile.error
-                            ? 'No disponible'
-                            : 'Cargando…'}
-                      </p>
-                      {presentation?.medicationCount !== null &&
-                        presentation && (
+            {indicators.map((item) => {
+              const { to } = item;
+              const className = `dashboard-indicator dashboard-indicator--${item.color}`;
+              const titleId = `dashboard-indicator-${item.color}`;
+              const content = (
+                <>
+                  <div className="dashboard-indicator-icon">
+                    <img src={item.icon} alt="" />
+                  </div>
+                  <div>
+                    <h2 id={titleId}>{item.title}</h2>
+                    {item.color === 'medications' && (
+                      <>
+                        <p
+                          className={
+                            typeof medicationCountOrState === 'number'
+                              ? 'dashboard-count'
+                              : 'dashboard-indicator-state'
+                          }
+                        >
+                          {medicationCountOrState}
+                        </p>
+                        {typeof medicationCountOrState === 'number' && (
                           <p className="dashboard-metadata">
-                            Entradas declaradas
+                            Medicamentos en el resumen
                           </p>
                         )}
-                    </>
-                  ) : (
-                    <p className="dashboard-indicator-state">Próximamente</p>
-                  )}
-                </div>
-              </article>
-            ))}
+                      </>
+                    )}
+                    {!to && (
+                      <p className="dashboard-indicator-state">Próximamente</p>
+                    )}
+                  </div>
+                </>
+              );
+
+              return to && !blocked ? (
+                <Link
+                  key={item.color}
+                  to={to}
+                  className={className}
+                  aria-labelledby={titleId}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <article
+                  key={item.color}
+                  className={className}
+                  aria-labelledby={titleId}
+                  aria-disabled={to ? true : undefined}
+                >
+                  {content}
+                </article>
+              );
+            })}
           </section>
           <div className="dashboard-panels">
             <section
@@ -491,43 +570,50 @@ export function DashboardPage({
                 </h2>
                 <ProfileLink blocked={blocked}>Ver perfil completo</ProfileLink>
               </div>
-              {presentation ? (
-                <>
-                  <div className="dashboard-summary-grid">
-                    {presentation.sections.map((section) => (
-                      <Summary key={section.title} section={section} />
-                    ))}
-                    <aside
-                      className="dashboard-wellness"
-                      aria-labelledby="dashboard-wellness-title"
-                    >
-                      <div>
-                        <h3 id="dashboard-wellness-title">
-                          Tu bienestar, paso a paso
-                        </h3>
-                        <p>
-                          Reúne tu información de salud y tenla a mano para tu
-                          próxima consulta.
-                        </p>
-                      </div>
-                      <img
-                        src={wellnessPerson}
-                        alt=""
-                        width="112"
-                        height="112"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </aside>
-                  </div>
-                  {!presentation.reminder && (
-                    <div className="dashboard-edit">
-                      <ProfileLink blocked={blocked}>
-                        Editar mi perfil
-                      </ProfileLink>
+              <div className="dashboard-summary-grid">
+                {presentation?.sections.slice(0, 2).map((section) => (
+                  <Summary key={section.title} section={section} />
+                ))}
+                <DashboardMedicationSummary
+                  summary={medications}
+                  retry={retryMedications}
+                />
+                {presentation?.sections.slice(2).map((section) => (
+                  <Summary key={section.title} section={section} />
+                ))}
+                {presentation && (
+                  <aside
+                    className="dashboard-wellness"
+                    aria-labelledby="dashboard-wellness-title"
+                  >
+                    <div>
+                      <h3 id="dashboard-wellness-title">
+                        Tu bienestar, paso a paso
+                      </h3>
+                      <p>
+                        Reúne tu información de salud y tenla a mano para tu
+                        próxima consulta.
+                      </p>
                     </div>
-                  )}
-                </>
+                    <img
+                      src={wellnessPerson}
+                      alt=""
+                      width="112"
+                      height="112"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </aside>
+                )}
+              </div>
+              {presentation ? (
+                !presentation.reminder && (
+                  <div className="dashboard-edit">
+                    <ProfileLink blocked={blocked}>
+                      Editar mi perfil
+                    </ProfileLink>
+                  </div>
+                )
               ) : (
                 <p className="dashboard-muted">
                   {profile.error

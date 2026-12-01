@@ -1,7 +1,9 @@
 from django.conf import settings
 from django.db import models
 
-STEPS = ("name", "birth", "allergies", "conditions", "treatments", "blood")
+DECLARED_TREATMENT_STEPS = ("medications", "therapies")
+LEGACY_TREATMENTS_STEP = "treatments"
+STEPS = ("name", "birth", "allergies", "conditions", *DECLARED_TREATMENT_STEPS, "blood")
 SECTIONS = (*STEPS, "profession", "avatar")
 AVATARS = ("default", "man", "woman", "doctor_man", "doctor_woman")
 
@@ -33,7 +35,9 @@ class Profile(models.Model):
                 name="profile_valid_status",
             ),
             models.CheckConstraint(
-                condition=models.Q(last_saved_step__in=["", *STEPS]),
+                condition=models.Q(
+                    last_saved_step__in=["", *STEPS, LEGACY_TREATMENTS_STEP]
+                ),
                 name="profile_valid_last_step",
             ),
         ]
@@ -53,7 +57,8 @@ class StepRevision(models.Model):
                 fields=["owner", "step"], name="profile_unique_owner_step"
             ),
             models.CheckConstraint(
-                condition=models.Q(step__in=SECTIONS), name="profile_valid_step"
+                condition=models.Q(step__in=(*SECTIONS, LEGACY_TREATMENTS_STEP)),
+                name="profile_valid_step",
             ),
         ]
 

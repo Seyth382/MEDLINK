@@ -65,9 +65,12 @@ class MembershipCommand(StrictSerializer):
         return super().to_internal_value(data)
 
 
-class TreatmentSerializer(serializers.Serializer):
+class TreatmentReferenceSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     name = serializers.CharField()
+
+
+class TreatmentSerializer(TreatmentReferenceSerializer):
     version = serializers.IntegerField()
     color = serializers.ChoiceField(choices=TREATMENT_COLORS)
 

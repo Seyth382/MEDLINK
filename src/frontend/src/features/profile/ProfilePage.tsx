@@ -6,25 +6,28 @@ import {
   STEPS,
   AVATARS,
   AVATAR_LABELS,
+  DECLARED_TREATMENT_LABELS,
   savedSection,
   type EditableSection,
   type Data,
   type Profile,
   type ResponseState,
   type Section,
+  type Step,
 } from './api';
 import './profile.css';
 
 type Controller = ReturnType<typeof useProfile>;
-const TITLES = [
-  '¿Cómo te gustaría que te llamemos?',
-  '¿Cuál es tu fecha de nacimiento?',
-  '¿Tienes alguna alergia que conozcas?',
-  '¿Tienes alguna enfermedad o condición de salud que quieras registrar?',
-  'Medicamentos y otros tratamientos',
-  '¿Conoces tu grupo sanguíneo?',
-  'Revisa tu perfil',
-];
+const QUESTIONS: Record<Step, string> = {
+  name: '¿Cómo te gustaría que te llamemos?',
+  birth: '¿Cuál es tu fecha de nacimiento?',
+  allergies: '¿Tienes alguna alergia que conozcas?',
+  conditions:
+    '¿Tienes alguna enfermedad o condición de salud que quieras registrar?',
+  medications: '¿Tomas algún medicamento actualmente?',
+  therapies: '¿Sigues algún otro tratamiento o terapia?',
+  blood: '¿Conoces tu grupo sanguíneo?',
+};
 const LABELS: Record<EditableSection, string> = {
   name: 'Nombre para mostrar',
   birth: 'Fecha de nacimiento',
@@ -32,7 +35,7 @@ const LABELS: Record<EditableSection, string> = {
   avatar: 'Avatar',
   allergies: 'Alergias',
   conditions: 'Condiciones de salud',
-  treatments: 'Medicamentos y otros tratamientos',
+  ...DECLARED_TREATMENT_LABELS,
   blood: 'Grupo sanguíneo',
 };
 const STATES: Record<ResponseState, string> = {
@@ -54,6 +57,7 @@ export function ProfilePage({
   const heading = useRef<HTMLHeadingElement>(null);
   const alert = useRef<HTMLParagraphElement>(null);
   const index = view?.index;
+  const question = index === undefined ? undefined : STEPS[index];
   const section = view?.section;
   const decision = view?.decision ?? null;
   const title =
@@ -63,7 +67,9 @@ export function ProfilePage({
         ? `Editar ${LABELS[section].toLowerCase()}`
         : index === undefined
           ? 'Configuración del perfil'
-          : TITLES[index];
+          : question
+            ? QUESTIONS[question]
+            : 'Revisa tu perfil';
   useLayoutEffect(() => {
     document.title = `${title} | MEDLINK`;
     heading.current?.focus();
@@ -482,7 +488,7 @@ function Questions({
 }: {
   data: Data;
   edit: (data: Data) => void;
-  step: string;
+  step: EditableSection;
 }) {
   if ('avatar' in data)
     return (
@@ -596,25 +602,6 @@ function Questions({
         </button>
       </div>
     );
-  if ('medications' in data)
-    return (
-      <>
-        <ListQuestion
-          id="medications"
-          title="¿Tomas algún medicamento actualmente?"
-          help="Puedes empezar por su nombre y completar los detalles después."
-          value={data.medications}
-          change={(medications) => edit({ ...data, medications })}
-        />
-        <ListQuestion
-          id="therapies"
-          title="¿Sigues algún otro tratamiento o terapia?"
-          help="Por ejemplo, fisioterapia."
-          value={data.therapies}
-          change={(therapies) => edit({ ...data, therapies })}
-        />
-      </>
-    );
   if ('value' in data)
     return (
       <div>
@@ -662,12 +649,16 @@ function Questions({
     );
   return (
     <ListQuestion
-      id="answer"
+      id={step}
       title="Tu respuesta"
       help={
-        step === 'allergies'
-          ? 'Por ejemplo, a medicamentos, alimentos o látex.'
-          : 'Puedes escribirla con tus propias palabras.'
+        step === 'medications'
+          ? 'Puedes empezar por su nombre y completar los detalles después.'
+          : step === 'therapies'
+            ? 'Por ejemplo, fisioterapia.'
+            : step === 'allergies'
+              ? 'Por ejemplo, a medicamentos, alimentos o látex.'
+              : 'Puedes escribirla con tus propias palabras.'
       }
       value={data}
       change={edit}
@@ -851,7 +842,6 @@ function Review({
   overview?: boolean;
 }) {
   const Heading = 'h3';
-  const Subheading = 'h4';
   return (
     <div className={overview ? 'profile-record' : 'profile-sections'}>
       <p className="profile-disclaimer">
@@ -867,7 +857,8 @@ function Review({
             'blood',
             'allergies',
             'conditions',
-            'treatments',
+            'medications',
+            'therapies',
           ] as const)
         : STEPS
       ).map((step) => {
@@ -894,13 +885,6 @@ function Review({
                       ? data.birth_date.split('-').reverse().join('/')
                       : 'Sin responder'}
                   </p>
-                ) : 'medications' in data ? (
-                  <>
-                    <Subheading>Medicamentos</Subheading>
-                    <SectionReview value={data.medications} />
-                    <Subheading className="mt-3">Otros tratamientos</Subheading>
-                    <SectionReview value={data.therapies} />
-                  </>
                 ) : 'value' in data ? (
                   <p>
                     {data.state === 'provided'

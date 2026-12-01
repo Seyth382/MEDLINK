@@ -286,7 +286,10 @@ export function useAccess() {
     }
   }
 
-  async function privateWrite<T>(work: (csrf: string) => Promise<T>) {
+  async function privateWrite<T>(
+    work: (csrf: string) => Promise<T>,
+    renewCsrf: () => Promise<string> = prepareCsrf,
+  ) {
     if (pending.current)
       throw new AccessError('Espera la operación pendiente.', 'busy');
     const origin = current.current.epoch;
@@ -304,7 +307,7 @@ export function useAccess() {
     } catch (error) {
       if (error instanceof AccessError && error.code === 'csrf_failed') {
         try {
-          token.current = await prepareCsrf();
+          token.current = await renewCsrf();
         } catch {
           /* Sin reenvío. */
         }

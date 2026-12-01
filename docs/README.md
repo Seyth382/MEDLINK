@@ -1,5 +1,26 @@
 # MEDLINK — Índice de documentación
 
+Completada: [FEAT-024 — Medicamentos por tratamiento](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md).
+La [pantalla de Medicamentos](modules/medications.md) permite registrar, editar
+y eliminar medicamentos con o sin tratamiento y consultarlos en Inicio. La
+[evidencia](evidence/FEAT-024/README.md) reúne controles y el recorrido visual. El
+[roadmap](../spec/constitution/roadmap.md) registra el estado de la entrega.
+
+Completada: [FEAT-023 — Medicamentos y otros tratamientos por separado](../spec/features/FEAT-023-medicamentos-otros-tratamientos/spec.md).
+Separa el cuestionario, los editores de Mi perfil y las categorías del resumen de Inicio.
+El [funcionamiento](modules/profiles.md#recorrido-y-datos) y la
+[evidencia](evidence/FEAT-023/README.md) describen la conservación de datos
+anteriores. Las [17 tareas](../spec/features/FEAT-023-medicamentos-otros-tratamientos/tasks.md)
+se completaron con revisión final y cierre aprobados el 2026-11-28.
+
+Completada: [FEAT-022 — Ventana de Exámenes](../spec/features/FEAT-022-ventana-examenes/spec.md).
+SDD y tareas aprobados el 2026-11-23, con implementación autorizada.
+[Funcionamiento de Exámenes](modules/exams.md): selección propia, tratamientos,
+paginación, fuentes privadas y recuperación. Verificación y revisión final
+registradas en las [tareas](../spec/features/FEAT-022-ventana-examenes/tasks.md).
+18/18 tareas completadas, revisión técnica sin hallazgos y
+[evidencia](evidence/FEAT-022/README.md). Cierre aprobado el 2026-11-28.
+
 Completada: [FEAT-021 — Historial por tratamientos](../spec/features/FEAT-021-historial-tratamientos/spec.md).
 SDD aprobado el 2026-11-23 e implementación disponible. El
 [historial](modules/history.md) explica tratamientos, color de tarjetas, pertenencia,

@@ -16,6 +16,8 @@ import { ProfilePage } from '@/features/profile/ProfilePage';
 import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { ExamsPage } from '@/features/exams/ExamsPage';
+import { MedicationsPage } from '@/features/medications/MedicationsPage';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { TreatmentHistoryPage } from '@/features/history/TreatmentHistoryPage';
 import { useVisibility } from '@/features/profile/useVisibility';
@@ -244,6 +246,8 @@ export function App() {
         />
       ))}
       {[
+        '/examenes',
+        '/medicamentos',
         '/historial',
         '/historial/cronologia',
         '/historial/sin-tratamiento',
@@ -273,6 +277,8 @@ export function App() {
       matchPath('/perfiles/*', location.pathname) ||
       location.pathname === '/inicio' ||
       matchPath('/historial/*', location.pathname) ||
+      matchPath('/examenes', location.pathname) ||
+      matchPath('/medicamentos', location.pathname) ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
   )
@@ -337,6 +343,10 @@ function SessionPage({
   if (page === 'history') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     const key = `${location.key}:${session.account.id}`;
+    if (matchPath('/examenes', location.pathname))
+      return <ExamsPage key={key} access={access} />;
+    if (matchPath('/medicamentos', location.pathname))
+      return <MedicationsPage key={key} access={access} />;
     if (
       matchPath('/historial', location.pathname) &&
       new URLSearchParams(location.search).has('page')
@@ -368,6 +378,8 @@ function SessionPage({
   }
   if (page === 'profile') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
+    if (matchPath('/perfil/editar/treatments', location.pathname))
+      return <Navigate replace to="/perfil" />;
     if (!profileMode(location.pathname)) return <NotFound busy={busy} />;
     return <ProfilePage controller={profile} logout={busy} />;
   }
@@ -375,12 +387,13 @@ function SessionPage({
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     return (
       <DashboardPage
-        key={location.key}
+        key={`${location.key}:${session.account.id}`}
         email={session.account.email}
         busy={busy}
         notice={notice}
         profile={profile}
         search={headerSearch}
+        revalidateSession={retry}
         logout={() => mutate('logout', {})}
       />
     );

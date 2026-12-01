@@ -9,7 +9,15 @@ from rest_framework.exceptions import APIException, ValidationError
 from apps.health.services import read_health, save_blood, save_section
 from apps.health.visibility import read_visibility
 
-from .models import AVATARS, SECTIONS, STEPS, Profile, StepRevision
+from .models import (
+    AVATARS,
+    DECLARED_TREATMENT_STEPS,
+    LEGACY_TREATMENTS_STEP,
+    SECTIONS,
+    STEPS,
+    Profile,
+    StepRevision,
+)
 from .normalization import normalize_name
 
 
@@ -25,6 +33,13 @@ class VersionConflict(APIException):
 def lock_owner(owner):
     # La cuenta existe antes de toda fila opcional: serializa también la inicialización.
     return get_user_model().objects.select_for_update().get(pk=owner.pk)
+
+
+def revision_for_metadata(revisions, step):
+    revision = revisions.get(step)
+    if revision is None and step in DECLARED_TREATMENT_STEPS:
+        return revisions.get(LEGACY_TREATMENTS_STEP)
+    return revision
 
 
 def snapshot(owner):
@@ -44,21 +59,24 @@ def snapshot(owner):
         },
         "allergies": health["allergies"],
         "conditions": health["conditions"],
-        "treatments": {
-            "medications": health["medications"],
-            "therapies": health["therapies"],
-        },
+        "medications": health["medications"],
+        "therapies": health["therapies"],
         "blood": health["blood"],
     }
     steps = {}
     for step in SECTIONS:
         revision = revisions.get(step)
+        metadata = revision_for_metadata(revisions, step)
         steps[step] = {
             "data": data[step],
             "version": revision.version if revision else 0,
-            "operation_id": str(revision.operation) if revision else None,
-            "updated_at": revision.updated_at.isoformat() if revision else None,
-            "source": "self_declared" if revision else None,
+            "operation_id": str(revision.operation)
+            if revision and revision.operation
+            else None,
+            "updated_at": metadata.updated_at.isoformat()
+            if metadata and metadata.updated_at
+            else None,
+            "source": "self_declared" if metadata else None,
         }
     return {
         "initialized": profile is not None,
@@ -104,9 +122,7 @@ def visible_health_projection(owner):
     for key, visible in selection.items():
         if not visible:
             continue
-        revision = revisions.get(
-            "treatments" if key in ("medications", "therapies") else key
-        )
+        revision = revision_for_metadata(revisions, key)
         content = health[key]
         sections[key] = {
             "state": content["state"],
@@ -137,14 +153,17 @@ def offer_profile(owner, operation_id):
 
 
 @transaction.atomic
-def _save_section(owner, step, version, operation_id, data):
+def _save_section(owner, step, version, operation_id, data, *, advance_journey=True):
     lock_owner(owner)
     profile, _ = Profile.objects.get_or_create(owner=owner)
     revision, _ = StepRevision.objects.select_for_update().get_or_create(
         owner=owner, step=step
     )
+    payload = data
+    if step in DECLARED_TREATMENT_STEPS:
+        payload = {"data": data, "advance_journey": advance_journey}
     digest = hashlib.sha256(
-        json.dumps(data, sort_keys=True, default=str).encode()
+        json.dumps(payload, sort_keys=True, default=str).encode()
     ).hexdigest()
     if revision.operation == operation_id:
         if revision.request_digest != digest or version + 1 != revision.version:
@@ -161,11 +180,8 @@ def _save_section(owner, step, version, operation_id, data):
         profile.search_name = normalize_name(profile.display_name)
     elif step == "birth":
         profile.birth_date = data["birth_date"]
-    elif step in ("allergies", "conditions"):
+    elif step in ("allergies", "conditions", *DECLARED_TREATMENT_STEPS):
         save_section(owner, step, data)
-    elif step == "treatments":
-        save_section(owner, "medications", data["medications"])
-        save_section(owner, "therapies", data["therapies"])
     elif step == "blood":
         save_blood(owner, data)
     revision.version += 1
@@ -173,21 +189,25 @@ def _save_section(owner, step, version, operation_id, data):
     revision.request_digest = digest
     revision.updated_at = timezone.now()
     revision.save()
-    if step in STEPS:
+    if step in STEPS and advance_journey:
         if profile.status != "completed":
             profile.status = "in_progress"
         profile.last_saved_step = step
         profile.journey_version += 1
         profile.journey_operation = None
         profile.journey_action = ""
-    profile.save()
+    if advance_journey:
+        profile.save()
     return snapshot(owner)
 
 
-def save_step(owner, step, version, operation_id, data):
-    if step not in STEPS:
+def save_step(owner, step, version, operation_id, data, *, advance_journey=True):
+    allowed_steps = STEPS if advance_journey else DECLARED_TREATMENT_STEPS
+    if step not in allowed_steps:
         raise ValueError("Paso desconocido.")
-    return _save_section(owner, step, version, operation_id, data)
+    return _save_section(
+        owner, step, version, operation_id, data, advance_journey=advance_journey
+    )
 
 
 def save_profession(owner, version, operation_id, data):

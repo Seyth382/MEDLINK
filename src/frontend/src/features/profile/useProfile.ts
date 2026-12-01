@@ -371,12 +371,18 @@ export function useProfile(access: Access) {
       return;
     const step = view.section;
     if (!step) return;
+    let route = `steps/${step}`;
+    if (step === 'profession' || step === 'avatar') route = step;
+    else if (
+      profileMode(location.pathname) === 'editor' &&
+      (step === 'medications' || step === 'therapies')
+    )
+      route = `sections/${step}`;
     await execute({
       owner: view.owner,
       index: view.index,
       section: step,
-      route:
-        step === 'profession' || step === 'avatar' ? step : `steps/${step}`,
+      route,
       body: {
         version: view.baseVersion,
         operation_id: crypto.randomUUID(),

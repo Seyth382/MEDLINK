@@ -143,14 +143,8 @@ def test_projection_omits_hidden_content_and_private_fields(owner, flags):
         section("provided", *[f"Alergia ficticia {i}" for i in range(20)]),
     )
     save(owner, "conditions", section("none"))
-    save(
-        owner,
-        "treatments",
-        {
-            "medications": section("unknown"),
-            "therapies": section("provided", "Terapia ficticia"),
-        },
-    )
+    save(owner, "medications", section("unknown"))
+    save(owner, "therapies", section("provided", "Terapia ficticia"))
     save(owner, "blood", {"state": "provided", "value": "AB-"})
     private = read_profile(owner)
     write(owner, dict(zip(VISIBILITY_SECTIONS, flags, strict=True)))
@@ -160,9 +154,8 @@ def test_projection_omits_hidden_content_and_private_fields(owner, flags):
         key for key, flag in zip(VISIBILITY_SECTIONS, flags, strict=True) if flag
     }
     for key, projected in result["sections"].items():
-        step = "treatments" if key in ["medications", "therapies"] else key
-        saved = private["steps"][step]
-        data = saved["data"][key] if step == "treatments" else saved["data"]
+        saved = private["steps"][key]
+        data = saved["data"]
         assert projected == {
             "state": data["state"],
             "source": saved["source"],
@@ -199,14 +192,8 @@ def test_health_edits_keep_visibility_and_projection_uses_current_saved_data(own
         {"state": "unknown", "entries": [], "discard_entries": True},
         2,
     )
-    save(
-        owner,
-        "treatments",
-        {
-            "medications": section("none"),
-            "therapies": section("provided", "Oculta ficticia"),
-        },
-    )
+    save(owner, "medications", section("none"))
+    save(owner, "therapies", section("provided", "Oculta ficticia"))
     assert read_visibility(owner) == preferences
     preview = read_visibility_preview(owner)["sections"]
     assert "allergies" not in preview and "therapies" not in preview
@@ -336,7 +323,7 @@ def test_concurrent_first_writes_do_not_overwrite(owner):
 
 
 @pytest.mark.django_db(transaction=True)
-@pytest.mark.parametrize("kind", ["preferences", "health", "treatments"])
+@pytest.mark.parametrize("kind", ["preferences", "health", "medications"])
 def test_preview_waits_for_committed_selection_content_and_revision(owner, kind):
     locked, reading, release = Event(), Event(), Event()
 
@@ -355,11 +342,8 @@ def test_preview_waits_for_committed_selection_content_and_revision(owner, kind)
                 else:
                     save(
                         owner,
-                        "treatments",
-                        {
-                            "medications": section("provided", "Medicamento ficticio"),
-                            "therapies": section("none"),
-                        },
+                        "medications",
+                        section("provided", "Medicamento ficticio"),
                     )
                 locked.set()
                 assert release.wait(10)
@@ -401,9 +385,13 @@ def test_preview_waits_for_committed_selection_content_and_revision(owner, kind)
         )
     else:
         assert result["medications"]["entries"] == ["Medicamento ficticio"]
-        assert result["therapies"]["state"] == "none"
-        assert result["therapies"]["updated_at"] == result["medications"]["updated_at"]
-        assert result["therapies"]["updated_at"] is not None
+        assert (
+            result["medications"]["updated_at"]
+            == read_profile(owner)["steps"]["medications"]["updated_at"]
+        )
+        assert result["medications"]["updated_at"] is not None
+        assert result["therapies"]["state"] == "unanswered"
+        assert result["therapies"]["updated_at"] is None
 
 
 @pytest.mark.django_db(transaction=True)
