@@ -196,3 +196,48 @@ class MedicationDeletion(models.Model):
                 fields=["owner", "creation_id"], name="medication_deleted_creation"
             )
         ]
+
+
+class PersonalAppointment(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    title = models.CharField(max_length=160)
+    local_date = models.DateField()
+    local_time = models.TimeField(null=True)
+    time_zone = models.CharField(max_length=128)
+    upcoming_until = models.DateTimeField()
+    professional = models.CharField(max_length=160, blank=True)
+    location = models.CharField(max_length=160, blank=True)
+    version = models.PositiveIntegerField(default=1)
+    withdrawn_at = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1), name="appointment_positive_version"
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["owner", "upcoming_until", "id"],
+                condition=models.Q(withdrawn_at__isnull=True),
+                name="upcoming_appointment_owner",
+            ),
+        ]
+
+
+class AppointmentOperation(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    operation_id = models.UUIDField()
+    appointment = models.ForeignKey(PersonalAppointment, on_delete=models.PROTECT)
+    action = models.CharField(max_length=8)
+    request_digest = models.CharField(max_length=64)
+    resulting_version = models.PositiveIntegerField()
+    ambiguity_offset = models.IntegerField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner", "operation_id"], name="appointment_owner_operation"
+            ),
+        ]
