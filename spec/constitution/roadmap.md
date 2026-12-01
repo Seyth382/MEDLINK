@@ -2,17 +2,63 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-11-28 (cierre de FEAT-022 y FEAT-023).
+Última actualización: 2026-12-01 (cierre de FEAT-024).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
 
-**Estado actual — 2026-11-28:** veintitrés features completadas. El usuario
-aprobó la revisión final y el cierre de FEAT-022 y FEAT-023 y autorizó publicar
-los commits en la rama de trabajo de GitHub. Soporte y Administración sigue
-pendiente de preparación SDD.
+**FEAT-024 — 2026-11-30.** El usuario solicita una pantalla de Medicamentos
+con el formato de Exámenes y un tratamiento de Historial por cada registro.
+La respuesta del cuestionario alimenta Inicio. El usuario aprobó la
+[especificación](../features/FEAT-024-medicamentos-por-tratamiento/spec.md) y el
+[plan técnico](../features/FEAT-024-medicamentos-por-tratamiento/plan.md).
+Se prepararon las [16 tareas](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md)
+de implementación y verificación. La
+[revisión independiente](../features/FEAT-024-medicamentos-por-tratamiento/plan.md#8-revisión-independiente-de-diseño--2026-11-30)
+confirmó resuelta una observación sobre guardado y lectura de nombres. Las
+tareas se aprobaron el 2026-11-30. Implementación y verificación autorizadas.
+La pantalla y la migración aditiva están disponibles en desarrollo local.
+Pasaron 653 pruebas de backend, 371 de frontend, los controles de compilación
+y el recorrido en Chromium. [Evidencia](../../docs/evidence/FEAT-024/README.md).
+La revisión técnica de implementación confirmó resueltas tres observaciones de
+interfaz. Completadas 15 de 16 tareas de la entrega inicial. En revisión final,
+el usuario solicitó permitir medicamentos sin tratamiento y actualizar el
+recuento de la lista, la tarjeta y el resumen de Inicio tras el alta. El
+[ajuste de especificación](../features/FEAT-024-medicamentos-por-tratamiento/spec.md#7-ajuste-solicitado-en-la-revisión-final--2026-11-30)
+fue aprobado el 2026-11-30. Se prepararon juntos el
+[plan](../features/FEAT-024-medicamentos-por-tratamiento/plan.md#9-plan-del-ajuste-de-revisión-final--2026-11-30)
+y las [10 tareas del ajuste](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md#8-tareas-del-ajuste-de-revisión-final--2026-11-30).
+La [revisión de diseño](../features/FEAT-024-medicamentos-por-tratamiento/plan.md#10-revisión-independiente-del-diseño-del-ajuste--2026-11-30)
+quedó sin hallazgos pendientes. El usuario aprobó plan y tareas y autorizó la
+implementación y verificación del ajuste el 2026-11-30.
+El ajuste está disponible en desarrollo local con la migración `health.0008`
+aplicada. Pasaron 658 pruebas de backend, 376 de frontend y las comprobaciones
+en Chromium. [Evidencia del ajuste](../../docs/evidence/FEAT-024/README.md#ajuste-de-revisión-final--2026-11-30).
+La revisión de implementación terminó sin observaciones pendientes. Las diez
+tareas del ajuste están completas y queda la revisión final del usuario.
+
+**FEAT-024 — 2026-12-01.** El usuario solicitó poder borrar una ficha desde
+Medicamentos. Aprobó el
+[alcance de eliminación](../features/FEAT-024-medicamentos-por-tratamiento/spec.md#9-eliminación-de-una-ficha-de-medicamentos--2026-12-01).
+Se prepararon el
+[plan](../features/FEAT-024-medicamentos-por-tratamiento/plan.md#11-plan-de-eliminación--2026-12-01)
+y las [nueve tareas](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md#12-tareas-de-eliminación--2026-12-01).
+La [revisión independiente](../features/FEAT-024-medicamentos-por-tratamiento/plan.md#12-revisión-independiente-del-diseño-de-eliminación--2026-12-01)
+confirmó resueltas tres observaciones de diseño. El usuario aprobó el plan
+y las tareas y autorizó implementar el 2026-12-01. El borrado por ficha
+está disponible en desarrollo local con `health.0009` aplicada. Se verificó
+la actualización del contador de fichas y de Inicio, el regreso a una
+página disponible y la recuperación ante una respuesta perdida.
+[Evidencia de eliminación](../../docs/evidence/FEAT-024/README.md#eliminación-de-fichas--2026-12-01).
+La [revisión técnica de la eliminación](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md#15-revisión-independiente-de-la-eliminación--2026-12-01)
+confirmó resueltas dos observaciones. El usuario aprobó la revisión final
+y el [cierre de FEAT-024](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md#16-revisión-final-y-cierre--2026-12-01)
+y autorizó publicar los commits en la rama de trabajo de GitHub.
+
+**Estado actual — 2026-12-01:** veinticuatro features completadas. Soporte
+y Administración sigue pendiente de preparación SDD.
 
 **FEAT-023 — 2026-11-28:** el usuario solicita separar Medicamentos y Otros
 tratamientos en el cuestionario, Mi perfil e Inicio. Aprobada la
@@ -731,6 +777,7 @@ concede acceso general ni recíproco al historial.
 | [FEAT-021 — Historial por tratamientos](../features/FEAT-021-historial-tratamientos/spec.md) | Completada. [20/20 tareas base y 10/10 de color](../features/FEAT-021-historial-tratamientos/tasks.md). Revisión final del usuario registrada el 2026-11-23. | Sin pendientes de cierre. |
 | [FEAT-022 — Ventana de Exámenes](../features/FEAT-022-ventana-examenes/spec.md) | Completada. [18/18 tareas](../features/FEAT-022-ventana-examenes/tasks.md) y cierre aprobado el 2026-11-28. | Publicación de la rama autorizada. |
 | [FEAT-023 — Medicamentos y otros tratamientos por separado](../features/FEAT-023-medicamentos-otros-tratamientos/spec.md) | Completada. [17/17 tareas](../features/FEAT-023-medicamentos-otros-tratamientos/tasks.md) y cierre aprobado el 2026-11-28. | Publicación de la rama autorizada. |
+| [FEAT-024 — Medicamentos por tratamiento](../features/FEAT-024-medicamentos-por-tratamiento/spec.md) | Completada. [35/35 tareas](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md) y cierre aprobado el 2026-12-01. | Publicación de la rama autorizada. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

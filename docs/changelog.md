@@ -1,5 +1,62 @@
 # MEDLINK — Registro de cambios
 
+## 2026-12-01
+
+- El usuario solicitó borrar medicamentos desde su ficha y aprobó el
+  [alcance del ajuste](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md#9-eliminación-de-una-ficha-de-medicamentos--2026-12-01)
+  con confirmación, actualización del listado y de Inicio y comprobación del
+  resultado ante un fallo. Se prepararon el
+  [plan](../spec/features/FEAT-024-medicamentos-por-tratamiento/plan.md#11-plan-de-eliminación--2026-12-01)
+  y las [nueve tareas](../spec/features/FEAT-024-medicamentos-por-tratamiento/tasks.md#12-tareas-de-eliminación--2026-12-01).
+  La revisión técnica confirmó resueltas las observaciones de recuperación de
+  altas, recarga de página y espera de red. El usuario aprobó el plan y las
+  tareas y autorizó implementar.
+- Cada ficha de [Medicamentos](modules/medications.md) ofrece «Eliminar
+  medicamento». Tras confirmar, se actualizan el total de fichas y los nombres
+  de Inicio. La migración aditiva `health.0009` aplica el comprobante técnico
+  que permite recuperar el resultado si se pierde la respuesta.
+  [Evidencia de eliminación](evidence/FEAT-024/README.md#eliminación-de-fichas--2026-12-01).
+- El usuario aprobó el [cierre de FEAT-024](../spec/features/FEAT-024-medicamentos-por-tratamiento/tasks.md#16-revisión-final-y-cierre--2026-12-01)
+  y autorizó publicar los commits en la rama de trabajo. Se completaron las
+  35 tareas con las verificaciones y la revisión técnica independiente.
+
+## 2026-11-30
+
+- Aprobada la [especificación de FEAT-024](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md)
+  para que Medicamentos siga el formato de Exámenes y muestre el tratamiento
+  asociado a cada registro. Aprobado el [plan técnico](../spec/features/FEAT-024-medicamentos-por-tratamiento/plan.md)
+  con persistencia privada, validación de titularidad y recuperación de
+  guardados. Preparadas las [16 tareas](../spec/features/FEAT-024-medicamentos-por-tratamiento/tasks.md)
+  de implementación, verificación y entrega. La revisión independiente de
+  diseño confirmó resuelta su observación sobre la lectura y el guardado de
+  nombres. El usuario aprobó las tareas y autorizó la implementación.
+
+- Implementada la [pantalla de Medicamentos](modules/medications.md), con
+  alta y edición de fichas enlazadas a Historial y acceso desde Inicio y el
+  menú. El indicador de Inicio conserva las respuestas declaradas del perfil.
+  Migración aplicada en desarrollo local, 653 pruebas de backend y 371 de
+  frontend aprobadas. Las tres observaciones de la revisión técnica quedaron
+  resueltas. Pendiente de revisión final del usuario.
+  [Evidencia](evidence/FEAT-024/README.md).
+
+- En revisión final, el usuario pidió permitir el registro de medicamentos
+  sin tratamiento y que el alta se refleje en el contador y en Inicio. El
+  [ajuste de especificación](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md#7-ajuste-solicitado-en-la-revisión-final--2026-11-30)
+  fue aprobado. Se prepararon el
+  [plan](../spec/features/FEAT-024-medicamentos-por-tratamiento/plan.md#9-plan-del-ajuste-de-revisión-final--2026-11-30)
+  y las [10 tareas del ajuste](../spec/features/FEAT-024-medicamentos-por-tratamiento/tasks.md#8-tareas-del-ajuste-de-revisión-final--2026-11-30).
+  La revisión independiente confirmó resueltas las observaciones de
+  compatibilidad entre versiones y lectura de declaraciones anteriores. El
+  usuario aprobó el plan, las tareas y la implementación del ajuste.
+
+- Disponible el ajuste de Medicamentos en desarrollo local. Las fichas se
+  pueden guardar con o sin tratamiento y su contador incluye ambas. Inicio
+  combina las fichas y las respuestas del cuestionario por nombre único.
+  Migración `health.0008` aplicada. Pasaron 658 pruebas de backend, 376 de
+  frontend y los recorridos en Chromium. Las diez tareas se completaron con
+  revisión independiente. Queda la revisión final del usuario.
+  [Evidencia del ajuste](evidence/FEAT-024/README.md#ajuste-de-revisión-final--2026-11-30).
+
 ## 2026-11-28
 
 - El usuario aprobó el cierre de [FEAT-022](../spec/features/FEAT-022-ventana-examenes/tasks.md#10-revisión-final-y-cierre--2026-11-28)

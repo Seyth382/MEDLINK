@@ -1,5 +1,11 @@
 # MEDLINK — Índice de documentación
 
+Completada: [FEAT-024 — Medicamentos por tratamiento](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md).
+La [pantalla de Medicamentos](modules/medications.md) permite registrar, editar
+y eliminar medicamentos con o sin tratamiento y consultarlos en Inicio. La
+[evidencia](evidence/FEAT-024/README.md) reúne controles y el recorrido visual. El
+[roadmap](../spec/constitution/roadmap.md) registra el estado de la entrega.
+
 Completada: [FEAT-023 — Medicamentos y otros tratamientos por separado](../spec/features/FEAT-023-medicamentos-otros-tratamientos/spec.md).
 Separa el cuestionario, los editores de Mi perfil y las categorías del resumen de Inicio.
 El [funcionamiento](modules/profiles.md#recorrido-y-datos) y la
