@@ -2,7 +2,7 @@
 
 Estado: Aprobado como definición de producto.
 Fecha de preparación: 2026-10-15.
-Última actualización: 2026-11-03.
+Última actualización: 2026-12-01.
 Aprobación del documento completo: Usuario, 2026-10-22.
 Aclaraciones parciales sobre carga documental confirmadas: Usuario, 2026-10-31.
 Aclaraciones parciales sobre configuración inicial confirmadas: Usuario, 2026-11-02.
@@ -244,9 +244,12 @@ marcar e implementar FEAT-005, el 2026-11-02. El 2026-11-03 aprobó el resultado
 de FEAT-004 y FEAT-005, quedando ambas cerradas. La evidencia y las decisiones
 técnicas quedan en cada feature y su estado global en el roadmap.
 
-No se asumen integraciones con centros médicos, importación automática de fichas,
-agenda de consultas, telemedicina ni aplicación móvil nativa. Ampliar ese alcance
-requiere una especificación aprobada. La demostración utilizará datos ficticios.
+El MVP original excluía la agenda de consultas. El 2026-12-01 el usuario aprobó
+la [ventana de Consultas](../features/FEAT-025-ventana-consultas/spec.md) como
+agenda privada de anotaciones manuales sobre próximas consultas. El alcance de
+esa ampliación queda en su especificación. Las integraciones con centros médicos,
+la importación automática de fichas, la telemedicina y una aplicación móvil
+nativa quedan fuera del alcance aprobado. La demostración utilizará datos ficticios.
 
 ## 8. Criterios de éxito del MVP
 

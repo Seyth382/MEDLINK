@@ -79,16 +79,19 @@ pertenece a la cuenta vigente; sesión incierta oculta datos y respuestas
 abandonadas no reabren el panel. Los permisos del detalle siguen en backend.
 La [evidencia de FEAT-019](../evidence/FEAT-019/README.md) documenta controles y límites.
 
-Las tarjetas completas de Documentos, Exámenes y Medicamentos son enlaces.
+Las tarjetas completas de Documentos, Exámenes, Medicamentos y Próxima consulta
+son enlaces.
 Al pasar el cursor o recibir foco por teclado, el fondo toma el color del icono.
 Documentos abre el listado. Exámenes abre la [consulta propia y tratamientos](exams.md).
 Medicamentos abre el [listado de fichas](medications.md) desde su tarjeta y
 desde el menú. El indicador cuenta nombres únicos y el Resumen de salud
 muestra hasta tres, con prioridad para los registros más recientes. Las
 respuestas de Medicamentos y Otros tratamientos se editan desde Mi perfil.
-Las tarjetas respetan el bloqueo de navegación vigente. Próxima consulta muestra
-«Próximamente». Las entradas del menú de Consultas, Calendario,
-Alergias y condiciones y Configuración siguen identificadas como «Próximamente».
+Las tarjetas respetan el bloqueo de navegación vigente. Próxima consulta abre
+la [agenda privada](appointments.md). La tarjeta muestra la primera consulta y
+el panel las primeras tres de una misma respuesta del servidor. El menú también
+abre Consultas. Calendario, Alergias y condiciones y Configuración siguen
+identificados como «Próximamente».
 Ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
 aceptan texto o presentan cantidades, resultados o eventos inventados.
 

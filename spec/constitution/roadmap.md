@@ -2,7 +2,7 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-12-01 (cierre de FEAT-024).
+Última actualización: 2026-12-01 (FEAT-025 implementada y verificada).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
@@ -57,8 +57,17 @@ confirmó resueltas dos observaciones. El usuario aprobó la revisión final
 y el [cierre de FEAT-024](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md#16-revisión-final-y-cierre--2026-12-01)
 y autorizó publicar los commits en la rama de trabajo de GitHub.
 
-**Estado actual — 2026-12-01:** veinticuatro features completadas. Soporte
-y Administración sigue pendiente de preparación SDD.
+**Estado actual — 2026-12-01:** veinticuatro features completadas. El usuario
+eligió continuar con la ventana de Consultas como agenda personal de próximas
+consultas anotadas manualmente. El 2026-12-01 aprobó la
+[especificación de FEAT-025](../features/FEAT-025-ventana-consultas/spec.md)
+y el [plan técnico](../features/FEAT-025-ventana-consultas/plan.md). Las
+[14 tareas](../features/FEAT-025-ventana-consultas/tasks.md) se aprobaron el mismo
+día con implementación y verificación autorizadas. La revisión técnica independiente
+del diseño cerró sus tres observaciones. Consultas está disponible en desarrollo,
+con [verificación](../../docs/evidence/FEAT-025/README.md) y revisión de código
+completadas. Queda la revisión final del usuario. Soporte y Administración sigue
+pendiente de preparación SDD.
 
 **FEAT-023 — 2026-11-28:** el usuario solicita separar Medicamentos y Otros
 tratamientos en el cuestionario, Mi perfil e Inicio. Aprobada la
@@ -778,6 +787,7 @@ concede acceso general ni recíproco al historial.
 | [FEAT-022 — Ventana de Exámenes](../features/FEAT-022-ventana-examenes/spec.md) | Completada. [18/18 tareas](../features/FEAT-022-ventana-examenes/tasks.md) y cierre aprobado el 2026-11-28. | Publicación de la rama autorizada. |
 | [FEAT-023 — Medicamentos y otros tratamientos por separado](../features/FEAT-023-medicamentos-otros-tratamientos/spec.md) | Completada. [17/17 tareas](../features/FEAT-023-medicamentos-otros-tratamientos/tasks.md) y cierre aprobado el 2026-11-28. | Publicación de la rama autorizada. |
 | [FEAT-024 — Medicamentos por tratamiento](../features/FEAT-024-medicamentos-por-tratamiento/spec.md) | Completada. [35/35 tareas](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md) y cierre aprobado el 2026-12-01. | Publicación de la rama autorizada. |
+| [FEAT-025 — Ventana de Consultas](../features/FEAT-025-ventana-consultas/spec.md) | En progreso. Implementada en desarrollo, con 13/14 [tareas](../features/FEAT-025-ventana-consultas/tasks.md), verificación y revisión técnica completadas el 2026-12-01. | Revisión final del usuario. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

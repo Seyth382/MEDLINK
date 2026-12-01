@@ -2,6 +2,20 @@
 
 ## 2026-12-01
 
+- El usuario aprobó la [especificación de FEAT-025](../spec/features/FEAT-025-ventana-consultas/spec.md)
+  para una agenda privada de próximas consultas anotadas por el titular. Se
+  registró la ampliación en la misión y se preparó el
+  [plan técnico](../spec/features/FEAT-025-ventana-consultas/plan.md), que el
+  usuario aprobó el mismo día. Se prepararon las
+  [14 tareas](../spec/features/FEAT-025-ventana-consultas/tasks.md). La revisión
+  independiente del diseño confirmó resueltas tres observaciones de orden,
+  recuperación y reintentos. El usuario aprobó las tareas y autorizó implementar.
+- Se habilitó la [agenda privada de Consultas](modules/appointments.md) en
+  desarrollo, con alta, edición, retiro y resumen en Inicio. Se comprobó la
+  migración aditiva, el aislamiento entre cuentas y la recuperación de un envío
+  con respuesta perdida. La revisión de código cerró dos hallazgos sobre
+  reenvíos. La suite final de frontend pasó 394 pruebas. Queda pendiente la
+  revisión final del usuario. [Evidencia](evidence/FEAT-025/README.md).
 - El usuario solicitó borrar medicamentos desde su ficha y aprobó el
   [alcance del ajuste](../spec/features/FEAT-024-medicamentos-por-tratamiento/spec.md#9-eliminación-de-una-ficha-de-medicamentos--2026-12-01)
   con confirmación, actualización del listado y de Inicio y comprobación del
