@@ -95,6 +95,7 @@ beforeEach(() => {
       if (path === '/api/profile/') return json(profileFixture());
       if (path === '/api/history/medications/summary/')
         return json({ count: 0, names: [], state: 'unanswered' });
+      if (path === '/api/appointments/summary/') return json({ results: [] });
       if (path === '/api/profiles/search/') {
         const q = JSON.parse(init.body as string) as Query;
         queries.push(q);

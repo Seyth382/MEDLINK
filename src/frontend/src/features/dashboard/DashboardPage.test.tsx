@@ -50,6 +50,9 @@ beforeEach(() => {
         return json(structuredClone(profile));
       }
       if (input === medicationSummaryUrl) return json(medicationSummary);
+      if (input === '/api/appointments/summary/') return json({ results: [] });
+      if (input.startsWith('/api/appointments/?'))
+        return json({ count: 0, next: null, previous: null, results: [] });
       if (
         input.startsWith('/api/documents/?') ||
         input.startsWith('/api/history/exams/') ||
@@ -177,6 +180,7 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
           '/perfil',
           '/perfil/configuracion',
           '/medicamentos',
+          '/consultas',
           '/documentos',
           '/historial',
           '/examenes',
@@ -198,6 +202,7 @@ it.each([
   ['Documentos', '/documentos', 'Mis documentos'],
   ['Exámenes', '/examenes', 'Exámenes'],
   ['Medicamentos', '/medicamentos', 'Medicamentos'],
+  ['Próxima consulta', '/consultas', 'Consultas'],
 ])(
   'abre %s al seleccionar el contenido de su tarjeta',
   async (label, path, title) => {
@@ -208,9 +213,6 @@ it.each([
     expect(card).toHaveAttribute('href', path);
     expect(
       within(card).queryByText(/^Ver (documentos|exámenes)$/i),
-    ).not.toBeInTheDocument();
-    expect(
-      within(indicators).queryByRole('link', { name: 'Próxima consulta' }),
     ).not.toBeInTheDocument();
     fireEvent.click(within(card).getByRole('heading', { name: label }));
     expect(
@@ -312,7 +314,7 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
     shiftKey: true,
   });
   const lastLink = within(screen.getByRole('dialog')).getByRole('link', {
-    name: 'Medicamentos',
+    name: 'Consultas',
   });
   expect(lastLink).toHaveFocus();
   fireEvent.keyDown(lastLink, { key: 'Tab' });

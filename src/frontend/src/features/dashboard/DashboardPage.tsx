@@ -13,6 +13,12 @@ import {
   type MedicationSummaryState,
 } from './useDashboardMedications';
 import wellnessPerson from './assets/wellness-person.png';
+import {
+  appointmentDate,
+  appointmentsPath,
+  readAppointmentSummary,
+} from '@/features/appointments/api';
+import { useDashboardSummary } from './useDashboardSummary';
 
 const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
@@ -22,7 +28,7 @@ const navigation = [
   { label: 'Exámenes', icon: assets.exams, to: '/examenes' },
   { label: 'Documentos', icon: assets.documents, to: '/documentos' },
   { label: 'Medicamentos', icon: assets.medications, to: '/medicamentos' },
-  { label: 'Consultas', icon: assets.appointments },
+  { label: 'Consultas', icon: assets.appointments, to: appointmentsPath },
   { label: 'Calendario', icon: assets.calendar },
   { label: 'Alergias y condiciones', icon: assets.allergies },
   { label: 'Configuración', icon: assets.settings },
@@ -51,7 +57,7 @@ const indicators = [
     title: 'Próxima consulta',
     icon: assets.appointmentsIndicator,
     color: 'appointments',
-    to: undefined,
+    to: appointmentsPath,
   },
 ] as const;
 
@@ -311,6 +317,10 @@ export function DashboardPage({
   const { summary: medications, retry: retryMedications } =
     useDashboardMedications(revalidateSession);
   const medicationCountOrState = medicationIndicator(medications);
+  const { summary: appointments, retry: retryAppointments } =
+    useDashboardSummary(readAppointmentSummary, revalidateSession);
+  const nextAppointment =
+    appointments.kind === 'ready' ? appointments.data[0] : undefined;
   const heading = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -530,8 +540,22 @@ export function DashboardPage({
                         )}
                       </>
                     )}
-                    {!to && (
-                      <p className="dashboard-indicator-state">Próximamente</p>
+                    {item.color === 'appointments' && (
+                      <>
+                        <p className="dashboard-indicator-state">
+                          {appointments.kind === 'loading'
+                            ? 'Consultando…'
+                            : appointments.kind === 'error'
+                              ? 'Agenda no disponible'
+                              : (nextAppointment?.title ??
+                                'Sin próximas consultas')}
+                        </p>
+                        {nextAppointment && (
+                          <p className="dashboard-metadata">
+                            {appointmentDate(nextAppointment)}
+                          </p>
+                        )}
+                      </>
                     )}
                   </div>
                 </>
@@ -630,9 +654,57 @@ export function DashboardPage({
               </FuturePanel>
             </section>
             <div className="dashboard-right-panels">
-              <FuturePanel title="Próximas consultas">
-                La consulta de citas y el calendario aún no están disponibles.
-              </FuturePanel>
+              <section
+                className="dashboard-panel dashboard-appointments"
+                aria-labelledby="dashboard-appointments-title"
+              >
+                <h2 id="dashboard-appointments-title">Próximas consultas</h2>
+                {appointments.kind === 'loading' ? (
+                  <p role="status" className="dashboard-muted">
+                    Consultando agenda…
+                  </p>
+                ) : appointments.kind === 'error' ? (
+                  <>
+                    <p role="alert" className="dashboard-muted">
+                      No se pudo consultar tu agenda.
+                    </p>
+                    <button
+                      type="button"
+                      className="dashboard-retry"
+                      disabled={blocked}
+                      onClick={retryAppointments}
+                    >
+                      Consultar de nuevo
+                    </button>
+                  </>
+                ) : appointments.data.length ? (
+                  <ul>
+                    {appointments.data.map((appointment) => (
+                      <li key={appointment.id}>
+                        <strong>{appointment.title}</strong>
+                        <p className="dashboard-muted">
+                          {appointmentDate(appointment)} (
+                          {appointment.time_zone})
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="dashboard-muted">
+                    Todavía no tienes próximas consultas.
+                  </p>
+                )}
+                {!blocked && (
+                  <Link
+                    to={appointmentsPath}
+                    className="dashboard-appointments-link"
+                  >
+                    {appointments.kind === 'ready' && !appointments.data.length
+                      ? 'Anotar una consulta'
+                      : 'Ver agenda'}
+                  </Link>
+                )}
+              </section>
               <FuturePanel title="Actividad reciente">
                 Esta sección aún no está disponible.
               </FuturePanel>
