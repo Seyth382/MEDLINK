@@ -1,5 +1,12 @@
 # Navegación y coordinación de sesión
 
+[FEAT-026](../../spec/features/FEAT-026-landing-publica/spec.md) establece `/`
+como la portada pública de MEDLINK. Se muestra con una cuenta activa, sin
+sesión y durante una comprobación de acceso. Los enlaces de registro e ingreso
+abren `/registro` y `/ingresar`. Estas rutas llevan a `/inicio` cuando
+confirman la sesión. La portada tiene anclas a funcionalidades y primeros
+pasos, y mantiene su selección y foco al cambiar el estado de sesión.
+
 FEAT-020 habilita `/perfil/editar/avatar` dentro del editor de secciones.
 La tarjeta «Avatar» de `/perfil` ofrece cambiar el icono; guardar/cancelar vuelve
 al perfil, con decisiones explícitas al salir con cambios. `useProfile` usa la

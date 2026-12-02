@@ -4,6 +4,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router';
@@ -28,7 +29,7 @@ function LocationProbe() {
     </>
   );
 }
-function mount(path = '/', entries = [path]) {
+function mount(path = '/ingresar', entries = [path]) {
   return render(
     <MemoryRouter
       initialEntries={entries}
@@ -387,7 +388,7 @@ it('descarta una respuesta de identidad obsoleta', async () => {
   expect(screen.queryByText('obsoleta@example.test')).not.toBeInTheDocument();
 });
 
-it.each(['/', '/ingresar', '/inicio'])(
+it.each(['/ingresar', '/inicio'])(
   'resuelve entrada directa visitante %s al ingreso',
   async (path) => {
     mount(path);
@@ -399,7 +400,7 @@ it.each(['/', '/ingresar', '/inicio'])(
   },
 );
 
-it.each(['/', '/ingresar', '/registro', '/inicio'])(
+it.each(['/ingresar', '/registro', '/inicio'])(
   'resuelve entrada directa autenticada %s al inicio',
   async (path) => {
     authenticated = true;
@@ -424,10 +425,12 @@ it('muestra página desconocida sin identidad y vuelve por la entrada general', 
   expect(document.title).toBe('Página no encontrada | MEDLINK');
   expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
-  await screen.findByText('persona@example.test');
-  expect(screen.getByLabelText('Ubicación de prueba')).toHaveTextContent(
-    /^\/inicio$/,
-  );
+  const heading = screen.getByRole('heading', { name: 'MEDLINK', level: 1 });
+  expect(heading).toHaveFocus();
+  expect(document.title).toBe('Historial médico personal | MEDLINK');
+  await waitFor(() => expect(calls).toContain('GET me'));
+  expect(screen.getByLabelText('Ubicación de prueba').textContent).toBe('/');
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
 });
 
 it('Atrás y Adelante limpian contraseñas y errores sin reenviar ni guardar datos en URL', async () => {
@@ -698,6 +701,7 @@ it('una recuperación obsoleta pendiente no bloquea el foco de la ruta nueva', a
   fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
   await screen.findByRole('heading', { name: 'Página no encontrada' });
   fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Ya tengo cuenta' }));
   await screen.findByText('persona@example.test');
   authenticated = false;
   fireEvent(window, new Event('focus'));
@@ -730,6 +734,7 @@ it('terminar una recuperación antigua no desbloquea ni reemplaza la recuperaci�
   fireEvent.click(screen.getByRole('button', { name: 'Salir de prueba' }));
   await screen.findByRole('heading', { name: 'Página no encontrada' });
   fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Ya tengo cuenta' }));
   await screen.findByText('persona@example.test');
   holdNext = true;
   fireEvent(window, new Event('focus'));
@@ -778,6 +783,7 @@ it('una recuperación obsoleta no consulta sesión ni interfiere durante una esc
   await screen.findByRole('heading', { name: 'Página no encontrada' });
   authenticated = false;
   fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Ya tengo cuenta' }));
   await screen.findByRole('button', { name: 'Iniciar sesión' });
   fill();
   holdMutation = true;
@@ -793,6 +799,121 @@ it('una recuperación obsoleta no consulta sesión ni interfiere durante una esc
     finishMutation?.();
   });
   await screen.findByText('persona@example.test');
+  expect(calls.filter((call) => call.startsWith('POST'))).toEqual([
+    'POST login',
+  ]);
+});
+
+it.each(['visitante', 'error', 'cuenta'] as const)(
+  'mantiene la landing durante y después de comprobar %s',
+  async (session) => {
+    authenticated = session === 'cuenta';
+    failRead = session === 'error';
+    const original = vi.mocked(fetch).getMockImplementation()!;
+    let resumeRead: (() => void) | undefined;
+    vi.mocked(fetch).mockImplementation(async (input, init) => {
+      if (String(input).endsWith('/csrf/') && !resumeRead)
+        await new Promise<void>((resolve) => {
+          resumeRead = resolve;
+        });
+      return original(input, init);
+    });
+
+    mount('/');
+    const heading = screen.getByRole('heading', { name: 'MEDLINK', level: 1 });
+    const carousel = screen.getByRole('region', {
+      name: '¿Qué puedes hacer con MEDLINK?',
+    });
+    const next = within(carousel).getByRole('button', { name: 'Siguiente' });
+    act(() => next.focus());
+    fireEvent.click(next);
+    fireEvent.click(next);
+    await waitFor(() => expect(resumeRead).toBeDefined());
+    await act(async () => resumeRead?.());
+
+    const expected = ['/api/auth/csrf/'];
+    if (session !== 'error') expected.push('/api/auth/session/');
+    if (session === 'cuenta') expected.push('/api/auth/me/');
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(expected);
+    expect(screen.getByRole('heading', { name: 'MEDLINK', level: 1 })).toBe(
+      heading,
+    );
+    expect(screen.getByLabelText('Ubicación de prueba').textContent).toBe('/');
+    expect(next).toHaveFocus();
+    expect(within(carousel).getByRole('status')).toHaveTextContent(
+      '3 de 4. Resumen de salud',
+    );
+    expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  },
+);
+
+it.each([
+  ['Registrarse', 0, '/registro', 'Crear tu cuenta'],
+  ['Crear mi cuenta y comenzar', 0, '/registro', 'Crear tu cuenta'],
+  ['Registrarse', 1, '/registro', 'Crear tu cuenta'],
+  ['Ya tengo cuenta', 0, '/ingresar', 'Iniciar sesión'],
+  ['Iniciar sesión', 0, '/ingresar', 'Iniciar sesión'],
+] as const)(
+  'abre el formulario desde %s (%i)',
+  async (name, index, path, title) => {
+    mount('/');
+    const link = screen.getAllByRole('link', { name })[index];
+    expect(link).toHaveAttribute('href', path);
+    fireEvent.click(link);
+    await screen.findByRole('button', { name: title });
+    expect(screen.getByLabelText('Ubicación de prueba').textContent).toBe(path);
+  },
+);
+
+it.each(['Ya tengo cuenta', 'Registrarse'])(
+  'abre Inicio con sesión activa al elegir %s en la landing',
+  async (name) => {
+    authenticated = true;
+    mount('/');
+    await waitFor(() => expect(calls).toContain('GET me'));
+    expect(screen.getByLabelText('Ubicación de prueba').textContent).toBe('/');
+    fireEvent.click(screen.getAllByRole('link', { name })[0]);
+    await screen.findByText('persona@example.test');
+    expect(screen.getByLabelText('Ubicación de prueba').textContent).toBe(
+      '/inicio',
+    );
+  },
+);
+
+it('enfoca el encabezado del fragmento al abrirlo o seguir un enlace de sección', async () => {
+  mount('/#funcionalidades');
+  const features = screen.getByRole('heading', {
+    name: '¿Qué puedes hacer con MEDLINK?',
+  });
+  expect(features).toHaveFocus();
+  fireEvent.click(screen.getByRole('link', { name: '¿Cómo funciona?' }));
+  expect(
+    screen.getByRole('heading', {
+      name: 'Empieza con tu primer documento',
+    }),
+  ).toHaveFocus();
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+  expect(features).toHaveFocus();
+  await act(async () => {});
+});
+
+it('mantiene la portada al volver durante un ingreso con respuesta pendiente', async () => {
+  mount('/');
+  fireEvent.click(screen.getByRole('link', { name: 'Ya tengo cuenta' }));
+  const submit = await screen.findByRole('button', { name: 'Iniciar sesión' });
+  fill();
+  holdMutation = true;
+  fireEvent.click(submit);
+  await waitFor(() => expect(finishMutation).not.toBeNull());
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }));
+  const heading = screen.getByRole('heading', { name: 'MEDLINK', level: 1 });
+  await act(async () => finishMutation?.());
+  await waitFor(() => expect(calls).toContain('GET me'));
+
+  expect(screen.getByLabelText('Ubicación de prueba').textContent).toBe('/');
+  expect(heading).toHaveFocus();
+  expect(screen.queryByText('persona@example.test')).not.toBeInTheDocument();
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   expect(calls.filter((call) => call.startsWith('POST'))).toEqual([
     'POST login',
   ]);

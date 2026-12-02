@@ -32,6 +32,7 @@ import { DiscoveryPage } from '@/features/profile/DiscoveryPage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
 import { SharingPage } from '@/features/sharing/SharingPage';
 import { useHeaderSearch } from '@/features/profile/useHeaderSearch';
+import { LandingPage } from '@/features/landing/LandingPage';
 
 export function App() {
   const access = useAccess();
@@ -43,6 +44,10 @@ export function App() {
   const headerSearch = useHeaderSearch(access);
   const appointment = usePendingAppointment(access.session);
   const location = useLocation();
+  const initialVisit = useRef(location.pathname === '/');
+  useLayoutEffect(() => {
+    if (location.pathname !== '/') initialVisit.current = false;
+  }, [location.pathname]);
   const routes = (
     <Routes>
       {['/perfil/usuario', '/perfiles', '/perfiles/:username'].map((path) => (
@@ -94,18 +99,7 @@ export function App() {
           />
         ),
       )}
-      <Route
-        path="/"
-        element={
-          <SessionPage
-            access={access}
-            profile={profile}
-            upload={upload}
-            headerSearch={headerSearch}
-            page="entry"
-          />
-        }
-      />
+      <Route path="/" element={<LandingPage initialVisit={initialVisit} />} />
       <Route
         path="/ingresar"
         element={
@@ -296,6 +290,7 @@ export function App() {
       <Route path="*" element={<NotFound busy={access.busy} />} />
     </Routes>
   );
+  if (location.pathname === '/') return routes;
   if (
     (matchPath('/informes/*', location.pathname) ||
       matchPath('/perfil/*', location.pathname) ||
@@ -343,7 +338,6 @@ function SessionPage({
   upload: ReturnType<typeof useDocumentUpload>;
   headerSearch: ReturnType<typeof useHeaderSearch>;
   page:
-    | 'entry'
     | 'login'
     | 'register'
     | 'home'
@@ -359,13 +353,6 @@ function SessionPage({
   if (session.kind === 'checking') return <Checking />;
   if (session.kind === 'error')
     return <SessionError message={session.message} retry={retry} />;
-  if (page === 'entry')
-    return (
-      <Navigate
-        replace
-        to={session.kind === 'account' ? '/inicio' : '/ingresar'}
-      />
-    );
   if (page === 'history') {
     if (session.kind !== 'account') return <Navigate replace to="/ingresar" />;
     const key = `${location.key}:${session.account.id}`;
