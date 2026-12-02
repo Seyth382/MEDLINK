@@ -2,6 +2,11 @@
 
 ## 2026-12-02
 
+- Inicio muestra hasta tres exámenes propios por fecha de carga y hasta
+  cinco acciones entre documentos guardados, resultados confirmados e
+  informes aceptados. Cada cuadro tiene enlaces privados, sus propios estados
+  y reintento independiente. [Verificación](evidence/FEAT-027/README.md).
+
 - Las tarjetas del carrusel se deslizan horizontalmente en el sentido de la
   navegación. Con movimiento reducido, el cambio es inmediato.
   [Verificación](evidence/FEAT-026/README.md#transición-horizontal-del-carrusel).

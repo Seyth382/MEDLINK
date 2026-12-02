@@ -1,0 +1,41 @@
+{
+  "chromium": "158.0.8127.18",
+  "widths": [
+    {
+      "viewport": 1280,
+      "document": 1280,
+      "panelWidths": [
+        {
+          "width": 633,
+          "contentWidth": 633
+        },
+        {
+          "width": 549,
+          "contentWidth": 549
+        }
+      ]
+    },
+    {
+      "viewport": 360,
+      "document": 360,
+      "panelWidths": [
+        {
+          "width": 284,
+          "contentWidth": 284
+        },
+        {
+          "width": 326,
+          "contentWidth": 326
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "Exámenes coincide con las tres primeras filas del listado. El reintento por teclado recupera solo Actividad y deja el foco en su encabezado.",
+    "Un informe pendiente no aparece. Aceptarlo en el detalle recibido y volver a Inicio coloca la acción primero por el instante real de aceptación.",
+    "En 360 y 1280 px los cuadros caben sin desplazamiento horizontal. Tab y Enter recorren exámenes y los enlaces abren los destinos existentes.",
+    "Atrás vuelve a consultar. Tras cambiar de cuenta durante una lectura retenida y simular restauración de página, la respuesta anterior no repuebla Inicio.",
+    "La cuenta vacía muestra ambos mensajes correspondientes y abre Documentos desde Exámenes recientes."
+  ],
+  "pageErrors": []
+}

@@ -108,6 +108,32 @@ normales, sin roles de menú de comandos. Desde 600 px hay dos columnas de indic
 escritorio hay cuatro indicadores y paneles en dos columnas. El contenido largo
 se ajusta sin truncarlo ni exigir desplazamiento horizontal.
 
+## Exámenes y actividad reciente
+
+«Exámenes recientes» muestra los tres primeros exámenes propios guardados
+según el orden de Exámenes, del más nuevo por fecha de carga al más antiguo.
+El título abre el detalle del documento. «Ver todos los exámenes» abre
+`/examenes` y el estado vacío ofrece ir a Documentos para cargar uno.
+
+«Actividad reciente» muestra hasta cinco documentos guardados, confirmaciones
+de laboratorio e informes aceptados, ordenados por el instante de la acción.
+Cada entrada enlaza al detalle del documento, a sus resultados confirmados o al
+informe recibido, según corresponda. La fecha de confirmación o aceptación
+proviene del registro persistido. Una carga guardada y la confirmación de
+sus resultados pueden aparecer como dos entradas.
+
+| Lectura privada | Contenido de `results` |
+| --- | --- |
+| `GET /api/history/exams/summary/` | Hasta tres elementos con `id`, `title` y `uploaded_at`. |
+| `GET /api/history/activity/summary/` | Hasta cinco elementos con `kind`, `id`, `title` y `occurred_at`. |
+
+Ambas lecturas usan la titularidad de la sesión y `Cache-Control: no-store`.
+Están disponibles con el perfil incompleto. Los cuadros cargan y reintentan
+por separado y formatean la fecha en la zona del navegador. Volver a Inicio
+consulta los últimos registros. Invalidar la sesión retira los cuadros y
+descarta respuestas pendientes de la cuenta anterior.
+[Verificación de FEAT-027](../evidence/FEAT-027/README.md).
+
 ## Referencia y recursos
 
 Contexto de alta fidelidad y captura obtenidos por el conector de Figma tras
