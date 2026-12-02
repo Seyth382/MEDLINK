@@ -1,0 +1,21 @@
+{
+  "chromium": "158.0.8127.18",
+  "views": [
+    {
+      "viewport": 1280,
+      "document": 1280
+    },
+    {
+      "viewport": 360,
+      "document": 360
+    }
+  ],
+  "checks": [
+    "Las marcas de 12:00 y 20:00 son independientes y persisten al recargar.",
+    "Cambiar el horario requiere una fecha posterior a las marcas y conserva las tomas anteriores.",
+    "El intervalo de ocho horas continúa a las 04:00. La grilla se recorrió con teclado a 360 px.",
+    "Eliminar la ficha conserva ambas tomas y sus horarios.",
+    "El lector diario anterior reproducido en Chromium recibe 409 al abrir y al reintentar. Una recarga con el cliente actualizado abre el detalle."
+  ],
+  "pageErrors": []
+}

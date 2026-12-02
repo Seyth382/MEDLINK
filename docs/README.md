@@ -1,5 +1,9 @@
 # MEDLINK — Índice de documentación
 
+Disponible en desarrollo: [Calendario](modules/calendar.md) reúne citas de
+Consultas y el registro diario de medicamentos de
+[FEAT-028](../spec/features/FEAT-028-calendario/spec.md).
+
 Disponible en desarrollo: [FEAT-025 — Ventana de Consultas](../spec/features/FEAT-025-ventana-consultas/spec.md).
 La [agenda personal](modules/appointments.md) permite anotar, editar y retirar
 consultas próximas y mostrarlas en Inicio. El estado de revisión está en las

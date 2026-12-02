@@ -2,12 +2,39 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-12-02 (revisión técnica de implementación de FEAT-027).
+Última actualización: 2026-12-02 (revisión de implementación del ajuste de horarios de FEAT-028).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**FEAT-028 — 2026-12-02.** El usuario solicitó habilitar Calendario con las
+consultas guardadas en MEDLINK y el registro diario de medicamentos permanentes
+o con fechas de inicio y término. Aprobó la [especificación](../features/FEAT-028-calendario/spec.md)
+con la marca diaria «Tomado» y autorizó preparar el
+[plan técnico](../features/FEAT-028-calendario/plan.md), que aprobó el mismo día.
+Se prepararon las [15 tareas](../features/FEAT-028-calendario/tasks.md). La
+[revisión técnica independiente](../features/FEAT-028-calendario/plan.md#7-revisión-técnica-independiente-del-diseño--2026-12-02)
+confirmó resueltos dos hallazgos sobre cambio de cuenta y marcas archivadas.
+El usuario aprobó las tareas y autorizó la implementación y verificación el
+2026-12-02.
+Calendario está disponible en desarrollo local y verificado con PostgreSQL
+y Chromium. La [revisión técnica de implementación](../features/FEAT-028-calendario/tasks.md#8-revisión-técnica-independiente-de-implementación--2026-12-02)
+confirmó los ajustes de «Hoy» y de recuperación de guardados. Queda la
+revisión final del usuario. [Evidencia](../../docs/evidence/FEAT-028/README.md).
+Durante la revisión final, el usuario pidió añadir horarios a los periodos de
+medicamentos y registrar varias tomas por día. Aprobó el
+[alcance del ajuste](../features/FEAT-028-calendario/spec.md#9-ajuste-de-horarios-de-medicamentos-en-revisión-final--2026-12-02).
+El usuario aprobó el [plan técnico del ajuste](../features/FEAT-028-calendario/plan.md#8-plan-técnico-del-ajuste-de-horarios).
+Se prepararon las [12 tareas](../features/FEAT-028-calendario/tasks.md#9-tareas-del-ajuste-de-horarios)
+del ajuste. La [revisión técnica del diseño](../features/FEAT-028-calendario/plan.md#10-revisión-técnica-independiente-del-diseño-de-horarios--2026-12-02)
+confirmó resueltos tres hallazgos de compatibilidad e integridad. El usuario
+aprobó las tareas y autorizó la implementación y verificación del ajuste.
+El ajuste está disponible en desarrollo local, con migración y
+[verificación](../../docs/evidence/FEAT-028/horarios.md). La
+[revisión técnica de implementación de horarios](../features/FEAT-028-calendario/tasks.md#12-revisión-técnica-independiente-de-horarios--2026-12-02)
+confirmó dos correcciones de orden. Queda la revisión final del usuario.
 
 **FEAT-027 — 2026-12-02.** El usuario solicitó completar «Exámenes recientes»
 y «Actividad reciente» en Inicio. Aprobó la [especificación](../features/FEAT-027-paneles-recientes-inicio/spec.md)
@@ -837,6 +864,7 @@ concede acceso general ni recíproco al historial.
 | [FEAT-025 — Ventana de Consultas](../features/FEAT-025-ventana-consultas/spec.md) | En progreso. Implementada en desarrollo, con 13/14 [tareas](../features/FEAT-025-ventana-consultas/tasks.md), verificación y revisión técnica completadas el 2026-12-01. | Revisión final del usuario. |
 | [FEAT-026 — Landing pública](../features/FEAT-026-landing-publica/spec.md) | En progreso. Implementada en desarrollo, con 10/11 [tareas](../features/FEAT-026-landing-publica/tasks.md), verificación y revisión técnica completadas. El ajuste de carrusel y mascota completó sus ocho tareas. | Revisión final del usuario. |
 | [FEAT-027 — Exámenes y actividad reciente en Inicio](../features/FEAT-027-paneles-recientes-inicio/spec.md) | En progreso. Implementación, verificación y revisión técnica completadas. [Nueve de diez tareas](../features/FEAT-027-paneles-recientes-inicio/tasks.md) completadas el 2026-12-02. | Revisión final del usuario. |
+| [FEAT-028 — Calendario de consultas y medicamentos](../features/FEAT-028-calendario/spec.md) | Ajuste de horarios disponible en desarrollo y con revisión técnica completada. [12/12 tareas del ajuste](../features/FEAT-028-calendario/tasks.md#9-tareas-del-ajuste-de-horarios). | Revisión final del usuario. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

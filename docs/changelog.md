@@ -2,6 +2,17 @@
 
 ## 2026-12-02
 
+- Calendario admite una o varias horas fijas o un intervalo de horas desde
+  la primera toma. Cada toma se marca y corrige por separado. Las marcas
+  anteriores conservan su fecha como «Sin hora».
+  [Verificación de horarios](evidence/FEAT-028/horarios.md).
+
+- El [Calendario privado](modules/calendar.md) muestra las citas anotadas en
+  Consultas y permite programar medicamentos permanentes o con término,
+  marcar tomas diarias y corregirlas. Al eliminar la ficha del medicamento
+  se retira su programación y se conservan las tomas registradas.
+  [Verificación](evidence/FEAT-028/README.md).
+
 - Inicio muestra hasta tres exámenes propios por fecha de carga y hasta
   cinco acciones entre documentos guardados, resultados confirmados e
   informes aceptados. Cada cuadro tiene enlaces privados, sus propios estados

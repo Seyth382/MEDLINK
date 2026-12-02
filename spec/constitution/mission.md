@@ -251,6 +251,10 @@ esa ampliación queda en su especificación. Las integraciones con centros médi
 la importación automática de fichas, la telemedicina y una aplicación móvil
 nativa quedan fuera del alcance aprobado. La demostración utilizará datos ficticios.
 
+El 2026-12-02 el usuario aprobó la [ventana privada de Calendario](../features/FEAT-028-calendario/spec.md).
+Reúne las citas anotadas en Consultas y permite programar medicamentos
+permanentes o con fechas de inicio y término, con registro diario del titular.
+
 ## 8. Criterios de éxito del MVP
 
 - El usuario puede guardar y recuperar documentos desde su cuenta sin perder
