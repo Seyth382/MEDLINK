@@ -87,12 +87,17 @@ export async function readMedicationSummary(
   return { count, names, state };
 }
 
-export async function readMedications(page: number, signal: AbortSignal) {
+export async function readMedications(
+  page: number,
+  signal: AbortSignal,
+  headers?: Record<string, string>,
+) {
   const result = await http(
     `${prefix}?page=${page}`,
     undefined,
     undefined,
     signal,
+    headers,
   );
   if (result.status !== 200) throw invalid();
   const list = parsePage(result.data, path, page, (value) => medication(value));

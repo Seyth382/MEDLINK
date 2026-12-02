@@ -223,6 +223,11 @@ class PersonalAppointment(models.Model):
                 condition=models.Q(withdrawn_at__isnull=True),
                 name="upcoming_appointment_owner",
             ),
+            models.Index(
+                fields=["owner", "local_date"],
+                condition=models.Q(withdrawn_at__isnull=True),
+                name="calendar_appointment_date",
+            ),
         ]
 
 
@@ -239,5 +244,149 @@ class AppointmentOperation(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=["owner", "operation_id"], name="appointment_owner_operation"
+            ),
+        ]
+
+
+class MedicationPeriod(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    medication = models.ForeignKey(
+        TreatmentMedication, null=True, on_delete=models.PROTECT
+    )
+    start_date = models.DateField()
+    end_date = models.DateField(null=True)
+    time_zone = models.CharField(max_length=128, null=True)
+    version = models.PositiveIntegerField(default=1)
+    archived_name = models.CharField(max_length=100, blank=True)
+    archived_treatment_name = models.CharField(max_length=100, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(end_date__isnull=True)
+                | models.Q(end_date__gte=models.F("start_date")),
+                name="medication_period_dates",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(version__gte=1),
+                name="medication_period_version",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["owner", "start_date", "end_date"],
+                condition=models.Q(medication__isnull=False),
+                name="medication_period_owner_dates",
+            ),
+        ]
+
+
+class MedicationSchedule(models.Model):
+    period = models.ForeignKey(
+        MedicationPeriod, on_delete=models.PROTECT, related_name="schedules"
+    )
+    effective_date = models.DateField(null=True)
+    mode = models.CharField(
+        max_length=8,
+        choices=[(mode, mode) for mode in ("untimed", "fixed", "interval")],
+    )
+    fixed_times = models.JSONField(default=list)
+    interval_hours = models.PositiveIntegerField(null=True)
+    anchor_utc = models.DateTimeField(null=True)
+    first_date = models.DateField(null=True)
+    first_time = models.TimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["period", "effective_date"],
+                nulls_distinct=False,
+                name="med_schedule_period_date",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        mode="interval",
+                        interval_hours__isnull=False,
+                        interval_hours__gt=0,
+                        anchor_utc__isnull=False,
+                        first_date__isnull=False,
+                        first_time__isnull=False,
+                        fixed_times=[],
+                    )
+                    | (
+                        models.Q(
+                            interval_hours__isnull=True,
+                            anchor_utc__isnull=True,
+                            first_date__isnull=True,
+                            first_time__isnull=True,
+                        )
+                        & (
+                            models.Q(mode="untimed", fixed_times=[])
+                            | (models.Q(mode="fixed") & ~models.Q(fixed_times=[]))
+                        )
+                    )
+                ),
+                name="med_schedule_mode_fields",
+            ),
+        ]
+
+
+class MedicationIntake(models.Model):
+    period = models.ForeignKey(
+        MedicationPeriod, on_delete=models.PROTECT, related_name="intakes"
+    )
+    local_date = models.DateField()
+    local_time = models.TimeField(null=True)
+    scheduled_at = models.DateTimeField(null=True)
+    utc_offset_seconds = models.IntegerField(null=True)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["period", "local_date", "local_time"],
+                condition=models.Q(scheduled_at__isnull=True),
+                nulls_distinct=False,
+                name="med_intake_civil_time",
+            ),
+            models.UniqueConstraint(
+                fields=["period", "scheduled_at"],
+                condition=models.Q(scheduled_at__isnull=False),
+                name="med_intake_interval_instant",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    scheduled_at__isnull=True, utc_offset_seconds__isnull=True
+                )
+                | models.Q(
+                    scheduled_at__isnull=False,
+                    local_time__isnull=False,
+                    utc_offset_seconds__isnull=False,
+                ),
+                name="med_intake_instant_fields",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["period", "local_date"], name="med_intake_local_date")
+        ]
+
+
+class CalendarOperation(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    operation_id = models.UUIDField()
+    period = models.ForeignKey(MedicationPeriod, on_delete=models.PROTECT)
+    action = models.CharField(max_length=8)
+    request_digest = models.CharField(max_length=64)
+    resulting_version = models.PositiveIntegerField()
+    local_date = models.DateField(null=True)
+    occurrence_key = models.CharField(max_length=32, null=True)
+    ambiguity_offset = models.IntegerField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["owner", "operation_id"], name="calendar_owner_operation"
             ),
         ]

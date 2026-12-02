@@ -247,7 +247,7 @@ it('cancela con botón o Escape, y al confirmar actualiza el listado y ambos esp
   const { trigger, dialog, cancel } = await openDeletion();
   expect(cancel).toHaveFocus();
   expect(dialog).toHaveAccessibleDescription(
-    `Se eliminará la ficha de ${row.name} del tratamiento ${group.name}. Esta acción es definitiva.`,
+    `Se eliminará la ficha de ${row.name} del tratamiento ${group.name}. Su programación se retirará de Calendario. Las tomas registradas seguirán disponibles. Esta acción es definitiva.`,
   );
   fireEvent.click(cancel);
   expect(trigger).toHaveFocus();
@@ -403,7 +403,7 @@ it('exige confirmar de nuevo sobre la versión vigente y trata un 404 como indet
     'La ficha sigue disponible',
   );
   expect(dialog).toHaveAccessibleDescription(
-    'Se eliminará la ficha de Cambio concurrente. Esta acción es definitiva.',
+    /^Se eliminará la ficha de Cambio concurrente\./,
   );
   expect(send).toHaveBeenCalledExactlyOnceWith(row.id, 1);
   medications = [];

@@ -21,6 +21,9 @@ import { MedicationsPage } from '@/features/medications/MedicationsPage';
 import { AppointmentsPage } from '@/features/appointments/AppointmentsPage';
 import { appointmentsPath } from '@/features/appointments/api';
 import { usePendingAppointment } from '@/features/appointments/usePendingAppointment';
+import { CalendarPage } from '@/features/calendar/CalendarPage';
+import { calendarPath } from '@/features/calendar/api';
+import { usePendingCalendar } from '@/features/calendar/useCalendar';
 import { HistoryPage } from '@/features/history/HistoryPage';
 import { TreatmentHistoryPage } from '@/features/history/TreatmentHistoryPage';
 import { useVisibility } from '@/features/profile/useVisibility';
@@ -43,6 +46,7 @@ export function App() {
   const discovery = useDiscovery(access);
   const headerSearch = useHeaderSearch(access);
   const appointment = usePendingAppointment(access.session);
+  const calendar = usePendingCalendar(access.session);
   const location = useLocation();
   const initialVisit = useRef(location.pathname === '/');
   useLayoutEffect(() => {
@@ -210,6 +214,28 @@ export function App() {
           )
         }
       />
+      <Route
+        path={calendarPath}
+        element={
+          access.session.kind === 'account' ? (
+            <CalendarPage
+              key={`${location.key}:${access.session.account.id}`}
+              access={access}
+              owner={access.session.account.id}
+              pending={calendar}
+            />
+          ) : access.session.kind === 'checking' ? (
+            <Checking />
+          ) : access.session.kind === 'error' ? (
+            <SessionError
+              message={access.session.message}
+              retry={access.retry}
+            />
+          ) : (
+            <Navigate replace to="/ingresar" />
+          )
+        }
+      />
       {[
         '/informes/propios',
         '/informes/propios/:reportId',
@@ -300,6 +326,7 @@ export function App() {
       matchPath('/examenes', location.pathname) ||
       matchPath('/medicamentos', location.pathname) ||
       matchPath(appointmentsPath, location.pathname) ||
+      matchPath(calendarPath, location.pathname) ||
       matchPath('/documentos/*', location.pathname)) &&
     access.session.kind === 'account'
   )

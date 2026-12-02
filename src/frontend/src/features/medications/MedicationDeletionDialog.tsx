@@ -86,7 +86,8 @@ export function MedicationDeletionDialog({
                 del tratamiento <strong>{record.treatment.name}</strong>
               </>
             )}
-            . Esta acción es definitiva.
+            . Su programación se retirará de Calendario. Las tomas registradas
+            seguirán disponibles. Esta acción es definitiva.
           </>
         ) : (
           'La ficha ya no está disponible.'
