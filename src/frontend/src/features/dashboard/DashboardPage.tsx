@@ -19,6 +19,7 @@ import {
   readAppointmentSummary,
 } from '@/features/appointments/api';
 import { useDashboardSummary } from './useDashboardSummary';
+import { RecentActivityPanel, RecentExamsPanel } from './RecentPanels';
 
 const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
@@ -266,29 +267,6 @@ function DashboardMedicationSummary({
             : medicationIndicator(summary)}
         </p>
       )}
-    </section>
-  );
-}
-
-function FuturePanel({
-  title,
-  children,
-  className = '',
-}: {
-  title: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <section
-      className={`dashboard-panel dashboard-future ${className}`}
-      aria-label={title}
-    >
-      <h2>{title}</h2>
-      <div>
-        <p className="dashboard-coming">Próximamente</p>
-        <p className="dashboard-muted">{children}</p>
-      </div>
     </section>
   );
 }
@@ -645,13 +623,10 @@ export function DashboardPage({
                     : 'Esperando los antecedentes guardados.'}
                 </p>
               )}
-              <FuturePanel
-                title="Exámenes recientes"
-                className="dashboard-recent-exams"
-              >
-                Aquí podrás consultar tus exámenes cuando esta función esté
-                disponible.
-              </FuturePanel>
+              <RecentExamsPanel
+                blocked={blocked}
+                revalidateSession={revalidateSession}
+              />
             </section>
             <div className="dashboard-right-panels">
               <section
@@ -705,9 +680,10 @@ export function DashboardPage({
                   </Link>
                 )}
               </section>
-              <FuturePanel title="Actividad reciente">
-                Esta sección aún no está disponible.
-              </FuturePanel>
+              <RecentActivityPanel
+                blocked={blocked}
+                revalidateSession={revalidateSession}
+              />
             </div>
           </div>
         </main>
