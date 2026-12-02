@@ -415,15 +415,40 @@ a.dashboard-indicator:is(:hover, :focus-visible) .dashboard-indicator-icon {
 .dashboard-edit {
   @apply mt-5 text-sm;
 }
-.dashboard-future {
-  @apply flex flex-col;
+.dashboard-recent {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.dashboard-future > div {
-  @apply flex flex-1 flex-col justify-center gap-3 py-8;
+.dashboard-recent > :not(h2) {
+  margin-top: 12px;
 }
-.dashboard-coming {
-  @apply text-lg font-semibold;
+.dashboard-recent ul {
+  padding: 0;
+  list-style: none;
+}
+.dashboard-recent li + li {
+  border-top: 1px solid var(--dashboard-border);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.dashboard-recent-item-link,
+.dashboard-recent-destination {
+  font-weight: 600;
   color: var(--dashboard-blue);
+  text-decoration: underline;
+}
+.dashboard-recent li time,
+.dashboard-recent-kind,
+.dashboard-recent-destination {
+  display: block;
+}
+.dashboard-recent li p time {
+  display: inline;
+}
+.dashboard-recent-kind {
+  color: var(--dashboard-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 .dashboard-recent-exams {
   @apply mt-8 bg-white;

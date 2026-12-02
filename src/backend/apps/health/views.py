@@ -1,11 +1,13 @@
 import re
 
+from rest_framework import serializers
 from rest_framework.exceptions import NotFound
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
 from apps.accounts.views import AccessView
 
+from .activity import ACTIVITY_KINDS, recent_activity
 from .history import own_history
 from .serializers import HistoryEntrySerializer
 
@@ -48,3 +50,18 @@ class HistoryListView(AccessView):
         return pagination.get_paginated_response(
             HistoryEntrySerializer(page, many=True).data
         )
+
+
+class ActivitySummarySerializer(serializers.Serializer):
+    kind = serializers.ChoiceField(choices=ACTIVITY_KINDS)
+    id = serializers.UUIDField(source="resource_id")
+    title = serializers.CharField()
+    occurred_at = serializers.DateTimeField()
+
+
+class ActivitySummaryView(AccessView):
+    http_method_names = ["get", "head", "options"]
+
+    def get(self, request):
+        items = recent_activity(request.user)
+        return Response({"results": ActivitySummarySerializer(items, many=True).data})

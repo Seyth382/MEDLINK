@@ -2,12 +2,26 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-12-02 (deslizamiento del carrusel verificado).
+Última actualización: 2026-12-02 (revisión técnica de implementación de FEAT-027).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**FEAT-027 — 2026-12-02.** El usuario solicitó completar «Exámenes recientes»
+y «Actividad reciente» en Inicio. Aprobó la [especificación](../features/FEAT-027-paneles-recientes-inicio/spec.md)
+y el [plan técnico](../features/FEAT-027-paneles-recientes-inicio/plan.md).
+Se prepararon las [diez tareas](../features/FEAT-027-paneles-recientes-inicio/tasks.md)
+y se resolvió la observación de la
+[revisión técnica de diseño](../features/FEAT-027-paneles-recientes-inicio/plan.md#6-revisión-técnica-independiente-del-diseño--2026-12-02).
+El usuario aprobó las tareas y autorizó implementar y verificar ambos cuadros.
+Los cuadros están disponibles en desarrollo, con 686 pruebas de backend,
+424 de frontend, compilación y recorrido en Chromium completados.
+[Evidencia](../../docs/evidence/FEAT-027/README.md).
+La [revisión técnica de implementación](../features/FEAT-027-paneles-recientes-inicio/tasks.md#7-revisión-técnica-independiente-de-implementación--2026-12-02)
+confirmó resuelta una observación de accesibilidad. Queda pendiente la revisión
+final del usuario.
 
 **FEAT-026 — 2026-12-01.** El usuario entregó una maqueta para trasladar a la
 web de MEDLINK y aprobó la [especificación de la landing pública](../features/FEAT-026-landing-publica/spec.md).
@@ -822,6 +836,7 @@ concede acceso general ni recíproco al historial.
 | [FEAT-024 — Medicamentos por tratamiento](../features/FEAT-024-medicamentos-por-tratamiento/spec.md) | Completada. [35/35 tareas](../features/FEAT-024-medicamentos-por-tratamiento/tasks.md) y cierre aprobado el 2026-12-01. | Publicación de la rama autorizada. |
 | [FEAT-025 — Ventana de Consultas](../features/FEAT-025-ventana-consultas/spec.md) | En progreso. Implementada en desarrollo, con 13/14 [tareas](../features/FEAT-025-ventana-consultas/tasks.md), verificación y revisión técnica completadas el 2026-12-01. | Revisión final del usuario. |
 | [FEAT-026 — Landing pública](../features/FEAT-026-landing-publica/spec.md) | En progreso. Implementada en desarrollo, con 10/11 [tareas](../features/FEAT-026-landing-publica/tasks.md), verificación y revisión técnica completadas. El ajuste de carrusel y mascota completó sus ocho tareas. | Revisión final del usuario. |
+| [FEAT-027 — Exámenes y actividad reciente en Inicio](../features/FEAT-027-paneles-recientes-inicio/spec.md) | En progreso. Implementación, verificación y revisión técnica completadas. [Nueve de diez tareas](../features/FEAT-027-paneles-recientes-inicio/tasks.md) completadas el 2026-12-02. | Revisión final del usuario. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

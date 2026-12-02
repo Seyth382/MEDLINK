@@ -83,6 +83,11 @@ beforeEach(() => {
       if (input === '/api/history/medications/summary/')
         return json({ count: 0, names: [], state: 'unanswered' });
       if (input === '/api/appointments/summary/') return json({ results: [] });
+      if (
+        input === '/api/history/exams/summary/' ||
+        input === '/api/history/activity/summary/'
+      )
+        return json({ results: [] });
       expect(new Headers(init.headers).get('X-Medlink-Profile-Contract')).toBe(
         '2',
       );

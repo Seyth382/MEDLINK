@@ -1,10 +1,12 @@
 from django.urls import path
 
 from . import exams_views, medication_views, treatment_views
-from .views import HistoryListView
+from .views import ActivitySummaryView, HistoryListView
 
 urlpatterns = [
     path("exams/", exams_views.ExamListView.as_view()),
+    path("exams/summary/", exams_views.ExamSummaryView.as_view()),
+    path("activity/summary/", ActivitySummaryView.as_view()),
     path("medications/", medication_views.MedicationListView.as_view()),
     path("medications/summary/", medication_views.MedicationSummaryView.as_view()),
     path(

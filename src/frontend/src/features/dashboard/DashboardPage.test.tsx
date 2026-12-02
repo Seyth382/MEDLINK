@@ -15,7 +15,28 @@ let profile = profileFixture();
 let account = 1;
 let readsFail = false;
 let medicationSummary: unknown;
+let examSummary: unknown;
+let activitySummary: unknown;
 const medicationSummaryUrl = '/api/history/medications/summary/';
+const examSummaryUrl = '/api/history/exams/summary/';
+const activitySummaryUrl = '/api/history/activity/summary/';
+const exam = {
+  id: '00000000-0000-0000-0000-000000000001',
+  title: 'Examen ficticio',
+  uploaded_at: '2026-12-02T13:00:00.123456Z',
+};
+const saved = {
+  kind: 'document_saved',
+  id: exam.id,
+  title: exam.title,
+  occurred_at: exam.uploaded_at,
+};
+const accepted = {
+  kind: 'report_accepted',
+  id: '00000000-0000-0000-0000-000000000002',
+  title: 'Informe ficticio',
+  occurred_at: '2026-12-02T13:10:00Z',
+};
 const calls: string[] = [];
 const json = (value: unknown) =>
   new Response(JSON.stringify(value), {
@@ -35,6 +56,8 @@ beforeEach(() => {
   account = 1;
   readsFail = false;
   medicationSummary = { count: 0, names: [], state: 'unanswered' };
+  examSummary = { results: [] };
+  activitySummary = { results: [] };
   calls.length = 0;
   vi.stubGlobal(
     'fetch',
@@ -50,6 +73,8 @@ beforeEach(() => {
         return json(structuredClone(profile));
       }
       if (input === medicationSummaryUrl) return json(medicationSummary);
+      if (input === examSummaryUrl) return json(examSummary);
+      if (input === activitySummaryUrl) return json(activitySummary);
       if (input === '/api/appointments/summary/') return json({ results: [] });
       if (input.startsWith('/api/appointments/?'))
         return json({ count: 0, next: null, previous: null, results: [] });
@@ -192,10 +217,205 @@ it('las funciones futuras no tienen enlaces, campos ni solicitudes ficticias', a
   expect(
     screen.getByRole('button', { name: 'Buscar perfiles' }),
   ).toHaveAttribute('type', 'submit');
-  expect(
-    screen.getByRole('region', { name: 'Actividad reciente' }),
-  ).toHaveTextContent('Próximamente');
   expect(calls.every((call) => call.startsWith('GET'))).toBe(true);
+});
+
+it('distingue ambos cuadros vacíos y permite abrir Documentos', async () => {
+  mount();
+  await screen.findByRole('heading', { name: 'Completa tu perfil' });
+  const exams = within(
+    screen.getByRole('region', { name: 'Exámenes recientes' }),
+  );
+  const activity = within(
+    screen.getByRole('region', { name: 'Actividad reciente' }),
+  );
+  expect(
+    await exams.findByText('Todavía no tienes exámenes cargados.'),
+  ).toBeVisible();
+  expect(
+    await activity.findByText('Todavía no tienes actividad de este tipo.'),
+  ).toBeVisible();
+  expect(exams.getByRole('link', { name: 'Ir a Documentos' })).toHaveAttribute(
+    'href',
+    '/documentos',
+  );
+  expect(activity.queryByRole('link')).not.toBeInTheDocument();
+});
+
+it('muestra exámenes y acciones en el orden recibido con enlaces privados', async () => {
+  const confirmed = {
+    ...saved,
+    kind: 'results_confirmed',
+    occurred_at: '2026-12-02T13:05:00Z',
+  };
+  const olderExam = {
+    id: '00000000-0000-0000-0000-000000000003',
+    title: 'Examen ficticio anterior',
+    uploaded_at: '2026-12-01T12:00:00Z',
+  };
+  examSummary = { results: [exam, olderExam] };
+  activitySummary = { results: [accepted, confirmed, saved] };
+  mount();
+  const exams = within(
+    await screen.findByRole('region', { name: 'Exámenes recientes' }),
+  );
+  expect(await exams.findByRole('link', { name: exam.title })).toHaveAttribute(
+    'href',
+    `/documentos/${exam.id}`,
+  );
+  expect(exams.getByRole('list')).toHaveAttribute('role', 'list');
+  expect(
+    exams
+      .getAllByRole('listitem')
+      .map((item) => within(item).getByRole('link').textContent),
+  ).toEqual([exam.title, olderExam.title]);
+  expect(
+    exams.getAllByRole('listitem')[0].querySelector('time'),
+  ).toHaveAttribute('datetime', exam.uploaded_at);
+  const activity = within(
+    screen.getByRole('region', { name: 'Actividad reciente' }),
+  );
+  expect(
+    (await activity.findAllByRole('link')).map((link) =>
+      link.getAttribute('href'),
+    ),
+  ).toEqual([
+    `/informes/recibidos/${accepted.id}`,
+    `/documentos/${exam.id}/revision`,
+    `/documentos/${exam.id}`,
+  ]);
+  expect(activity.getByRole('list')).toHaveAttribute('role', 'list');
+  expect(
+    activity.getByRole('link', {
+      name: `Resultados confirmados ${exam.title}`,
+    }),
+  ).toBeVisible();
+  expect(
+    activity.getByRole('link', { name: `Documento guardado ${exam.title}` }),
+  ).toBeVisible();
+  expect(
+    activity.getByRole('link', { name: `Informe aceptado ${accepted.title}` }),
+  ).toBeVisible();
+
+  fireEvent.click(exams.getByRole('link', { name: 'Ver todos los exámenes' }));
+  await screen.findByRole('heading', { name: 'Exámenes', level: 1 });
+  activitySummary = { results: [saved] };
+  fireEvent.click(screen.getByRole('link', { name: 'Volver al inicio' }));
+  const updated = within(
+    await screen.findByRole('region', { name: 'Actividad reciente' }),
+  );
+  expect(
+    await updated.findByRole('link', {
+      name: `Documento guardado ${exam.title}`,
+    }),
+  ).toBeVisible();
+  expect(updated.queryByText(accepted.title)).not.toBeInTheDocument();
+  expect(
+    calls.filter((call) => call === `GET ${activitySummaryUrl}`),
+  ).toHaveLength(2);
+});
+
+it('reintenta solo el cuadro con error de red y conserva el foco', async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let rejectRead = true;
+  examSummary = { results: [exam] };
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (input === activitySummaryUrl && rejectRead)
+      throw new TypeError('Red no disponible');
+    return original(input, init);
+  });
+  mount();
+  const activity = within(
+    await screen.findByRole('region', { name: 'Actividad reciente' }),
+  );
+  expect(await activity.findByRole('alert')).toHaveTextContent(
+    'No se pudo consultar tu actividad reciente.',
+  );
+  const exams = within(
+    screen.getByRole('region', { name: 'Exámenes recientes' }),
+  );
+  expect(await exams.findByRole('link', { name: exam.title })).toBeVisible();
+  const examCalls = calls.filter(
+    (call) => call === `GET ${examSummaryUrl}`,
+  ).length;
+  const heading = activity.getByRole('heading');
+  rejectRead = false;
+  activitySummary = { results: [accepted] };
+  fireEvent.click(activity.getByRole('button', { name: 'Consultar de nuevo' }));
+  expect(heading).toHaveFocus();
+  expect(activity.getByRole('status')).toHaveTextContent(
+    'Consultando actividad',
+  );
+  expect(
+    await activity.findByRole('link', {
+      name: `Informe aceptado ${accepted.title}`,
+    }),
+  ).toBeVisible();
+  expect(heading).toHaveFocus();
+  expect(calls.filter((call) => call === `GET ${examSummaryUrl}`)).toHaveLength(
+    examCalls,
+  );
+});
+
+it.each([
+  ['Exámenes recientes', Array(4).fill(exam)],
+  ['Exámenes recientes', [{ ...exam, id: '../perfil' }]],
+  ['Exámenes recientes', [{ ...exam, uploaded_at: '2026-02-30T13:00:00Z' }]],
+  ['Exámenes recientes', [exam, exam]],
+  ['Actividad reciente', Array(6).fill(accepted)],
+  ['Actividad reciente', [{ ...accepted, title: ' ' }]],
+  ['Actividad reciente', [{ ...accepted, kind: 'other' }]],
+  ['Actividad reciente', [{ ...accepted, occurred_at: '2026-12-02T13:10:00' }]],
+  ['Actividad reciente', [accepted, accepted]],
+])('informa una respuesta inválida en %s', async (panel, results) => {
+  if (panel === 'Exámenes recientes') examSummary = { results };
+  else activitySummary = { results };
+  mount();
+  const section = within(await screen.findByRole('region', { name: panel }));
+  expect(await section.findByRole('alert')).toBeVisible();
+  expect(section.queryByRole('link')).not.toBeInTheDocument();
+});
+
+it('retira los cuadros al invalidar la sesión y descarta una respuesta antigua al cambiar de cuenta', async () => {
+  const original = vi.mocked(fetch).getMockImplementation()!;
+  let release: ((value: Response) => void) | undefined;
+  vi.mocked(fetch).mockImplementation(async (input, init) => {
+    if (input === activitySummaryUrl && account === 1)
+      return new Promise<Response>((resolve) => {
+        release = resolve;
+      });
+    return original(input, init);
+  });
+  examSummary = {
+    results: [{ ...exam, title: 'Examen de primera cuenta ficticia' }],
+  };
+  mount();
+  await screen.findByRole('link', {
+    name: 'Examen de primera cuenta ficticia',
+  });
+  await waitFor(() => expect(release).toBeDefined());
+  window.dispatchEvent(
+    new PageTransitionEvent('pagehide', { persisted: true }),
+  );
+  expect(
+    screen.queryByRole('region', { name: 'Exámenes recientes' }),
+  ).not.toBeInTheDocument();
+  account = 2;
+  examSummary = { results: [] };
+  activitySummary = {
+    results: [{ ...accepted, title: 'Informe de segunda cuenta ficticia' }],
+  };
+  fireEvent(window, new PageTransitionEvent('pageshow', { persisted: true }));
+  expect(
+    await screen.findByRole('link', {
+      name: /Informe de segunda cuenta ficticia/,
+    }),
+  ).toBeVisible();
+  await act(async () => release?.(json({ results: [saved] })));
+  expect(screen.queryByText(exam.title)).not.toBeInTheDocument();
+  expect(
+    screen.queryByText('Examen de primera cuenta ficticia'),
+  ).not.toBeInTheDocument();
 });
 
 it.each([
