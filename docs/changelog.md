@@ -1,7 +1,33 @@
 # MEDLINK — Registro de cambios
 
+## 2026-12-02
+
+- Las tarjetas del carrusel se deslizan horizontalmente en el sentido de la
+  navegación. Con movimiento reducido, el cambio es inmediato.
+  [Verificación](evidence/FEAT-026/README.md#transición-horizontal-del-carrusel).
+
+- Los controles del carrusel se integraron como flechas laterales y cuatro
+  barras de posición al pie. Las flechas mantienen su ubicación al cambiar
+  de tarjeta. [Capturas](evidence/FEAT-026/README.md#disposición-visual-del-carrusel).
+
+- El carrusel conserva la tarjeta al detectar un segundo contacto táctil,
+  incluso cuando comienza en el margen. Pasaron 411 pruebas de frontend
+  y la revisión técnica confirmó resuelta la observación.
+  [Evidencia](evidence/FEAT-026/README.md#ajuste-de-carrusel-y-mascota).
+
 ## 2026-12-01
 
+- «¿Qué puedes hacer con MEDLINK?» se recorre como carrusel manual con teclado,
+  botones o deslizamiento táctil. La mascota presenta la aplicación y acompaña
+  la tarjeta de documentos. [Verificación y capturas](evidence/FEAT-026/README.md#ajuste-de-carrusel-y-mascota).
+
+- La [landing pública de MEDLINK](../spec/features/FEAT-026-landing-publica/spec.md)
+  abre en `/` con la foto y el diseño aprobados, accesos a registro e ingreso
+  y cuatro demostraciones que se pueden recorrer con teclado. La portada está
+  disponible con o sin sesión. Los formularios llevan a Inicio cuando la
+  cuenta ya tiene una sesión válida.
+  Pasaron 407 pruebas de frontend y la revisión técnica confirmó resueltas
+  dos observaciones de accesibilidad. [Evidencia](evidence/FEAT-026/README.md).
 - El usuario aprobó la [especificación de FEAT-025](../spec/features/FEAT-025-ventana-consultas/spec.md)
   para una agenda privada de próximas consultas anotadas por el titular. Se
   registró la ampliación en la misión y se preparó el

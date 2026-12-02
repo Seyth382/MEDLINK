@@ -497,11 +497,11 @@ distribuciones, archivos locales y secretos, y `.gitattributes` establece LF.
 
 ## Navegación y sesión
 
-Abrir directamente `/ingresar`, `/registro` o `/inicio` en desarrollo o preview.
-`/` comprueba la sesión y dirige al ingreso o al inicio privado. Las cuentas con
-sesión comprobada que abren ingreso o registro llegan a `/inicio`; los visitantes
-que abren el inicio vuelven al ingreso. Una ruta de interfaz desconocida muestra
-«Página no encontrada» con enlace a `/`.
+`/` abre la portada pública de MEDLINK con o sin sesión. Desde allí,
+«Registrarse» abre `/registro` y «Ya tengo cuenta» abre `/ingresar`. Al entrar
+a cualquiera de esos formularios con una sesión comprobada se abre `/inicio`.
+El acceso directo a `/inicio` dirige al ingreso si falta sesión. Una ruta de
+interfaz desconocida muestra «Página no encontrada» con enlace a la portada.
 
 Los enlaces permiten Atrás/Adelante. Las redirecciones sustituyen la entrada
 actual; registro confirmado vuelve al ingreso sin autenticar, ingreso lleva al
