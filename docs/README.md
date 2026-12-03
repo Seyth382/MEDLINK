@@ -1,5 +1,10 @@
 # MEDLINK — Índice de documentación
 
+[FEAT-030 — Administración](modules/administration.md) incluye Cuentas,
+Personal, Auditoría y el procedimiento interno para habilitar el rol
+Administrador. El estado de revisión se registra en las
+[tareas](../spec/features/FEAT-030-panel-administracion/tasks.md).
+
 Disponible en desarrollo: [Calendario](modules/calendar.md) reúne citas de
 Consultas y el registro diario de medicamentos de
 [FEAT-028](../spec/features/FEAT-028-calendario/spec.md).

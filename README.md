@@ -300,7 +300,9 @@ el correo propio y cerrar la sesión actual. El registro no inicia sesión.
 La contraseña admite 12–128 caracteres, espacios y Unicode; se rechazan valores
 comunes, numéricos o similares al correo. La cuenta se activa sin verificar
 correo. La sesión dura 12 horas desde el ingreso y no se renueva por actividad.
-No hay recuperación de contraseña ni panel administrativo.
+La recuperación de contraseña sigue pendiente. El [panel de Administración](docs/modules/administration.md)
+requiere el rol Administrador de MEDLINK. El procedimiento de habilitación y
+recuperación del rol se documenta en ese módulo.
 
 Para crear una cuenta ficticia con herramientas internas, sin contraseña en
 argumentos o archivos:

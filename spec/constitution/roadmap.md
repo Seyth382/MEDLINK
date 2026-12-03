@@ -2,12 +2,26 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-12-03 (ajuste del contador de FEAT-029).
+Última actualización: 2026-12-03 (revisión técnica de implementación de FEAT-030).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**FEAT-030 — 2026-12-03.** El usuario aprobó el
+[alcance inicial del panel de administración](../features/FEAT-030-panel-administracion/spec.md)
+con Cuentas, Personal y Auditoría. Incidencias se habilitará al incorporar
+el flujo de Soporte. El usuario aprobó el
+[plan técnico](../features/FEAT-030-panel-administracion/plan.md) y se prepararon
+las [15 tareas](../features/FEAT-030-panel-administracion/tasks.md).
+La [revisión independiente del diseño](../features/FEAT-030-panel-administracion/plan.md#8-revisión-técnica-independiente-del-diseño)
+confirmó resueltos sus tres hallazgos. El usuario aprobó las tareas y
+autorizó implementar y verificar con cuentas ficticias. El panel está
+implementado y [verificado](../../docs/evidence/FEAT-030/README.md) en un
+entorno aislado. La
+[revisión técnica de la implementación](../features/FEAT-030-panel-administracion/tasks.md#7-revisión-técnica-independiente-de-implementación)
+confirmó resueltas sus dos observaciones. Queda la revisión final del usuario.
 
 **FEAT-029 — 2026-12-03.** El usuario solicitó habilitar la campana de
 Notificaciones para recordar consultas próximas y tomas de medicamentos.
@@ -462,7 +476,7 @@ Quedan autorizados commits y publicación de la rama, sin integración ni despli
 | [3. Documentos e historial](#fase-3--documentos-e-historial) | Completada: FEAT-009–FEAT-013, con aprobación final del usuario. | Originales privados, datos revisados e historial trazable. |
 | [4. Resumen y perfiles](#fase-4--resumen-y-perfiles) | FEAT-005, FEAT-006 y FEAT-014–FEAT-016 completadas con aprobación final del usuario. | Resumen propio, visibilidad y búsqueda de perfiles. |
 | [5. Colaboración](#fase-5--colaboración) | Completada: FEAT-017 y FEAT-018, con revisión final y cierre aprobados por el usuario. | Compartición selectiva y aportes aceptados por el titular. |
-| [6. Soporte y administración](#fase-6--soporte-y-administración) | Pendiente de preparación SDD. | Atención de incidencias y gestión con permisos diferenciados. |
+| [6. Soporte y administración](#fase-6--soporte-y-administración) | FEAT-030 implementada, verificada y con revisión técnica completada. Revisión final del usuario pendiente. Flujo de Soporte por especificar. | Atención de incidencias y gestión con permisos diferenciados. |
 | [7. Integración y entrega](#fase-7--integración-y-entrega) | Pendiente. | MVP demostrable, verificado y documentado. |
 
 Las fases agrupan el trabajo; no equivalen a features ni aprueban su alcance.
@@ -899,14 +913,18 @@ en FEAT-013 es la base de la cronología que contempla el plan.
 **Objetivo:** atender incidencias y gestionar la plataforma con acciones diferenciadas.
 
 **Dependencias:** roles, operaciones reales y estados técnicos de las funciones
-implementadas. Pendiente de preparación SDD.
+implementadas. El [alcance inicial de FEAT-030](../features/FEAT-030-panel-administracion/spec.md)
+está aprobado, junto con el [plan](../features/FEAT-030-panel-administracion/plan.md).
+La primera entrega de Administración está implementada y verificada en un
+entorno aislado, con revisión técnica completada. Quedan la revisión final
+del usuario y la preparación de Soporte.
 
 - Soporte: atención de incidencias, consulta de estados técnicos y escalamiento.
 - Administrador: gestión de cuentas, roles del personal y supervisión administrativa.
 - Auditoría de las actuaciones sensibles desde que se implementen.
 
-**Por resolver:** catálogo de acciones, información consultable y permisos
-concretos de los tres roles provisionales: Usuario, Soporte y Administrador.
+**Por resolver:** detalles operativos de Administración y catálogo de
+operaciones, información consultable y permisos de Soporte.
 El personal no obtiene acceso general a documentos privados ni permiso para
 aceptar informes en nombre del titular.
 
