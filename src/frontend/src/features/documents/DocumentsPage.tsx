@@ -18,6 +18,7 @@ import './documents.css';
 
 type Access = ReturnType<typeof useAccess>;
 type Mode = 'list' | 'upload' | 'detail' | 'review';
+const REVIEW_FIELDS = 'Revisa los campos indicados.';
 function failureMessage(error: unknown) {
   return error instanceof Error
     ? error.message
@@ -270,6 +271,7 @@ function UploadForm({
   const [error, setError] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [uncertain, setUncertain] = useState(false);
+  const [draggingFile, setDraggingFile] = useState(false);
   const [result, setResult] = useState<Awaited<
     ReturnType<typeof uploadDocument>
   > | null>(null);
@@ -277,6 +279,11 @@ function UploadForm({
   const pending = useRef(false);
   const summary = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const dragDepth = useRef(0);
+  const disabled = access.busy || uncertain;
+  const fileMessages = upload.fields.dropError
+    ? [upload.fields.dropError]
+    : errors.file;
   useLayoutEffect(() => {
     const input = fileInput.current;
     const file = upload.fields.file;
@@ -298,25 +305,40 @@ function UploadForm({
   useLayoutEffect(() => {
     if (error || result) summary.current?.focus();
   }, [error, result]);
-  const fieldError = (name: string) =>
-    errors[name]?.length ? (
+  const fieldError = (name: string, messages = errors[name]) =>
+    messages?.length ? (
       <p id={`${name}-error`} className="documents-field-error">
-        {errors[name].join(' ')}
+        {messages.join(' ')}
       </p>
     ) : null;
+  function clearFileError() {
+    if (
+      error === REVIEW_FIELDS &&
+      errors.file?.length &&
+      Object.keys(errors).length === 1
+    ) {
+      setError('');
+    }
+    setErrors((previous) => {
+      if (!previous.file) return previous;
+      const next = { ...previous };
+      delete next.file;
+      return next;
+    });
+  }
   async function submit(form: HTMLFormElement) {
     if (pending.current || access.busy || uncertain) return;
     const body = new FormData(form);
     const file = upload.fields.file;
     if (!file) {
       setErrors({ file: ['Selecciona un archivo.'] });
-      setError('Revisa los campos indicados.');
+      setError(REVIEW_FIELDS);
       return;
     }
     body.set('file', file);
     if (file instanceof File && (file.size === 0 || file.size > MAX_BYTES)) {
       setErrors({ file: ['Selecciona un archivo no vacío de hasta 10 MiB.'] });
-      setError('Revisa los campos indicados.');
+      setError(REVIEW_FIELDS);
       return;
     }
     if (!body.get('document_date')) body.delete('document_date');
@@ -391,34 +413,80 @@ function UploadForm({
           void submit(event.currentTarget);
         }}
       >
-        <fieldset disabled={access.busy || uncertain}>
+        <fieldset disabled={disabled}>
           <label htmlFor="document-file">
             Archivo <span>(obligatorio)</span>
           </label>
-          <div className="documents-file-input">
+          <div
+            className="documents-file-input"
+            data-dragging={draggingFile && !disabled}
+            onDragEnter={(event) => {
+              if (!event.dataTransfer.types.includes('Files')) return;
+              event.preventDefault();
+              if (disabled || pending.current) return;
+              upload.beginDrop(event.currentTarget);
+              // Pasar entre los hijos del recuadro no termina el arrastre.
+              dragDepth.current += 1;
+              setDraggingFile(true);
+            }}
+            onDragOver={(event) => {
+              if (!event.dataTransfer.types.includes('Files')) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = disabled ? 'none' : 'copy';
+            }}
+            onDragLeave={(event) => {
+              dragDepth.current = Math.max(0, dragDepth.current - 1);
+              if (dragDepth.current === 0) {
+                upload.cancelDrop(event.currentTarget);
+                setDraggingFile(false);
+              }
+            }}
+            onDrop={(event) => {
+              if (!event.dataTransfer.types.includes('Files')) return;
+              event.preventDefault();
+              dragDepth.current = 0;
+              setDraggingFile(false);
+              if (disabled || pending.current) return;
+
+              clearFileError();
+              upload.completeDrop(
+                event.currentTarget,
+                event.dataTransfer.files,
+              );
+            }}
+          >
+            <p className="documents-drop-prompt">
+              {draggingFile && !disabled
+                ? 'Suelta el archivo aquí'
+                : 'Arrastra un archivo hasta aquí'}
+            </p>
             <input
               ref={fileInput}
               id="document-file"
               name="file"
               type="file"
               onClick={(event) => upload.openPicker(event.currentTarget)}
-              onChange={(event) =>
-                upload.change({ file: event.currentTarget.files?.[0] ?? null })
-              }
+              onChange={(event) => {
+                clearFileError();
+                upload.change({
+                  file: event.currentTarget.files?.[0] ?? null,
+                  dropError: '',
+                });
+              }}
               required={!upload.fields.file}
               accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png"
-              aria-describedby={`file-help${errors.file ? ' file-error' : ''}`}
-              aria-invalid={!!errors.file}
+              aria-describedby={`file-help${fileMessages ? ' file-error' : ''}`}
+              aria-invalid={!!fileMessages}
             />
             <p id="file-help">
-              Elige el original que quieres guardar. No se admiten PDF cifrados
-              o protegidos por contraseña.
+              No se admiten PDF cifrados o protegidos por contraseña.
             </p>
+            <p className="documents-file-name" role="status">
+              {upload.fields.file &&
+                `Archivo seleccionado: ${upload.fields.file.name}`}
+            </p>
+            <div aria-live="polite">{fieldError('file', fileMessages)}</div>
           </div>
-          {upload.fields.file && (
-            <p role="status">Archivo seleccionado: {upload.fields.file.name}</p>
-          )}
-          {fieldError('file')}
           <label htmlFor="document-title">
             Título <span>(obligatorio)</span>
           </label>

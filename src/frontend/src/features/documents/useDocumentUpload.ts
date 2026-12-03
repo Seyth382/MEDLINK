@@ -9,13 +9,28 @@ type Fields = {
   category: Category | '';
   documentDate: string;
   file: File | null;
+  dropError: string;
 };
-type Draft = Fields & { owner: number; location: string };
-type Picker = { owner: number; location: string; release: () => void };
-const EMPTY: Fields = { title: '', category: '', documentDate: '', file: null };
+type UploadScope = { owner: number; location: string };
+type Draft = Fields & UploadScope;
+type Selection = UploadScope & { release: () => void };
+type Drop = Selection & {
+  zone: HTMLElement;
+  phase: 'dragging' | 'dropped';
+  checking: boolean;
+  complete: (files: FileList) => void;
+};
+const EMPTY: Fields = {
+  title: '',
+  category: '',
+  documentDate: '',
+  file: null,
+  dropError: '',
+};
+const DROP_FOCUS_GRACE_MS = 500;
 
-// Permanece junto al coordinador de sesión. Solo la vuelta del selector nativo
-// conserva una selección en memoria; la vista sigue retirada durante la consulta.
+// La selección del sistema puede coincidir con la comprobación de sesión.
+// El borrador queda en memoria y la vista privada sigue retirada.
 export function useDocumentUpload(access: Access) {
   const location = useLocation();
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -23,12 +38,14 @@ export function useDocumentUpload(access: Access) {
     access: Access;
     location: string;
     mounted: boolean;
-    picker: Picker | null;
+    picker: Selection | null;
+    drop: Drop | null;
   }>({
     access,
     location: location.key,
     mounted: false,
     picker: null,
+    drop: null,
   });
   useLayoutEffect(() => {
     scope.current.access = access;
@@ -38,16 +55,25 @@ export function useDocumentUpload(access: Access) {
     const session = access.session;
     const changed = current.location !== location.key;
     current.location = location.key;
-    const preservePicker =
+    if (access.busy) current.drop?.release();
+    const selection = current.picker ?? current.drop;
+    const preserveSelection =
       !changed &&
       location.pathname === '/documentos/nuevo' &&
-      current.picker &&
+      selection &&
       (session.kind === 'checking' ||
-        (session.kind === 'account' &&
-          session.account.id === current.picker.owner));
-    if (preservePicker) return;
+        (session.kind === 'account' && session.account.id === selection.owner));
+    if (preserveSelection) {
+      const drop = current.drop;
+      if (drop && session.kind === 'checking') drop.checking = true;
+      if (drop?.checking && session.kind === 'account') {
+        drop.release();
+      }
+      return;
+    }
     current.picker?.release();
     current.picker = null;
+    current.drop?.release();
     if (
       session.kind !== 'account' ||
       changed ||
@@ -61,13 +87,14 @@ export function useDocumentUpload(access: Access) {
           : null,
       );
     }
-  }, [access.session, location.key, location.pathname]);
+  }, [access.busy, access.session, location.key, location.pathname]);
   useLayoutEffect(() => {
     const current = scope.current;
     current.mounted = true;
     const clear = () => {
       current.picker?.release();
       current.picker = null;
+      current.drop?.release();
       setDraft(null);
     };
     const visibility = () => {
@@ -82,6 +109,17 @@ export function useDocumentUpload(access: Access) {
       document.removeEventListener('visibilitychange', visibility);
     };
   }, []);
+  function updateDraft(selection: UploadScope, patch: Partial<Fields>) {
+    setDraft((old) => ({
+      ...EMPTY,
+      ...(old?.owner === selection.owner && old.location === selection.location
+        ? old
+        : {}),
+      ...patch,
+      owner: selection.owner,
+      location: selection.location,
+    }));
+  }
   function change(patch: Partial<Fields>) {
     const current = scope.current;
     const session = current.access.session;
@@ -91,20 +129,13 @@ export function useDocumentUpload(access: Access) {
       current.location !== location.key
     )
       return;
-    setDraft((old) => ({
-      ...EMPTY,
-      ...(old?.owner === session.account.id && old.location === location.key
-        ? old
-        : {}),
-      ...patch,
-      owner: session.account.id,
-      location: location.key,
-    }));
+    updateDraft({ owner: session.account.id, location: location.key }, patch);
   }
   function openPicker(input: HTMLInputElement) {
     const current = scope.current;
     const session = current.access.session;
     if (session.kind !== 'account') return;
+    current.drop?.release();
     current.picker?.release();
     const picker = {
       owner: session.account.id,
@@ -126,16 +157,7 @@ export function useDocumentUpload(access: Access) {
       const file = input.files?.[0] ?? null;
       picker.release();
       if (latest.picker === picker) latest.picker = null;
-      if (valid)
-        setDraft((old) => ({
-          ...EMPTY,
-          ...(old?.owner === picker.owner && old.location === picker.location
-            ? old
-            : {}),
-          file,
-          owner: picker.owner,
-          location: picker.location,
-        }));
+      if (valid) updateDraft(picker, { file, dropError: '' });
     }
     function cancelled() {
       picker.release();
@@ -147,11 +169,120 @@ export function useDocumentUpload(access: Access) {
     input.addEventListener('change', selected);
     input.addEventListener('cancel', cancelled);
   }
+  function beginDrop(zone: HTMLElement) {
+    const current = scope.current;
+    const session = current.access.session;
+    if (session.kind !== 'account' || current.access.busy || current.picker)
+      return;
+    if (current.drop?.zone === zone && current.drop.phase === 'dragging')
+      return current.drop;
+    current.drop?.release();
+
+    let bounds = zone.getBoundingClientRect();
+    let timer: number | undefined;
+    const drop: Drop = {
+      owner: session.account.id,
+      location: current.location,
+      zone,
+      phase: 'dragging',
+      checking: false,
+      release() {
+        window.clearTimeout(timer);
+        detach();
+        if (current.drop === drop) current.drop = null;
+      },
+      complete(files) {
+        const latest = current.access.session;
+        if (
+          current.drop !== drop ||
+          drop.phase !== 'dragging' ||
+          current.access.busy ||
+          drop.location !== current.location ||
+          (latest.kind !== 'checking' &&
+            (latest.kind !== 'account' || latest.account.id !== drop.owner))
+        )
+          return;
+
+        drop.phase = 'dropped';
+        detach();
+        const file = files.length === 1 ? files[0] : null;
+        updateDraft(drop, {
+          file,
+          dropError: file ? '' : 'Arrastra un solo archivo por envío.',
+        });
+        // El sistema puede devolver el foco justo después de entregar el archivo.
+        if (latest.kind === 'account') {
+          timer = window.setTimeout(() => {
+            if (current.access.session.kind !== 'checking') drop.release();
+          }, DROP_FOCUS_GRACE_MS);
+        }
+      },
+    };
+    function inside(event: DragEvent) {
+      return (
+        event.clientX >= bounds.left &&
+        event.clientX < bounds.right &&
+        event.clientY >= bounds.top &&
+        event.clientY < bounds.bottom
+      );
+    }
+    function dragOver(event: DragEvent) {
+      if (
+        drop.phase !== 'dragging' ||
+        !event.dataTransfer?.types.includes('Files')
+      )
+        return;
+      if (zone.isConnected) {
+        bounds = zone.getBoundingClientRect();
+      } else {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = inside(event) ? 'copy' : 'none';
+      }
+    }
+    function leaveWindow(event: DragEvent) {
+      if (!zone.isConnected && event.relatedTarget === null) drop.release();
+    }
+    function receiveDrop(event: DragEvent) {
+      if (
+        drop.phase !== 'dragging' ||
+        !event.dataTransfer?.types.includes('Files')
+      )
+        return;
+      if (zone.isConnected) {
+        if (!(event.target instanceof Node) || !zone.contains(event.target)) {
+          drop.release();
+        }
+        return;
+      }
+      // Durante la comprobación el recuadro ya no está en el DOM. Solo se
+      // admite la entrega en el área que ocupaba el recuadro.
+      event.preventDefault();
+      if (inside(event)) drop.complete(event.dataTransfer.files);
+      else drop.release();
+    }
+    function detach() {
+      window.removeEventListener('dragover', dragOver, true);
+      window.removeEventListener('dragleave', leaveWindow, true);
+      window.removeEventListener('drop', receiveDrop, true);
+    }
+    current.drop = drop;
+    window.addEventListener('dragover', dragOver, true);
+    window.addEventListener('dragleave', leaveWindow, true);
+    window.addEventListener('drop', receiveDrop, true);
+    return drop;
+  }
+  function cancelDrop(zone: HTMLElement) {
+    const drop = scope.current.drop;
+    if (drop?.zone === zone && drop.phase === 'dragging') drop.release();
+  }
+  function completeDrop(zone: HTMLElement, files: FileList) {
+    beginDrop(zone)?.complete(files);
+  }
   const fields =
     access.session.kind === 'account' &&
     draft?.owner === access.session.account.id &&
     draft.location === location.key
       ? draft
       : EMPTY;
-  return { fields, change, openPicker };
+  return { fields, change, openPicker, beginDrop, cancelDrop, completeDrop };
 }

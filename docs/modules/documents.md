@@ -96,16 +96,24 @@ sesión continúan en el coordinador existente. No se guardan metadatos o archiv
 en URL, historial o almacenamiento web.
 
 El borrador del formulario usa `useDocumentUpload`, identificado por cuenta y
-ubicación, junto al coordinador de acceso. Si el selector nativo devuelve el
-foco antes de entregar el archivo, la comprobación de sesión retira igualmente
-la vista, pero conserva en memoria exclusivamente esa selección en curso y sus
-metadatos hasta comprobar la misma cuenta. Un listener directo del input recibe
-el `change` aunque el formulario se haya desmontado; el nuevo formulario recupera
-la selección solo con la cuenta y ubicación originales comprobadas. Se descarta
-ante otra cuenta, sesión denegada, error de comprobación, navegación, ocultación
-o abandono.
-Cancelar el selector no envía una carga. El foco normal conserva su política de
-retirada e invalidación: no se omiten comprobaciones de sesión.
+ubicación, junto al coordinador de acceso. El usuario puede arrastrar un
+original al recuadro o usar el selector de archivos. El nombre aparece en el
+recuadro y el envío se inicia al pulsar «Guardar documento» con los metadatos
+requeridos. Si se sueltan varios archivos, es necesario seleccionar uno de nuevo.
+
+Si el selector nativo devuelve el foco antes de entregar el archivo, la
+comprobación de sesión retira la vista y conserva en memoria esa selección en
+curso y sus metadatos hasta comprobar la misma cuenta. Un listener directo del
+input recibe el `change` aunque el formulario se haya desmontado. El nuevo
+formulario recupera la selección solo con la cuenta y ubicación originales
+comprobadas. Se descarta ante otra cuenta, sesión denegada, error de
+comprobación, navegación, ocultación o abandono.
+
+Al arrastrar un archivo, la ventana puede recuperar el foco justo antes o
+después de soltarlo. Si la comprobación ya retiró el formulario, se recibe la
+entrega únicamente en el área que ocupaba el recuadro. La selección y los
+metadatos reaparecen al comprobar la misma cuenta y ubicación. El formulario
+se retira durante la comprobación en ambos casos.
 
 
 Ante un resultado incierto, el formulario bloquea otro envío y ofrece consultar

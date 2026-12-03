@@ -137,6 +137,11 @@ se retira igualmente y solo se restaura tras comprobar la misma cuenta y
 ubicación. Otras causas de salida, error o cambio de contexto invalidan el
 borrador y los listeners pendientes; no se omiten comprobaciones de sesión.
 
+La selección por arrastre usa el mismo borrador. Si la ventana recupera el foco
+durante el arrastre, se retira la vista privada y se recibe el archivo solo en
+el área que ocupaba el recuadro. Si el foco vuelve inmediatamente después de
+soltarlo, se conserva la selección hasta confirmar la cuenta original. Ambas
+variantes respetan el mismo alcance de cuenta y ubicación que el selector.
 
 ### 6. Verificar y documentar el recorrido integrado
 

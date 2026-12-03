@@ -658,3 +658,58 @@ foco inyectado antes de entregar el archivo; acredita ese orden y la carga HTTP,
 sin cubrir todos los diálogos nativos de sistemas/navegadores. Se conserva la
 compatibilidad diferida. Se incorporó su sugerencia documental de aclarar la
 excepción transitoria en plan §2.5. No aprueba ni cierra features nuevas.
+
+## 19. Selección de un archivo por arrastre — 2026-12-03
+
+El usuario pidió que el recuadro de «Cargar documento» admita arrastrar y
+soltar. El recuadro indica dónde soltar y muestra el nombre seleccionado. La
+operación comparte el borrador del selector. Si se sueltan varios archivos,
+se vacía la selección y se pide elegir uno. El envío sigue requiriendo título,
+categoría y la acción «Guardar documento» (CA-02, CA-08 y CA-11).
+
+- Docker frontend con pnpm 12.15.0: ESLint, Prettier, TypeScript y compilación
+  correctos. Pasaron 450 pruebas, incluidas 28 de Documentos. Vite avisó del
+  tamaño del paquete JavaScript. El intento inicial fuera de Docker carecía
+  de la versión de React Router requerida por el proyecto.
+- Chromium 158 con eventos de arrastre simulados y API interceptada: resaltado
+  al entrar y salir, rechazo de varios archivos, selector por teclado, revisión
+  a 360 y 1280 px, y un único POST multipart con archivo y metadatos al guardar.
+  La prueba ejercitó el frontend con datos ficticios. Quedó fuera el arrastre
+  físico entre aplicaciones y el guardado en backend.
+- Revisión independiente de `technical-reviewer`, 2026-12-03. Detectó un
+  resumen de validación obsoleto tras sustituir un archivo rechazado (R-01,
+  baja). Se corrigió al reemplazar el único archivo marcado y se verificó
+  con una regresión y en Chromium. El revisor confirmó la resolución y mantuvo
+  como límite de evidencia el orden de foco y arrastre desde Finder.
+
+## 20. Recuperación del archivo al volver el foco — 2026-12-03
+
+El usuario informó que soltaba un documento y el recuadro no reaccionaba.
+En Chromium 158 con `LAB-01.pdf`, la recuperación de foco antes o después de
+soltar reproducía la pérdida del archivo y los metadatos. La comprobación de
+sesión retiraba el formulario y solo el selector nativo podía recuperar su
+selección en curso.
+
+El arrastre comparte la recuperación del borrador para la misma cuenta y
+ubicación. Durante la comprobación solo se admite un archivo soltado en el área
+que ocupaba el recuadro. Al terminar, se retiran los listeners temporales. La
+comprobación de sesión y la confirmación explícita del guardado siguen vigentes
+(CA-06, CA-08 y CA-11).
+
+- El protocolo de entrada de Chromium entregó `LAB-01.pdf` con foco inducido
+  antes y después de soltar. Se comprobó la recuperación de archivo, título y
+  categoría, el descarte ante otra cuenta y la ausencia de selección al soltar
+  fuera. Antes de guardar no hubo escrituras. Tras guardar, el formulario
+  contenía los bytes exactos del PDF y emitió un único POST multipart con CSRF a
+  una API interceptada. La prueba usó el frontend local y no incluyó un gesto
+  físico desde Finder ni escritura en el backend.
+- En la verificación final con Docker pasaron ESLint, Prettier, TypeScript,
+  455 pruebas del frontend (33 de Documentos) y la compilación. Vite informó
+  el aviso de tamaño del paquete.
+- La revisión independiente detectó que la captura podía seguir activa si el
+  arrastre salía de la ventana durante la comprobación (R-02, baja). Se añadió
+  la limpieza ante un evento `dragleave` sin destino y una regresión para que
+  una entrega posterior en el área anterior no seleccione el archivo. Chromium
+  confirmó esa secuencia con el evento de salida inyectado y la entrega por CDP.
+  `technical-reviewer` confirmó la corrección para salidas que emiten ese evento.
+  Las cancelaciones sin `dragleave` quedan fuera de la evidencia.

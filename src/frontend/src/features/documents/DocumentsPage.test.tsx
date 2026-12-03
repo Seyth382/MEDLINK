@@ -1,5 +1,6 @@
 import {
   act,
+  createEvent,
   fireEvent,
   render,
   screen,
@@ -271,6 +272,128 @@ it('envía multipart con CSRF sin Content-Type, bloquea doble envío y confirma 
     screen.getByRole('button', { name: 'Descargar original' }),
   ).toBeInTheDocument();
 });
+it('reemplaza un archivo rechazado al soltar otro y solo lo envía al guardar', async () => {
+  mount('/documentos/nuevo');
+  await fill();
+  const form = screen
+    .getByRole('button', { name: 'Guardar documento' })
+    .closest('form')!;
+  fireEvent.change(screen.getByLabelText('Archivo (obligatorio)'), {
+    target: { files: [new File([], 'vacio.pdf')] },
+  });
+  fireEvent.submit(form);
+  expect(screen.getByText('Revisa los campos indicados.')).toBeVisible();
+
+  const dropZone = screen.getByText('Arrastra un archivo hasta aquí', {
+    exact: true,
+  });
+  const file = new File(['abc'], 'arrastrado.pdf', { type: 'application/pdf' });
+  const dataTransfer = { types: ['Files'], files: [file], dropEffect: 'none' };
+
+  fireEvent.dragEnter(dropZone, { dataTransfer });
+  expect(dropZone).toHaveTextContent('Suelta el archivo aquí');
+  expect(fireEvent.dragOver(dropZone, { dataTransfer })).toBe(false);
+  expect(dataTransfer.dropEffect).toBe('copy');
+  expect(fireEvent.drop(dropZone, { dataTransfer })).toBe(false);
+
+  expect(dropZone).toHaveTextContent('Arrastra un archivo hasta aquí');
+  expect(
+    screen.getByText('Archivo seleccionado: arrastrado.pdf'),
+  ).toBeVisible();
+  expect(
+    screen.queryByText('Revisa los campos indicados.'),
+  ).not.toBeInTheDocument();
+  expect(posts()).toHaveLength(0);
+  fireEvent.submit(form);
+  await screen.findByText('Documento guardado.');
+  const body = posts()[0].init.body as FormData;
+  expect(body.get('file')).toBe(file);
+  expect(body.get('title')).toBe('Examen ficticio de control');
+  expect(body.get('category')).toBe('examen');
+});
+it('rechaza soltar varios archivos y permite corregir con el selector', async () => {
+  mount('/documentos/nuevo');
+  await fill();
+  const input = screen.getByLabelText('Archivo (obligatorio)');
+  const files = [new File(['a'], 'uno.pdf'), new File(['b'], 'dos.pdf')];
+
+  fireEvent.drop(screen.getByText('Arrastra un archivo hasta aquí'), {
+    dataTransfer: { types: ['Files'], files },
+  });
+
+  expect(screen.getByText('Arrastra un solo archivo por envío.')).toBeVisible();
+  expect(input).toHaveAttribute('aria-invalid', 'true');
+  expect(input).toBeRequired();
+  expect(screen.queryByText(/Archivo seleccionado:/)).not.toBeInTheDocument();
+  expect(posts()).toHaveLength(0);
+
+  fireEvent.change(input, { target: { files: [files[0]] } });
+  expect(screen.getByText('Archivo seleccionado: uno.pdf')).toBeVisible();
+  expect(input).toHaveAttribute('aria-invalid', 'false');
+});
+it.each([
+  ['antes', 1, 120, true],
+  ['después', 1, 120, true],
+  ['antes', 2, 120, false],
+  ['antes', 1, 20, false],
+  ['cancelado', 1, 120, false],
+] as const)(
+  'resuelve foco %s de soltar para la cuenta %i y posición %i',
+  async (focus, nextAccount, x, selected) => {
+    mount('/documentos/nuevo');
+    await fill();
+    const prompt = screen.getByText('Arrastra un archivo hasta aquí');
+    vi.spyOn(prompt.parentElement!, 'getBoundingClientRect').mockReturnValue(
+      DOMRect.fromRect({ x: 50, y: 50, width: 300, height: 100 }),
+    );
+    const dataTransfer = {
+      types: ['Files'],
+      files: [new File(['abc'], 'arrastre-foco.pdf')],
+    };
+    fireEvent.dragEnter(prompt, { dataTransfer });
+    if (focus === 'después') fireEvent.drop(prompt, { dataTransfer });
+
+    account = nextAccount;
+    fireEvent(window, new Event('focus'));
+    expect(screen.queryByLabelText('Archivo (obligatorio)')).toBeNull();
+    if (focus === 'cancelado') {
+      const leave = createEvent.dragLeave(globalThis.document.body, {
+        dataTransfer,
+      });
+      Object.defineProperty(leave, 'relatedTarget', { value: null });
+      fireEvent(globalThis.document.body, leave);
+    }
+    if (focus !== 'después') {
+      const drop = createEvent.drop(globalThis.document.body, { dataTransfer });
+      Object.defineProperties(drop, {
+        clientX: { value: x },
+        clientY: { value: 100 },
+      });
+      fireEvent(globalThis.document.body, drop);
+    }
+    await screen.findByLabelText('Archivo (obligatorio)');
+
+    const fileName = screen.queryByText(
+      'Archivo seleccionado: arrastre-foco.pdf',
+    );
+    if (selected) {
+      expect(fileName).toBeVisible();
+      expect(screen.getByLabelText('Título (obligatorio)')).toHaveValue(
+        'Examen ficticio de control',
+      );
+      expect(screen.getByLabelText('Categoría (obligatoria)')).toHaveValue(
+        'examen',
+      );
+    } else {
+      expect(fileName).not.toBeInTheDocument();
+    }
+    if (nextAccount !== 1) {
+      expect(screen.getByLabelText('Título (obligatorio)')).toHaveValue('');
+      expect(screen.queryByText(/Archivo seleccionado:/)).toBeNull();
+    }
+    expect(posts()).toHaveLength(0);
+  },
+);
 it('distingue la reutilización y conserva metadatos originales', async () => {
   uploadMode = 'reused';
   mount('/documentos/nuevo');
