@@ -162,9 +162,21 @@
   border-color: #8496a8;
   background: #f6f9fc;
 }
-.documents-file-input p {
+.documents-file-input[data-dragging='true'] {
+  border-color: var(--medlink-blue);
+  background: #e8f1fb;
+}
+.documents-drop-prompt {
+  @apply mb-2 font-semibold;
+  color: var(--medlink-blue);
+}
+.documents-file-input #file-help {
   @apply mt-2 text-sm;
   color: var(--medlink-muted);
+}
+.documents-file-name:not(:empty) {
+  @apply mt-2 text-sm font-semibold;
+  overflow-wrap: anywhere;
 }
 .documents-form-row {
   @apply grid min-w-0 gap-x-6 sm:grid-cols-2;

@@ -123,8 +123,10 @@ Las aclaraciones técnicas confirmadas después de su aprobación, en la secció
 
 ### Recorrido normal propuesto
 
-1. Abrir la carga con sesión comprobada y seleccionar archivo, título,
-   categoría y, si se conoce, fecha del documento.
+1. Abrir la carga con sesión comprobada. Arrastrar un archivo al recuadro o
+   elegirlo con el selector y completar título, categoría y, si se conoce,
+   fecha del documento. El recuadro muestra el nombre del archivo seleccionado.
+   Si se sueltan varios a la vez, el formulario solicita elegir uno solo.
 2. Enviar explícitamente. Mientras se espera se indica «Guardando…» y se impide
    un segundo envío desde ese formulario, respetando la coordinación de sesión
    y navegación vigente.

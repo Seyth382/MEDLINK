@@ -2,6 +2,11 @@
 
 ## 2026-12-03
 
+- En «Cargar documento», se puede arrastrar un archivo al recuadro o usar el
+  selector. El recuadro muestra el nombre elegido antes de guardar y recupera
+  la selección si la ventana vuelve a tomar el foco durante el arrastre.
+  [Documentos personales](modules/documents.md#coordinación-de-interfaz-y-evidencia).
+
 - La campana de Inicio muestra avisos de citas desde dos días antes y de
   cada toma de medicamento al llegar su hora. Los avisos siguen los cambios
   de Consultas y Calendario. La campana despliega y pliega los avisos desde el
