@@ -2,6 +2,15 @@
 
 ## 2026-12-03
 
+- El usuario aprobó el [alcance inicial de FEAT-030](../spec/features/FEAT-030-panel-administracion/spec.md)
+  para el panel de administración y el [plan técnico](../spec/features/FEAT-030-panel-administracion/plan.md).
+  Aprobó las [15 tareas](../spec/features/FEAT-030-panel-administracion/tasks.md)
+  y autorizó implementar y verificar con cuentas ficticias. Se habilitaron
+  [Cuentas, Personal y Auditoría](modules/administration.md). La suspensión
+  invalida sesiones anteriores y cada cambio guarda un evento en la misma
+  transacción. La revisión técnica confirmó resueltas dos observaciones de
+  interfaz. [Verificación](evidence/FEAT-030/README.md).
+
 - En «Cargar documento», se puede arrastrar un archivo al recuadro o usar el
   selector. El recuadro muestra el nombre elegido antes de guardar y recupera
   la selección si la ventana vuelve a tomar el foco durante el arrastre.
