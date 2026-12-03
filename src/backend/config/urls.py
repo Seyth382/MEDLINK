@@ -5,6 +5,7 @@ from .health import HealthView
 urlpatterns = [
     path("api/health/", HealthView.as_view(), name="health"),
     path("api/auth/", include("apps.accounts.urls")),
+    path("api/administration/", include("apps.accounts.administration_urls")),
     path("api/profile/", include("apps.profiles.urls")),
     path("api/profiles/", include("apps.profiles.discovery_urls")),
     path("api/documents/", include("apps.documents.urls")),

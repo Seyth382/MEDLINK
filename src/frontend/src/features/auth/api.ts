@@ -1,4 +1,4 @@
-export type Account = { id: number; email: string };
+export type Account = { id: number; email: string; can_administer?: true };
 import { AccessError, http, object } from '@/shared/http';
 export { AccessError } from '@/shared/http';
 export type { FieldErrors } from '@/shared/http';
@@ -26,7 +26,8 @@ export async function request(
           ? status === 200 &&
             object(data) &&
             typeof data.id === 'number' &&
-            typeof data.email === 'string'
+            typeof data.email === 'string' &&
+            (data.can_administer === undefined || data.can_administer === true)
           : route === 'register'
             ? status === 201 && object(data) && typeof data.message === 'string'
             : status === 204;

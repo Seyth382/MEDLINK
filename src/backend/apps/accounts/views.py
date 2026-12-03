@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from django.contrib.auth import authenticate, login, logout
-from django.db import DatabaseError, connection
+from django.db import DatabaseError, connection, transaction
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
 from django.utils import timezone
@@ -13,6 +13,8 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .models import User
+from .roles import can_administer
 from .serializers import LoginSerializer, LogoutSerializer, RegisterSerializer
 from .services import QuotaExceeded, create_account, reserve_attempt
 
@@ -113,7 +115,10 @@ class SessionView(PublicView):
 
 class MeView(AccessView):
     def get(self, request):
-        return Response({"id": request.user.pk, "email": request.user.email})
+        identity = {"id": request.user.pk, "email": request.user.email}
+        if can_administer(request.user):
+            identity["can_administer"] = True
+        return Response(identity)
 
 
 @method_decorator(csrf_protect, name="dispatch")
@@ -162,18 +167,33 @@ class RegisterView(CredentialsView):
 class LoginView(CredentialsView):
     def perform(self, request, data):
         user = authenticate(request, email=data["email"], password=data["password"])
-        if user is None:
-            return Response(
-                {
-                    "code": "invalid_credentials",
-                    "message": "El correo o la contraseña no son válidos.",
-                },
-                status=400,
-            )
-        login(request, user)
-        request.session.set_expiry(timezone.now() + timedelta(hours=12))
-        request.session.save()
-        return Response(status=204)
+        if user is not None:
+            with transaction.atomic():
+                # Una contraseña validada antes de una suspensión no abre una
+                # sesión de la generación nueva, aunque la cuenta ya se reactivó.
+                current = (
+                    User.objects.select_for_update()
+                    .filter(
+                        pk=user.pk,
+                        email=user.email,
+                        is_active=True,
+                        password=user.password,
+                        session_generation=user.session_generation,
+                    )
+                    .exists()
+                )
+                if current:
+                    login(request, user)
+                    request.session.set_expiry(timezone.now() + timedelta(hours=12))
+                    request.session.save()
+                    return Response(status=204)
+        return Response(
+            {
+                "code": "invalid_credentials",
+                "message": "El correo o la contraseña no son válidos.",
+            },
+            status=400,
+        )
 
 
 @method_decorator(csrf_protect, name="dispatch")

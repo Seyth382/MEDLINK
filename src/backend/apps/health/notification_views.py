@@ -1,11 +1,11 @@
 from rest_framework import serializers
 from rest_framework.response import Response
 
+from apps.accounts.expected_account import check_expected_account
 from apps.accounts.views import AccessView
 from apps.profiles.serializers import StrictTextField
 
 from .appointment_dates import validated_zone
-from .calendar_access import check_expected_account
 from .notifications import read_notifications
 from .serializers import StrictSerializer
 

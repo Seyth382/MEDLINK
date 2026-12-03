@@ -42,6 +42,11 @@ import { SharingPage } from '@/features/sharing/SharingPage';
 import { useHeaderSearch } from '@/features/profile/useHeaderSearch';
 import { LandingPage } from '@/features/landing/LandingPage';
 import { object } from '@/shared/http';
+import { AdministrationPage } from '@/features/administration/AdministrationPage';
+import {
+  administrationPath,
+  administrationSections,
+} from '@/features/administration/api';
 
 export function App() {
   const access = useAccess();
@@ -111,6 +116,45 @@ export function App() {
   }, [location.pathname]);
   const routes = (
     <Routes>
+      <Route
+        path={administrationPath}
+        element={<Navigate replace to={`${administrationPath}/cuentas`} />}
+      />
+      {administrationSections.map(({ path }) => (
+        <Route
+          key={path}
+          path={`${administrationPath}/${path}`}
+          element={
+            access.session.kind === 'checking' ? (
+              <Checking />
+            ) : access.session.kind === 'error' ? (
+              <SessionError
+                message={access.session.message}
+                retry={access.retry}
+              />
+            ) : access.session.kind === 'guest' ? (
+              <Navigate replace to="/ingresar" />
+            ) : access.session.account.can_administer ? (
+              <AdministrationPage
+                key={`${location.key}:${access.session.account.id}`}
+                owner={access.session.account.id}
+                section={path}
+                access={access}
+              />
+            ) : (
+              <div className="mt-6">
+                <p role="alert">Tu cuenta no tiene acceso a Administración.</p>
+                <Link
+                  className="mt-3 inline-block text-teal-800 underline"
+                  to="/inicio"
+                >
+                  Volver a Inicio
+                </Link>
+              </div>
+            )
+          }
+        />
+      ))}
       {['/perfil/usuario', '/perfiles', '/perfiles/:username'].map((path) => (
         <Route
           key={path}
@@ -378,6 +422,14 @@ export function App() {
   );
   if (location.pathname === '/') return routes;
   if (
+    access.session.kind === 'account' &&
+    access.session.account.can_administer &&
+    administrationSections.some(({ path }) =>
+      matchPath(`${administrationPath}/${path}`, location.pathname),
+    )
+  )
+    return routes;
+  if (
     (matchPath('/informes/*', location.pathname) ||
       matchPath('/perfil/*', location.pathname) ||
       matchPath('/perfiles/*', location.pathname) ||
@@ -501,6 +553,7 @@ function SessionPage({
         key={`${location.key}:${session.account.id}`}
         owner={session.account.id}
         email={session.account.email}
+        canAdminister={session.account.can_administer === true}
         busy={busy}
         notice={notice}
         profile={profile}

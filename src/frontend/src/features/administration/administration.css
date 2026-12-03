@@ -1,0 +1,318 @@
+.administration {
+  --administration-accent: #124979;
+  --administration-border: #dce5ea;
+  --administration-muted: #485a6b;
+  --administration-selection: #e7f0f8;
+  min-height: 100dvh;
+  color: #202d3b;
+  background: #f2f5f7;
+  font-family: K2D, system-ui, sans-serif;
+}
+
+.administration-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  min-height: 4.5rem;
+  padding: 0.55rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--administration-border);
+  background: white;
+}
+
+.administration-brand img {
+  display: block;
+  width: 108px;
+  height: auto;
+}
+
+.administration-app-label {
+  padding-left: 1rem;
+  border-left: 1px solid var(--administration-border);
+  color: var(--administration-accent);
+  font-weight: 600;
+}
+
+.administration-exit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+  margin-left: auto;
+}
+
+.administration-exit a {
+  color: var(--administration-accent);
+  text-underline-offset: 0.2em;
+}
+
+.administration-layout {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  min-height: calc(100dvh - 4.5rem);
+}
+
+.administration-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 0.75rem;
+  border-right: 1px solid var(--administration-border);
+  background: white;
+}
+
+.administration-navigation a {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  color: var(--administration-muted);
+  text-decoration: none;
+}
+
+.administration-navigation a:hover,
+.administration-navigation a[aria-current='page'] {
+  color: var(--administration-accent);
+  background: var(--administration-selection);
+}
+
+.administration-navigation a[aria-current='page'] {
+  font-weight: 700;
+}
+
+.administration-main {
+  width: min(100%, 80rem);
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.administration-intro {
+  margin-bottom: 1.4rem;
+}
+
+.administration-session-message {
+  margin-bottom: 1rem;
+}
+
+.administration h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.administration :is(h2, h3) {
+  margin: 0 0 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.administration :is(.administration-intro p, dt, small) {
+  color: var(--administration-muted);
+}
+
+.administration-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.administration-surface {
+  min-width: 0;
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  border: 1px solid var(--administration-border);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  background: white;
+}
+
+.administration-search {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.administration-search div,
+.administration-actions,
+.administration-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.administration-search input {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.administration :is(input, select, button) {
+  min-height: 2.65rem;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid #a7bacb;
+  border-radius: 0.55rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+
+.administration button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.administration button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.administration button:not(:disabled):hover {
+  background: var(--administration-selection);
+}
+
+.administration .administration-primary {
+  border-color: var(--administration-accent);
+  color: white;
+  background: var(--administration-accent);
+}
+
+.administration .administration-primary:not(:disabled):hover {
+  color: white;
+  background: #0b375f;
+}
+
+.administration :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--administration-accent);
+  outline-offset: 2px;
+}
+
+.administration table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.administration :is(th, td) {
+  padding: 0.55rem 0.55rem;
+  border-bottom: 1px solid var(--administration-border);
+  text-align: left;
+}
+
+.administration th {
+  color: var(--administration-muted);
+  font-weight: 600;
+}
+
+.administration
+  :is(.administration-directory, .administration-audit)
+  th:last-child {
+  width: 35%;
+}
+
+.administration td small {
+  display: block;
+  margin-top: 0.15rem;
+  line-height: 1.3;
+}
+
+.administration-directory td:first-child {
+  padding: 0;
+}
+
+.administration-directory tbody tr[data-selected='true'] {
+  background: var(--administration-selection);
+}
+
+.administration .administration-account-link {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.55rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.administration-status {
+  display: inline-block;
+  padding: 0.14rem 0.48rem;
+  border-radius: 1rem;
+  background: #e9edf2;
+  color: #3b4f64;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.administration-status[data-state='active'] {
+  background: #e1f2e9;
+  color: #24543b;
+}
+
+.administration-status[data-state='suspended'] {
+  background: #fcebd4;
+  color: #744615;
+}
+
+.administration-detail dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.administration dt {
+  font-size: 0.88rem;
+}
+
+.administration dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.administration-confirm {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--administration-border);
+}
+
+.administration-confirm h3 {
+  margin: 0;
+}
+
+.administration-confirm select {
+  width: 100%;
+}
+
+.administration-notice,
+.administration-pages {
+  margin-top: 0.85rem;
+}
+
+.administration [role='alert'] {
+  color: #8d2e1f;
+}
+
+@media (max-width: 860px) {
+  .administration-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+
+  .administration-navigation {
+    flex-flow: row wrap;
+    padding: 0.55rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--administration-border);
+  }
+}
+
+@media (max-width: 590px) {
+  .administration-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .administration-exit {
+    margin-left: 0;
+  }
+}

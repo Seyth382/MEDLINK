@@ -23,6 +23,7 @@ import { RecentActivityPanel, RecentExamsPanel } from './RecentPanels';
 import { calendarPath } from '@/features/calendar/api';
 import { NotificationBell } from './NotificationBell';
 import type { SeenNotifications } from './useSeenNotifications';
+import { administrationPath } from '@/features/administration/api';
 
 const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
@@ -83,16 +84,28 @@ function ProfileLink({
 
 function Navigation({
   blocked,
+  canAdminister,
   onNavigate,
 }: {
   blocked: boolean;
+  canAdminister: boolean;
   onNavigate?: () => void;
 }) {
   return (
     <>
       <nav aria-label="Navegación principal">
         <ul>
-          {navigation.map((item) => (
+          {(canAdminister
+            ? [
+                ...navigation,
+                {
+                  label: 'Administración',
+                  icon: assets.settings,
+                  to: administrationPath,
+                },
+              ]
+            : navigation
+          ).map((item) => (
             <li key={item.label}>
               {item.to && !blocked ? (
                 <Link
@@ -277,6 +290,7 @@ function DashboardMedicationSummary({
 export function DashboardPage({
   owner,
   email,
+  canAdminister = false,
   busy,
   notice,
   profile,
@@ -288,6 +302,7 @@ export function DashboardPage({
 }: {
   owner: number;
   email: string;
+  canAdminister?: boolean;
   busy: boolean;
   notice: string;
   profile: ReturnType<typeof useProfile>;
@@ -751,7 +766,11 @@ export function DashboardPage({
             Cerrar menú
           </button>
         </div>
-        <Navigation blocked={blocked} onNavigate={() => setOpen(false)} />
+        <Navigation
+          blocked={blocked}
+          canAdminister={canAdminister}
+          onNavigate={() => setOpen(false)}
+        />
       </dialog>
     </div>
   );
