@@ -1,12 +1,18 @@
 import hashlib
 
 from django.db import transaction
-from django.db.models import Q, Subquery
+from django.db.models import Case, Exists, F, OuterRef, Q, Subquery, Value, When
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import APIException, ValidationError
 
-from .models import HealthSection, MedicationDeletion, TreatmentMedication
+from .models import (
+    HealthSection,
+    MedicationDeletion,
+    MedicationIntake,
+    MedicationPeriod,
+    TreatmentMedication,
+)
 from .treatments import history_name_key, lock_owner, normalized_name, own_treatments
 
 
@@ -70,6 +76,19 @@ def delete_medication(owner, medication_id, version):
         return
     if medication.version != version:
         raise MedicationVersionConflict
+    has_intakes = Exists(MedicationIntake.objects.filter(period_id=OuterRef("pk")))
+    archived_name = Value(medication.name)
+    archived_treatment = Value(
+        medication.treatment.name if medication.treatment else ""
+    )
+    MedicationPeriod.objects.filter(owner=owner, medication=medication).update(
+        medication=None,
+        version=F("version") + 1,
+        archived_name=Case(When(has_intakes, then=archived_name), default=Value("")),
+        archived_treatment_name=Case(
+            When(has_intakes, then=archived_treatment), default=Value("")
+        ),
+    )
     MedicationDeletion.objects.create(
         medication_id=medication_id, owner=owner, creation_id=medication.creation_id
     )

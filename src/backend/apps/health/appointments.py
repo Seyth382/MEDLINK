@@ -22,10 +22,16 @@ class AppointmentOperationConflict(APIException):
     default_code = "operation_conflict"
 
 
+def own_appointments(owner):
+    return PersonalAppointment.objects.filter(owner=owner, withdrawn_at__isnull=True)
+
+
 def upcoming_appointments(owner):
-    return PersonalAppointment.objects.filter(
-        owner=owner, withdrawn_at__isnull=True, upcoming_until__gt=timezone.now()
-    ).order_by("upcoming_until", "id")
+    return (
+        own_appointments(owner)
+        .filter(upcoming_until__gt=timezone.now())
+        .order_by("upcoming_until", "id")
+    )
 
 
 def own_operations(owner):

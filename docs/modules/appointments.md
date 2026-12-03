@@ -20,6 +20,9 @@ límite UTC y UUID. La selección se evalúa al entrar, recargar o actualizar po
 una escritura confirmada. Las fichas vencidas y retiradas quedan fuera de ambas
 vistas. El retiro marca la anotación personal en MEDLINK.
 
+[Calendario](calendar.md) usa esas mismas anotaciones por su fecha local.
+Incluye las citas vencidas como anotaciones pasadas y omite las retiradas.
+
 ## API privada
 
 La migración aditiva `health.0010_personal_appointments` incorpora las

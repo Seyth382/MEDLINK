@@ -20,6 +20,7 @@ import {
 } from '@/features/appointments/api';
 import { useDashboardSummary } from './useDashboardSummary';
 import { RecentActivityPanel, RecentExamsPanel } from './RecentPanels';
+import { calendarPath } from '@/features/calendar/api';
 
 const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
@@ -30,7 +31,7 @@ const navigation = [
   { label: 'Documentos', icon: assets.documents, to: '/documentos' },
   { label: 'Medicamentos', icon: assets.medications, to: '/medicamentos' },
   { label: 'Consultas', icon: assets.appointments, to: appointmentsPath },
-  { label: 'Calendario', icon: assets.calendar },
+  { label: 'Calendario', icon: assets.calendar, to: calendarPath },
   { label: 'Alergias y condiciones', icon: assets.allergies },
   { label: 'Configuración', icon: assets.settings },
 ];

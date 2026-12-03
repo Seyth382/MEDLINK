@@ -14,6 +14,10 @@ quedó vacía. Si se interrumpe la conexión, «Comprobar eliminación» permite
 consultar el resultado. Si la ficha sigue vigente, se muestran sus datos
 actuales y se pide confirmar de nuevo.
 
+Desde [Calendario](calendar.md), una ficha propia puede recibir periodos y
+marcas diarias. Al eliminarla se retira su programación y quedan disponibles
+las tomas registradas. La confirmación explica ese efecto.
+
 Inicio combina los nombres declarados en el cuestionario y los registrados
 en Medicamentos. El contador usa nombres únicos y el Resumen de salud muestra
 hasta tres, con prioridad para las fichas más recientes. Al volver a Inicio

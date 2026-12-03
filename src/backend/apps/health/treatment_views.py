@@ -19,6 +19,7 @@ from apps.profiles.serializers import (
 from apps.reports.history import own_accepted_reports
 
 from . import treatments
+from .calendar_access import check_calendar_account
 from .models import TREATMENT_COLORS
 from .serializers import StrictSerializer
 from .views import HistoryPagination
@@ -177,6 +178,7 @@ class TreatmentView(AccessView):
 
 class TreatmentListView(TreatmentView):
     def get(self, request):
+        check_calendar_account(request)
         response = paginated(
             request, treatments.treatment_list(request.user), TreatmentListSerializer
         )

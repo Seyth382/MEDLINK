@@ -1,0 +1,24 @@
+{
+  "chromium": "158.0.8127.18",
+  "widths": [
+    {
+      "viewport": 1280,
+      "document": 1280,
+      "daysFit": true
+    },
+    {
+      "viewport": 360,
+      "document": 360,
+      "daysFit": true
+    }
+  ],
+  "checks": [
+    "El menú y la ruta privada funcionan con perfil incompleto. Una cita existente conserva su zona y la hora ausente.",
+    "Una cita creada en Consultas aparece con su hora. Reprogramarla a otro mes actualiza ambos días.",
+    "Al perder la respuesta de una toma ya guardada, Chromium recuperó su comprobante, sin un segundo envío. La marca se mantuvo después de recargar.",
+    "El término detiene la programación. Eliminar la ficha desde Medicamentos conserva únicamente la toma registrada.",
+    "La navegación por mes y día responde a teclado en móvil. La vista cabe en 360 y 1280 px.",
+    "Al reemplazar la sesión en el contexto del navegador, se revalidó la cuenta y se retiraron los datos originales."
+  ],
+  "pageErrors": []
+}

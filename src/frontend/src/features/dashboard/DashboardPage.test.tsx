@@ -534,7 +534,7 @@ it('coordina el panel nativo sin volver a consultar ni ofrecer el perfil', async
     shiftKey: true,
   });
   const lastLink = within(screen.getByRole('dialog')).getByRole('link', {
-    name: 'Consultas',
+    name: 'Calendario',
   });
   expect(lastLink).toHaveFocus();
   fireEvent.keyDown(lastLink, { key: 'Tab' });

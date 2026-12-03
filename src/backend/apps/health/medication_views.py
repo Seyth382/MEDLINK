@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from apps.profiles.serializers import StrictIntegerField, StrictTextField
 
 from . import medications
+from .calendar_access import check_calendar_account
 from .serializers import StrictSerializer, StrictUUIDField
 from .treatment_views import TreatmentReferenceSerializer, TreatmentView, paginated
 
@@ -43,6 +44,7 @@ class MedicationSummaryView(TreatmentView):
 
 class MedicationListView(TreatmentView):
     def get(self, request):
+        check_calendar_account(request)
         query = medications.own_medications(request.user).order_by("-created_at", "-id")
         return paginated(request, query, MedicationSerializer)
 

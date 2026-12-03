@@ -250,13 +250,19 @@ export function parsePage<T>(
   return { count, results: data.results.map(parse) };
 }
 
-async function get(path: string, page: number | null, signal: AbortSignal) {
+async function get(
+  path: string,
+  page: number | null,
+  signal: AbortSignal,
+  headers?: Record<string, string>,
+) {
   const query = page === null ? '' : `?page=${page}`;
   const { data, status } = await http(
     `${prefix}${path}${query}`,
     undefined,
     undefined,
     signal,
+    headers,
   );
   if (status !== 200) throw invalid();
   return record(data);
@@ -273,8 +279,12 @@ async function post(
   return data;
 }
 
-export async function readTreatments(page: number, signal: AbortSignal) {
-  const data = await get(treatmentsPath, page, signal);
+export async function readTreatments(
+  page: number,
+  signal: AbortSignal,
+  headers?: Record<string, string>,
+) {
+  const data = await get(treatmentsPath, page, signal, headers);
   return {
     ...parsePage(data, treatmentsPath, page, summary),
     unassignedCount: integer(data.unassigned_count),

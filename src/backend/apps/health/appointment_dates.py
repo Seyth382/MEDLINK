@@ -42,14 +42,17 @@ def end_of_local_date(day, zone):
     return end
 
 
-def schedule_limit(local_date, local_time, time_zone):
+def validated_zone(time_zone):
     try:
-        zone = ZoneInfo(time_zone)
+        return ZoneInfo(time_zone)
     except (ZoneInfoNotFoundError, ValueError):
         raise ValidationError(
             {"time_zone": ["La zona horaria no está disponible."]}
         ) from None
 
+
+def schedule_limit(local_date, local_time, time_zone):
+    zone = validated_zone(time_zone)
     try:
         if local_time is None:
             return end_of_local_date(local_date, zone), None
