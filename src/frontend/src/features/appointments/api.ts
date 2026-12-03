@@ -49,7 +49,7 @@ function calendarDate(value: unknown): value is string {
   );
 }
 
-function summary(value: unknown): AppointmentSummary {
+export function parseAppointmentSummary(value: unknown): AppointmentSummary {
   if (
     !object(value) ||
     typeof value.id !== 'string' ||
@@ -85,7 +85,7 @@ function appointment(value: unknown): Appointment {
   )
     throw invalid();
   return {
-    ...summary(value),
+    ...parseAppointmentSummary(value),
     professional: value.professional,
     location: value.location,
     version: value.version,
@@ -130,7 +130,7 @@ export async function readAppointmentSummary(signal: AbortSignal) {
     data.results.length > 3
   )
     throw invalid();
-  const results = data.results.map(summary);
+  const results = data.results.map(parseAppointmentSummary);
   if (!unique(results)) throw invalid();
   return results;
 }

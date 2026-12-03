@@ -21,6 +21,8 @@ import {
 import { useDashboardSummary } from './useDashboardSummary';
 import { RecentActivityPanel, RecentExamsPanel } from './RecentPanels';
 import { calendarPath } from '@/features/calendar/api';
+import { NotificationBell } from './NotificationBell';
+import type { SeenNotifications } from './useSeenNotifications';
 
 const navigation = [
   { label: 'Inicio', icon: assets.home, to: '/inicio' },
@@ -273,20 +275,26 @@ function DashboardMedicationSummary({
 }
 
 export function DashboardPage({
+  owner,
   email,
   busy,
   notice,
   profile,
   search,
   revalidateSession,
+  openCalendarDate,
+  seenNotifications,
   logout,
 }: {
+  owner: number;
   email: string;
   busy: boolean;
   notice: string;
   profile: ReturnType<typeof useProfile>;
   search: ReturnType<typeof useHeaderSearch>;
   revalidateSession: () => void;
+  openCalendarDate: (day: string) => void;
+  seenNotifications: SeenNotifications;
   logout: () => Promise<void>;
 }) {
   const blocked = busy || profile.blocked;
@@ -370,64 +378,69 @@ export function DashboardPage({
           <div className="dashboard-header-future" aria-disabled="true">
             Ayuda<small>Próximamente</small>
           </div>
-          <div className="dashboard-header-future" aria-disabled="true">
-            <img src={assets.notifications} alt="" />
-            <span>Notificaciones</span>
-            <small>Próximamente</small>
-          </div>
-          <div className="dashboard-account">
-            {blocked ? (
-              <span className="dashboard-avatar" aria-disabled="true">
-                <ProfileAvatar
-                  avatar={snapshot?.avatar.data.avatar ?? 'default'}
-                  size={
-                    snapshot?.avatar.data.avatar &&
-                    snapshot.avatar.data.avatar !== 'default'
-                      ? 40
-                      : 26
-                  }
-                />
-                <span className="sr-only">Mi perfil</span>
-              </span>
-            ) : (
-              <Link
-                className="dashboard-avatar"
-                to="/perfil"
-                aria-label="Mi perfil"
-                aria-describedby="dashboard-account-email"
-                title="Mi perfil"
-              >
-                <ProfileAvatar
-                  avatar={snapshot?.avatar.data.avatar ?? 'default'}
-                  size={
-                    snapshot?.avatar.data.avatar &&
-                    snapshot.avatar.data.avatar !== 'default'
-                      ? 40
-                      : 26
-                  }
-                />
-              </Link>
+          <div className="dashboard-header-primary-actions">
+            {!busy && (
+              <NotificationBell
+                owner={owner}
+                revalidateSession={revalidateSession}
+                openCalendarDate={openCalendarDate}
+                seen={seenNotifications}
+              />
             )}
-            <span className="sr-only" id="dashboard-account-email">
-              {email}
-            </span>
-            <button
-              disabled={blocked}
-              onClick={() => {
-                setError('');
-                void logout().catch((failure: unknown) => {
-                  if (!mounted.current) return;
-                  setError(
-                    failure instanceof Error
-                      ? failure.message
-                      : 'No se pudo cerrar la sesión.',
-                  );
-                  queueMicrotask(() => errorSummary.current?.focus());
-                });
-              }}
-            >
-              {busy ? 'Procesando…' : 'Cerrar sesión'}
-            </button>
+            <div className="dashboard-account">
+              {blocked ? (
+                <span className="dashboard-avatar" aria-disabled="true">
+                  <ProfileAvatar
+                    avatar={snapshot?.avatar.data.avatar ?? 'default'}
+                    size={
+                      snapshot?.avatar.data.avatar &&
+                      snapshot.avatar.data.avatar !== 'default'
+                        ? 40
+                        : 26
+                    }
+                  />
+                  <span className="sr-only">Mi perfil</span>
+                </span>
+              ) : (
+                <Link
+                  className="dashboard-avatar"
+                  to="/perfil"
+                  aria-label="Mi perfil"
+                  aria-describedby="dashboard-account-email"
+                  title="Mi perfil"
+                >
+                  <ProfileAvatar
+                    avatar={snapshot?.avatar.data.avatar ?? 'default'}
+                    size={
+                      snapshot?.avatar.data.avatar &&
+                      snapshot.avatar.data.avatar !== 'default'
+                        ? 40
+                        : 26
+                    }
+                  />
+                </Link>
+              )}
+              <span className="sr-only" id="dashboard-account-email">
+                {email}
+              </span>
+              <button
+                disabled={blocked}
+                onClick={() => {
+                  setError('');
+                  void logout().catch((failure: unknown) => {
+                    if (!mounted.current) return;
+                    setError(
+                      failure instanceof Error
+                        ? failure.message
+                        : 'No se pudo cerrar la sesión.',
+                    );
+                    queueMicrotask(() => errorSummary.current?.focus());
+                  });
+                }}
+              >
+                {busy ? 'Procesando…' : 'Cerrar sesión'}
+              </button>
+            </div>
           </div>
         </div>
       </header>

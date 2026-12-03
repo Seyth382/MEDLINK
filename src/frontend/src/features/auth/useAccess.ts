@@ -17,6 +17,7 @@ type Session =
 type Operation = 'login' | 'register' | 'logout';
 type Location = ReturnType<typeof useLocation>;
 const CHECKING: Session = { kind: 'checking' };
+const SESSION_CHANGED = 'session-changed';
 
 // Este coordinador permanece montado al cambiar las pantallas del router.
 export function useAccess() {
@@ -39,6 +40,7 @@ export function useAccess() {
   const generation = useRef(0);
   const token = useRef('');
   const pending = useRef(false);
+  const sessionChannel = useRef<BroadcastChannel | null>(null);
   const recovering = useRef<{ epoch: number } | null>(null);
   const transfer = useRef<{ path: string; message: string } | null>(null);
   const deferredCheck = useRef<{ location: Location; message: string } | null>(
@@ -151,10 +153,11 @@ export function useAccess() {
       current.current.hidden = true;
       invalidate();
     };
-    const recover = () => {
+    const recover = (remoteChange = false) => {
       if (document.visibilityState === 'hidden') return;
       current.current.hidden = false;
-      if (recovering.current?.epoch === current.current.epoch) return;
+      if (!remoteChange && recovering.current?.epoch === current.current.epoch)
+        return;
       invalidate();
       if (pending.current) return; // La escritura terminará con reconciliación.
       const recovery = { epoch: current.current.epoch };
@@ -183,14 +186,26 @@ export function useAccess() {
       if (document.visibilityState === 'hidden') hide();
       else recover();
     };
+    const restore = () => recover();
+    const channel =
+      typeof BroadcastChannel === 'function'
+        ? new BroadcastChannel('medlink-session')
+        : null;
+    sessionChannel.current = channel;
+    if (channel)
+      channel.onmessage = (event) => {
+        if (event.data === SESSION_CHANGED) recover(true);
+      };
     window.addEventListener('pagehide', hide);
-    window.addEventListener('pageshow', recover);
-    window.addEventListener('focus', recover);
+    window.addEventListener('pageshow', restore);
+    window.addEventListener('focus', restore);
     document.addEventListener('visibilitychange', visibility);
     return () => {
+      sessionChannel.current = null;
+      channel?.close();
       window.removeEventListener('pagehide', hide);
-      window.removeEventListener('pageshow', recover);
-      window.removeEventListener('focus', recover);
+      window.removeEventListener('pageshow', restore);
+      window.removeEventListener('focus', restore);
       document.removeEventListener('visibilitychange', visibility);
     };
   }, [check]);
@@ -213,6 +228,16 @@ export function useAccess() {
       } catch (error) {
         failure = error;
       }
+      const uncertain =
+        !(failure instanceof AccessError) ||
+        [
+          'connection_error',
+          'invalid_response',
+          'unexpected_error',
+          'unavailable',
+        ].includes(failure.code);
+      if (operation !== 'register' && (!failure || uncertain))
+        sessionChannel.current?.postMessage(SESSION_CHANGED);
       if (!valid()) {
         await reconcile();
         return;
@@ -254,14 +279,6 @@ export function useAccess() {
         await reconcile();
         return;
       }
-      const uncertain =
-        !(failure instanceof AccessError) ||
-        [
-          'connection_error',
-          'invalid_response',
-          'unexpected_error',
-          'unavailable',
-        ].includes(failure.code);
       if (uncertain) {
         if (operation !== 'register') {
           await reconcile(

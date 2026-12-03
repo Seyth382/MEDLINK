@@ -2,12 +2,31 @@
 
 Estado del documento: Aprobado como dirección y orden de desarrollo.
 Fecha de preparación: 2026-10-22.
-Última actualización: 2026-12-02 (revisión de implementación del ajuste de horarios de FEAT-028).
+Última actualización: 2026-12-03 (ajuste del contador de FEAT-029).
 Aprobación del documento completo: Usuario, 2026-10-22.
 Ajuste de compatibilidad aprobado por el usuario: 2026-10-31.
 Navegación por rutas confirmada por el usuario: 2026-11-01.
 
 ## 1. Vista general
+
+**FEAT-029 — 2026-12-03.** El usuario solicitó habilitar la campana de
+Notificaciones para recordar consultas próximas y tomas de medicamentos.
+Aprobó la [especificación](../features/FEAT-029-notificaciones/spec.md) de
+avisos en Inicio vinculados a Consultas y Calendario y el
+[plan técnico](../features/FEAT-029-notificaciones/plan.md). Se prepararon
+las [12 tareas](../features/FEAT-029-notificaciones/tasks.md). La
+[revisión técnica independiente](../features/FEAT-029-notificaciones/plan.md#6-revisión-técnica-independiente-del-diseño)
+confirmó resueltos los tres hallazgos del diseño. El usuario aprobó las tareas
+y autorizó la implementación y verificación el 2026-12-03.
+La campana está disponible en desarrollo local, con
+[verificación](../../docs/evidence/FEAT-029/README.md) y
+[revisión técnica de implementación](../features/FEAT-029-notificaciones/tasks.md#4-revisión-técnica-independiente-de-implementación)
+completadas. Queda pendiente la revisión final del usuario.
+Durante esa revisión, el usuario solicitó abrir y cerrar los avisos con la
+propia campana. El [ajuste del panel](../../docs/evidence/FEAT-029/README.md#panel-desplegable-desde-la-campana)
+se incorporó al desarrollo local.
+También solicitó retirar el número al ver los avisos. El contador muestra
+solo los avisos vigentes sin ver durante la sesión de esa pestaña.
 
 **FEAT-028 — 2026-12-02.** El usuario solicitó habilitar Calendario con las
 consultas guardadas en MEDLINK y el registro diario de medicamentos permanentes
@@ -865,6 +884,7 @@ concede acceso general ni recíproco al historial.
 | [FEAT-026 — Landing pública](../features/FEAT-026-landing-publica/spec.md) | En progreso. Implementada en desarrollo, con 10/11 [tareas](../features/FEAT-026-landing-publica/tasks.md), verificación y revisión técnica completadas. El ajuste de carrusel y mascota completó sus ocho tareas. | Revisión final del usuario. |
 | [FEAT-027 — Exámenes y actividad reciente en Inicio](../features/FEAT-027-paneles-recientes-inicio/spec.md) | En progreso. Implementación, verificación y revisión técnica completadas. [Nueve de diez tareas](../features/FEAT-027-paneles-recientes-inicio/tasks.md) completadas el 2026-12-02. | Revisión final del usuario. |
 | [FEAT-028 — Calendario de consultas y medicamentos](../features/FEAT-028-calendario/spec.md) | Ajuste de horarios disponible en desarrollo y con revisión técnica completada. [12/12 tareas del ajuste](../features/FEAT-028-calendario/tasks.md#9-tareas-del-ajuste-de-horarios). | Revisión final del usuario. |
+| [FEAT-029 — Notificaciones de consultas y medicamentos](../features/FEAT-029-notificaciones/spec.md) | En progreso. Disponible en desarrollo local, con verificación y revisión técnica completadas. [11 de 12 tareas](../features/FEAT-029-notificaciones/tasks.md) completadas el 2026-12-03. | Revisión final del usuario. |
 
 Este ajuste modifica la interacción del header e incorpora coincidencias
 parciales por usuario para ese recorrido. Conserva las búsquedas existentes y

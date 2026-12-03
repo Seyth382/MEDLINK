@@ -61,8 +61,8 @@ predeterminado. Usa SVG locales compartidos, sin consulta adicional, modificaci�
 de profesión o permisos. El enlace conserva «Mi perfil» como nombre accesible;
 el dibujo es decorativo. [Funcionamiento](profiles.md#avatar-privado-de-la-cuenta)
 y [evidencia](../evidence/FEAT-020/README.md).
-En escritorio, Ayuda/Notificaciones/Perfil forman un grupo espaciado; en móvil,
-marca y perfil comparten fila y el buscador ocupa todo el ancho disponible.
+En escritorio, Ayuda, Notificaciones y Perfil forman un grupo espaciado. En
+móvil, marca, campana y perfil comparten fila y el buscador ocupa todo el ancho.
 
 FEAT-019 integra [HeaderSearch](../../src/frontend/src/features/dashboard/HeaderSearch.tsx)
 en la cabecera: un único campo busca partes del usuario desde dos caracteres,
@@ -90,10 +90,8 @@ respuestas de Medicamentos y Otros tratamientos se editan desde Mi perfil.
 Las tarjetas respetan el bloqueo de navegación vigente. Próxima consulta abre
 la [agenda privada](appointments.md). La tarjeta muestra la primera consulta y
 el panel las primeras tres de una misma respuesta del servidor. El menú también
-abre Consultas. Calendario, Alergias y condiciones y Configuración siguen
-identificados como «Próximamente».
-Ayuda, notificaciones y paneles futuros tampoco envían solicitudes,
-aceptan texto o presentan cantidades, resultados o eventos inventados.
+abre Consultas y [Calendario](calendar.md). Ayuda, Alergias y condiciones y
+Configuración se identifican como «Próximamente».
 
 El botón hamburguesa «Menú», junto al logo y disponible en todos los tamaños,
 abre un `dialog.showModal()` con nombre accesible, cierre visible, Escape,
@@ -107,6 +105,38 @@ navegar o invalidar la sesión limpia el panel. La navegación mantiene enlaces
 normales, sin roles de menú de comandos. Desde 600 px hay dos columnas de indicadores/resumen; en
 escritorio hay cuatro indicadores y paneles en dos columnas. El contenido largo
 se ajusta sin truncarlo ni exigir desplazamiento horizontal.
+
+## Notificaciones
+
+La campana de Inicio cuenta los avisos sin ver y alterna un panel debajo de
+ella con «Consultas próximas» y «Medicamentos de hoy». Se puede cerrar con la
+misma campana, Escape o pulsando fuera. Inicio sigue disponible con el panel
+abierto. La campana funciona también con el perfil incompleto. Al abrirla se
+oculta el número y se consideran vistos los avisos que se muestran. La lista
+mantiene los avisos vigentes. El estado de visto se conserva al navegar dentro
+de la misma pestaña y se reinicia al recargar o cambiar de cuenta. Cada
+consulta enlaza a Consultas. Al abrir un aviso de medicamento en la pestaña
+actual, Calendario muestra el día de la toma.
+
+- Las citas aparecen desde dos fechas antes en la zona guardada. El aviso
+  termina al vencer la anotación en Consultas. Las citas «Sin hora» permanecen
+  hasta el fin de la fecha anotada.
+- Cada toma aparece al llegar su hora en la zona correspondiente. Una toma
+  «Sin hora» aparece desde que empieza su día. Marcar «Tomado» en Calendario
+  retira ese aviso. Si se corrige la marca y la toma sigue vigente, reaparece.
+- Inicio actualiza los avisos mientras está visible, aunque la campana esté
+  cerrada. La interfaz distingue carga, lista vacía y fallo con reintento. Al
+  volver a Inicio o recuperar la pestaña se consulta la sesión y la lista
+  vigentes. Los cambios de sesión se comunican entre ventanas del mismo
+  origen para retirar los avisos de la cuenta anterior.
+
+`GET /api/notifications/?time_zone=…` requiere sesión activa y el encabezado
+`X-Notifications-Account` con el identificador de la cuenta comprobada. La
+respuesta contiene `appointments`, `medications` y `refresh_after_ms`. El
+plazo señala cuándo volver a consultar, con un máximo de 60 segundos. Las
+respuestas llevan `Cache-Control: no-store`. El servidor usa las citas,
+periodos y marcas existentes de la cuenta autenticada y calcula los avisos
+con su reloj. [Verificación](../evidence/FEAT-029/README.md).
 
 ## Exámenes y actividad reciente
 

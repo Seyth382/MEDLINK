@@ -1,5 +1,13 @@
 # MEDLINK — Registro de cambios
 
+## 2026-12-03
+
+- La campana de Inicio muestra avisos de citas desde dos días antes y de
+  cada toma de medicamento al llegar su hora. Los avisos siguen los cambios
+  de Consultas y Calendario. La campana despliega y pliega los avisos desde el
+  encabezado y cuenta los avisos sin ver. Desde el panel se puede abrir el día
+  de una toma y registrarla en Calendario. [Funcionamiento](modules/dashboard.md#notificaciones).
+
 ## 2026-12-02
 
 - Calendario admite una o varias horas fijas o un intervalo de horas desde
