@@ -82,7 +82,7 @@ def overlapping(query, start_date, end_date):
     return query
 
 
-def range_periods(owner, first, last, *, include_names=False):
+def range_periods(owner, first, last, *, include_names=False, include_archived=True):
     records = MedicationIntake.objects.filter(period_id=OuterRef("pk"))
     civil = Q(local_date__range=(first, last))
     marks = records.filter(civil | Q(scheduled_at__range=utc_window(first, last)))
@@ -97,9 +97,11 @@ def range_periods(owner, first, last, *, include_names=False):
     rules = rules.filter(
         Q(pk=Subquery(prior)) | Q(effective_date__gt=first, effective_date__lte=last)
     ).order_by(rule_order)
+    active = Q(medication__isnull=False)
+    visible = active | Exists(records.filter(civil)) if include_archived else active
     periods = (
         overlapping(own_periods(owner), first, last)
-        .filter(Q(medication__isnull=False) | Exists(records.filter(civil)))
+        .filter(visible)
         .annotate(
             calendar_rules=ArraySubquery(
                 rules.annotate(
@@ -190,6 +192,7 @@ def slot_data(slot, status, recorded_at=None):
     return {
         "occurrence_key": slot.key,
         "local_time": slot.local_time,
+        "scheduled_at": slot.scheduled_at,
         "utc_offset_seconds": slot.utc_offset_seconds,
         "status": status,
         "recorded_at": recorded_at,

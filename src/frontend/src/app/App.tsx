@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
   Link,
   matchPath,
@@ -6,6 +6,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
 } from 'react-router';
 import { AccessForm } from '@/features/auth/AccessForm';
 import { AccessLayout } from '@/features/auth/AccessLayout';
@@ -16,6 +17,10 @@ import { ProfilePage } from '@/features/profile/ProfilePage';
 import { useDocumentUpload } from '@/features/documents/useDocumentUpload';
 import { DocumentsPage } from '@/features/documents/DocumentsPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import {
+  useSeenNotifications,
+  type SeenNotifications,
+} from '@/features/dashboard/useSeenNotifications';
 import { ExamsPage } from '@/features/exams/ExamsPage';
 import { MedicationsPage } from '@/features/medications/MedicationsPage';
 import { AppointmentsPage } from '@/features/appointments/AppointmentsPage';
@@ -36,6 +41,7 @@ import { ReportsPage } from '@/features/reports/ReportsPage';
 import { SharingPage } from '@/features/sharing/SharingPage';
 import { useHeaderSearch } from '@/features/profile/useHeaderSearch';
 import { LandingPage } from '@/features/landing/LandingPage';
+import { object } from '@/shared/http';
 
 export function App() {
   const access = useAccess();
@@ -47,7 +53,58 @@ export function App() {
   const headerSearch = useHeaderSearch(access);
   const appointment = usePendingAppointment(access.session);
   const calendar = usePendingCalendar(access.session);
+  const seenNotifications = useSeenNotifications(access.session);
   const location = useLocation();
+  const navigate = useNavigate();
+  const [calendarSelection, setCalendarSelection] = useState<{
+    key: number;
+    owner: number;
+    day: string;
+    origin: string;
+  } | null>(null);
+  const calendarSequence = useRef(0);
+  const matchesSelection =
+    calendarSelection !== null &&
+    location.pathname === calendarPath &&
+    object(location.state) &&
+    location.state.calendarSelectionKey === calendarSelection.key;
+  const initialCalendarDay =
+    matchesSelection &&
+    access.session.kind === 'account' &&
+    calendarSelection.owner === access.session.account.id
+      ? calendarSelection.day
+      : undefined;
+  useLayoutEffect(() => {
+    if (
+      !calendarSelection ||
+      (matchesSelection && access.session.kind === 'checking')
+    )
+      return;
+    if (
+      location.key === calendarSelection.origin &&
+      access.session.kind === 'account' &&
+      access.session.account.id === calendarSelection.owner
+    )
+      return;
+    // El día ya se entregó en el montaje o se abandonó la navegación.
+    queueMicrotask(() =>
+      setCalendarSelection((current) =>
+        current === calendarSelection ? null : current,
+      ),
+    );
+  }, [access.session, calendarSelection, location.key, matchesSelection]);
+
+  const openCalendarDate = (day: string) => {
+    if (access.session.kind !== 'account' || access.busy) return;
+    const key = ++calendarSequence.current;
+    setCalendarSelection({
+      key,
+      owner: access.session.account.id,
+      day,
+      origin: location.key,
+    });
+    void navigate(calendarPath, { state: { calendarSelectionKey: key } });
+  };
   const initialVisit = useRef(location.pathname === '/');
   useLayoutEffect(() => {
     if (location.pathname !== '/') initialVisit.current = false;
@@ -137,6 +194,8 @@ export function App() {
             upload={upload}
             headerSearch={headerSearch}
             page="home"
+            openCalendarDate={openCalendarDate}
+            seenNotifications={seenNotifications}
           />
         }
       />
@@ -223,6 +282,7 @@ export function App() {
               access={access}
               owner={access.session.account.id}
               pending={calendar}
+              initialDay={initialCalendarDay}
             />
           ) : access.session.kind === 'checking' ? (
             <Checking />
@@ -359,22 +419,33 @@ function SessionPage({
   upload,
   headerSearch,
   page,
+  openCalendarDate,
+  seenNotifications,
 }: {
   access: Access;
   profile: ReturnType<typeof useProfile>;
   upload: ReturnType<typeof useDocumentUpload>;
   headerSearch: ReturnType<typeof useHeaderSearch>;
-  page:
-    | 'login'
-    | 'register'
-    | 'home'
-    | 'history'
-    | 'profile'
-    | 'list'
-    | 'upload'
-    | 'detail'
-    | 'review';
-}) {
+} & (
+  | {
+      page: 'home';
+      openCalendarDate: (day: string) => void;
+      seenNotifications: SeenNotifications;
+    }
+  | {
+      openCalendarDate?: never;
+      seenNotifications?: never;
+      page:
+        | 'login'
+        | 'register'
+        | 'history'
+        | 'profile'
+        | 'list'
+        | 'upload'
+        | 'detail'
+        | 'review';
+    }
+)) {
   const { session, busy, notice, mutate, retry } = access;
   const location = useLocation();
   if (session.kind === 'checking') return <Checking />;
@@ -428,12 +499,15 @@ function SessionPage({
     return (
       <DashboardPage
         key={`${location.key}:${session.account.id}`}
+        owner={session.account.id}
         email={session.account.email}
         busy={busy}
         notice={notice}
         profile={profile}
         search={headerSearch}
         revalidateSession={retry}
+        openCalendarDate={openCalendarDate}
+        seenNotifications={seenNotifications}
         logout={() => mutate('logout', {})}
       />
     );

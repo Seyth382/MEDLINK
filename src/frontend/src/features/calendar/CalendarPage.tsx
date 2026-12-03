@@ -22,6 +22,7 @@ import {
   dayInMonth,
   dayLabel,
   daysInMonth,
+  isCivilDate,
   localToday,
   monthLabel,
   offsetLabel,
@@ -137,12 +138,16 @@ export function CalendarPage({
   access,
   owner,
   pending,
+  initialDay,
 }: {
   access: HistoryAccess;
   owner: number;
   pending: PendingCalendar;
+  initialDay?: string;
 }) {
-  const [day, setDay] = useState(localToday);
+  const [day, setDay] = useState(() =>
+    isCivilDate(initialDay) ? initialDay : localToday(),
+  );
   const [timeZone] = useState(
     () => Intl.DateTimeFormat().resolvedOptions().timeZone,
   );
